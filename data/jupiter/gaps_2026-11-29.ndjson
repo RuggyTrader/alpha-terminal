@@ -1,0 +1,3 @@
+{"count":null,"detail":"no successful run for 337 min; not backfilled","end_utc":"2026-11-29T00:27:25Z","kind":"missed_schedule","recorded_utc":"2026-11-29T00:27:25Z","ref":"hourly_run","run_id":7,"start_utc":"2026-11-28T18:49:41Z"}
+{"count":null,"detail":"listing hit 1000 cap; older signatures between cursor 2i5JefKCvPN4 and NSLCBAXg5nq1 were not listed","end_utc":"2026-11-28T23:39:51Z","kind":"rpc_unlisted","recorded_utc":"2026-11-29T00:27:26Z","ref":"program_signatures","run_id":7,"start_utc":null}
+{"count":674,"detail":"over 200 getTransaction cap; signatures not decoded (sampling, not backfilled)","end_utc":"2026-11-29T00:18:05Z","kind":"rpc_unprocessed","recorded_utc":"2026-11-29T00:27:26Z","ref":"program_signatures","run_id":7,"start_utc":"2026-11-28T23:39:53Z"}
