@@ -58,7 +58,7 @@ Recovered 2026-12-03 from `ALPHA_TERMINAL_research_recovery_2026-12-03.zip` and 
 - train < 2023, validation ≥ 2023. The validation period was inspected during development, so it is not a clean
   holdout. 2025-09 → 2026-08 was used in earlier ALPHA research.
 
-**Multiple testing:** ≈ 142 tradable trials so far on this MNQ dataset. NB-1's full-period t 3.54 is borderline after
+**Multiple testing:** ≈ 148 tradable trials (after ON-1) so far on this MNQ dataset. NB-1's full-period t 3.54 is borderline after
 Bonferroni (p ≈ 0.05).
 
 **Scale of the gap:**
@@ -88,6 +88,8 @@ Bonferroni (p ≈ 0.05).
 | NOISE:V (the authors' code) | $59.04/week; the same family and quiet weeks as NB-1 | same |
 | **NB-1 + ORB-T shared account** (pre-registered) | **NOT ACCEPTED**: $121.40/week but DD $4,099; ret_dd 1.54 < NB-1 1.71; Miami rules-strict breach 27.4%, funded breach 98.6%. ORB-T does fix inactivity (no-trade weeks 0.9%; rules-strict pass 52.9% vs 5.8%). Daily corr 0.51 | `reports/2026-12-03_ORBT_recovery_shared_account_drawdown.md` |
 | **ORB-T drawdown overlays O1–O4** (pre-registered walk-forward) | **FAILED**: the selected O3 ($500 weekly cap) cut holdout DD by 0% | same |
+| **ON-1 overnight drift A/B/C** (Boyarchenko et al. 2023; pre-registered `41c4238`) | **FAILED**: selected ON:B $34.65/week, t 2.11 < 3.0, ret_dd 0.45 < 1.0; loses 2022–2023; holdout preserved unseen | `reports/2026-12-03_ON1_overnight_drift_and_2000_feasibility.md` |
+| $2,000/week feasibility | NOT reachable by scaling: 16–36 contracts, scaled max DD $61k–89k, worst week −$25k to −$34k | same, `results/feasibility_2000.json` |
 
 **Rejected (never re-run):**
 - every OTE / Fibonacci variant;
@@ -97,6 +99,7 @@ Bonferroni (p ≈ 0.05).
 - NB-1 on M2K, MYM, MGC and MCL;
 - NB-1 + ORB-W;
 - NB-1 + ORB-T as a funded-account portfolio (drawdown); ORB-T loss-skip overlays O1–O4;
+- ON-1 overnight drift (A/B/C; no re-tuning of times, stops or filters);
 - crypto mean reversion, volatility squeeze and short-side trend.
 
 ## 5. Validation requirements (every candidate, before any claim)
@@ -137,8 +140,12 @@ overlays have run, and both were rejected by their pre-registrations. Report:
 - NB-1 and ORB-T are correlated intraday Nasdaq momentum strategies (daily corr 0.51).
 - More contracts, more markets, exit and entry tweaks and loss-skip overlays have all been tested and rejected.
 
-**Next research:** a return stream with a **different mechanism or holding period**, pre-registered before its first
-run, judged on profit per drawdown and on its correlation with NB-1.
+**Next research** (each pre-registered):
+1. Volatility-scaled sizing of the existing edges, tested locally on the dumps.
+2. A single confirmatory run of the unused 2025-09 → 2026-08 year for NB-1 and ORB-T.
+3. A prospective paper record of NB-1 (the owner's decision).
+
+The ON-1 holdout must stay unseen.
 
 **Reading QuantConnect logs (read-only).** In the owner's signed-in Chrome, call
 `POST /api/v2/backtests/read/log {projectId, backtestId, start:0, end:200, query:" "}`.
@@ -156,6 +163,8 @@ run, judged on profit per drawdown and on its correlation with NB-1.
 - **Recovered originals (unchanged):** `recovery/2026-12-03/simulator/` (`acctsim.py`: the corrected two-stage
   account simulator; `xmarket.py`; `run_sizing.py`, which still has its cloud paths `/home/claude/work` and is kept as
   recovered). Run from `recovery/2026-12-03/` with `PYTHONPATH=simulator`.
+- **Bundle builds:** use `~/.venvs/alpha-futures312` (Python 3.12.16, the original version). `build_bundle --check` passes
+  there. Upload only the changed files, verifying by checksum, and split jobs so each log payload stays under 10 KB.
 - **Python environment:** `~/.venvs/alpha-futures` (Python 3.9, pandas 2.2.3, pytest, matplotlib) for the recovered
   `amd/` code and its 161 tests. `qc/build_bundle.py --check` fails cosmetically on 3.9 (`ast.unparse`); run it on 3.12
   before any re-upload.

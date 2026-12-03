@@ -1,0 +1,41 @@
+{
+ "NB-1 x1": {
+  "wk_avg": 55.01,
+  "wk_sd": 280.59,
+  "ci95_low": 28.49,
+  "max_dd_1x": 1674.74,
+  "worst_week_1x": -701.28,
+  "contracts_for_2000": 36.4,
+  "contracts_for_2000_at_ci_low": 70.2,
+  "scaled_max_dd": 60887,
+  "scaled_worst_week": -25496,
+  "scaled_weekly_sd": 10201,
+  "p_losing_week": 40.4
+ },
+ "ORB-T x1": {
+  "wk_avg": 66.39,
+  "wk_sd": 424.14,
+  "ci95_low": 19.09,
+  "max_dd_1x": 2945.56,
+  "worst_week_1x": -1120.94,
+  "contracts_for_2000": 30.1,
+  "contracts_for_2000_at_ci_low": 104.8,
+  "scaled_max_dd": 88741,
+  "scaled_worst_week": -33771,
+  "scaled_weekly_sd": 12778,
+  "p_losing_week": 41.9
+ },
+ "NB-1 + ORB-T": {
+  "wk_avg": 121.4,
+  "wk_sd": 611.49,
+  "ci95_low": 59.02,
+  "max_dd_1x": 4099.06,
+  "worst_week_1x": -1781.78,
+  "contracts_for_2000": 16.5,
+  "contracts_for_2000_at_ci_low": 33.9,
+  "scaled_max_dd": 67531,
+  "scaled_worst_week": -29354,
+  "scaled_weekly_sd": 10074,
+  "p_losing_week": 42.8
+ }
+}

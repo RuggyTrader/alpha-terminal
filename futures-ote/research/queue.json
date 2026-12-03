@@ -43,6 +43,116 @@
    "started_at": "2026-12-03T19:39:27Z",
    "status": "done"
   },
+  "ON1-DEV": {
+   "added_at": "2026-12-03T19:56:10Z",
+   "finished_at": "2026-12-03T20:01:31Z",
+   "history": [
+    {
+     "at": "2026-12-03T19:56:10Z",
+     "from": "queued",
+     "to": "running"
+    },
+    {
+     "at": "2026-12-03T20:01:31Z",
+     "from": "running",
+     "to": "failed"
+    }
+   ],
+   "id": "ON1-DEV",
+   "note": "TOO_LARGE: 6-job payload 11,507 chars exceeds the 10 KB log budget; no results logged or seen. Re-run as ON1-DEV-B and ON1-DEV-S (same compile).",
+   "spec": {
+    "backtest_id": "2a8e53916cd4fe415d014af6ab697590",
+    "bundle": "c95fba4add8c4066",
+    "jobs": "X:ON:A@B,X:ON:B@B,X:ON:C@B,X:ON:A@S,X:ON:B@S,X:ON:C@S",
+    "period": "dev",
+    "prereg": "research/prereg/ON-1-OVERNIGHT-DRIFT.md@41c4238",
+    "qc_project": 40263902
+   },
+   "spec_hash": "bf0498a4f59d6b3e",
+   "started_at": "2026-12-03T19:56:10Z",
+   "status": "failed"
+  },
+  "ON1-DEV-B": {
+   "added_at": "2026-12-03T20:01:40Z",
+   "finished_at": "2026-12-03T20:08:21Z",
+   "history": [
+    {
+     "at": "2026-12-03T20:01:40Z",
+     "from": "queued",
+     "to": "running"
+    },
+    {
+     "at": "2026-12-03T20:08:21Z",
+     "from": "running",
+     "to": "done"
+    }
+   ],
+   "id": "ON1-DEV-B",
+   "note": "verified payload; selected ON:B (train 34.00); full t 2.11, ret_dd 0.45",
+   "result": "results/on1/dev_B.json",
+   "result_sha": "0b9118524e5e3999",
+   "spec": {
+    "backtest_id": "a4eb6747a89dd2bdfc2414d85dadae03",
+    "bundle": "c95fba4add8c4066",
+    "jobs": "X:ON:A@B,X:ON:B@B,X:ON:C@B",
+    "period": "dev",
+    "prereg": "research/prereg/ON-1-OVERNIGHT-DRIFT.md@41c4238",
+    "qc_project": 40263902
+   },
+   "spec_hash": "2c9682a1ec8804a1",
+   "started_at": "2026-12-03T20:01:40Z",
+   "status": "done"
+  },
+  "ON1-DEV-S": {
+   "added_at": "2026-12-03T20:08:21Z",
+   "finished_at": "2026-12-03T20:12:24Z",
+   "history": [
+    {
+     "at": "2026-12-03T20:08:22Z",
+     "from": "queued",
+     "to": "running"
+    },
+    {
+     "at": "2026-12-03T20:12:24Z",
+     "from": "running",
+     "to": "done"
+    }
+   ],
+   "id": "ON1-DEV-S",
+   "note": "verified payload (compact extract); ON:B @S +22.22/wk t 1.35",
+   "result": "results/on1/dev_S.json",
+   "result_sha": "018eb8fa58fff53c",
+   "spec": {
+    "backtest_id": "b1805a6dcddc0e4950fab5aa2cf880c0",
+    "bundle": "c95fba4add8c4066",
+    "jobs": "X:ON:A@S,X:ON:B@S,X:ON:C@S",
+    "period": "dev",
+    "prereg": "research/prereg/ON-1-OVERNIGHT-DRIFT.md@41c4238",
+    "qc_project": 40263902
+   },
+   "spec_hash": "b88a10a32192deda",
+   "started_at": "2026-12-03T20:08:22Z",
+   "status": "done"
+  },
+  "ON1-VERDICT": {
+   "added_at": "2026-12-03T20:12:24Z",
+   "history": [
+    {
+     "at": "2026-12-03T20:12:24Z",
+     "from": "queued",
+     "to": "rejected"
+    }
+   ],
+   "id": "ON1-VERDICT",
+   "note": "ON-1 overnight drift A/B/C rejected; no re-tuning (pre-registered)",
+   "rejected_at": "2026-12-03T20:12:24Z",
+   "spec": {
+    "prereg": "research/prereg/ON-1-OVERNIGHT-DRIFT.md@41c4238",
+    "study": "ON-1 verdict"
+   },
+   "spec_hash": "b063e2a0b5775814",
+   "status": "rejected"
+  },
   "ORBT-DD-OVERLAYS": {
    "added_at": "2026-12-03T15:18:51Z",
    "finished_at": "2026-12-03T19:39:27Z",

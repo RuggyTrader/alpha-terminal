@@ -133,3 +133,14 @@
 {"at": "2026-12-03T19:39:27Z", "event": "running", "id": "ORBT-DD-OVERLAYS", "started_at": "2026-12-03T19:39:27Z"}
 {"at": "2026-12-03T19:39:27Z", "event": "done", "finished_at": "2026-12-03T19:39:27Z", "id": "ORBT-DD-OVERLAYS", "note": "FAILED: selected O3_weekly_cap_500 on development; holdout DD reduction 0% (needs >=20%)", "result": "recovery/2026-12-03/results/orbt_drawdown_overlays.json", "result_sha": "9e1105d657a54bb1"}
 {"at": "2026-12-03T19:39:27Z", "event": "rejected", "id": "ORBT-DD-OVERLAYS", "note": "no pre-registered overlay reduces ORB-T holdout drawdown; overlays O1-O4 rejected", "rejected_at": "2026-12-03T19:39:27Z"}
+{"at": "2026-12-03T19:56:10Z", "event": "add", "id": "ON1-DEV", "note": "ON-1 development run (pre-registered)", "spec_hash": "bf0498a4f59d6b3e"}
+{"at": "2026-12-03T19:56:10Z", "event": "running", "id": "ON1-DEV", "started_at": "2026-12-03T19:56:10Z"}
+{"at": "2026-12-03T20:01:31Z", "event": "failed", "finished_at": "2026-12-03T20:01:31Z", "id": "ON1-DEV", "note": "TOO_LARGE: 6-job payload 11,507 chars exceeds the 10 KB log budget; no results logged or seen. Re-run as ON1-DEV-B and ON1-DEV-S (same compile)."}
+{"at": "2026-12-03T20:01:40Z", "event": "add", "id": "ON1-DEV-B", "note": "ON-1 dev, cost B", "spec_hash": "2c9682a1ec8804a1"}
+{"at": "2026-12-03T20:01:40Z", "event": "running", "id": "ON1-DEV-B", "started_at": "2026-12-03T20:01:40Z"}
+{"at": "2026-12-03T20:08:21Z", "event": "done", "finished_at": "2026-12-03T20:08:21Z", "id": "ON1-DEV-B", "note": "verified payload; selected ON:B (train 34.00); full t 2.11, ret_dd 0.45", "result": "results/on1/dev_B.json", "result_sha": "0b9118524e5e3999"}
+{"at": "2026-12-03T20:08:21Z", "event": "add", "id": "ON1-DEV-S", "note": "ON-1 dev, stress costs", "spec_hash": "b88a10a32192deda"}
+{"at": "2026-12-03T20:08:22Z", "event": "running", "id": "ON1-DEV-S", "started_at": "2026-12-03T20:08:22Z"}
+{"at": "2026-12-03T20:12:24Z", "event": "done", "finished_at": "2026-12-03T20:12:24Z", "id": "ON1-DEV-S", "note": "verified payload (compact extract); ON:B @S +22.22/wk t 1.35", "result": "results/on1/dev_S.json", "result_sha": "018eb8fa58fff53c"}
+{"at": "2026-12-03T20:12:24Z", "event": "add", "id": "ON1-VERDICT", "note": "FAILED c2 (t 2.11<3.0), c4 (ret_dd 0.45<1.0); holdout not run (preserved)", "spec_hash": "b063e2a0b5775814"}
+{"at": "2026-12-03T20:12:24Z", "event": "rejected", "id": "ON1-VERDICT", "note": "ON-1 overnight drift A/B/C rejected; no re-tuning (pre-registered)", "rejected_at": "2026-12-03T20:12:24Z"}

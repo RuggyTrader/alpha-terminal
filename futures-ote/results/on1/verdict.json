@@ -1,0 +1,12 @@
+{
+ "selected": "B",
+ "selection_rule": "highest train weekly average @B, >= 100 train trades",
+ "ret_dd": 0.45,
+ "criteria": {
+  "c1_both_halves_positive": true,
+  "c2_full_t_ge_3": false,
+  "c3_stress_positive": true,
+  "c4_ret_dd_ge_1": false
+ },
+ "verdict": "FAILED: c2_full_t_ge_3, c4_ret_dd_ge_1"
+}
