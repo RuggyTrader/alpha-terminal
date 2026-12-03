@@ -48,7 +48,7 @@ Recovered 2026-12-03 from `ALPHA_TERMINAL_research_recovery_2026-12-03.zip` and 
 | Id | Definition (code) | Avg weekly net | PF | Max DD | Train / validation weekly | Status |
 |---|---|---|---|---|---|---|
 | **NB-1** | `X:NOISE@B`: `amd/ext.py` `run_noise` (+ `_mod`, `_Sim`, `_days`, `run`) and `amd/model.py` `execution("B")`; source SHA-256 `fbba7f98…cd8f5` | **$54.51** | 1.32 | $1,784 | $37.00 (t 2.47) / $78.57 (t 2.60) | **Reproduced locally from its export (exact).** In-sample on used data; needs prospective paper testing |
-| **ORB-T** | `X:ORBB30:10:T@B`: `amd/ext2.py` `run_orb_x(m=30, k_tp=10, no_trend=True)`. A 30-minute opening-range breakout with a 10× range target and the stop at the opposite side of the range; at most 1 trade per day; the day is skipped when the breakout is in yesterday's RTH direction | **$65.42** | 1.36 | $2,946 | $44.52 / $94.14 | Code recovered. **Figures not yet reproduced**: its trade export (DP-OT0..2) is still in QuantConnect |
+| **ORB-T** | `X:ORBB30:10:T@B`: `amd/ext2.py` `run_orb_x(m=30, k_tp=10, no_trend=True)`. A 30-minute opening-range breakout with a 10× range target and the stop at the opposite side of the range; at most 1 trade per day; the day is skipped when the breakout is in yesterday's RTH direction | **$65.42** | 1.36 | $2,946 | $44.52 / $94.14 | **Reproduced exactly from its export** (DP-OT0..2, 761 trades, `recovery/2026-12-03/results/dumps/OT.json`). Train half t 1.82 (not significant alone) |
 
 **Shared parameters:**
 - 1 MNQ;
@@ -86,6 +86,8 @@ Bonferroni (p ≈ 0.05).
 | NB-1 cross-market (MES, M2K, MYM, MGC, MCL) | does not generalise. MES is weak (validation t 0.22). Every combination is worse than NB-1 ×1 in profit per drawdown | `…cross_market_NB1_2026-12-03.md` |
 | ORB, ORB-W, ORB-WT, ORB-T (R4-1) | ORB-T is the best; NB-1 + ORB-W was rejected (Miami breach 37.8%) | `…R1_relative_strength_2026-12-03.md` |
 | NOISE:V (the authors' code) | $59.04/week; the same family and quiet weeks as NB-1 | same |
+| **NB-1 + ORB-T shared account** (pre-registered) | **NOT ACCEPTED**: $121.40/week but DD $4,099; ret_dd 1.54 < NB-1 1.71; Miami rules-strict breach 27.4%, funded breach 98.6%. ORB-T does fix inactivity (no-trade weeks 0.9%; rules-strict pass 52.9% vs 5.8%). Daily corr 0.51 | `reports/2026-12-03_ORBT_recovery_shared_account_drawdown.md` |
+| **ORB-T drawdown overlays O1–O4** (pre-registered walk-forward) | **FAILED**: the selected O3 ($500 weekly cap) cut holdout DD by 0% | same |
 
 **Rejected (never re-run):**
 - every OTE / Fibonacci variant;
@@ -94,6 +96,7 @@ Bonferroni (p ≈ 0.05).
 - R1 relative strength (RS-1);
 - NB-1 on M2K, MYM, MGC and MCL;
 - NB-1 + ORB-W;
+- NB-1 + ORB-T as a funded-account portfolio (drawdown); ORB-T loss-skip overlays O1–O4;
 - crypto mean reversion, volatility squeeze and short-side trend.
 
 ## 5. Validation requirements (every candidate, before any claim)
@@ -124,21 +127,24 @@ Bonferroni (p ≈ 0.05).
 - **Better entries and filters:** pre-registered, with a holdout. Drawdown overlays are tested walk-forward
   (`research/drawdown.py`).
 
-## 7. Last verified checkpoint and next steps (2026-12-03)
+## 7. Last verified checkpoint and next steps (updated 2026-12-03)
 
-**Last verified checkpoint:** the R1 report (R1 rejected; ORB-T R4-1 positive in both halves), plus the DP-OT0..2
-trade export that QuantConnect completed but nobody has analysed.
+**Checkpoint:** ORB-T export recovered and reproduced exactly. The NB-1 + ORB-T shared account and the ORB-T drawdown
+overlays have run, and both were rejected by their pre-registrations. Report:
+`reports/2026-12-03_ORBT_recovery_shared_account_drawdown.md`.
 
-**Next, in order:**
-1. **ORB-T export (owner action).** Sign in to QuantConnect in Claude Code's browser pane so the logs of DP-OT0..2
-   (backtest ids in `recovery/2026-12-03/qc_backtest_index.txt`) can be read. Save the three dump parts as
-   `recovery/2026-12-03/results/dumps/OT.json`.
-2. **Shared-account test.** Run
-   `~/.venvs/alpha-futures/bin/python -m research.nb1_orbt --orbt recovery/2026-12-03/results/dumps/OT.json`.
-   - Pre-registered: `research/prereg/NB1-ORBT-SHARED-ACCOUNT.md`.
-   - The ORB-T reproduction gate runs first.
-3. **ORB-T drawdown overlays** (`research/drawdown.py`), pre-registered in `research/prereg/ORB-T-DRAWDOWN.md`.
-4. **Recover the remaining raw logs** for the records: XM, DS, DX, E1, RS, DP-OR / OW / NV / CH.
+**Binding constraint: drawdown, not activity.**
+- NB-1 and ORB-T are correlated intraday Nasdaq momentum strategies (daily corr 0.51).
+- More contracts, more markets, exit and entry tweaks and loss-skip overlays have all been tested and rejected.
+
+**Next research:** a return stream with a **different mechanism or holding period**, pre-registered before its first
+run, judged on profit per drawdown and on its correlation with NB-1.
+
+**Reading QuantConnect logs (read-only).** In the owner's signed-in Chrome, call
+`POST /api/v2/backtests/read/log {projectId, backtestId, start:0, end:200, query:" "}`.
+- Verify each ATQC2 payload in the page (SHA-256, bytes, bundle and self-test).
+- Return trade rows in slices of at most 1,000 characters, and check each slice's length and checksum after transfer.
+- The extension blocks hex hashes in tool output, so compare hashes inside the page.
 
 ## 8. Workflow (durable; resumes after interruption)
 

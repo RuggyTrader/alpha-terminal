@@ -1,0 +1,448 @@
+{
+ "label": "HISTORICAL SIMULATION; NB-1 + ORB-T shared account (pre-registered)",
+ "orbt_rounding_correction_applied": true,
+ "window": [
+  "2019-05-07",
+  "2025-08-31"
+ ],
+ "gate_nb1": {
+  "reproduces": true,
+  "diffs": []
+ },
+ "gate_orbt": {
+  "reproduces": true,
+  "diffs": []
+ },
+ "orbt_alone": {
+  "n": 761,
+  "weeks": 330,
+  "net": 21589.22,
+  "wk_avg": 65.42,
+  "wk_med": 26.79,
+  "pf": 1.357,
+  "max_dd": 2945.56,
+  "ret_dd": 1.15,
+  "train": {
+   "wk": 44.52,
+   "t": 1.82,
+   "weeks": 191
+  },
+  "val": {
+   "wk": 94.14,
+   "t": 2.15,
+   "weeks": 139
+  },
+  "years": {
+   "2019": -293.44,
+   "2020": 2344.94,
+   "2021": 2934.22,
+   "2022": 3518.3,
+   "2023": 2840.42,
+   "2024": 4475.62,
+   "2025": 5769.16
+  },
+  "wk_ci95": [
+   22.47,
+   116.5
+  ],
+  "best_trade": 3433.52,
+  "worst_trade": -494.98
+ },
+ "period_start": "2019-05-28",
+ "portfolios": {
+  "NB-1 x1": {
+   "wk_avg": 55.01,
+   "wk_med": 0.0,
+   "pf": 1.404,
+   "sharpe": 1.41,
+   "max_dd": 1674.74,
+   "ret_dd": 1.71,
+   "train": {
+    "wk": 37.59,
+    "t": 2.48,
+    "weeks": 188
+   },
+   "val": {
+    "wk": 78.57,
+    "t": 2.61,
+    "weeks": 139
+   },
+   "wk_ci95": [
+    28.49,
+    86.53
+   ],
+   "years": {
+    "2019": -235.76,
+    "2020": 1869.14,
+    "2021": 979.72,
+    "2022": 4454.28,
+    "2023": 3041.22,
+    "2024": 4393.16,
+    "2025": 3487.1
+   },
+   "no_trade_weeks_pct": 10.1,
+   "miami_v1": {
+    "eval_pass": 62.8,
+    "eval_breach": 5.1,
+    "eval_open": 32.1,
+    "days_to_pass_med": 203.5,
+    "surv90": 93.0,
+    "surv180": 88.4,
+    "p_first_payout": 93.0,
+    "funded_breach": 11.6,
+    "days_to_first_payout_med": 28.0,
+    "payouts_per_pass": 3.28,
+    "gross_payout_per_pass": 1780.28,
+    "trader_payout_per_pass": 1424.22,
+    "trader_per_attempt": 894.04,
+    "net_per_attempt": 526.04
+   },
+   "rapid_v1": {
+    "eval_pass": 67.2,
+    "eval_breach": 4.0,
+    "eval_open": 28.8,
+    "days_to_pass_med": 169.0,
+    "surv90": 98.4,
+    "surv180": 96.7,
+    "p_first_payout": 70.1,
+    "funded_breach": 3.3,
+    "days_to_first_payout_med": 84,
+    "payouts_per_pass": 1.29,
+    "gross_payout_per_pass": 865.41,
+    "trader_payout_per_pass": 778.87,
+    "trader_per_attempt": 523.03,
+    "net_per_attempt": 378.03
+   },
+   "miami_v2": {
+    "eval_pass": 5.8,
+    "eval_breach": 3.3,
+    "eval_open": 0.0,
+    "days_to_pass_med": 87.5,
+    "surv90": 0.0,
+    "surv180": 0.0,
+    "p_first_payout": 81.2,
+    "funded_breach": 0.0,
+    "days_to_first_payout_med": 12,
+    "payouts_per_pass": 1.25,
+    "gross_payout_per_pass": 720.0,
+    "trader_payout_per_pass": 576.0,
+    "trader_per_attempt": 33.64,
+    "net_per_attempt": -334.36
+   },
+   "rapid_v2": {
+    "eval_pass": 1.8,
+    "eval_breach": 0.0,
+    "eval_open": 0.0,
+    "days_to_pass_med": 45,
+    "surv90": 0.0,
+    "surv180": 0.0,
+    "p_first_payout": 0.0,
+    "funded_breach": 0.0,
+    "days_to_first_payout_med": null,
+    "payouts_per_pass": 0.0,
+    "gross_payout_per_pass": 0.0,
+    "trader_payout_per_pass": 0.0,
+    "trader_per_attempt": 0.0,
+    "net_per_attempt": -145.0
+   }
+  },
+  "NB-1 x2": {
+   "wk_avg": 110.02,
+   "wk_med": 0.0,
+   "pf": 1.404,
+   "sharpe": 1.41,
+   "max_dd": 3349.48,
+   "ret_dd": 1.71,
+   "train": {
+    "wk": 75.18,
+    "t": 2.48,
+    "weeks": 188
+   },
+   "val": {
+    "wk": 157.14,
+    "t": 2.61,
+    "weeks": 139
+   },
+   "wk_ci95": [
+    56.97,
+    173.07
+   ],
+   "years": {
+    "2019": -471.52,
+    "2020": 3738.28,
+    "2021": 1959.44,
+    "2022": 8908.56,
+    "2023": 6082.44,
+    "2024": 8786.32,
+    "2025": 6974.2
+   },
+   "no_trade_weeks_pct": 10.1,
+   "miami_v1": {
+    "eval_pass": 66.8,
+    "eval_breach": 33.2,
+    "eval_open": 0.0,
+    "days_to_pass_med": 95,
+    "surv90": 20.8,
+    "surv180": 0.0,
+    "p_first_payout": 58.5,
+    "funded_breach": 100.0,
+    "days_to_first_payout_med": 8,
+    "payouts_per_pass": 1.77,
+    "gross_payout_per_pass": 1169.04,
+    "trader_payout_per_pass": 935.23,
+    "trader_per_attempt": 624.62,
+    "net_per_attempt": 256.62
+   },
+   "rapid_v1": {
+    "eval_pass": 40.5,
+    "eval_breach": 52.9,
+    "eval_open": 6.6,
+    "days_to_pass_med": 107,
+    "surv90": 52.3,
+    "surv180": 19.8,
+    "p_first_payout": 64.0,
+    "funded_breach": 80.2,
+    "days_to_first_payout_med": 49,
+    "payouts_per_pass": 2.14,
+    "gross_payout_per_pass": 1548.83,
+    "trader_payout_per_pass": 1393.95,
+    "trader_per_attempt": 564.7,
+    "net_per_attempt": 419.7
+   },
+   "miami_v2": {
+    "eval_pass": 18.2,
+    "eval_breach": 20.4,
+    "eval_open": 0.0,
+    "days_to_pass_med": 36.5,
+    "surv90": 0.0,
+    "surv180": 0.0,
+    "p_first_payout": 28.0,
+    "funded_breach": 48.0,
+    "days_to_first_payout_med": 6.0,
+    "payouts_per_pass": 0.28,
+    "gross_payout_per_pass": 205.37,
+    "trader_payout_per_pass": 164.3,
+    "trader_per_attempt": 29.98,
+    "net_per_attempt": -338.02
+   },
+   "rapid_v2": {
+    "eval_pass": 1.1,
+    "eval_breach": 20.4,
+    "eval_open": 0.0,
+    "days_to_pass_med": 45,
+    "surv90": 0.0,
+    "surv180": 0.0,
+    "p_first_payout": 0.0,
+    "funded_breach": 33.3,
+    "days_to_first_payout_med": null,
+    "payouts_per_pass": 0.0,
+    "gross_payout_per_pass": 0.0,
+    "trader_payout_per_pass": 0.0,
+    "trader_per_attempt": 0.0,
+    "net_per_attempt": -145.0
+   }
+  },
+  "ORB-T x1": {
+   "wk_avg": 66.39,
+   "wk_med": 27.04,
+   "pf": 1.36,
+   "sharpe": 1.13,
+   "max_dd": 2945.56,
+   "ret_dd": 1.17,
+   "train": {
+    "wk": 45.87,
+    "t": 1.85,
+    "weeks": 188
+   },
+   "val": {
+    "wk": 94.14,
+    "t": 2.15,
+    "weeks": 139
+   },
+   "wk_ci95": [
+    19.09,
+    112.92
+   ],
+   "years": {
+    "2019": -174.56,
+    "2020": 2344.94,
+    "2021": 2934.22,
+    "2022": 3518.3,
+    "2023": 2840.42,
+    "2024": 4475.62,
+    "2025": 5769.16
+   },
+   "no_trade_weeks_pct": 4.3,
+   "miami_v1": {
+    "eval_pass": 54.7,
+    "eval_breach": 45.3,
+    "eval_open": 0.0,
+    "days_to_pass_med": 117.5,
+    "surv90": 58.0,
+    "surv180": 34.0,
+    "p_first_payout": 80.7,
+    "funded_breach": 69.3,
+    "days_to_first_payout_med": 8,
+    "payouts_per_pass": 2.29,
+    "gross_payout_per_pass": 1388.87,
+    "trader_payout_per_pass": 1111.09,
+    "trader_per_attempt": 608.26,
+    "net_per_attempt": 240.26
+   },
+   "rapid_v1": {
+    "eval_pass": 43.1,
+    "eval_breach": 56.6,
+    "eval_open": 0.4,
+    "days_to_pass_med": 97.5,
+    "surv90": 49.2,
+    "surv180": 26.3,
+    "p_first_payout": 29.7,
+    "funded_breach": 73.7,
+    "days_to_first_payout_med": 40,
+    "payouts_per_pass": 0.49,
+    "gross_payout_per_pass": 352.05,
+    "trader_payout_per_pass": 316.84,
+    "trader_per_attempt": 136.45,
+    "net_per_attempt": -8.55
+   },
+   "miami_v2": {
+    "eval_pass": 19.3,
+    "eval_breach": 21.9,
+    "eval_open": 0.0,
+    "days_to_pass_med": 66,
+    "surv90": 22.6,
+    "surv180": 7.5,
+    "p_first_payout": 45.3,
+    "funded_breach": 66.0,
+    "days_to_first_payout_med": 9.5,
+    "payouts_per_pass": 0.83,
+    "gross_payout_per_pass": 475.12,
+    "trader_payout_per_pass": 380.09,
+    "trader_per_attempt": 73.52,
+    "net_per_attempt": -294.48
+   },
+   "rapid_v2": {
+    "eval_pass": 12.4,
+    "eval_breach": 21.2,
+    "eval_open": 0.0,
+    "days_to_pass_med": 53.0,
+    "surv90": 11.8,
+    "surv180": 0.0,
+    "p_first_payout": 8.8,
+    "funded_breach": 61.8,
+    "days_to_first_payout_med": 40,
+    "payouts_per_pass": 0.09,
+    "gross_payout_per_pass": 50.18,
+    "trader_payout_per_pass": 45.16,
+    "trader_per_attempt": 5.6,
+    "net_per_attempt": -139.4
+   }
+  },
+  "NB-1 + ORB-T": {
+   "wk_avg": 121.4,
+   "wk_med": 46.58,
+   "pf": 1.41,
+   "sharpe": 1.43,
+   "max_dd": 4099.06,
+   "ret_dd": 1.54,
+   "train": {
+    "wk": 83.46,
+    "t": 2.68,
+    "weeks": 188
+   },
+   "val": {
+    "wk": 172.71,
+    "t": 2.57,
+    "weeks": 139
+   },
+   "wk_ci95": [
+    59.02,
+    191.18
+   ],
+   "years": {
+    "2019": -410.32,
+    "2020": 4214.08,
+    "2021": 3913.94,
+    "2022": 7972.58,
+    "2023": 5881.64,
+    "2024": 8868.78,
+    "2025": 9256.26
+   },
+   "no_trade_weeks_pct": 0.9,
+   "miami_v1": {
+    "eval_pass": 70.1,
+    "eval_breach": 29.6,
+    "eval_open": 0.4,
+    "days_to_pass_med": 87.0,
+    "surv90": 29.7,
+    "surv180": 1.0,
+    "p_first_payout": 78.6,
+    "funded_breach": 99.0,
+    "days_to_first_payout_med": 7,
+    "payouts_per_pass": 2.9,
+    "gross_payout_per_pass": 1916.84,
+    "trader_payout_per_pass": 1533.47,
+    "trader_per_attempt": 1074.55,
+    "net_per_attempt": 706.55
+   },
+   "rapid_v1": {
+    "eval_pass": 47.1,
+    "eval_breach": 50.7,
+    "eval_open": 2.2,
+    "days_to_pass_med": 115,
+    "surv90": 26.4,
+    "surv180": 15.5,
+    "p_first_payout": 41.1,
+    "funded_breach": 84.5,
+    "days_to_first_payout_med": 29,
+    "payouts_per_pass": 1.16,
+    "gross_payout_per_pass": 873.51,
+    "trader_payout_per_pass": 786.16,
+    "trader_per_attempt": 370.12,
+    "net_per_attempt": 225.12
+   },
+   "miami_v2": {
+    "eval_pass": 52.9,
+    "eval_breach": 27.4,
+    "eval_open": 0.0,
+    "days_to_pass_med": 77,
+    "surv90": 29.0,
+    "surv180": 1.4,
+    "p_first_payout": 73.1,
+    "funded_breach": 98.6,
+    "days_to_first_payout_med": 8.0,
+    "payouts_per_pass": 2.92,
+    "gross_payout_per_pass": 2079.8,
+    "trader_payout_per_pass": 1663.84,
+    "trader_per_attempt": 880.5,
+    "net_per_attempt": 512.5
+   },
+   "rapid_v2": {
+    "eval_pass": 35.8,
+    "eval_breach": 36.1,
+    "eval_open": 2.2,
+    "days_to_pass_med": 100.5,
+    "surv90": 14.3,
+    "surv180": 4.1,
+    "p_first_payout": 39.8,
+    "funded_breach": 89.8,
+    "days_to_first_payout_med": 27,
+    "payouts_per_pass": 1.16,
+    "gross_payout_per_pass": 923.46,
+    "trader_payout_per_pass": 831.12,
+    "trader_per_attempt": 297.26,
+    "net_per_attempt": 152.26
+   }
+  }
+ },
+ "daily_corr_nb1_orbt": 0.512,
+ "same_day_share_of_orbt_days_pct": 50.7,
+ "criteria": {
+  "c1_more_profit": true,
+  "c2_ret_dd_not_worse": false,
+  "c3_beats_scaling": false,
+  "c4_both_halves": true,
+  "c5_account_risk": false
+ },
+ "verdict": "NOT ACCEPTED: c2_ret_dd_not_worse, c3_beats_scaling, c5_account_risk"
+}

@@ -1,0 +1,25 @@
+{
+ "what": "ORB-T trade dump (X:ORBB30:10:T@B), 3 parts, 1 MNQ per trade: days since previous exit day, net $ (0.1), adverse excursion $ (1)",
+ "source": "QuantConnect project 40263902 backtest logs (ATQC2 payloads), read 2026-12-03 through the owner's authenticated session (read-only)",
+ "backtests": {
+  "DP-OT0": "1c706b38a8845f268e7110c8b9b96bf4",
+  "DP-OT1": "c2d656e399c95904040f931e4aa841c1",
+  "DP-OT2": "bcaada31c3f3ed64e494231d11061239"
+ },
+ "verified_in_page_per_part": [
+  "all chunk lines present",
+  "payload SHA-256 equals the END line",
+  "byte length equals the END line",
+  "payload id equals the SHA-256 prefix",
+  "bundle_sha256 equals qc/cloud_amd/at_build.py BUNDLE_SHA256",
+  "selftest_sha256 equals SELFTEST_SHA256",
+  "orders_placed 0",
+  "external_execution DISABLED",
+  "sources VERIFIED",
+  "window 2019-05-07..2025-09-01",
+  "jobs_spec N:DUMP_i_3:X:ORBB30:10:T@B"
+ ],
+ "verified_after_transfer": "per part: character length, row count and a polynomial checksum equal to the in-page values (OT0 2633/254, OT1 2769/254, OT2 2752/253)",
+ "trades": 761,
+ "file_sha256": "d77cb32e73b5795eb7b2638a13b991fde4f7a18c63a7cf091a29cac94192244b"
+}

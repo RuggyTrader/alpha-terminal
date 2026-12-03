@@ -1,0 +1,463 @@
+{
+ "label": "HISTORICAL SIMULATION; walk-forward drawdown overlays (pre-registered)",
+ "split": {
+  "development": [
+   "2019-05-06",
+   "2023-02-20"
+  ],
+  "holdout": [
+   "2023-02-20",
+   "2025-09-01"
+  ]
+ },
+ "baseline": {
+  "development": {
+   "trades": 440,
+   "weeks": 198,
+   "weeks_with_trades": 187,
+   "net": 8133.8,
+   "gross": null,
+   "costs": null,
+   "avg_weekly_net": 41.08,
+   "median_week": 10.04,
+   "worst_week": -1120.94,
+   "best_week": 1548.06,
+   "pct_positive_weeks": 52.5,
+   "weekly_mean_ci95": [
+    -4.44,
+    92.06
+   ],
+   "profit_factor": 1.234,
+   "win_rate": 0.484,
+   "max_dd_closed": 2945.56,
+   "max_dd_trades_long": 94,
+   "max_dd_conservative_mae": 3083.68,
+   "sample_warning": null
+  },
+  "holdout": {
+   "trades": 321,
+   "weeks": 132,
+   "weeks_with_trades": 129,
+   "net": 13455.42,
+   "gross": null,
+   "costs": null,
+   "avg_weekly_net": 101.94,
+   "median_week": 39.54,
+   "worst_week": -759.44,
+   "best_week": 4305.56,
+   "pct_positive_weeks": 55.3,
+   "weekly_mean_ci95": [
+    13.49,
+    200.64
+   ],
+   "profit_factor": 1.524,
+   "win_rate": 0.495,
+   "max_dd_closed": 2507.4,
+   "max_dd_trades_long": 58,
+   "max_dd_conservative_mae": 2609.86,
+   "sample_warning": null
+  }
+ },
+ "overlays": {
+  "O1_day_stop_after_loss": {
+   "development": {
+    "trades": 440,
+    "weeks": 198,
+    "weeks_with_trades": 187,
+    "net": 8133.8,
+    "gross": null,
+    "costs": null,
+    "avg_weekly_net": 41.08,
+    "median_week": 10.04,
+    "worst_week": -1120.94,
+    "best_week": 1548.06,
+    "pct_positive_weeks": 52.5,
+    "weekly_mean_ci95": [
+     -4.44,
+     92.06
+    ],
+    "profit_factor": 1.234,
+    "win_rate": 0.484,
+    "max_dd_closed": 2945.56,
+    "max_dd_trades_long": 94,
+    "max_dd_conservative_mae": 3083.68,
+    "sample_warning": null
+   },
+   "holdout": {
+    "trades": 321,
+    "weeks": 132,
+    "weeks_with_trades": 129,
+    "net": 13455.42,
+    "gross": null,
+    "costs": null,
+    "avg_weekly_net": 101.94,
+    "median_week": 39.54,
+    "worst_week": -759.44,
+    "best_week": 4305.56,
+    "pct_positive_weeks": 55.3,
+    "weekly_mean_ci95": [
+     13.49,
+     200.64
+    ],
+    "profit_factor": 1.524,
+    "win_rate": 0.495,
+    "max_dd_closed": 2507.4,
+    "max_dd_trades_long": 58,
+    "max_dd_conservative_mae": 2609.86,
+    "sample_warning": null
+   },
+   "skipped": 0
+  },
+  "O2_consec_losses_2": {
+   "development": {
+    "trades": 440,
+    "weeks": 198,
+    "weeks_with_trades": 187,
+    "net": 8133.8,
+    "gross": null,
+    "costs": null,
+    "avg_weekly_net": 41.08,
+    "median_week": 10.04,
+    "worst_week": -1120.94,
+    "best_week": 1548.06,
+    "pct_positive_weeks": 52.5,
+    "weekly_mean_ci95": [
+     -4.44,
+     92.06
+    ],
+    "profit_factor": 1.234,
+    "win_rate": 0.484,
+    "max_dd_closed": 2945.56,
+    "max_dd_trades_long": 94,
+    "max_dd_conservative_mae": 3083.68,
+    "sample_warning": null
+   },
+   "holdout": {
+    "trades": 321,
+    "weeks": 132,
+    "weeks_with_trades": 129,
+    "net": 13455.42,
+    "gross": null,
+    "costs": null,
+    "avg_weekly_net": 101.94,
+    "median_week": 39.54,
+    "worst_week": -759.44,
+    "best_week": 4305.56,
+    "pct_positive_weeks": 55.3,
+    "weekly_mean_ci95": [
+     13.49,
+     200.64
+    ],
+    "profit_factor": 1.524,
+    "win_rate": 0.495,
+    "max_dd_closed": 2507.4,
+    "max_dd_trades_long": 58,
+    "max_dd_conservative_mae": 2609.86,
+    "sample_warning": null
+   },
+   "skipped": 0
+  },
+  "O2_consec_losses_3": {
+   "development": {
+    "trades": 440,
+    "weeks": 198,
+    "weeks_with_trades": 187,
+    "net": 8133.8,
+    "gross": null,
+    "costs": null,
+    "avg_weekly_net": 41.08,
+    "median_week": 10.04,
+    "worst_week": -1120.94,
+    "best_week": 1548.06,
+    "pct_positive_weeks": 52.5,
+    "weekly_mean_ci95": [
+     -4.44,
+     92.06
+    ],
+    "profit_factor": 1.234,
+    "win_rate": 0.484,
+    "max_dd_closed": 2945.56,
+    "max_dd_trades_long": 94,
+    "max_dd_conservative_mae": 3083.68,
+    "sample_warning": null
+   },
+   "holdout": {
+    "trades": 321,
+    "weeks": 132,
+    "weeks_with_trades": 129,
+    "net": 13455.42,
+    "gross": null,
+    "costs": null,
+    "avg_weekly_net": 101.94,
+    "median_week": 39.54,
+    "worst_week": -759.44,
+    "best_week": 4305.56,
+    "pct_positive_weeks": 55.3,
+    "weekly_mean_ci95": [
+     13.49,
+     200.64
+    ],
+    "profit_factor": 1.524,
+    "win_rate": 0.495,
+    "max_dd_closed": 2507.4,
+    "max_dd_trades_long": 58,
+    "max_dd_conservative_mae": 2609.86,
+    "sample_warning": null
+   },
+   "skipped": 0
+  },
+  "O3_weekly_cap_300": {
+   "development": {
+    "trades": 412,
+    "weeks": 198,
+    "weeks_with_trades": 187,
+    "net": 6005.74,
+    "gross": null,
+    "costs": null,
+    "avg_weekly_net": 30.33,
+    "median_week": 1.54,
+    "worst_week": -719.46,
+    "best_week": 1548.06,
+    "pct_positive_weeks": 50.5,
+    "weekly_mean_ci95": [
+     -10.52,
+     75.23
+    ],
+    "profit_factor": 1.191,
+    "win_rate": 0.481,
+    "max_dd_closed": 2697.24,
+    "max_dd_trades_long": 135,
+    "max_dd_conservative_mae": 2733.24,
+    "sample_warning": null
+   },
+   "holdout": {
+    "trades": 299,
+    "weeks": 132,
+    "weeks_with_trades": 129,
+    "net": 12382.98,
+    "gross": null,
+    "costs": null,
+    "avg_weekly_net": 93.81,
+    "median_week": 36.56,
+    "worst_week": -516.44,
+    "best_week": 4305.56,
+    "pct_positive_weeks": 53.8,
+    "weekly_mean_ci95": [
+     6.71,
+     191.03
+    ],
+    "profit_factor": 1.508,
+    "win_rate": 0.495,
+    "max_dd_closed": 2765.6,
+    "max_dd_trades_long": 56,
+    "max_dd_conservative_mae": 2917.6,
+    "sample_warning": null
+   },
+   "skipped": 50
+  },
+  "O3_weekly_cap_500": {
+   "development": {
+    "trades": 431,
+    "weeks": 198,
+    "weeks_with_trades": 187,
+    "net": 7704.62,
+    "gross": null,
+    "costs": null,
+    "avg_weekly_net": 38.91,
+    "median_week": 10.04,
+    "worst_week": -819.46,
+    "best_week": 1548.06,
+    "pct_positive_weeks": 52.5,
+    "weekly_mean_ci95": [
+     -4.38,
+     87.87
+    ],
+    "profit_factor": 1.229,
+    "win_rate": 0.483,
+    "max_dd_closed": 2908.66,
+    "max_dd_trades_long": 94,
+    "max_dd_conservative_mae": 3021.66,
+    "sample_warning": null
+   },
+   "holdout": {
+    "trades": 320,
+    "weeks": 132,
+    "weeks_with_trades": 129,
+    "net": 13671.4,
+    "gross": null,
+    "costs": null,
+    "avg_weekly_net": 103.57,
+    "median_week": 39.54,
+    "worst_week": -660.94,
+    "best_week": 4305.56,
+    "pct_positive_weeks": 55.3,
+    "weekly_mean_ci95": [
+     15.43,
+     202.19
+    ],
+    "profit_factor": 1.537,
+    "win_rate": 0.497,
+    "max_dd_closed": 2507.4,
+    "max_dd_trades_long": 58,
+    "max_dd_conservative_mae": 2609.86,
+    "sample_warning": null
+   },
+   "skipped": 10
+  },
+  "O3_weekly_cap_800": {
+   "development": {
+    "trades": 439,
+    "weeks": 198,
+    "weeks_with_trades": 187,
+    "net": 7686.28,
+    "gross": null,
+    "costs": null,
+    "avg_weekly_net": 38.82,
+    "median_week": 10.04,
+    "worst_week": -1120.94,
+    "best_week": 1548.06,
+    "pct_positive_weeks": 52.5,
+    "weekly_mean_ci95": [
+     -8.06,
+     90.04
+    ],
+    "profit_factor": 1.221,
+    "win_rate": 0.483,
+    "max_dd_closed": 2945.56,
+    "max_dd_trades_long": 94,
+    "max_dd_conservative_mae": 3083.68,
+    "sample_warning": null
+   },
+   "holdout": {
+    "trades": 321,
+    "weeks": 132,
+    "weeks_with_trades": 129,
+    "net": 13455.42,
+    "gross": null,
+    "costs": null,
+    "avg_weekly_net": 101.94,
+    "median_week": 39.54,
+    "worst_week": -759.44,
+    "best_week": 4305.56,
+    "pct_positive_weeks": 55.3,
+    "weekly_mean_ci95": [
+     13.49,
+     200.64
+    ],
+    "profit_factor": 1.524,
+    "win_rate": 0.495,
+    "max_dd_closed": 2507.4,
+    "max_dd_trades_long": 58,
+    "max_dd_conservative_mae": 2609.86,
+    "sample_warning": null
+   },
+   "skipped": 1
+  },
+  "O4_equity_filter_10": {
+   "development": {
+    "trades": 282,
+    "weeks": 198,
+    "weeks_with_trades": 140,
+    "net": 6518.64,
+    "gross": null,
+    "costs": null,
+    "avg_weekly_net": 32.92,
+    "median_week": 0.0,
+    "worst_week": -598.94,
+    "best_week": 1548.06,
+    "pct_positive_weeks": 37.4,
+    "weekly_mean_ci95": [
+     -2.05,
+     72.04
+    ],
+    "profit_factor": 1.316,
+    "win_rate": 0.489,
+    "max_dd_closed": 2174.96,
+    "max_dd_trades_long": 77,
+    "max_dd_conservative_mae": 2232.96,
+    "sample_warning": null
+   },
+   "holdout": {
+    "trades": 202,
+    "weeks": 132,
+    "weeks_with_trades": 90,
+    "net": 10540.04,
+    "gross": null,
+    "costs": null,
+    "avg_weekly_net": 79.85,
+    "median_week": 0.0,
+    "worst_week": -759.44,
+    "best_week": 4305.56,
+    "pct_positive_weeks": 34.8,
+    "weekly_mean_ci95": [
+     -0.07,
+     178.44
+    ],
+    "profit_factor": 1.646,
+    "win_rate": 0.49,
+    "max_dd_closed": 2554.7,
+    "max_dd_trades_long": 47,
+    "max_dd_conservative_mae": 2714.7,
+    "sample_warning": null
+   },
+   "skipped": 277
+  },
+  "O4_equity_filter_20": {
+   "development": {
+    "trades": 284,
+    "weeks": 198,
+    "weeks_with_trades": 134,
+    "net": 4375.18,
+    "gross": null,
+    "costs": null,
+    "avg_weekly_net": 22.1,
+    "median_week": 0.0,
+    "worst_week": -598.94,
+    "best_week": 1548.06,
+    "pct_positive_weeks": 36.4,
+    "weekly_mean_ci95": [
+     -11.93,
+     60.5
+    ],
+    "profit_factor": 1.204,
+    "win_rate": 0.482,
+    "max_dd_closed": 1807.2,
+    "max_dd_trades_long": 79,
+    "max_dd_conservative_mae": 1895.2,
+    "sample_warning": null
+   },
+   "holdout": {
+    "trades": 228,
+    "weeks": 132,
+    "weeks_with_trades": 97,
+    "net": 9663.56,
+    "gross": null,
+    "costs": null,
+    "avg_weekly_net": 73.21,
+    "median_week": 0.0,
+    "worst_week": -759.44,
+    "best_week": 4305.56,
+    "pct_positive_weeks": 39.4,
+    "weekly_mean_ci95": [
+     -8.28,
+     168.22
+    ],
+    "profit_factor": 1.511,
+    "win_rate": 0.478,
+    "max_dd_closed": 2674.62,
+    "max_dd_trades_long": 56,
+    "max_dd_conservative_mae": 3005.62,
+    "sample_warning": null
+   },
+   "skipped": 249
+  }
+ },
+ "verdict": {
+  "selected_on_development": "O3_weekly_cap_500",
+  "holdout_dd_reduction": 0.0,
+  "holdout_net_kept": true,
+  "pass": false
+ },
+ "strategy": "ORB-T (X:ORBB30:10:T@B, frozen)",
+ "input": "recovery/2026-12-03/results/dumps/OT.json"
+}

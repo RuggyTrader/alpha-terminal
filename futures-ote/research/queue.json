@@ -13,9 +13,23 @@
   },
   "NB1-ORBT-SHARED-ACCOUNT": {
    "added_at": "2026-12-03T15:18:51Z",
-   "history": [],
+   "finished_at": "2026-12-03T19:39:27Z",
+   "history": [
+    {
+     "at": "2026-12-03T19:39:27Z",
+     "from": "queued",
+     "to": "running"
+    },
+    {
+     "at": "2026-12-03T19:39:27Z",
+     "from": "running",
+     "to": "done"
+    }
+   ],
    "id": "NB1-ORBT-SHARED-ACCOUNT",
-   "note": "needs both trade exports (CSV contract in research/README.md)",
+   "note": "ORB-T gate reproduced exactly; NOT ACCEPTED (c2 ret_dd 1.54<1.71, c3 DD 4099>3349, c5 Miami v2 breach 27.4% > 3.3%+5)",
+   "result": "recovery/2026-12-03/results/nb1_orbt.json",
+   "result_sha": "061560c581a00b18",
    "spec": {
     "contracts": 1,
     "strategies": [
@@ -26,13 +40,34 @@
     "tool": "research/account.py"
    },
    "spec_hash": "bcc220bba6f2207d",
-   "status": "queued"
+   "started_at": "2026-12-03T19:39:27Z",
+   "status": "done"
   },
   "ORBT-DD-OVERLAYS": {
    "added_at": "2026-12-03T15:18:51Z",
-   "history": [],
+   "finished_at": "2026-12-03T19:39:27Z",
+   "history": [
+    {
+     "at": "2026-12-03T19:39:27Z",
+     "from": "queued",
+     "to": "running"
+    },
+    {
+     "at": "2026-12-03T19:39:27Z",
+     "from": "running",
+     "to": "done"
+    },
+    {
+     "at": "2026-12-03T19:39:27Z",
+     "from": "done",
+     "to": "rejected"
+    }
+   ],
    "id": "ORBT-DD-OVERLAYS",
-   "note": "pre-registered 2026-12-03; needs the ORB-T trade export",
+   "note": "no pre-registered overlay reduces ORB-T holdout drawdown; overlays O1-O4 rejected",
+   "rejected_at": "2026-12-03T19:39:27Z",
+   "result": "recovery/2026-12-03/results/orbt_drawdown_overlays.json",
+   "result_sha": "9e1105d657a54bb1",
    "spec": {
     "prereg": "research/prereg/ORB-T-DRAWDOWN.md",
     "strategy": "ORB-T",
@@ -40,7 +75,8 @@
     "tool": "research/drawdown.py"
    },
    "spec_hash": "a50658a488062b13",
-   "status": "queued"
+   "started_at": "2026-12-03T19:39:27Z",
+   "status": "rejected"
   },
   "QC-AMD-AU0": {
    "added_at": "2026-12-03T15:44:32Z",

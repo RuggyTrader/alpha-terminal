@@ -128,3 +128,8 @@
 {"at": "2026-12-03T15:44:32Z", "event": "import", "external_result": "qc:40263902/bcaada31c3f3ed64e494231d11061239", "id": "QC-DP-OT2", "spec_hash": "d73df64fe087b02d", "status": "done"}
 {"at": "2026-12-03T15:44:34Z", "event": "running", "id": "RECOVER-WINDOWS-RESEARCH", "started_at": "2026-12-03T15:44:34Z"}
 {"at": "2026-12-03T15:44:34Z", "event": "done", "finished_at": "2026-12-03T15:44:34Z", "id": "RECOVER-WINDOWS-RESEARCH", "note": "recovered from ALPHA_TERMINAL_research_recovery_2026-12-03.zip (sha256 755d7dc7...); see recovery/2026-12-03/VERIFICATION.md", "result": "recovery/2026-12-03/MANIFEST.md", "result_sha": "bdec697a50d1f735"}
+{"at": "2026-12-03T19:39:27Z", "event": "running", "id": "NB1-ORBT-SHARED-ACCOUNT", "started_at": "2026-12-03T19:39:27Z"}
+{"at": "2026-12-03T19:39:27Z", "event": "done", "finished_at": "2026-12-03T19:39:27Z", "id": "NB1-ORBT-SHARED-ACCOUNT", "note": "ORB-T gate reproduced exactly; NOT ACCEPTED (c2 ret_dd 1.54<1.71, c3 DD 4099>3349, c5 Miami v2 breach 27.4% > 3.3%+5)", "result": "recovery/2026-12-03/results/nb1_orbt.json", "result_sha": "061560c581a00b18"}
+{"at": "2026-12-03T19:39:27Z", "event": "running", "id": "ORBT-DD-OVERLAYS", "started_at": "2026-12-03T19:39:27Z"}
+{"at": "2026-12-03T19:39:27Z", "event": "done", "finished_at": "2026-12-03T19:39:27Z", "id": "ORBT-DD-OVERLAYS", "note": "FAILED: selected O3_weekly_cap_500 on development; holdout DD reduction 0% (needs >=20%)", "result": "recovery/2026-12-03/results/orbt_drawdown_overlays.json", "result_sha": "9e1105d657a54bb1"}
+{"at": "2026-12-03T19:39:27Z", "event": "rejected", "id": "ORBT-DD-OVERLAYS", "note": "no pre-registered overlay reduces ORB-T holdout drawdown; overlays O1-O4 rejected", "rejected_at": "2026-12-03T19:39:27Z"}
