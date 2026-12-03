@@ -210,6 +210,42 @@ def run_orb_x(bars, ex, lo, hi, m=30, k_tp=10.0, width_cap=0.0, mid_stop=False, 
             if sim.pos is not None and k == b:
                 sim.market_exit(k, T[k], C[k], 'EOD')
     return (sim.closed, diag)
+ON_ENTRY, ON_EXIT = ({'A': 18 * 60, 'B': 18 * 60, 'C': 18 * 60}, {'A': 8 * 60 + 25, 'B': 4 * 60, 'C': 8 * 60 + 25})
+
+def run_overnight(bars, ex, lo, hi, variant='A'):
+    T, O, H, L, C = (bars['t'], bars['o'], bars['h'], bars['l'], bars['c'])
+    sim, diag = (_Sim(ex), {'nights': 0, 'skipped_gap': 0, 'skipped_filter': 0})
+    rth = {d: (a, b) for d, a, b in _days(T, 0, hi)}
+    en_m, ex_m = (ON_ENTRY[variant], ON_EXIT[variant])
+    k, n = (max(lo, 1), min(hi, len(T)))
+    while k < n:
+        if not (_mod(T[k]) >= en_m and (_mod(T[k - 1]) < en_m or T[k - 1].date() != T[k].date())):
+            k += 1
+            continue
+        d0 = T[k].date()
+        e = k + 1
+        while e < n and (not (T[e].date() > d0 and _mod(T[e]) >= ex_m)):
+            e += 1
+        if e >= n:
+            break
+        if (T[e].date() - d0).days != 1:
+            diag['skipped_gap'] += 1
+            k = e
+            continue
+        if variant == 'C':
+            s = rth.get(d0)
+            if s is None or not C[s[1]] < O[s[0]]:
+                diag['skipped_filter'] += 1
+                k = e
+                continue
+        diag['nights'] += 1
+        sim.enter(k, T[k], 1, O[k], None, None)
+        sim.pos.init_stop = O[k] * 0.99
+        for j in range(k, e):
+            sim.bar(j, T[j], O[j], H[j], L[j], C[j], first=j == k)
+        sim.market_exit(e, T[e], O[e], 'TIME')
+        k = e + 1
+    return (sim.closed, diag)
 
 def parse_x(item: str) -> Dict[str, Any]:
     body = item[2:] if item.startswith('X:') else item
@@ -224,11 +260,13 @@ def parse_x(item: str) -> Dict[str, Any]:
         return {'kind': 'imom_g' if len(p) < 2 or p[1] == 'G' else 'imom_b'}
     if p[0] == 'COOC':
         return {'kind': 'cooc'}
+    if p[0] == 'ON' and len(p) > 1 and (p[1] in ('A', 'B', 'C')):
+        return {'kind': 'overnight', 'variant': p[1]}
     return _parse0(item)
 
 def run_x(bars, ex, window, cfg):
     k0 = cfg['kind']
-    if k0 not in ('noise_x', 'orb_x', 'imom_g', 'imom_b', 'cooc', 'noise_exit'):
+    if k0 not in ('noise_x', 'orb_x', 'imom_g', 'imom_b', 'cooc', 'noise_exit', 'overnight'):
         return _run0(bars, ex, window, cfg)
     T = bars['t']
     lo, hi = (0, len(T))
@@ -243,6 +281,8 @@ def run_x(bars, ex, window, cfg):
         tr, dg = run_noise_exit(bars, ex, lo, hi, cfg['mode'])
     elif k0 == 'noise_x':
         tr, dg = run_noise_x(bars, ex, lo, hi, cfg['gate'], cfg['no_trend'])
+    elif k0 == 'overnight':
+        tr, dg = run_overnight(bars, ex, lo, hi, cfg['variant'])
     elif k0 == 'orb_x':
         tr, dg = run_orb_x(bars, ex, lo, hi, cfg['m'], cfg['k'], cfg['w'], cfg['mid'], no_trend=cfg.get('nt', False))
     else:
