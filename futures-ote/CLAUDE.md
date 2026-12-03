@@ -58,7 +58,7 @@ Recovered 2026-12-03 from `ALPHA_TERMINAL_research_recovery_2026-12-03.zip` and 
 - train < 2023, validation ≥ 2023. The validation period was inspected during development, so it is not a clean
   holdout. 2025-09 → 2026-08 was used in earlier ALPHA research.
 
-**Multiple testing:** ≈ 148 tradable trials (after ON-1) so far on this MNQ dataset. NB-1's full-period t 3.54 is borderline after
+**Multiple testing:** ≈ 154 tradable trials (after ON-1, VS-1, PRED-1) so far on this MNQ dataset. NB-1's full-period t 3.54 is borderline after
 Bonferroni (p ≈ 0.05).
 
 **Scale of the gap:**
@@ -89,6 +89,8 @@ Bonferroni (p ≈ 0.05).
 | **NB-1 + ORB-T shared account** (pre-registered) | **NOT ACCEPTED**: $121.40/week but DD $4,099; ret_dd 1.54 < NB-1 1.71; Miami rules-strict breach 27.4%, funded breach 98.6%. ORB-T does fix inactivity (no-trade weeks 0.9%; rules-strict pass 52.9% vs 5.8%). Daily corr 0.51 | `reports/2026-12-03_ORBT_recovery_shared_account_drawdown.md` |
 | **ORB-T drawdown overlays O1–O4** (pre-registered walk-forward) | **FAILED**: the selected O3 ($500 weekly cap) cut holdout DD by 0% | same |
 | **ON-1 overnight drift A/B/C** (Boyarchenko et al. 2023; pre-registered `41c4238`) | **FAILED**: selected ON:B $34.65/week, t 2.11 < 3.0, ret_dd 0.45 < 1.0; loses 2022–2023; holdout preserved unseen | `reports/2026-12-03_ON1_overnight_drift_and_2000_feasibility.md` |
+| **VS-1 volatility sizing** (pre-registered `9c74e84`; final NB-1/ORB-T optimisation) | NB-1 VS-SD and VS-MAE pass the validation gate (VS-SD val ret_dd 4.03 vs 2.27) but act as skip filters and **worsen** train (1.45 → 0.79) and the full period: weak, queued for holdout confirmation. ORB-T both FAILED | `reports/2026-12-03_VS1_PRED1_results.md` |
+| **PRED-1 ML feature predictability** (pre-registered `e63a830`, code `7ed5ec3`) | INFORMATION ONLY: LOGIT AUC 0.5245 (SE 0.005), log-loss < BASE, but −$4.94/week after costs; GBM miscalibrated (log-loss > BASE). Corr(p, forward return) ≈ 0.01 | same |
 | $2,000/week feasibility | NOT reachable by scaling: 16–36 contracts, scaled max DD $61k–89k, worst week −$25k to −$34k | same, `results/feasibility_2000.json` |
 
 **Rejected (never re-run):**
@@ -100,6 +102,8 @@ Bonferroni (p ≈ 0.05).
 - NB-1 + ORB-W;
 - NB-1 + ORB-T as a funded-account portfolio (drawdown); ORB-T loss-skip overlays O1–O4;
 - ON-1 overnight drift (A/B/C; no re-tuning of times, stops or filters);
+- ORB-T volatility sizing (VS-1); further NB-1 / ORB-T sizing, filter or exit optimisation (owner: stop optimising them);
+- PRED-1 LOGIT/GBM as trading models (60-minute direction label; no re-tuning);
 - crypto mean reversion, volatility squeeze and short-side trend.
 
 ## 5. Validation requirements (every candidate, before any claim)
@@ -132,7 +136,7 @@ Bonferroni (p ≈ 0.05).
 
 ## 7. Last verified checkpoint and next steps (updated 2026-12-03)
 
-**Checkpoint:** ORB-T export recovered and reproduced exactly. The NB-1 + ORB-T shared account and the ORB-T drawdown
+**Checkpoint (latest):** VS-1 and PRED-1 run (`reports/2026-12-03_VS1_PRED1_results.md`). Earlier: ORB-T export recovered and reproduced exactly. The NB-1 + ORB-T shared account and the ORB-T drawdown
 overlays have run, and both were rejected by their pre-registrations. Report:
 `reports/2026-12-03_ORBT_recovery_shared_account_drawdown.md`.
 
@@ -140,10 +144,14 @@ overlays have run, and both were rejected by their pre-registrations. Report:
 - NB-1 and ORB-T are correlated intraday Nasdaq momentum strategies (daily corr 0.51).
 - More contracts, more markets, exit and entry tweaks and loss-skip overlays have all been tested and rejected.
 
-**Next research** (each pre-registered):
-1. Volatility-scaled sizing of the existing edges, tested locally on the dumps.
-2. A single confirmatory run of the unused 2025-09 → 2026-08 year for NB-1 and ORB-T.
-3. A prospective paper record of NB-1 (the owner's decision).
+**Next research** (each pre-registered; NB-1 / ORB-T optimisation has ended at the owner's request):
+1. Labels with an economic link: volatility / range-expansion forecasting (HAR), or target-before-stop
+   meta-labelling of NB-1's frozen entries. These reuse `amd/pred.py`'s walk-forward machinery. Replace the binned
+   AUC with exact rank statistics.
+2. PRED-2: exact tick order flow and level-1 quote imbalance on split windows. Allowed by PRED-1's information gate;
+   low economic prior.
+3. `VS1-NB1-SD-HOLDOUT`: needs a pre-registered unsealing of the amd holdout gate.
+4. A prospective paper record of NB-1 (the owner's decision).
 
 The ON-1 holdout must stay unseen.
 

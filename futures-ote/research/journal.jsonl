@@ -159,3 +159,11 @@
 {"at": "2026-12-03T22:00:24Z", "event": "rejected", "id": "VS1-ORBT-SD", "note": "FAILED c1: val ret_dd 1.63 < 1.2x1.94", "rejected_at": "2026-12-03T22:00:24Z"}
 {"at": "2026-12-03T22:00:24Z", "event": "rejected", "id": "VS1-ORBT-MAE", "note": "FAILED c1: val ret_dd 1.62 < 1.2x1.94", "rejected_at": "2026-12-03T22:00:24Z"}
 {"at": "2026-12-03T22:00:24Z", "event": "add", "id": "VS1-NB1-SD-HOLDOUT", "note": "QUEUED: needs a pre-registered unsealing of the amd holdout gate (at_config DEV_RESULTS_SHA256 + AMD_FINALISTS) and an NB-1 holdout dump", "spec_hash": "03dd71c903331ace"}
+{"at": "2026-12-03T22:06:26Z", "event": "add", "id": "PRED1-ML-B", "note": "PRED-1 LOGIT+GBM cost B", "spec_hash": "d1d225de005132e1"}
+{"at": "2026-12-03T22:06:26Z", "event": "running", "id": "PRED1-ML-B", "started_at": "2026-12-03T22:06:26Z"}
+{"at": "2026-12-03T22:12:48Z", "event": "done", "finished_at": "2026-12-03T22:12:48Z", "id": "PRED1-ML-B", "note": "verified; LOGIT AUC 0.5245 (SE 0.0051), GBM 0.5253; both negative after costs", "result": "results/pred1/ml_B.json", "result_sha": "d420fd47394a897e"}
+{"at": "2026-12-03T22:12:48Z", "event": "add", "id": "PRED1-BASE-B", "note": "PRED-1 baselines", "spec_hash": "01bceb83a3ddb579"}
+{"at": "2026-12-03T22:12:48Z", "event": "running", "id": "PRED1-BASE-B", "started_at": "2026-12-03T22:12:48Z"}
+{"at": "2026-12-03T22:16:18Z", "event": "done", "finished_at": "2026-12-03T22:16:18Z", "id": "PRED1-BASE-B", "note": "verified; BASE logloss 0.69111, MOM AUC 0.4996 (binned)", "result": "results/pred1/base_B.json", "result_sha": "b49885812e26de5f"}
+{"at": "2026-12-03T22:16:18Z", "event": "add", "id": "PRED1-VERDICT", "note": "LOGIT passes information gate (AUC 0.5245, SE 0.0051, logloss < BASE) but fails economics (-4.94/wk, val negative); GBM fails A2 (logloss > BASE). Stress run not needed.", "spec_hash": "ceaa67c45a301f17"}
+{"at": "2026-12-03T22:16:18Z", "event": "rejected", "id": "PRED1-VERDICT", "note": "INFORMATION ONLY: no tradeable PRED-1 model; no re-tuning", "rejected_at": "2026-12-03T22:16:18Z"}

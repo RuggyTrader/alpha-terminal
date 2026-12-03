@@ -188,6 +188,89 @@
    "started_at": "2026-12-03T19:39:27Z",
    "status": "rejected"
   },
+  "PRED1-BASE-B": {
+   "added_at": "2026-12-03T22:12:48Z",
+   "finished_at": "2026-12-03T22:16:18Z",
+   "history": [
+    {
+     "at": "2026-12-03T22:12:48Z",
+     "from": "queued",
+     "to": "running"
+    },
+    {
+     "at": "2026-12-03T22:16:18Z",
+     "from": "running",
+     "to": "done"
+    }
+   ],
+   "id": "PRED1-BASE-B",
+   "note": "verified; BASE logloss 0.69111, MOM AUC 0.4996 (binned)",
+   "result": "results/pred1/base_B.json",
+   "result_sha": "b49885812e26de5f",
+   "spec": {
+    "backtest_id": "44766d984757316b0aee2fb4077bccd5",
+    "bundle": "d2d7530b39626d01",
+    "code": "7ed5ec3",
+    "jobs": "X:PRED:BASE@B,X:PRED:MOM@B",
+    "period": "dev",
+    "prereg": "research/prereg/PRED-1-FEATURE-PREDICTABILITY.md@e63a830",
+    "qc_project": 40263902
+   },
+   "spec_hash": "01bceb83a3ddb579",
+   "started_at": "2026-12-03T22:12:48Z",
+   "status": "done"
+  },
+  "PRED1-ML-B": {
+   "added_at": "2026-12-03T22:06:26Z",
+   "finished_at": "2026-12-03T22:12:48Z",
+   "history": [
+    {
+     "at": "2026-12-03T22:06:26Z",
+     "from": "queued",
+     "to": "running"
+    },
+    {
+     "at": "2026-12-03T22:12:48Z",
+     "from": "running",
+     "to": "done"
+    }
+   ],
+   "id": "PRED1-ML-B",
+   "note": "verified; LOGIT AUC 0.5245 (SE 0.0051), GBM 0.5253; both negative after costs",
+   "result": "results/pred1/ml_B.json",
+   "result_sha": "d420fd47394a897e",
+   "spec": {
+    "backtest_id": "a6db7de582cda71d0a10a82722c08293",
+    "bundle": "d2d7530b39626d01",
+    "code": "7ed5ec3",
+    "jobs": "X:PRED:LOGIT@B,X:PRED:GBM@B",
+    "period": "dev",
+    "prereg": "research/prereg/PRED-1-FEATURE-PREDICTABILITY.md@e63a830",
+    "qc_project": 40263902
+   },
+   "spec_hash": "d1d225de005132e1",
+   "started_at": "2026-12-03T22:06:26Z",
+   "status": "done"
+  },
+  "PRED1-VERDICT": {
+   "added_at": "2026-12-03T22:16:18Z",
+   "history": [
+    {
+     "at": "2026-12-03T22:16:18Z",
+     "from": "queued",
+     "to": "rejected"
+    }
+   ],
+   "id": "PRED1-VERDICT",
+   "note": "INFORMATION ONLY: no tradeable PRED-1 model; no re-tuning",
+   "rejected_at": "2026-12-03T22:16:18Z",
+   "spec": {
+    "prereg": "research/prereg/PRED-1-FEATURE-PREDICTABILITY.md@e63a830",
+    "study": "PRED-1 verdict"
+   },
+   "spec_hash": "ceaa67c45a301f17",
+   "status": "rejected"
+  },
   "QC-AMD-AU0": {
    "added_at": "2026-12-03T15:44:32Z",
    "evidence": "recovery/2026-12-03/qc_backtest_index.txt",
