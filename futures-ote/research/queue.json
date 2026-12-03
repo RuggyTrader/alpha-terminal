@@ -1,0 +1,68 @@
+{
+ "experiments": {
+  "COLLECT-CROSS-MARKET": {
+   "added_at": "2026-12-03T15:18:51Z",
+   "history": [],
+   "id": "COLLECT-CROSS-MARKET",
+   "note": "depends on RECOVER-*",
+   "spec": {
+    "task": "collect completed cross-market results for NB-1 and ORB-T"
+   },
+   "spec_hash": "414c5610e21cf859",
+   "status": "queued"
+  },
+  "NB1-ORBT-SHARED-ACCOUNT": {
+   "added_at": "2026-12-03T15:18:51Z",
+   "history": [],
+   "id": "NB1-ORBT-SHARED-ACCOUNT",
+   "note": "needs both trade exports (CSV contract in research/README.md)",
+   "spec": {
+    "contracts": 1,
+    "strategies": [
+     "NB-1",
+     "ORB-T"
+    ],
+    "study": "shared_account",
+    "tool": "research/account.py"
+   },
+   "spec_hash": "bcc220bba6f2207d",
+   "status": "queued"
+  },
+  "ORBT-DD-OVERLAYS": {
+   "added_at": "2026-12-03T15:18:51Z",
+   "history": [],
+   "id": "ORBT-DD-OVERLAYS",
+   "note": "pre-registered 2026-12-03; needs the ORB-T trade export",
+   "spec": {
+    "prereg": "research/prereg/ORB-T-DRAWDOWN.md",
+    "strategy": "ORB-T",
+    "study": "drawdown_overlays",
+    "tool": "research/drawdown.py"
+   },
+   "spec_hash": "a50658a488062b13",
+   "status": "queued"
+  },
+  "RECOVER-QC-EXPERIMENTS": {
+   "added_at": "2026-12-03T15:18:51Z",
+   "history": [],
+   "id": "RECOVER-QC-EXPERIMENTS",
+   "note": "BLOCKED: owner must sign in to QuantConnect in the browser pane (free tier has no API)",
+   "spec": {
+    "task": "list outstanding QuantConnect projects/backtests and import their logs read-only"
+   },
+   "spec_hash": "1ad3e77c41d61992",
+   "status": "queued"
+  },
+  "RECOVER-WINDOWS-RESEARCH": {
+   "added_at": "2026-12-03T15:18:51Z",
+   "history": [],
+   "id": "RECOVER-WINDOWS-RESEARCH",
+   "note": "BLOCKED: owner must push from the PC; not on the Mac or GitHub as of 2026-12-03",
+   "spec": {
+    "task": "recover NB-1/ORB-T code, configs, reports, trade exports, qc-logs from the Windows PC / Cowork outputs"
+   },
+   "spec_hash": "8da9eddeac8773d9",
+   "status": "queued"
+  }
+ }
+}

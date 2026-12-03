@@ -1,0 +1,5 @@
+{"at": "2026-12-03T15:18:51Z", "event": "add", "id": "RECOVER-WINDOWS-RESEARCH", "note": "BLOCKED: owner must push from the PC; not on the Mac or GitHub as of 2026-12-03", "spec_hash": "8da9eddeac8773d9"}
+{"at": "2026-12-03T15:18:51Z", "event": "add", "id": "RECOVER-QC-EXPERIMENTS", "note": "BLOCKED: owner must sign in to QuantConnect in the browser pane (free tier has no API)", "spec_hash": "1ad3e77c41d61992"}
+{"at": "2026-12-03T15:18:51Z", "event": "add", "id": "COLLECT-CROSS-MARKET", "note": "depends on RECOVER-*", "spec_hash": "414c5610e21cf859"}
+{"at": "2026-12-03T15:18:51Z", "event": "add", "id": "NB1-ORBT-SHARED-ACCOUNT", "note": "needs both trade exports (CSV contract in research/README.md)", "spec_hash": "bcc220bba6f2207d"}
+{"at": "2026-12-03T15:18:51Z", "event": "add", "id": "ORBT-DD-OVERLAYS", "note": "pre-registered 2026-12-03; needs the ORB-T trade export", "spec_hash": "a50658a488062b13"}
