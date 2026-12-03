@@ -101,7 +101,8 @@ def build():
         files["amd_study.py"] = normalized(rewrite(stripped("amd/study.py"), "amd") + hdr % "amd/nbx.py" + rewrite(stripped("amd/nbx.py", True), "amd")
                                            + hdr % "amd/ext3.py" + rewrite(stripped("amd/ext3.py", True), "amd")
                                            + hdr % "amd/nbdiag.py" + rewrite(stripped("amd/nbdiag.py", True), "amd"))
-        files["amd_model.py"] = normalized(rewrite(stripped("amd/model.py"), "amd") + hdr % "amd/plans.py" + rewrite(stripped("amd/plans.py", True), "amd"))
+        files["amd_model.py"] = normalized(rewrite(stripped("amd/model.py"), "amd") + hdr % "amd/plans.py" + rewrite(stripped("amd/plans.py", True), "amd")
+                                            + hdr % "amd/unified.py" + rewrite(stripped("amd/unified.py", True), "amd"))
         # amd/ext2.py (research batch R2) rides in amd_v2.py; both stripped to fit 32 KB
         files["amd_v2.py"] = normalized(rewrite(stripped("amd/v2.py"), "amd") + hdr % "amd/ext2.py" + rewrite(stripped("amd/ext2.py", True), "amd")
                                         + hdr % "amd/nbexit.py" + rewrite(stripped("amd/nbexit.py", True), "amd")

@@ -213,12 +213,14 @@ def parse_x(item: str) -> Dict[str, Any]:
         return {"kind": "overnight", "variant": p[1]}
     if p[0] == "PRED" and len(p) > 1 and p[1] in ("BASE", "MOM", "LOGIT", "GBM"):
         return {"kind": "pred", "model": p[1]}
+    if p[0] == "U" and len(p) > 1 and p[1] in ("NB", "OT", "A", "B", "C", "D", "E", "F", "G"):
+        return {"kind": "unified", "pol": p[1]}
     return _parse0(item)
 
 
 def run_x(bars, ex, window, cfg):
     k0 = cfg["kind"]
-    if k0 not in ("noise_x", "orb_x", "imom_g", "imom_b", "cooc", "noise_exit", "overnight", "pred"):
+    if k0 not in ("noise_x", "orb_x", "imom_g", "imom_b", "cooc", "noise_exit", "overnight", "pred", "unified"):
         return _run0(bars, ex, window, cfg)
     T = bars["t"]
     lo, hi = 0, len(T)
@@ -241,6 +243,12 @@ def run_x(bars, ex, window, cfg):
         except ImportError:                              # cloud bundle: amd/pred.py rides in amd_v2.py
             from .v2 import run_pred
         tr, dg = run_pred(bars, ex, lo, hi, cfg["model"])
+    elif k0 == "unified":
+        try:
+            from .unified import run_unified
+        except ImportError:                              # cloud bundle: amd/unified.py rides in amd_model.py
+            from .model import run_unified
+        tr, dg = run_unified(bars, ex, lo, hi, cfg["pol"])
     elif k0 == "orb_x":
         tr, dg = run_orb_x(bars, ex, lo, hi, cfg["m"], cfg["k"], cfg["w"], cfg["mid"], no_trend=cfg.get("nt", False))
     else:

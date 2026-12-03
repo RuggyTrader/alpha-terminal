@@ -3137,6 +3137,132 @@
    "started_at": "2026-12-03T15:44:34Z",
    "status": "done"
   },
+  "U1-A-B": {
+   "added_at": "2026-12-03T23:44:46Z",
+   "history": [],
+   "id": "U1-A-B",
+   "note": "U-1 policy A cost B",
+   "spec": {
+    "job": "X:U:A@B",
+    "period": "dev",
+    "prereg": "research/prereg/U-1-UNIFIED-ENGINE.md",
+    "qc_project": 40263902
+   },
+   "spec_hash": "1c0f858b79c6225c",
+   "status": "queued"
+  },
+  "U1-B-B": {
+   "added_at": "2026-12-03T23:44:47Z",
+   "history": [],
+   "id": "U1-B-B",
+   "note": "U-1 policy B cost B",
+   "spec": {
+    "job": "X:U:B@B",
+    "period": "dev",
+    "prereg": "research/prereg/U-1-UNIFIED-ENGINE.md",
+    "qc_project": 40263902
+   },
+   "spec_hash": "9dfe840e9f978370",
+   "status": "queued"
+  },
+  "U1-C-B": {
+   "added_at": "2026-12-03T23:44:47Z",
+   "history": [],
+   "id": "U1-C-B",
+   "note": "U-1 policy C cost B",
+   "spec": {
+    "job": "X:U:C@B",
+    "period": "dev",
+    "prereg": "research/prereg/U-1-UNIFIED-ENGINE.md",
+    "qc_project": 40263902
+   },
+   "spec_hash": "f5c724292ab5ea25",
+   "status": "queued"
+  },
+  "U1-D-B": {
+   "added_at": "2026-12-03T23:44:47Z",
+   "history": [],
+   "id": "U1-D-B",
+   "note": "U-1 policy D cost B",
+   "spec": {
+    "job": "X:U:D@B",
+    "period": "dev",
+    "prereg": "research/prereg/U-1-UNIFIED-ENGINE.md",
+    "qc_project": 40263902
+   },
+   "spec_hash": "8631d5a0c9ec21cc",
+   "status": "queued"
+  },
+  "U1-E-B": {
+   "added_at": "2026-12-03T23:44:47Z",
+   "history": [],
+   "id": "U1-E-B",
+   "note": "U-1 policy E cost B",
+   "spec": {
+    "job": "X:U:E@B",
+    "period": "dev",
+    "prereg": "research/prereg/U-1-UNIFIED-ENGINE.md",
+    "qc_project": 40263902
+   },
+   "spec_hash": "627d7df2eaaa55f1",
+   "status": "queued"
+  },
+  "U1-F-B": {
+   "added_at": "2026-12-03T23:44:47Z",
+   "history": [],
+   "id": "U1-F-B",
+   "note": "U-1 policy F cost B",
+   "spec": {
+    "job": "X:U:F@B",
+    "period": "dev",
+    "prereg": "research/prereg/U-1-UNIFIED-ENGINE.md",
+    "qc_project": 40263902
+   },
+   "spec_hash": "d4f39739134e4245",
+   "status": "queued"
+  },
+  "U1-G-B": {
+   "added_at": "2026-12-03T23:44:47Z",
+   "history": [],
+   "id": "U1-G-B",
+   "note": "U-1 policy G cost B",
+   "spec": {
+    "job": "X:U:G@B",
+    "period": "dev",
+    "prereg": "research/prereg/U-1-UNIFIED-ENGINE.md",
+    "qc_project": 40263902
+   },
+   "spec_hash": "1a79a7ad4ec9d2d3",
+   "status": "queued"
+  },
+  "U1-NB-B": {
+   "added_at": "2026-12-03T23:44:46Z",
+   "history": [],
+   "id": "U1-NB-B",
+   "note": "U-1 policy NB cost B",
+   "spec": {
+    "job": "X:U:NB@B",
+    "period": "dev",
+    "prereg": "research/prereg/U-1-UNIFIED-ENGINE.md",
+    "qc_project": 40263902
+   },
+   "spec_hash": "b6fc03e10a96b3a4",
+   "status": "queued"
+  },
+  "U1-OT-B": {
+   "added_at": "2026-12-03T23:44:46Z",
+   "history": [],
+   "id": "U1-OT-B",
+   "note": "U-1 policy OT cost B",
+   "spec": {
+    "job": "X:U:OT@B",
+    "period": "dev",
+    "prereg": "research/prereg/U-1-UNIFIED-ENGINE.md",
+    "qc_project": 40263902
+   },
+   "spec_hash": "3b131d46d672d8e1",
+   "status": "queued"
+  },
   "VS1-NB1-MAE": {
    "added_at": "2026-12-03T22:00:23Z",
    "finished_at": "2026-12-03T22:00:23Z",

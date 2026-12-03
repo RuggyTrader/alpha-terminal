@@ -167,3 +167,12 @@
 {"at": "2026-12-03T22:16:18Z", "event": "done", "finished_at": "2026-12-03T22:16:18Z", "id": "PRED1-BASE-B", "note": "verified; BASE logloss 0.69111, MOM AUC 0.4996 (binned)", "result": "results/pred1/base_B.json", "result_sha": "b49885812e26de5f"}
 {"at": "2026-12-03T22:16:18Z", "event": "add", "id": "PRED1-VERDICT", "note": "LOGIT passes information gate (AUC 0.5245, SE 0.0051, logloss < BASE) but fails economics (-4.94/wk, val negative); GBM fails A2 (logloss > BASE). Stress run not needed.", "spec_hash": "ceaa67c45a301f17"}
 {"at": "2026-12-03T22:16:18Z", "event": "rejected", "id": "PRED1-VERDICT", "note": "INFORMATION ONLY: no tradeable PRED-1 model; no re-tuning", "rejected_at": "2026-12-03T22:16:18Z"}
+{"at": "2026-12-03T23:44:46Z", "event": "add", "id": "U1-NB-B", "note": "U-1 policy NB cost B", "spec_hash": "b6fc03e10a96b3a4"}
+{"at": "2026-12-03T23:44:46Z", "event": "add", "id": "U1-OT-B", "note": "U-1 policy OT cost B", "spec_hash": "3b131d46d672d8e1"}
+{"at": "2026-12-03T23:44:46Z", "event": "add", "id": "U1-A-B", "note": "U-1 policy A cost B", "spec_hash": "1c0f858b79c6225c"}
+{"at": "2026-12-03T23:44:47Z", "event": "add", "id": "U1-B-B", "note": "U-1 policy B cost B", "spec_hash": "9dfe840e9f978370"}
+{"at": "2026-12-03T23:44:47Z", "event": "add", "id": "U1-C-B", "note": "U-1 policy C cost B", "spec_hash": "f5c724292ab5ea25"}
+{"at": "2026-12-03T23:44:47Z", "event": "add", "id": "U1-D-B", "note": "U-1 policy D cost B", "spec_hash": "8631d5a0c9ec21cc"}
+{"at": "2026-12-03T23:44:47Z", "event": "add", "id": "U1-E-B", "note": "U-1 policy E cost B", "spec_hash": "627d7df2eaaa55f1"}
+{"at": "2026-12-03T23:44:47Z", "event": "add", "id": "U1-F-B", "note": "U-1 policy F cost B", "spec_hash": "d4f39739134e4245"}
+{"at": "2026-12-03T23:44:47Z", "event": "add", "id": "U1-G-B", "note": "U-1 policy G cost B", "spec_hash": "1a79a7ad4ec9d2d3"}
