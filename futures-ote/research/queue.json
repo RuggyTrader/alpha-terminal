@@ -3053,6 +3053,144 @@
    "spec_hash": "8da9eddeac8773d9",
    "started_at": "2026-12-03T15:44:34Z",
    "status": "done"
+  },
+  "VS1-NB1-MAE": {
+   "added_at": "2026-12-03T22:00:23Z",
+   "finished_at": "2026-12-03T22:00:23Z",
+   "history": [
+    {
+     "at": "2026-12-03T22:00:23Z",
+     "from": "queued",
+     "to": "running"
+    },
+    {
+     "at": "2026-12-03T22:00:23Z",
+     "from": "running",
+     "to": "done"
+    }
+   ],
+   "id": "VS1-NB1-MAE",
+   "note": "see results/vs1/vs1.json",
+   "result": "results/vs1/vs1.json",
+   "result_sha": "ae45c8f3150a1711",
+   "spec": {
+    "item": "VS1-NB1-MAE",
+    "prereg": "research/prereg/VS-1-VOLATILITY-SIZING.md@9c74e84",
+    "study": "VS-1"
+   },
+   "spec_hash": "40ea051b09d71995",
+   "started_at": "2026-12-03T22:00:23Z",
+   "status": "done"
+  },
+  "VS1-NB1-SD": {
+   "added_at": "2026-12-03T22:00:23Z",
+   "finished_at": "2026-12-03T22:00:23Z",
+   "history": [
+    {
+     "at": "2026-12-03T22:00:23Z",
+     "from": "queued",
+     "to": "running"
+    },
+    {
+     "at": "2026-12-03T22:00:23Z",
+     "from": "running",
+     "to": "done"
+    }
+   ],
+   "id": "VS1-NB1-SD",
+   "note": "see results/vs1/vs1.json",
+   "result": "results/vs1/vs1.json",
+   "result_sha": "ae45c8f3150a1711",
+   "spec": {
+    "item": "VS1-NB1-SD",
+    "prereg": "research/prereg/VS-1-VOLATILITY-SIZING.md@9c74e84",
+    "study": "VS-1"
+   },
+   "spec_hash": "b57f324267842d34",
+   "started_at": "2026-12-03T22:00:23Z",
+   "status": "done"
+  },
+  "VS1-NB1-SD-HOLDOUT": {
+   "added_at": "2026-12-03T22:00:24Z",
+   "history": [],
+   "id": "VS1-NB1-SD-HOLDOUT",
+   "note": "QUEUED: needs a pre-registered unsealing of the amd holdout gate (at_config DEV_RESULTS_SHA256 + AMD_FINALISTS) and an NB-1 holdout dump",
+   "spec": {
+    "acceptance": "holdout ret_dd(VS-SD) >= ret_dd(1 contract) and weekly > 0",
+    "data": "NB-1 trades 2025-09-01..2026-09-01 (period=holdout dump)",
+    "rule": "VS-SD frozen R=95.574, LOOK 20, k 0..3",
+    "study": "VS-1 confirmation"
+   },
+   "spec_hash": "03dd71c903331ace",
+   "status": "queued"
+  },
+  "VS1-ORBT-MAE": {
+   "added_at": "2026-12-03T22:00:24Z",
+   "finished_at": "2026-12-03T22:00:24Z",
+   "history": [
+    {
+     "at": "2026-12-03T22:00:24Z",
+     "from": "queued",
+     "to": "running"
+    },
+    {
+     "at": "2026-12-03T22:00:24Z",
+     "from": "running",
+     "to": "done"
+    },
+    {
+     "at": "2026-12-03T22:00:24Z",
+     "from": "done",
+     "to": "rejected"
+    }
+   ],
+   "id": "VS1-ORBT-MAE",
+   "note": "FAILED c1: val ret_dd 1.62 < 1.2x1.94",
+   "rejected_at": "2026-12-03T22:00:24Z",
+   "result": "results/vs1/vs1.json",
+   "result_sha": "ae45c8f3150a1711",
+   "spec": {
+    "item": "VS1-ORBT-MAE",
+    "prereg": "research/prereg/VS-1-VOLATILITY-SIZING.md@9c74e84",
+    "study": "VS-1"
+   },
+   "spec_hash": "7a5e5206ebd4a638",
+   "started_at": "2026-12-03T22:00:24Z",
+   "status": "rejected"
+  },
+  "VS1-ORBT-SD": {
+   "added_at": "2026-12-03T22:00:23Z",
+   "finished_at": "2026-12-03T22:00:23Z",
+   "history": [
+    {
+     "at": "2026-12-03T22:00:23Z",
+     "from": "queued",
+     "to": "running"
+    },
+    {
+     "at": "2026-12-03T22:00:23Z",
+     "from": "running",
+     "to": "done"
+    },
+    {
+     "at": "2026-12-03T22:00:24Z",
+     "from": "done",
+     "to": "rejected"
+    }
+   ],
+   "id": "VS1-ORBT-SD",
+   "note": "FAILED c1: val ret_dd 1.63 < 1.2x1.94",
+   "rejected_at": "2026-12-03T22:00:24Z",
+   "result": "results/vs1/vs1.json",
+   "result_sha": "ae45c8f3150a1711",
+   "spec": {
+    "item": "VS1-ORBT-SD",
+    "prereg": "research/prereg/VS-1-VOLATILITY-SIZING.md@9c74e84",
+    "study": "VS-1"
+   },
+   "spec_hash": "4c67fbea743e184c",
+   "started_at": "2026-12-03T22:00:23Z",
+   "status": "rejected"
   }
  }
 }

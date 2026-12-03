@@ -1,0 +1,249 @@
+{
+ "label": "HISTORICAL SIMULATION; VS-1 pre-registered volatility-scaled sizing",
+ "look": 20,
+ "kmax": 3,
+ "results": {
+  "NB-1": {
+   "baseline_1_contract": {
+    "train": {
+     "weeks": 191,
+     "trades": 694,
+     "wk_avg": 37.0,
+     "wk_t": 2.48,
+     "max_dd": 1324.76,
+     "ret_dd": 1.452,
+     "net": 7067.38
+    },
+    "val": {
+     "weeks": 140,
+     "trades": 499,
+     "wk_avg": 78.01,
+     "wk_t": 2.61,
+     "max_dd": 1783.66,
+     "ret_dd": 2.274,
+     "net": 10921.48
+    },
+    "full": {
+     "weeks": 330,
+     "trades": 1193,
+     "wk_avg": 54.51,
+     "wk_t": 3.54,
+     "max_dd": 1783.66,
+     "ret_dd": 1.589,
+     "net": 17988.86
+    }
+   },
+   "VS-SD": {
+    "R": 95.574,
+    "mean_contracts_train": 1,
+    "mean_contracts_val": 0.776,
+    "contract_hist_val": {
+     "0": 112,
+     "1": 387,
+     "2": 0,
+     "3": 0
+    },
+    "train": {
+     "weeks": 191,
+     "trades": 517,
+     "wk_avg": 28.96,
+     "wk_t": 1.95,
+     "max_dd": 1898.8,
+     "ret_dd": 0.793,
+     "net": 5531.88
+    },
+    "val": {
+     "weeks": 140,
+     "trades": 387,
+     "wk_avg": 64.37,
+     "wk_t": 3.52,
+     "max_dd": 830.06,
+     "ret_dd": 4.033,
+     "net": 9011.74
+    },
+    "full": {
+     "weeks": 330,
+     "trades": 904,
+     "wk_avg": 44.07,
+     "wk_t": 3.79,
+     "max_dd": 1898.8,
+     "ret_dd": 1.207,
+     "net": 14543.62
+    },
+    "criteria": {
+     "c1_ret_dd_x1.2": true,
+     "c2_t_not_lower": true,
+     "c3_mean_contracts_0.7_1.5": true,
+     "c4_dd_le_1.1x": true
+    },
+    "pass": true
+   },
+   "VS-MAE": {
+    "R": 55.55,
+    "mean_contracts_train": 1,
+    "mean_contracts_val": 0.784,
+    "contract_hist_val": {
+     "0": 108,
+     "1": 391,
+     "2": 0,
+     "3": 0
+    },
+    "train": {
+     "weeks": 191,
+     "trades": 583,
+     "wk_avg": 12.96,
+     "wk_t": 0.89,
+     "max_dd": 1542.72,
+     "ret_dd": 0.437,
+     "net": 2475.38
+    },
+    "val": {
+     "weeks": 140,
+     "trades": 391,
+     "wk_avg": 52.64,
+     "wk_t": 3.14,
+     "max_dd": 1000.62,
+     "ret_dd": 2.735,
+     "net": 7369.32
+    },
+    "full": {
+     "weeks": 330,
+     "trades": 974,
+     "wk_avg": 29.83,
+     "wk_t": 2.69,
+     "max_dd": 1542.72,
+     "ret_dd": 1.006,
+     "net": 9844.7
+    },
+    "criteria": {
+     "c1_ret_dd_x1.2": true,
+     "c2_t_not_lower": true,
+     "c3_mean_contracts_0.7_1.5": true,
+     "c4_dd_le_1.1x": true
+    },
+    "pass": true
+   }
+  },
+  "ORB-T": {
+   "baseline_1_contract": {
+    "train": {
+     "weeks": 191,
+     "trades": 426,
+     "wk_avg": 44.52,
+     "wk_t": 1.82,
+     "max_dd": 2945.56,
+     "ret_dd": 0.786,
+     "net": 8504.02
+    },
+    "val": {
+     "weeks": 140,
+     "trades": 335,
+     "wk_avg": 93.47,
+     "wk_t": 2.15,
+     "max_dd": 2507.4,
+     "ret_dd": 1.938,
+     "net": 13085.2
+    },
+    "full": {
+     "weeks": 330,
+     "trades": 761,
+     "wk_avg": 65.42,
+     "wk_t": 2.81,
+     "max_dd": 2945.56,
+     "ret_dd": 1.155,
+     "net": 21589.22
+    }
+   },
+   "VS-SD": {
+    "R": 143.1815,
+    "mean_contracts_train": 1,
+    "mean_contracts_val": 0.785,
+    "contract_hist_val": {
+     "0": 72,
+     "1": 263,
+     "2": 0,
+     "3": 0
+    },
+    "train": {
+     "weeks": 191,
+     "trades": 346,
+     "wk_avg": 34.11,
+     "wk_t": 1.65,
+     "max_dd": 2614.58,
+     "ret_dd": 0.678,
+     "net": 6515.52
+    },
+    "val": {
+     "weeks": 140,
+     "trades": 263,
+     "wk_avg": 49.15,
+     "wk_t": 2.01,
+     "max_dd": 1572.14,
+     "ret_dd": 1.626,
+     "net": 6881.26
+    },
+    "full": {
+     "weeks": 330,
+     "trades": 609,
+     "wk_avg": 40.6,
+     "wk_t": 2.56,
+     "max_dd": 2614.58,
+     "ret_dd": 0.807,
+     "net": 13396.78
+    },
+    "criteria": {
+     "c1_ret_dd_x1.2": false,
+     "c2_t_not_lower": true,
+     "c3_mean_contracts_0.7_1.5": true,
+     "c4_dd_le_1.1x": true
+    },
+    "pass": false
+   },
+   "VS-MAE": {
+    "R": 92.875,
+    "mean_contracts_train": 1,
+    "mean_contracts_val": 0.854,
+    "contract_hist_val": {
+     "0": 49,
+     "1": 286,
+     "2": 0,
+     "3": 0
+    },
+    "train": {
+     "weeks": 191,
+     "trades": 360,
+     "wk_avg": 42.93,
+     "wk_t": 2.01,
+     "max_dd": 2208.56,
+     "ret_dd": 1.011,
+     "net": 8200.52
+    },
+    "val": {
+     "weeks": 140,
+     "trades": 286,
+     "wk_avg": 58.89,
+     "wk_t": 2.07,
+     "max_dd": 1886.72,
+     "ret_dd": 1.623,
+     "net": 8245.22
+    },
+    "full": {
+     "weeks": 330,
+     "trades": 646,
+     "wk_avg": 49.84,
+     "wk_t": 2.88,
+     "max_dd": 2208.56,
+     "ret_dd": 1.173,
+     "net": 16445.74
+    },
+    "criteria": {
+     "c1_ret_dd_x1.2": false,
+     "c2_t_not_lower": true,
+     "c3_mean_contracts_0.7_1.5": true,
+     "c4_dd_le_1.1x": true
+    },
+    "pass": false
+   }
+  }
+ }
+}

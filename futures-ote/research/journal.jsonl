@@ -144,3 +144,18 @@
 {"at": "2026-12-03T20:12:24Z", "event": "done", "finished_at": "2026-12-03T20:12:24Z", "id": "ON1-DEV-S", "note": "verified payload (compact extract); ON:B @S +22.22/wk t 1.35", "result": "results/on1/dev_S.json", "result_sha": "018eb8fa58fff53c"}
 {"at": "2026-12-03T20:12:24Z", "event": "add", "id": "ON1-VERDICT", "note": "FAILED c2 (t 2.11<3.0), c4 (ret_dd 0.45<1.0); holdout not run (preserved)", "spec_hash": "b063e2a0b5775814"}
 {"at": "2026-12-03T20:12:24Z", "event": "rejected", "id": "ON1-VERDICT", "note": "ON-1 overnight drift A/B/C rejected; no re-tuning (pre-registered)", "rejected_at": "2026-12-03T20:12:24Z"}
+{"at": "2026-12-03T22:00:23Z", "event": "add", "id": "VS1-NB1-SD", "note": "VS-1 pre-registered sizing test", "spec_hash": "b57f324267842d34"}
+{"at": "2026-12-03T22:00:23Z", "event": "running", "id": "VS1-NB1-SD", "started_at": "2026-12-03T22:00:23Z"}
+{"at": "2026-12-03T22:00:23Z", "event": "done", "finished_at": "2026-12-03T22:00:23Z", "id": "VS1-NB1-SD", "note": "see results/vs1/vs1.json", "result": "results/vs1/vs1.json", "result_sha": "ae45c8f3150a1711"}
+{"at": "2026-12-03T22:00:23Z", "event": "add", "id": "VS1-NB1-MAE", "note": "VS-1 pre-registered sizing test", "spec_hash": "40ea051b09d71995"}
+{"at": "2026-12-03T22:00:23Z", "event": "running", "id": "VS1-NB1-MAE", "started_at": "2026-12-03T22:00:23Z"}
+{"at": "2026-12-03T22:00:23Z", "event": "done", "finished_at": "2026-12-03T22:00:23Z", "id": "VS1-NB1-MAE", "note": "see results/vs1/vs1.json", "result": "results/vs1/vs1.json", "result_sha": "ae45c8f3150a1711"}
+{"at": "2026-12-03T22:00:23Z", "event": "add", "id": "VS1-ORBT-SD", "note": "VS-1 pre-registered sizing test", "spec_hash": "4c67fbea743e184c"}
+{"at": "2026-12-03T22:00:23Z", "event": "running", "id": "VS1-ORBT-SD", "started_at": "2026-12-03T22:00:23Z"}
+{"at": "2026-12-03T22:00:23Z", "event": "done", "finished_at": "2026-12-03T22:00:23Z", "id": "VS1-ORBT-SD", "note": "see results/vs1/vs1.json", "result": "results/vs1/vs1.json", "result_sha": "ae45c8f3150a1711"}
+{"at": "2026-12-03T22:00:24Z", "event": "add", "id": "VS1-ORBT-MAE", "note": "VS-1 pre-registered sizing test", "spec_hash": "7a5e5206ebd4a638"}
+{"at": "2026-12-03T22:00:24Z", "event": "running", "id": "VS1-ORBT-MAE", "started_at": "2026-12-03T22:00:24Z"}
+{"at": "2026-12-03T22:00:24Z", "event": "done", "finished_at": "2026-12-03T22:00:24Z", "id": "VS1-ORBT-MAE", "note": "see results/vs1/vs1.json", "result": "results/vs1/vs1.json", "result_sha": "ae45c8f3150a1711"}
+{"at": "2026-12-03T22:00:24Z", "event": "rejected", "id": "VS1-ORBT-SD", "note": "FAILED c1: val ret_dd 1.63 < 1.2x1.94", "rejected_at": "2026-12-03T22:00:24Z"}
+{"at": "2026-12-03T22:00:24Z", "event": "rejected", "id": "VS1-ORBT-MAE", "note": "FAILED c1: val ret_dd 1.62 < 1.2x1.94", "rejected_at": "2026-12-03T22:00:24Z"}
+{"at": "2026-12-03T22:00:24Z", "event": "add", "id": "VS1-NB1-SD-HOLDOUT", "note": "QUEUED: needs a pre-registered unsealing of the amd holdout gate (at_config DEV_RESULTS_SHA256 + AMD_FINALISTS) and an NB-1 holdout dump", "spec_hash": "03dd71c903331ace"}
