@@ -42,6 +42,2835 @@
    "spec_hash": "a50658a488062b13",
    "status": "queued"
   },
+  "QC-AMD-AU0": {
+   "added_at": "2026-12-03T15:44:32Z",
+   "evidence": "recovery/2026-12-03/qc_backtest_index.txt",
+   "evidence_sha": "0b1cf33aff62e646",
+   "external_result": "qc:40263902/383301d6c6f630ec6b00eebfe4d1d5dc",
+   "history": [
+    {
+     "at": "2026-12-03T15:44:32Z",
+     "from": null,
+     "imported": true,
+     "to": "done"
+    }
+   ],
+   "id": "QC-AMD-AU0",
+   "note": "AMD-AU0 visual audit part 1/5",
+   "spec": {
+    "backtest_id": "383301d6c6f630ec6b00eebfe4d1d5dc",
+    "name": "AMD-AU0 visual audit part 1/5",
+    "qc_project": 40263902
+   },
+   "spec_hash": "7c3ab196f55b3593",
+   "status": "done"
+  },
+  "QC-AMD-AU1": {
+   "added_at": "2026-12-03T15:44:32Z",
+   "evidence": "recovery/2026-12-03/qc_backtest_index.txt",
+   "evidence_sha": "0b1cf33aff62e646",
+   "external_result": "qc:40263902/69959236d7fe481c41904f4e1341d157",
+   "history": [
+    {
+     "at": "2026-12-03T15:44:32Z",
+     "from": null,
+     "imported": true,
+     "to": "done"
+    }
+   ],
+   "id": "QC-AMD-AU1",
+   "note": "AMD-AU1 visual audit part 2/5",
+   "spec": {
+    "backtest_id": "69959236d7fe481c41904f4e1341d157",
+    "name": "AMD-AU1 visual audit part 2/5",
+    "qc_project": 40263902
+   },
+   "spec_hash": "be2dc14abe4458e9",
+   "status": "done"
+  },
+  "QC-AMD-AU2": {
+   "added_at": "2026-12-03T15:44:32Z",
+   "evidence": "recovery/2026-12-03/qc_backtest_index.txt",
+   "evidence_sha": "0b1cf33aff62e646",
+   "external_result": "qc:40263902/a37430663ff36f354e91d28095c395db",
+   "history": [
+    {
+     "at": "2026-12-03T15:44:32Z",
+     "from": null,
+     "imported": true,
+     "to": "done"
+    }
+   ],
+   "id": "QC-AMD-AU2",
+   "note": "AMD-AU2 visual audit part 3/5",
+   "spec": {
+    "backtest_id": "a37430663ff36f354e91d28095c395db",
+    "name": "AMD-AU2 visual audit part 3/5",
+    "qc_project": 40263902
+   },
+   "spec_hash": "e0a819ee4d87b7e9",
+   "status": "done"
+  },
+  "QC-AMD-AU3": {
+   "added_at": "2026-12-03T15:44:32Z",
+   "evidence": "recovery/2026-12-03/qc_backtest_index.txt",
+   "evidence_sha": "0b1cf33aff62e646",
+   "external_result": "qc:40263902/7c2639c7e45702a57d4349b2019c2cf6",
+   "history": [
+    {
+     "at": "2026-12-03T15:44:32Z",
+     "from": null,
+     "imported": true,
+     "to": "done"
+    }
+   ],
+   "id": "QC-AMD-AU3",
+   "note": "AMD-AU3 visual audit part 4/5",
+   "spec": {
+    "backtest_id": "7c2639c7e45702a57d4349b2019c2cf6",
+    "name": "AMD-AU3 visual audit part 4/5",
+    "qc_project": 40263902
+   },
+   "spec_hash": "4bac5ec611457e4b",
+   "status": "done"
+  },
+  "QC-AMD-AU4": {
+   "added_at": "2026-12-03T15:44:32Z",
+   "evidence": "recovery/2026-12-03/qc_backtest_index.txt",
+   "evidence_sha": "0b1cf33aff62e646",
+   "external_result": "qc:40263902/4f3cacd2edc5c825c575dcb7e77dffd8",
+   "history": [
+    {
+     "at": "2026-12-03T15:44:32Z",
+     "from": null,
+     "imported": true,
+     "to": "done"
+    }
+   ],
+   "id": "QC-AMD-AU4",
+   "note": "AMD-AU4 visual audit part 5/5",
+   "spec": {
+    "backtest_id": "4f3cacd2edc5c825c575dcb7e77dffd8",
+    "name": "AMD-AU4 visual audit part 5/5",
+    "qc_project": 40263902
+   },
+   "spec_hash": "3c91f492b13693e1",
+   "status": "done"
+  },
+  "QC-AMD-ES1": {
+   "added_at": "2026-12-03T15:44:32Z",
+   "evidence": "recovery/2026-12-03/reports/ALPHA_TERMINAL_AMD_v2_results.md",
+   "evidence_sha": "e2e460aec4574a54",
+   "external_result": "qc:40263902/6b0c1eb6d282e982cca40f58ac92d40a",
+   "history": [
+    {
+     "at": "2026-12-03T15:44:32Z",
+     "from": null,
+     "imported": true,
+     "to": "failed"
+    }
+   ],
+   "id": "QC-AMD-ES1",
+   "note": "In Queue (stale): AMD-ES1 event study (superseded by AMD-ES2)",
+   "spec": {
+    "backtest_id": "6b0c1eb6d282e982cca40f58ac92d40a",
+    "name": "AMD-ES1 event study (superseded by AMD-ES2)",
+    "qc_project": 40263902
+   },
+   "spec_hash": "a9415abba1330bad",
+   "status": "failed"
+  },
+  "QC-AMD-ES2": {
+   "added_at": "2026-12-03T15:44:32Z",
+   "evidence": "recovery/2026-12-03/reports/ALPHA_TERMINAL_AMD_v2_results.md",
+   "evidence_sha": "e2e460aec4574a54",
+   "external_result": "qc:40263902/fd3a6f6e7dbcde67fb989215cc1b267a",
+   "history": [
+    {
+     "at": "2026-12-03T15:44:32Z",
+     "from": null,
+     "imported": true,
+     "to": "done"
+    }
+   ],
+   "id": "QC-AMD-ES2",
+   "note": "AMD-ES2 event study with tick CVD",
+   "spec": {
+    "backtest_id": "fd3a6f6e7dbcde67fb989215cc1b267a",
+    "name": "AMD-ES2 event study with tick CVD",
+    "qc_project": 40263902
+   },
+   "spec_hash": "35b40d594f3c7a5d",
+   "status": "done"
+  },
+  "QC-CTX-1": {
+   "added_at": "2026-12-03T15:44:32Z",
+   "evidence": "recovery/2026-12-03/reports/ALPHA_TERMINAL_NB1_priority_research_2026-12-02.md",
+   "evidence_sha": "76255ab332cfce11",
+   "external_result": "qc:40263902/a854cdd3f52599f47b07a26bd37cde90",
+   "history": [
+    {
+     "at": "2026-12-03T15:44:32Z",
+     "from": null,
+     "imported": true,
+     "to": "done"
+    }
+   ],
+   "id": "QC-CTX-1",
+   "note": "CTX-1 AMD with noise-band tags",
+   "spec": {
+    "backtest_id": "a854cdd3f52599f47b07a26bd37cde90",
+    "name": "CTX-1 AMD with noise-band tags",
+    "qc_project": 40263902
+   },
+   "spec_hash": "90c88f04d57117b3",
+   "status": "done"
+  },
+  "QC-CTX-2": {
+   "added_at": "2026-12-03T15:44:32Z",
+   "evidence": "recovery/2026-12-03/reports/ALPHA_TERMINAL_external_bot_research_2026-12-02.md",
+   "evidence_sha": "8e77df1a005ab0a0",
+   "external_result": "qc:40263902/e6b4b0486861760f4e1c3cec2c8ba031",
+   "history": [
+    {
+     "at": "2026-12-03T15:44:32Z",
+     "from": null,
+     "imported": true,
+     "to": "done"
+    }
+   ],
+   "id": "QC-CTX-2",
+   "note": "CTX-2",
+   "spec": {
+    "backtest_id": "e6b4b0486861760f4e1c3cec2c8ba031",
+    "name": "CTX-2",
+    "qc_project": 40263902
+   },
+   "spec_hash": "43edf85b785bc8d2",
+   "status": "done"
+  },
+  "QC-CTX-3": {
+   "added_at": "2026-12-03T15:44:32Z",
+   "evidence": "recovery/2026-12-03/reports/ALPHA_TERMINAL_external_bot_research_2026-12-02.md",
+   "evidence_sha": "8e77df1a005ab0a0",
+   "external_result": "qc:40263902/b9e5700e6c0cc637fb16e2ba08948098",
+   "history": [
+    {
+     "at": "2026-12-03T15:44:32Z",
+     "from": null,
+     "imported": true,
+     "to": "done"
+    }
+   ],
+   "id": "QC-CTX-3",
+   "note": "CTX-3",
+   "spec": {
+    "backtest_id": "b9e5700e6c0cc637fb16e2ba08948098",
+    "name": "CTX-3",
+    "qc_project": 40263902
+   },
+   "spec_hash": "9898129c0bf91bb9",
+   "status": "done"
+  },
+  "QC-CTX-4": {
+   "added_at": "2026-12-03T15:44:32Z",
+   "evidence": "recovery/2026-12-03/reports/ALPHA_TERMINAL_external_bot_research_2026-12-02.md",
+   "evidence_sha": "8e77df1a005ab0a0",
+   "external_result": "qc:40263902/1b2d935aec0639547bd6ad20b34942d6",
+   "history": [
+    {
+     "at": "2026-12-03T15:44:32Z",
+     "from": null,
+     "imported": true,
+     "to": "done"
+    }
+   ],
+   "id": "QC-CTX-4",
+   "note": "CTX-4",
+   "spec": {
+    "backtest_id": "1b2d935aec0639547bd6ad20b34942d6",
+    "name": "CTX-4",
+    "qc_project": 40263902
+   },
+   "spec_hash": "2ebd09c78fb1539e",
+   "status": "done"
+  },
+  "QC-CTX-5": {
+   "added_at": "2026-12-03T15:44:32Z",
+   "evidence": "recovery/2026-12-03/reports/ALPHA_TERMINAL_external_bot_research_2026-12-02.md",
+   "evidence_sha": "8e77df1a005ab0a0",
+   "external_result": "qc:40263902/ac64deca8ed68348897123ddfca357a1",
+   "history": [
+    {
+     "at": "2026-12-03T15:44:32Z",
+     "from": null,
+     "imported": true,
+     "to": "done"
+    }
+   ],
+   "id": "QC-CTX-5",
+   "note": "CTX-5",
+   "spec": {
+    "backtest_id": "ac64deca8ed68348897123ddfca357a1",
+    "name": "CTX-5",
+    "qc_project": 40263902
+   },
+   "spec_hash": "9f7703a9a099aff7",
+   "status": "done"
+  },
+  "QC-CTX-6": {
+   "added_at": "2026-12-03T15:44:32Z",
+   "evidence": "recovery/2026-12-03/reports/ALPHA_TERMINAL_external_bot_research_2026-12-02.md",
+   "evidence_sha": "8e77df1a005ab0a0",
+   "external_result": "qc:40263902/3e057fd81983228485823ef9c3605558",
+   "history": [
+    {
+     "at": "2026-12-03T15:44:32Z",
+     "from": null,
+     "imported": true,
+     "to": "done"
+    }
+   ],
+   "id": "QC-CTX-6",
+   "note": "CTX-6",
+   "spec": {
+    "backtest_id": "3e057fd81983228485823ef9c3605558",
+    "name": "CTX-6",
+    "qc_project": 40263902
+   },
+   "spec_hash": "b91e7c0f88c0f04c",
+   "status": "done"
+  },
+  "QC-DF-MNQ": {
+   "added_at": "2026-12-03T15:44:32Z",
+   "evidence": "recovery/2026-12-03/qc_backtest_index.txt",
+   "evidence_sha": "0b1cf33aff62e646",
+   "external_result": "qc:40263902/8dea3518ff5521805915068970b86a99",
+   "history": [
+    {
+     "at": "2026-12-03T15:44:32Z",
+     "from": null,
+     "imported": true,
+     "to": "failed"
+    }
+   ],
+   "id": "QC-DF-MNQ",
+   "note": "Runtime Error: DF-MNQ (window bug; rerun below)",
+   "spec": {
+    "backtest_id": "8dea3518ff5521805915068970b86a99",
+    "name": "DF-MNQ (window bug; rerun below)",
+    "qc_project": 40263902
+   },
+   "spec_hash": "aee274066e33c0ed",
+   "status": "failed"
+  },
+  "QC-DF-MNQ-9944dba8": {
+   "added_at": "2026-12-03T15:44:32Z",
+   "evidence": "recovery/2026-12-03/qc_backtest_index.txt",
+   "evidence_sha": "0b1cf33aff62e646",
+   "external_result": "qc:40263902/9944dba85977b1c1d25674e393198b6e",
+   "history": [
+    {
+     "at": "2026-12-03T15:44:32Z",
+     "from": null,
+     "imported": true,
+     "to": "done"
+    }
+   ],
+   "id": "QC-DF-MNQ-9944dba8",
+   "note": "DF-MNQ rerun (Object Store not permitted on this tier; payload too large)",
+   "spec": {
+    "backtest_id": "9944dba85977b1c1d25674e393198b6e",
+    "name": "DF-MNQ rerun (Object Store not permitted on this tier; payload too large)",
+    "qc_project": 40263902
+   },
+   "spec_hash": "eb3c3010017b13ab",
+   "status": "done"
+  },
+  "QC-DP-CH0": {
+   "added_at": "2026-12-03T15:44:32Z",
+   "evidence": "recovery/2026-12-03/MANIFEST.md",
+   "evidence_sha": "bdec697a50d1f735",
+   "external_result": "qc:40263902/7ba334576c2912fd80c0eb7d8fa4cff5",
+   "history": [
+    {
+     "at": "2026-12-03T15:44:32Z",
+     "from": null,
+     "imported": true,
+     "to": "done"
+    }
+   ],
+   "id": "QC-DP-CH0",
+   "note": "DP-CH0 trade dump CHUK @B part 1/4",
+   "spec": {
+    "backtest_id": "7ba334576c2912fd80c0eb7d8fa4cff5",
+    "name": "DP-CH0 trade dump CHUK @B part 1/4",
+    "qc_project": 40263902
+   },
+   "spec_hash": "4c5c7ba95e654f39",
+   "status": "done"
+  },
+  "QC-DP-CH1": {
+   "added_at": "2026-12-03T15:44:32Z",
+   "evidence": "recovery/2026-12-03/MANIFEST.md",
+   "evidence_sha": "bdec697a50d1f735",
+   "external_result": "qc:40263902/f21e73e5fcb5d79ca09c459768208025",
+   "history": [
+    {
+     "at": "2026-12-03T15:44:32Z",
+     "from": null,
+     "imported": true,
+     "to": "done"
+    }
+   ],
+   "id": "QC-DP-CH1",
+   "note": "DP-CH1 part 2/4",
+   "spec": {
+    "backtest_id": "f21e73e5fcb5d79ca09c459768208025",
+    "name": "DP-CH1 part 2/4",
+    "qc_project": 40263902
+   },
+   "spec_hash": "0faedc85f0bbbf34",
+   "status": "done"
+  },
+  "QC-DP-CH2": {
+   "added_at": "2026-12-03T15:44:32Z",
+   "evidence": "recovery/2026-12-03/MANIFEST.md",
+   "evidence_sha": "bdec697a50d1f735",
+   "external_result": "qc:40263902/b4320126b33d41c55a7995f31136ef84",
+   "history": [
+    {
+     "at": "2026-12-03T15:44:32Z",
+     "from": null,
+     "imported": true,
+     "to": "done"
+    }
+   ],
+   "id": "QC-DP-CH2",
+   "note": "DP-CH2 part 3/4",
+   "spec": {
+    "backtest_id": "b4320126b33d41c55a7995f31136ef84",
+    "name": "DP-CH2 part 3/4",
+    "qc_project": 40263902
+   },
+   "spec_hash": "94b8241e152e4ff7",
+   "status": "done"
+  },
+  "QC-DP-CH3": {
+   "added_at": "2026-12-03T15:44:32Z",
+   "evidence": "recovery/2026-12-03/MANIFEST.md",
+   "evidence_sha": "bdec697a50d1f735",
+   "external_result": "qc:40263902/c10c105e4b65749685c6a33abedad2d3",
+   "history": [
+    {
+     "at": "2026-12-03T15:44:32Z",
+     "from": null,
+     "imported": true,
+     "to": "done"
+    }
+   ],
+   "id": "QC-DP-CH3",
+   "note": "DP-CH3 part 4/4",
+   "spec": {
+    "backtest_id": "c10c105e4b65749685c6a33abedad2d3",
+    "name": "DP-CH3 part 4/4",
+    "qc_project": 40263902
+   },
+   "spec_hash": "961c4583127b7c9d",
+   "status": "done"
+  },
+  "QC-DP-NB0": {
+   "added_at": "2026-12-03T15:44:32Z",
+   "evidence": "recovery/2026-12-03/reports/ALPHA_TERMINAL_NB1_contract_size_study_2026-12-02.md",
+   "evidence_sha": "c41a5389d60e42f0",
+   "external_result": "qc:40263902/9afe8a2b88a959258a52e584fdba2ffb",
+   "history": [
+    {
+     "at": "2026-12-03T15:44:32Z",
+     "from": null,
+     "imported": true,
+     "to": "done"
+    }
+   ],
+   "id": "QC-DP-NB0",
+   "note": "DP-NB0 trade dump NB-1 @B part 1/3",
+   "spec": {
+    "backtest_id": "9afe8a2b88a959258a52e584fdba2ffb",
+    "name": "DP-NB0 trade dump NB-1 @B part 1/3",
+    "qc_project": 40263902
+   },
+   "spec_hash": "b169922ce61b3578",
+   "status": "done"
+  },
+  "QC-DP-NB1": {
+   "added_at": "2026-12-03T15:44:32Z",
+   "evidence": "recovery/2026-12-03/reports/ALPHA_TERMINAL_NB1_contract_size_study_2026-12-02.md",
+   "evidence_sha": "c41a5389d60e42f0",
+   "external_result": "qc:40263902/0172775fa70c7e3869ae1937100b1e31",
+   "history": [
+    {
+     "at": "2026-12-03T15:44:32Z",
+     "from": null,
+     "imported": true,
+     "to": "done"
+    }
+   ],
+   "id": "QC-DP-NB1",
+   "note": "DP-NB1 trade dump NB-1 @B part 2/3",
+   "spec": {
+    "backtest_id": "0172775fa70c7e3869ae1937100b1e31",
+    "name": "DP-NB1 trade dump NB-1 @B part 2/3",
+    "qc_project": 40263902
+   },
+   "spec_hash": "91ce50b15241d18d",
+   "status": "done"
+  },
+  "QC-DP-NB2": {
+   "added_at": "2026-12-03T15:44:32Z",
+   "evidence": "recovery/2026-12-03/reports/ALPHA_TERMINAL_NB1_contract_size_study_2026-12-02.md",
+   "evidence_sha": "c41a5389d60e42f0",
+   "external_result": "qc:40263902/afa4d547a81d9e034ab73be217777a53",
+   "history": [
+    {
+     "at": "2026-12-03T15:44:32Z",
+     "from": null,
+     "imported": true,
+     "to": "done"
+    }
+   ],
+   "id": "QC-DP-NB2",
+   "note": "DP-NB2 trade dump NB-1 @B part 3/3",
+   "spec": {
+    "backtest_id": "afa4d547a81d9e034ab73be217777a53",
+    "name": "DP-NB2 trade dump NB-1 @B part 3/3",
+    "qc_project": 40263902
+   },
+   "spec_hash": "ab266d14dc311c5c",
+   "status": "done"
+  },
+  "QC-DP-NN0": {
+   "added_at": "2026-12-03T15:44:32Z",
+   "evidence": "recovery/2026-12-03/reports/ALPHA_TERMINAL_NB1_contract_size_study_2026-12-02.md",
+   "evidence_sha": "c41a5389d60e42f0",
+   "external_result": "qc:40263902/eb294bd34e0a65ef52f673ffe3eff325",
+   "history": [
+    {
+     "at": "2026-12-03T15:44:32Z",
+     "from": null,
+     "imported": true,
+     "to": "done"
+    }
+   ],
+   "id": "QC-DP-NN0",
+   "note": "DP-NN0 NB-1 news-adjusted part 1/3",
+   "spec": {
+    "backtest_id": "eb294bd34e0a65ef52f673ffe3eff325",
+    "name": "DP-NN0 NB-1 news-adjusted part 1/3",
+    "qc_project": 40263902
+   },
+   "spec_hash": "524b2d746a32bb5d",
+   "status": "done"
+  },
+  "QC-DP-NN1": {
+   "added_at": "2026-12-03T15:44:32Z",
+   "evidence": "recovery/2026-12-03/reports/ALPHA_TERMINAL_NB1_contract_size_study_2026-12-02.md",
+   "evidence_sha": "c41a5389d60e42f0",
+   "external_result": "qc:40263902/f8ad2ac7ce479e26fbb81809be067605",
+   "history": [
+    {
+     "at": "2026-12-03T15:44:32Z",
+     "from": null,
+     "imported": true,
+     "to": "done"
+    }
+   ],
+   "id": "QC-DP-NN1",
+   "note": "DP-NN1 part 2/3",
+   "spec": {
+    "backtest_id": "f8ad2ac7ce479e26fbb81809be067605",
+    "name": "DP-NN1 part 2/3",
+    "qc_project": 40263902
+   },
+   "spec_hash": "2a85bfb0a15440a2",
+   "status": "done"
+  },
+  "QC-DP-NN2": {
+   "added_at": "2026-12-03T15:44:32Z",
+   "evidence": "recovery/2026-12-03/reports/ALPHA_TERMINAL_NB1_contract_size_study_2026-12-02.md",
+   "evidence_sha": "c41a5389d60e42f0",
+   "external_result": "qc:40263902/58f2c94815977b631d35b3f5c00bb1d4",
+   "history": [
+    {
+     "at": "2026-12-03T15:44:32Z",
+     "from": null,
+     "imported": true,
+     "to": "done"
+    }
+   ],
+   "id": "QC-DP-NN2",
+   "note": "DP-NN2 part 3/3",
+   "spec": {
+    "backtest_id": "58f2c94815977b631d35b3f5c00bb1d4",
+    "name": "DP-NN2 part 3/3",
+    "qc_project": 40263902
+   },
+   "spec_hash": "5a04d262b4288633",
+   "status": "done"
+  },
+  "QC-DP-NV0": {
+   "added_at": "2026-12-03T15:44:32Z",
+   "evidence": "recovery/2026-12-03/MANIFEST.md",
+   "evidence_sha": "bdec697a50d1f735",
+   "external_result": "qc:40263902/b5412ffd11779d8cbd400ff466471908",
+   "history": [
+    {
+     "at": "2026-12-03T15:44:32Z",
+     "from": null,
+     "imported": true,
+     "to": "done"
+    }
+   ],
+   "id": "QC-DP-NV0",
+   "note": "DP-NV0 trade dump NOISE:V part 1/3",
+   "spec": {
+    "backtest_id": "b5412ffd11779d8cbd400ff466471908",
+    "name": "DP-NV0 trade dump NOISE:V part 1/3",
+    "qc_project": 40263902
+   },
+   "spec_hash": "60b4e6c966bb6dfa",
+   "status": "done"
+  },
+  "QC-DP-NV1": {
+   "added_at": "2026-12-03T15:44:32Z",
+   "evidence": "recovery/2026-12-03/MANIFEST.md",
+   "evidence_sha": "bdec697a50d1f735",
+   "external_result": "qc:40263902/1b94d3dfd3bbf6fefea6a1c7220ec129",
+   "history": [
+    {
+     "at": "2026-12-03T15:44:32Z",
+     "from": null,
+     "imported": true,
+     "to": "done"
+    }
+   ],
+   "id": "QC-DP-NV1",
+   "note": "DP-NV1 part 2/3",
+   "spec": {
+    "backtest_id": "1b94d3dfd3bbf6fefea6a1c7220ec129",
+    "name": "DP-NV1 part 2/3",
+    "qc_project": 40263902
+   },
+   "spec_hash": "d0db11b8b68142fc",
+   "status": "done"
+  },
+  "QC-DP-NV2": {
+   "added_at": "2026-12-03T15:44:32Z",
+   "evidence": "recovery/2026-12-03/MANIFEST.md",
+   "evidence_sha": "bdec697a50d1f735",
+   "external_result": "qc:40263902/7ff347236f3008c83a3f9f64b2bf4830",
+   "history": [
+    {
+     "at": "2026-12-03T15:44:32Z",
+     "from": null,
+     "imported": true,
+     "to": "done"
+    }
+   ],
+   "id": "QC-DP-NV2",
+   "note": "DP-NV2 part 3/3",
+   "spec": {
+    "backtest_id": "7ff347236f3008c83a3f9f64b2bf4830",
+    "name": "DP-NV2 part 3/3",
+    "qc_project": 40263902
+   },
+   "spec_hash": "b5198d6c13b511d3",
+   "status": "done"
+  },
+  "QC-DP-OR0": {
+   "added_at": "2026-12-03T15:44:32Z",
+   "evidence": "recovery/2026-12-03/MANIFEST.md",
+   "evidence_sha": "bdec697a50d1f735",
+   "external_result": "qc:40263902/3aa1b09945500d7774e88dbcc7068dc1",
+   "history": [
+    {
+     "at": "2026-12-03T15:44:32Z",
+     "from": null,
+     "imported": true,
+     "to": "done"
+    }
+   ],
+   "id": "QC-DP-OR0",
+   "note": "DP-OR0 trade dump ORBB30:10 @B part 1/4",
+   "spec": {
+    "backtest_id": "3aa1b09945500d7774e88dbcc7068dc1",
+    "name": "DP-OR0 trade dump ORBB30:10 @B part 1/4",
+    "qc_project": 40263902
+   },
+   "spec_hash": "832ef9b68c1c42ae",
+   "status": "done"
+  },
+  "QC-DP-OR1": {
+   "added_at": "2026-12-03T15:44:32Z",
+   "evidence": "recovery/2026-12-03/MANIFEST.md",
+   "evidence_sha": "bdec697a50d1f735",
+   "external_result": "qc:40263902/fb73471e09d0fc7f2bfc2832f709beb4",
+   "history": [
+    {
+     "at": "2026-12-03T15:44:32Z",
+     "from": null,
+     "imported": true,
+     "to": "done"
+    }
+   ],
+   "id": "QC-DP-OR1",
+   "note": "DP-OR1 part 2/4",
+   "spec": {
+    "backtest_id": "fb73471e09d0fc7f2bfc2832f709beb4",
+    "name": "DP-OR1 part 2/4",
+    "qc_project": 40263902
+   },
+   "spec_hash": "6b20ff07ee3a50d8",
+   "status": "done"
+  },
+  "QC-DP-OR2": {
+   "added_at": "2026-12-03T15:44:32Z",
+   "evidence": "recovery/2026-12-03/MANIFEST.md",
+   "evidence_sha": "bdec697a50d1f735",
+   "external_result": "qc:40263902/754c3f92829cf516d0b8f619b37fcfb6",
+   "history": [
+    {
+     "at": "2026-12-03T15:44:32Z",
+     "from": null,
+     "imported": true,
+     "to": "done"
+    }
+   ],
+   "id": "QC-DP-OR2",
+   "note": "DP-OR2 part 3/4",
+   "spec": {
+    "backtest_id": "754c3f92829cf516d0b8f619b37fcfb6",
+    "name": "DP-OR2 part 3/4",
+    "qc_project": 40263902
+   },
+   "spec_hash": "d67d301de9f12cf3",
+   "status": "done"
+  },
+  "QC-DP-OR3": {
+   "added_at": "2026-12-03T15:44:32Z",
+   "evidence": "recovery/2026-12-03/MANIFEST.md",
+   "evidence_sha": "bdec697a50d1f735",
+   "external_result": "qc:40263902/bdf844317f75d63873bbcf5ac41531cc",
+   "history": [
+    {
+     "at": "2026-12-03T15:44:32Z",
+     "from": null,
+     "imported": true,
+     "to": "done"
+    }
+   ],
+   "id": "QC-DP-OR3",
+   "note": "DP-OR3 part 4/4",
+   "spec": {
+    "backtest_id": "bdf844317f75d63873bbcf5ac41531cc",
+    "name": "DP-OR3 part 4/4",
+    "qc_project": 40263902
+   },
+   "spec_hash": "09e3bea143795e7a",
+   "status": "done"
+  },
+  "QC-DP-OT0": {
+   "added_at": "2026-12-03T15:44:32Z",
+   "evidence": "recovery/2026-12-03/MANIFEST.md",
+   "evidence_sha": "bdec697a50d1f735",
+   "external_result": "qc:40263902/1c706b38a8845f268e7110c8b9b96bf4",
+   "history": [
+    {
+     "at": "2026-12-03T15:44:32Z",
+     "from": null,
+     "imported": true,
+     "to": "done"
+    }
+   ],
+   "id": "QC-DP-OT0",
+   "note": "DP-OT0 trade dump ORB-T (ORBB30:10:T @B) part 1/3",
+   "spec": {
+    "backtest_id": "1c706b38a8845f268e7110c8b9b96bf4",
+    "name": "DP-OT0 trade dump ORB-T (ORBB30:10:T @B) part 1/3",
+    "qc_project": 40263902
+   },
+   "spec_hash": "d0676f4f9ead7493",
+   "status": "done"
+  },
+  "QC-DP-OT1": {
+   "added_at": "2026-12-03T15:44:32Z",
+   "evidence": "recovery/2026-12-03/MANIFEST.md",
+   "evidence_sha": "bdec697a50d1f735",
+   "external_result": "qc:40263902/c2d656e399c95904040f931e4aa841c1",
+   "history": [
+    {
+     "at": "2026-12-03T15:44:32Z",
+     "from": null,
+     "imported": true,
+     "to": "done"
+    }
+   ],
+   "id": "QC-DP-OT1",
+   "note": "DP-OT1 part 2/3",
+   "spec": {
+    "backtest_id": "c2d656e399c95904040f931e4aa841c1",
+    "name": "DP-OT1 part 2/3",
+    "qc_project": 40263902
+   },
+   "spec_hash": "3e643289f071341e",
+   "status": "done"
+  },
+  "QC-DP-OT2": {
+   "added_at": "2026-12-03T15:44:32Z",
+   "evidence": "recovery/2026-12-03/MANIFEST.md",
+   "evidence_sha": "bdec697a50d1f735",
+   "external_result": "qc:40263902/bcaada31c3f3ed64e494231d11061239",
+   "history": [
+    {
+     "at": "2026-12-03T15:44:32Z",
+     "from": null,
+     "imported": true,
+     "to": "done"
+    }
+   ],
+   "id": "QC-DP-OT2",
+   "note": "DP-OT2 part 3/3",
+   "spec": {
+    "backtest_id": "bcaada31c3f3ed64e494231d11061239",
+    "name": "DP-OT2 part 3/3",
+    "qc_project": 40263902
+   },
+   "spec_hash": "d73df64fe087b02d",
+   "status": "done"
+  },
+  "QC-DP-OW0": {
+   "added_at": "2026-12-03T15:44:32Z",
+   "evidence": "recovery/2026-12-03/MANIFEST.md",
+   "evidence_sha": "bdec697a50d1f735",
+   "external_result": "qc:40263902/4f5d332f359fe809e47edeb9f88a0294",
+   "history": [
+    {
+     "at": "2026-12-03T15:44:32Z",
+     "from": null,
+     "imported": true,
+     "to": "done"
+    }
+   ],
+   "id": "QC-DP-OW0",
+   "note": "DP-OW0 trade dump ORBB30:10:W part 1/4",
+   "spec": {
+    "backtest_id": "4f5d332f359fe809e47edeb9f88a0294",
+    "name": "DP-OW0 trade dump ORBB30:10:W part 1/4",
+    "qc_project": 40263902
+   },
+   "spec_hash": "ae62a9fe6e15aef1",
+   "status": "done"
+  },
+  "QC-DP-OW1": {
+   "added_at": "2026-12-03T15:44:32Z",
+   "evidence": "recovery/2026-12-03/MANIFEST.md",
+   "evidence_sha": "bdec697a50d1f735",
+   "external_result": "qc:40263902/c3fb5f1b486c7a74aebd7dde17a9168b",
+   "history": [
+    {
+     "at": "2026-12-03T15:44:32Z",
+     "from": null,
+     "imported": true,
+     "to": "done"
+    }
+   ],
+   "id": "QC-DP-OW1",
+   "note": "DP-OW1 part 2/4",
+   "spec": {
+    "backtest_id": "c3fb5f1b486c7a74aebd7dde17a9168b",
+    "name": "DP-OW1 part 2/4",
+    "qc_project": 40263902
+   },
+   "spec_hash": "2893d1f61b5184d6",
+   "status": "done"
+  },
+  "QC-DP-OW2": {
+   "added_at": "2026-12-03T15:44:32Z",
+   "evidence": "recovery/2026-12-03/MANIFEST.md",
+   "evidence_sha": "bdec697a50d1f735",
+   "external_result": "qc:40263902/9876fd05ab96b490f50fec6139032fd3",
+   "history": [
+    {
+     "at": "2026-12-03T15:44:32Z",
+     "from": null,
+     "imported": true,
+     "to": "done"
+    }
+   ],
+   "id": "QC-DP-OW2",
+   "note": "DP-OW2 part 3/4",
+   "spec": {
+    "backtest_id": "9876fd05ab96b490f50fec6139032fd3",
+    "name": "DP-OW2 part 3/4",
+    "qc_project": 40263902
+   },
+   "spec_hash": "32d252d6d19b342d",
+   "status": "done"
+  },
+  "QC-DP-OW3": {
+   "added_at": "2026-12-03T15:44:32Z",
+   "evidence": "recovery/2026-12-03/MANIFEST.md",
+   "evidence_sha": "bdec697a50d1f735",
+   "external_result": "qc:40263902/0d168c8f583d82bc3494340c24af5d2a",
+   "history": [
+    {
+     "at": "2026-12-03T15:44:32Z",
+     "from": null,
+     "imported": true,
+     "to": "done"
+    }
+   ],
+   "id": "QC-DP-OW3",
+   "note": "DP-OW3 part 4/4",
+   "spec": {
+    "backtest_id": "0d168c8f583d82bc3494340c24af5d2a",
+    "name": "DP-OW3 part 4/4",
+    "qc_project": 40263902
+   },
+   "spec_hash": "a454dc8bc4e59878",
+   "status": "done"
+  },
+  "QC-DS-M2K": {
+   "added_at": "2026-12-03T15:44:32Z",
+   "evidence": "recovery/2026-12-03/reports/ALPHA_TERMINAL_entry_signals_trend_days_2026-12-03.md",
+   "evidence_sha": "9637d1c78b6a07d3",
+   "external_result": "qc:40263902/24f6412a9d9f5b67750e71313c8afd23",
+   "history": [
+    {
+     "at": "2026-12-03T15:44:32Z",
+     "from": null,
+     "imported": true,
+     "to": "done"
+    }
+   ],
+   "id": "QC-DS-M2K",
+   "note": "DS-M2K",
+   "spec": {
+    "backtest_id": "24f6412a9d9f5b67750e71313c8afd23",
+    "name": "DS-M2K",
+    "qc_project": 40263902
+   },
+   "spec_hash": "40f34cb1658325eb",
+   "status": "done"
+  },
+  "QC-DS-MCL": {
+   "added_at": "2026-12-03T15:44:32Z",
+   "evidence": "recovery/2026-12-03/reports/ALPHA_TERMINAL_entry_signals_trend_days_2026-12-03.md",
+   "evidence_sha": "9637d1c78b6a07d3",
+   "external_result": "qc:40263902/137e6b6110bd8bcea5e369d9c013d428",
+   "history": [
+    {
+     "at": "2026-12-03T15:44:32Z",
+     "from": null,
+     "imported": true,
+     "to": "done"
+    }
+   ],
+   "id": "QC-DS-MCL",
+   "note": "DS-MCL",
+   "spec": {
+    "backtest_id": "137e6b6110bd8bcea5e369d9c013d428",
+    "name": "DS-MCL",
+    "qc_project": 40263902
+   },
+   "spec_hash": "f71c040ed043fa6d",
+   "status": "done"
+  },
+  "QC-DS-MES": {
+   "added_at": "2026-12-03T15:44:32Z",
+   "evidence": "recovery/2026-12-03/reports/ALPHA_TERMINAL_entry_signals_trend_days_2026-12-03.md",
+   "evidence_sha": "9637d1c78b6a07d3",
+   "external_result": "qc:40263902/777d24cfa840a367def4d1875476997b",
+   "history": [
+    {
+     "at": "2026-12-03T15:44:32Z",
+     "from": null,
+     "imported": true,
+     "to": "done"
+    }
+   ],
+   "id": "QC-DS-MES",
+   "note": "DS-MES",
+   "spec": {
+    "backtest_id": "777d24cfa840a367def4d1875476997b",
+    "name": "DS-MES",
+    "qc_project": 40263902
+   },
+   "spec_hash": "c53e3bb02711e1a7",
+   "status": "done"
+  },
+  "QC-DS-MGC": {
+   "added_at": "2026-12-03T15:44:32Z",
+   "evidence": "recovery/2026-12-03/reports/ALPHA_TERMINAL_entry_signals_trend_days_2026-12-03.md",
+   "evidence_sha": "9637d1c78b6a07d3",
+   "external_result": "qc:40263902/314c721ac0565ec1d225ea2fed592641",
+   "history": [
+    {
+     "at": "2026-12-03T15:44:32Z",
+     "from": null,
+     "imported": true,
+     "to": "done"
+    }
+   ],
+   "id": "QC-DS-MGC",
+   "note": "DS-MGC",
+   "spec": {
+    "backtest_id": "314c721ac0565ec1d225ea2fed592641",
+    "name": "DS-MGC",
+    "qc_project": 40263902
+   },
+   "spec_hash": "2ff224a2e7c1972a",
+   "status": "done"
+  },
+  "QC-DS-MNQ": {
+   "added_at": "2026-12-03T15:44:32Z",
+   "evidence": "recovery/2026-12-03/reports/ALPHA_TERMINAL_entry_signals_trend_days_2026-12-03.md",
+   "evidence_sha": "9637d1c78b6a07d3",
+   "external_result": "qc:40263902/efdfe9fa48e12f333823ddb4c56f86f1",
+   "history": [
+    {
+     "at": "2026-12-03T15:44:32Z",
+     "from": null,
+     "imported": true,
+     "to": "done"
+    }
+   ],
+   "id": "QC-DS-MNQ",
+   "note": "DS-MNQ day-level predictability",
+   "spec": {
+    "backtest_id": "efdfe9fa48e12f333823ddb4c56f86f1",
+    "name": "DS-MNQ day-level predictability",
+    "qc_project": 40263902
+   },
+   "spec_hash": "e355cc36a63d1d93",
+   "status": "done"
+  },
+  "QC-DS-MYM": {
+   "added_at": "2026-12-03T15:44:32Z",
+   "evidence": "recovery/2026-12-03/reports/ALPHA_TERMINAL_entry_signals_trend_days_2026-12-03.md",
+   "evidence_sha": "9637d1c78b6a07d3",
+   "external_result": "qc:40263902/8be39a0d3081aeb9a020ae6232e825d5",
+   "history": [
+    {
+     "at": "2026-12-03T15:44:32Z",
+     "from": null,
+     "imported": true,
+     "to": "done"
+    }
+   ],
+   "id": "QC-DS-MYM",
+   "note": "DS-MYM",
+   "spec": {
+    "backtest_id": "8be39a0d3081aeb9a020ae6232e825d5",
+    "name": "DS-MYM",
+    "qc_project": 40263902
+   },
+   "spec_hash": "c449f5b02e38bc63",
+   "status": "done"
+  },
+  "QC-DX-M2K0": {
+   "added_at": "2026-12-03T15:44:32Z",
+   "evidence": "recovery/2026-12-03/qc_backtest_index.txt",
+   "evidence_sha": "0b1cf33aff62e646",
+   "external_result": "qc:40263902/abef475264457f12c6090d4f9a65b3a3",
+   "history": [
+    {
+     "at": "2026-12-03T15:44:32Z",
+     "from": null,
+     "imported": true,
+     "to": "done"
+    }
+   ],
+   "id": "QC-DX-M2K0",
+   "note": "DX-M2K0 1/3",
+   "spec": {
+    "backtest_id": "abef475264457f12c6090d4f9a65b3a3",
+    "name": "DX-M2K0 1/3",
+    "qc_project": 40263902
+   },
+   "spec_hash": "1b51fbb0a6ad8ffb",
+   "status": "done"
+  },
+  "QC-DX-M2K1": {
+   "added_at": "2026-12-03T15:44:32Z",
+   "evidence": "recovery/2026-12-03/qc_backtest_index.txt",
+   "evidence_sha": "0b1cf33aff62e646",
+   "external_result": "qc:40263902/324b8a03d2a89d92bcc6a2b479f0e876",
+   "history": [
+    {
+     "at": "2026-12-03T15:44:32Z",
+     "from": null,
+     "imported": true,
+     "to": "done"
+    }
+   ],
+   "id": "QC-DX-M2K1",
+   "note": "DX-M2K1 2/3",
+   "spec": {
+    "backtest_id": "324b8a03d2a89d92bcc6a2b479f0e876",
+    "name": "DX-M2K1 2/3",
+    "qc_project": 40263902
+   },
+   "spec_hash": "31ba306de237de51",
+   "status": "done"
+  },
+  "QC-DX-M2K2": {
+   "added_at": "2026-12-03T15:44:32Z",
+   "evidence": "recovery/2026-12-03/qc_backtest_index.txt",
+   "evidence_sha": "0b1cf33aff62e646",
+   "external_result": "qc:40263902/e5e390978bb9c022d1116f45141f01b9",
+   "history": [
+    {
+     "at": "2026-12-03T15:44:32Z",
+     "from": null,
+     "imported": true,
+     "to": "done"
+    }
+   ],
+   "id": "QC-DX-M2K2",
+   "note": "DX-M2K2 3/3",
+   "spec": {
+    "backtest_id": "e5e390978bb9c022d1116f45141f01b9",
+    "name": "DX-M2K2 3/3",
+    "qc_project": 40263902
+   },
+   "spec_hash": "86d8de1544877fca",
+   "status": "done"
+  },
+  "QC-DX-MES0": {
+   "added_at": "2026-12-03T15:44:32Z",
+   "evidence": "recovery/2026-12-03/qc_backtest_index.txt",
+   "evidence_sha": "0b1cf33aff62e646",
+   "external_result": "qc:40263902/b13dae381f2d0894bc86cddb23048713",
+   "history": [
+    {
+     "at": "2026-12-03T15:44:32Z",
+     "from": null,
+     "imported": true,
+     "to": "done"
+    }
+   ],
+   "id": "QC-DX-MES0",
+   "note": "DX-MES0 1/3",
+   "spec": {
+    "backtest_id": "b13dae381f2d0894bc86cddb23048713",
+    "name": "DX-MES0 1/3",
+    "qc_project": 40263902
+   },
+   "spec_hash": "c087ab7e14590bf2",
+   "status": "done"
+  },
+  "QC-DX-MES1": {
+   "added_at": "2026-12-03T15:44:32Z",
+   "evidence": "recovery/2026-12-03/qc_backtest_index.txt",
+   "evidence_sha": "0b1cf33aff62e646",
+   "external_result": "qc:40263902/1f2e1f64404eb6b4b2ada207a208398e",
+   "history": [
+    {
+     "at": "2026-12-03T15:44:32Z",
+     "from": null,
+     "imported": true,
+     "to": "done"
+    }
+   ],
+   "id": "QC-DX-MES1",
+   "note": "DX-MES1 2/3",
+   "spec": {
+    "backtest_id": "1f2e1f64404eb6b4b2ada207a208398e",
+    "name": "DX-MES1 2/3",
+    "qc_project": 40263902
+   },
+   "spec_hash": "c87180c186be56c1",
+   "status": "done"
+  },
+  "QC-DX-MES2": {
+   "added_at": "2026-12-03T15:44:32Z",
+   "evidence": "recovery/2026-12-03/qc_backtest_index.txt",
+   "evidence_sha": "0b1cf33aff62e646",
+   "external_result": "qc:40263902/85777219e5ef508d4666e6973cae7be5",
+   "history": [
+    {
+     "at": "2026-12-03T15:44:32Z",
+     "from": null,
+     "imported": true,
+     "to": "done"
+    }
+   ],
+   "id": "QC-DX-MES2",
+   "note": "DX-MES2 3/3",
+   "spec": {
+    "backtest_id": "85777219e5ef508d4666e6973cae7be5",
+    "name": "DX-MES2 3/3",
+    "qc_project": 40263902
+   },
+   "spec_hash": "836f2104017b357b",
+   "status": "done"
+  },
+  "QC-DX-MNQ0": {
+   "added_at": "2026-12-03T15:44:32Z",
+   "evidence": "recovery/2026-12-03/reports/ALPHA_TERMINAL_entry_signals_trend_days_2026-12-03.md",
+   "evidence_sha": "9637d1c78b6a07d3",
+   "external_result": "qc:40263902/adf2159585bde369d785e6cb63020cb9",
+   "history": [
+    {
+     "at": "2026-12-03T15:44:32Z",
+     "from": null,
+     "imported": true,
+     "to": "done"
+    }
+   ],
+   "id": "QC-DX-MNQ0",
+   "note": "DX-MNQ0 compact day export 1/3",
+   "spec": {
+    "backtest_id": "adf2159585bde369d785e6cb63020cb9",
+    "name": "DX-MNQ0 compact day export 1/3",
+    "qc_project": 40263902
+   },
+   "spec_hash": "5ee6a763250019c4",
+   "status": "done"
+  },
+  "QC-DX-MNQ1": {
+   "added_at": "2026-12-03T15:44:32Z",
+   "evidence": "recovery/2026-12-03/reports/ALPHA_TERMINAL_entry_signals_trend_days_2026-12-03.md",
+   "evidence_sha": "9637d1c78b6a07d3",
+   "external_result": "qc:40263902/0dd058a304778437fa7fece7e5eddda5",
+   "history": [
+    {
+     "at": "2026-12-03T15:44:32Z",
+     "from": null,
+     "imported": true,
+     "to": "done"
+    }
+   ],
+   "id": "QC-DX-MNQ1",
+   "note": "DX-MNQ1 2/3",
+   "spec": {
+    "backtest_id": "0dd058a304778437fa7fece7e5eddda5",
+    "name": "DX-MNQ1 2/3",
+    "qc_project": 40263902
+   },
+   "spec_hash": "6fc4247d19913ced",
+   "status": "done"
+  },
+  "QC-DX-MNQ2": {
+   "added_at": "2026-12-03T15:44:32Z",
+   "evidence": "recovery/2026-12-03/reports/ALPHA_TERMINAL_entry_signals_trend_days_2026-12-03.md",
+   "evidence_sha": "9637d1c78b6a07d3",
+   "external_result": "qc:40263902/57af8faef50f946f336b3dadca5e3214",
+   "history": [
+    {
+     "at": "2026-12-03T15:44:32Z",
+     "from": null,
+     "imported": true,
+     "to": "done"
+    }
+   ],
+   "id": "QC-DX-MNQ2",
+   "note": "DX-MNQ2 3/3",
+   "spec": {
+    "backtest_id": "57af8faef50f946f336b3dadca5e3214",
+    "name": "DX-MNQ2 3/3",
+    "qc_project": 40263902
+   },
+   "spec_hash": "c5856a1f33bc6fff",
+   "status": "done"
+  },
+  "QC-DX-MYM0": {
+   "added_at": "2026-12-03T15:44:32Z",
+   "evidence": "recovery/2026-12-03/qc_backtest_index.txt",
+   "evidence_sha": "0b1cf33aff62e646",
+   "external_result": "qc:40263902/16feda6265e02d048b2ba4708c065385",
+   "history": [
+    {
+     "at": "2026-12-03T15:44:32Z",
+     "from": null,
+     "imported": true,
+     "to": "done"
+    }
+   ],
+   "id": "QC-DX-MYM0",
+   "note": "DX-MYM0 1/3",
+   "spec": {
+    "backtest_id": "16feda6265e02d048b2ba4708c065385",
+    "name": "DX-MYM0 1/3",
+    "qc_project": 40263902
+   },
+   "spec_hash": "b5780d4aaed538b0",
+   "status": "done"
+  },
+  "QC-DX-MYM1": {
+   "added_at": "2026-12-03T15:44:32Z",
+   "evidence": "recovery/2026-12-03/qc_backtest_index.txt",
+   "evidence_sha": "0b1cf33aff62e646",
+   "external_result": "qc:40263902/b1bc9fe3c3728ff9e77fb0621ceb8120",
+   "history": [
+    {
+     "at": "2026-12-03T15:44:32Z",
+     "from": null,
+     "imported": true,
+     "to": "done"
+    }
+   ],
+   "id": "QC-DX-MYM1",
+   "note": "DX-MYM1 2/3",
+   "spec": {
+    "backtest_id": "b1bc9fe3c3728ff9e77fb0621ceb8120",
+    "name": "DX-MYM1 2/3",
+    "qc_project": 40263902
+   },
+   "spec_hash": "d07f11de087a5a39",
+   "status": "done"
+  },
+  "QC-DX-MYM2": {
+   "added_at": "2026-12-03T15:44:32Z",
+   "evidence": "recovery/2026-12-03/qc_backtest_index.txt",
+   "evidence_sha": "0b1cf33aff62e646",
+   "external_result": "qc:40263902/0de9561b89d4b5ebf2006da407804677",
+   "history": [
+    {
+     "at": "2026-12-03T15:44:32Z",
+     "from": null,
+     "imported": true,
+     "to": "done"
+    }
+   ],
+   "id": "QC-DX-MYM2",
+   "note": "DX-MYM2 3/3",
+   "spec": {
+    "backtest_id": "0de9561b89d4b5ebf2006da407804677",
+    "name": "DX-MYM2 3/3",
+    "qc_project": 40263902
+   },
+   "spec_hash": "4820e2b696f37423",
+   "status": "done"
+  },
+  "QC-E1": {
+   "added_at": "2026-12-03T15:44:32Z",
+   "evidence": "recovery/2026-12-03/qc_backtest_index.txt",
+   "evidence_sha": "0b1cf33aff62e646",
+   "external_result": "qc:40263902/ad313814d44d0c7685205e2c8e0df832",
+   "history": [
+    {
+     "at": "2026-12-03T15:44:32Z",
+     "from": null,
+     "imported": true,
+     "to": "done"
+    }
+   ],
+   "id": "QC-E1",
+   "note": "E1 NB-1 entry filter D2 (rejected)",
+   "spec": {
+    "backtest_id": "ad313814d44d0c7685205e2c8e0df832",
+    "name": "E1 NB-1 entry filter D2 (rejected)",
+    "qc_project": 40263902
+   },
+   "spec_hash": "502f1dd662e42e81",
+   "status": "done"
+  },
+  "QC-E1-D0": {
+   "added_at": "2026-12-03T15:44:32Z",
+   "evidence": "recovery/2026-12-03/qc_backtest_index.txt",
+   "evidence_sha": "0b1cf33aff62e646",
+   "external_result": "qc:40263902/34162abf50ca82a15f4e14f88bcff390",
+   "history": [
+    {
+     "at": "2026-12-03T15:44:32Z",
+     "from": null,
+     "imported": true,
+     "to": "done"
+    }
+   ],
+   "id": "QC-E1-D0",
+   "note": "E1-D0 D2 trade dump 1/2",
+   "spec": {
+    "backtest_id": "34162abf50ca82a15f4e14f88bcff390",
+    "name": "E1-D0 D2 trade dump 1/2",
+    "qc_project": 40263902
+   },
+   "spec_hash": "8d33c26cea2e6fc9",
+   "status": "done"
+  },
+  "QC-E1-D1": {
+   "added_at": "2026-12-03T15:44:32Z",
+   "evidence": "recovery/2026-12-03/qc_backtest_index.txt",
+   "evidence_sha": "0b1cf33aff62e646",
+   "external_result": "qc:40263902/1152a8e3622f3fda9df377d0cbe63eea",
+   "history": [
+    {
+     "at": "2026-12-03T15:44:32Z",
+     "from": null,
+     "imported": true,
+     "to": "done"
+    }
+   ],
+   "id": "QC-E1-D1",
+   "note": "E1-D1 D2 trade dump 2/2",
+   "spec": {
+    "backtest_id": "1152a8e3622f3fda9df377d0cbe63eea",
+    "name": "E1-D1 D2 trade dump 2/2",
+    "qc_project": 40263902
+   },
+   "spec_hash": "2080456a0fb65319",
+   "status": "done"
+  },
+  "QC-NB-FT1": {
+   "added_at": "2026-12-03T15:44:32Z",
+   "evidence": "recovery/2026-12-03/reports/ALPHA_TERMINAL_external_bot_research_2026-12-02.md",
+   "evidence_sha": "8e77df1a005ab0a0",
+   "external_result": "qc:40263902/4dd63c735df28bee0719c08168ecd7e2",
+   "history": [
+    {
+     "at": "2026-12-03T15:44:32Z",
+     "from": null,
+     "imported": true,
+     "to": "done"
+    }
+   ],
+   "id": "QC-NB-FT1",
+   "note": "NB-FT1 NB-1 feature predictive table",
+   "spec": {
+    "backtest_id": "4dd63c735df28bee0719c08168ecd7e2",
+    "name": "NB-FT1 NB-1 feature predictive table",
+    "qc_project": 40263902
+   },
+   "spec_hash": "7dae0b4bcbab6e96",
+   "status": "done"
+  },
+  "QC-NB-SZ1": {
+   "added_at": "2026-12-03T15:44:32Z",
+   "evidence": "recovery/2026-12-03/reports/ALPHA_TERMINAL_external_bot_research_2026-12-02.md",
+   "evidence_sha": "8e77df1a005ab0a0",
+   "external_result": "qc:40263902/25bf937d6b84e7bcb761235c9d157425",
+   "history": [
+    {
+     "at": "2026-12-03T15:44:32Z",
+     "from": null,
+     "imported": true,
+     "to": "done"
+    }
+   ],
+   "id": "QC-NB-SZ1",
+   "note": "NB-SZ1 NB-1 fixed vs dynamic sizing",
+   "spec": {
+    "backtest_id": "25bf937d6b84e7bcb761235c9d157425",
+    "name": "NB-SZ1 NB-1 fixed vs dynamic sizing",
+    "qc_project": 40263902
+   },
+   "spec_hash": "8b4b5af5cfb53a46",
+   "status": "done"
+  },
+  "QC-NB-SZ2": {
+   "added_at": "2026-12-03T15:44:32Z",
+   "evidence": "recovery/2026-12-03/reports/ALPHA_TERMINAL_external_bot_research_2026-12-02.md",
+   "evidence_sha": "8e77df1a005ab0a0",
+   "external_result": "qc:40263902/4bcb3732154ada00c29dd075cbf59002",
+   "history": [
+    {
+     "at": "2026-12-03T15:44:32Z",
+     "from": null,
+     "imported": true,
+     "to": "done"
+    }
+   ],
+   "id": "QC-NB-SZ2",
+   "note": "NB-SZ2 Chuk sizing comparison",
+   "spec": {
+    "backtest_id": "4bcb3732154ada00c29dd075cbf59002",
+    "name": "NB-SZ2 Chuk sizing comparison",
+    "qc_project": 40263902
+   },
+   "spec_hash": "7aa8a4c81b967637",
+   "status": "done"
+  },
+  "QC-PL-1": {
+   "added_at": "2026-12-03T15:44:32Z",
+   "evidence": "recovery/2026-12-03/reports/ALPHA_TERMINAL_account_plan_comparison_2026-12-02.md",
+   "evidence_sha": "40d3a359996daeb5",
+   "external_result": "qc:40263902/c7856403b1c677961afa3f7d36a355a6",
+   "history": [
+    {
+     "at": "2026-12-03T15:44:32Z",
+     "from": null,
+     "imported": true,
+     "to": "done"
+    }
+   ],
+   "id": "QC-PL-1",
+   "note": "PL-1 account plans (pre-audit simulator; superseded)",
+   "spec": {
+    "backtest_id": "c7856403b1c677961afa3f7d36a355a6",
+    "name": "PL-1 account plans (pre-audit simulator; superseded)",
+    "qc_project": 40263902
+   },
+   "spec_hash": "8edbaaee9d8f083f",
+   "status": "done"
+  },
+  "QC-PL-2": {
+   "added_at": "2026-12-03T15:44:32Z",
+   "evidence": "recovery/2026-12-03/reports/ALPHA_TERMINAL_account_plan_comparison_2026-12-02.md",
+   "evidence_sha": "40d3a359996daeb5",
+   "external_result": "qc:40263902/3bd43ef7815f169eb0677804159a740a",
+   "history": [
+    {
+     "at": "2026-12-03T15:44:32Z",
+     "from": null,
+     "imported": true,
+     "to": "done"
+    }
+   ],
+   "id": "QC-PL-2",
+   "note": "PL-2 account plans Chuk / ORB (pre-audit; superseded)",
+   "spec": {
+    "backtest_id": "3bd43ef7815f169eb0677804159a740a",
+    "name": "PL-2 account plans Chuk / ORB (pre-audit; superseded)",
+    "qc_project": 40263902
+   },
+   "spec_hash": "c53cb4e55c7812b7",
+   "status": "done"
+  },
+  "QC-R2-1": {
+   "added_at": "2026-12-03T15:44:32Z",
+   "evidence": "recovery/2026-12-03/reports/ALPHA_TERMINAL_external_bot_research_2026-12-02.md",
+   "evidence_sha": "8e77df1a005ab0a0",
+   "external_result": "qc:40263902/8688ac3fbfb18040b670bc78a1156182",
+   "history": [
+    {
+     "at": "2026-12-03T15:44:32Z",
+     "from": null,
+     "imported": true,
+     "to": "done"
+    }
+   ],
+   "id": "QC-R2-1",
+   "note": "R2-1 NB-1 regime tests (G, against-yesterday)",
+   "spec": {
+    "backtest_id": "8688ac3fbfb18040b670bc78a1156182",
+    "name": "R2-1 NB-1 regime tests (G, against-yesterday)",
+    "qc_project": 40263902
+   },
+   "spec_hash": "00a3fad175257802",
+   "status": "done"
+  },
+  "QC-R2-2": {
+   "added_at": "2026-12-03T15:44:32Z",
+   "evidence": "recovery/2026-12-03/reports/ALPHA_TERMINAL_external_bot_research_2026-12-02.md",
+   "evidence_sha": "8e77df1a005ab0a0",
+   "external_result": "qc:40263902/ee42144018a7f4daaab8da4fcd629a59",
+   "history": [
+    {
+     "at": "2026-12-03T15:44:32Z",
+     "from": null,
+     "imported": true,
+     "to": "done"
+    }
+   ],
+   "id": "QC-R2-2",
+   "note": "R2-2 ORB wide-range skip (W) / midpoint stop (M)",
+   "spec": {
+    "backtest_id": "ee42144018a7f4daaab8da4fcd629a59",
+    "name": "R2-2 ORB wide-range skip (W) / midpoint stop (M)",
+    "qc_project": 40263902
+   },
+   "spec_hash": "6de9bfab2fdc30e9",
+   "status": "done"
+  },
+  "QC-R2-3": {
+   "added_at": "2026-12-03T15:44:32Z",
+   "evidence": "recovery/2026-12-03/reports/ALPHA_TERMINAL_external_bot_research_2026-12-02.md",
+   "evidence_sha": "8e77df1a005ab0a0",
+   "external_result": "qc:40263902/1da6aeac6cddecd8184cbecd174d3f46",
+   "history": [
+    {
+     "at": "2026-12-03T15:44:32Z",
+     "from": null,
+     "imported": true,
+     "to": "failed"
+    }
+   ],
+   "id": "QC-R2-3",
+   "note": "Runtime Error: R2-3 ORB feature table (rerun as R2-3b)",
+   "spec": {
+    "backtest_id": "1da6aeac6cddecd8184cbecd174d3f46",
+    "name": "R2-3 ORB feature table (rerun as R2-3b)",
+    "qc_project": 40263902
+   },
+   "spec_hash": "39156d99314e9fa9",
+   "status": "failed"
+  },
+  "QC-R2-3b": {
+   "added_at": "2026-12-03T15:44:32Z",
+   "evidence": "recovery/2026-12-03/reports/ALPHA_TERMINAL_external_bot_research_2026-12-02.md",
+   "evidence_sha": "8e77df1a005ab0a0",
+   "external_result": "qc:40263902/7c53c5f974f41e5e01bf215c612c926a",
+   "history": [
+    {
+     "at": "2026-12-03T15:44:32Z",
+     "from": null,
+     "imported": true,
+     "to": "done"
+    }
+   ],
+   "id": "QC-R2-3b",
+   "note": "R2-3b ORB feature table",
+   "spec": {
+    "backtest_id": "7c53c5f974f41e5e01bf215c612c926a",
+    "name": "R2-3b ORB feature table",
+    "qc_project": 40263902
+   },
+   "spec_hash": "2e3d2e5aac4c0b0a",
+   "status": "done"
+  },
+  "QC-R2-4": {
+   "added_at": "2026-12-03T15:44:32Z",
+   "evidence": "recovery/2026-12-03/reports/ALPHA_TERMINAL_external_bot_research_2026-12-02.md",
+   "evidence_sha": "8e77df1a005ab0a0",
+   "external_result": "qc:40263902/2c606218e38fbddba5ee7a09c4545f74",
+   "history": [
+    {
+     "at": "2026-12-03T15:44:32Z",
+     "from": null,
+     "imported": true,
+     "to": "done"
+    }
+   ],
+   "id": "QC-R2-4",
+   "note": "R2-4 market intraday momentum (Gao; Baltussen)",
+   "spec": {
+    "backtest_id": "2c606218e38fbddba5ee7a09c4545f74",
+    "name": "R2-4 market intraday momentum (Gao; Baltussen)",
+    "qc_project": 40263902
+   },
+   "spec_hash": "7cad875062aab0d0",
+   "status": "done"
+  },
+  "QC-R2-5": {
+   "added_at": "2026-12-03T15:44:32Z",
+   "evidence": "recovery/2026-12-03/reports/ALPHA_TERMINAL_external_bot_research_2026-12-02.md",
+   "evidence_sha": "8e77df1a005ab0a0",
+   "external_result": "qc:40263902/391501899bb75e2934c422af1b225bf8",
+   "history": [
+    {
+     "at": "2026-12-03T15:44:32Z",
+     "from": null,
+     "imported": true,
+     "to": "done"
+    }
+   ],
+   "id": "QC-R2-5",
+   "note": "R2-5 overnight-intraday reversal + IMOM stress",
+   "spec": {
+    "backtest_id": "391501899bb75e2934c422af1b225bf8",
+    "name": "R2-5 overnight-intraday reversal + IMOM stress",
+    "qc_project": 40263902
+   },
+   "spec_hash": "98064856b74f8ede",
+   "status": "done"
+  },
+  "QC-R2-6": {
+   "added_at": "2026-12-03T15:44:32Z",
+   "evidence": "recovery/2026-12-03/reports/ALPHA_TERMINAL_external_bot_research_2026-12-02.md",
+   "evidence_sha": "8e77df1a005ab0a0",
+   "external_result": "qc:40263902/72cde19f0eeb8a2718b0b35eadc43d5b",
+   "history": [
+    {
+     "at": "2026-12-03T15:44:32Z",
+     "from": null,
+     "imported": true,
+     "to": "done"
+    }
+   ],
+   "id": "QC-R2-6",
+   "note": "R2-6 complementarity with NB-1",
+   "spec": {
+    "backtest_id": "72cde19f0eeb8a2718b0b35eadc43d5b",
+    "name": "R2-6 complementarity with NB-1",
+    "qc_project": 40263902
+   },
+   "spec_hash": "19f503aadfd69a94",
+   "status": "done"
+  },
+  "QC-R3-1": {
+   "added_at": "2026-12-03T15:44:32Z",
+   "evidence": "recovery/2026-12-03/reports/ALPHA_TERMINAL_NB1_diagnosis_and_exits_2026-12-02.md",
+   "evidence_sha": "9970bf92938b4a88",
+   "external_result": "qc:40263902/d1019f234b2219fef00f74936d942c8f",
+   "history": [
+    {
+     "at": "2026-12-03T15:44:32Z",
+     "from": null,
+     "imported": true,
+     "to": "done"
+    }
+   ],
+   "id": "QC-R3-1",
+   "note": "R3-1 stress: ORB-W and NOISE:V @S",
+   "spec": {
+    "backtest_id": "d1019f234b2219fef00f74936d942c8f",
+    "name": "R3-1 stress: ORB-W and NOISE:V @S",
+    "qc_project": 40263902
+   },
+   "spec_hash": "bce55aac09ddaed7",
+   "status": "done"
+  },
+  "QC-R4-1": {
+   "added_at": "2026-12-03T15:44:32Z",
+   "evidence": "recovery/2026-12-03/reports/ALPHA_TERMINAL_R1_relative_strength_2026-12-03.md",
+   "evidence_sha": "b8f4ccdbd1f29af2",
+   "external_result": "qc:40263902/5a6a71774e8c86b0e92488ead43bb33f",
+   "history": [
+    {
+     "at": "2026-12-03T15:44:32Z",
+     "from": null,
+     "imported": true,
+     "to": "done"
+    }
+   ],
+   "id": "QC-R4-1",
+   "note": "R4-1 ORB pre-registered T (yesterday-direction skip) and WT  <-- ORB-T result",
+   "spec": {
+    "backtest_id": "5a6a71774e8c86b0e92488ead43bb33f",
+    "name": "R4-1 ORB pre-registered T (yesterday-direction skip) and WT  <-- ORB-T result",
+    "qc_project": 40263902
+   },
+   "spec_hash": "357cb9f4ed2b7d0c",
+   "status": "done"
+  },
+  "QC-R5-0": {
+   "added_at": "2026-12-03T15:44:32Z",
+   "evidence": "recovery/2026-12-03/reports/ALPHA_TERMINAL_2000_weekly_research_batchA_2026-12-02.md",
+   "evidence_sha": "11bad9d9a497cde6",
+   "external_result": "qc:40263902/4aadba7205104c1735a59f54f1208a7a",
+   "history": [
+    {
+     "at": "2026-12-03T15:44:32Z",
+     "from": null,
+     "imported": true,
+     "to": "done"
+    }
+   ],
+   "id": "QC-R5-0",
+   "note": "R5-0 NB-1 profitability diagnosis",
+   "spec": {
+    "backtest_id": "4aadba7205104c1735a59f54f1208a7a",
+    "name": "R5-0 NB-1 profitability diagnosis",
+    "qc_project": 40263902
+   },
+   "spec_hash": "d581bec23202d841",
+   "status": "done"
+  },
+  "QC-R5-1": {
+   "added_at": "2026-12-03T15:44:32Z",
+   "evidence": "recovery/2026-12-03/reports/ALPHA_TERMINAL_NB1_diagnosis_and_exits_2026-12-02.md",
+   "evidence_sha": "9970bf92938b4a88",
+   "external_result": "qc:40263902/dfb313ce64fb596467d45af744c77bea",
+   "history": [
+    {
+     "at": "2026-12-03T15:44:32Z",
+     "from": null,
+     "imported": true,
+     "to": "done"
+    }
+   ],
+   "id": "QC-R5-1",
+   "note": "R5-1 NB-1 exits X1, X2",
+   "spec": {
+    "backtest_id": "dfb313ce64fb596467d45af744c77bea",
+    "name": "R5-1 NB-1 exits X1, X2",
+    "qc_project": 40263902
+   },
+   "spec_hash": "8e0f78cb1bf0e2cd",
+   "status": "done"
+  },
+  "QC-R5-2": {
+   "added_at": "2026-12-03T15:44:32Z",
+   "evidence": "recovery/2026-12-03/reports/ALPHA_TERMINAL_2000_weekly_research_batchA_2026-12-02.md",
+   "evidence_sha": "11bad9d9a497cde6",
+   "external_result": "qc:40263902/9f8432cd6fd49c1b2c155d2257dacab5",
+   "history": [
+    {
+     "at": "2026-12-03T15:44:32Z",
+     "from": null,
+     "imported": true,
+     "to": "done"
+    }
+   ],
+   "id": "QC-R5-2",
+   "note": "R5-2 NB-1 exits X3, X4",
+   "spec": {
+    "backtest_id": "9f8432cd6fd49c1b2c155d2257dacab5",
+    "name": "R5-2 NB-1 exits X3, X4",
+    "qc_project": 40263902
+   },
+   "spec_hash": "7cb632a5dd589884",
+   "status": "done"
+  },
+  "QC-R5-3": {
+   "added_at": "2026-12-03T15:44:32Z",
+   "evidence": "recovery/2026-12-03/reports/ALPHA_TERMINAL_NB1_diagnosis_and_exits_2026-12-02.md",
+   "evidence_sha": "9970bf92938b4a88",
+   "external_result": "qc:40263902/29d2e3b8df666f4ddedf4c11e0df672e",
+   "history": [
+    {
+     "at": "2026-12-03T15:44:32Z",
+     "from": null,
+     "imported": true,
+     "to": "done"
+    }
+   ],
+   "id": "QC-R5-3",
+   "note": "R5-3 NB-1 exits X5, X6",
+   "spec": {
+    "backtest_id": "29d2e3b8df666f4ddedf4c11e0df672e",
+    "name": "R5-3 NB-1 exits X5, X6",
+    "qc_project": 40263902
+   },
+   "spec_hash": "09ae611c5c9902ce",
+   "status": "done"
+  },
+  "QC-RS-1": {
+   "added_at": "2026-12-03T15:44:32Z",
+   "evidence": "recovery/2026-12-03/MANIFEST.md",
+   "evidence_sha": "bdec697a50d1f735",
+   "external_result": "qc:40263902/77e10a746b23e278697d9f81a633c9d6",
+   "history": [
+    {
+     "at": "2026-12-03T15:44:32Z",
+     "from": null,
+     "imported": true,
+     "to": "done"
+    }
+   ],
+   "id": "QC-RS-1",
+   "note": "RS-1 R1 relative strength + L1030 baseline (rejected)",
+   "spec": {
+    "backtest_id": "77e10a746b23e278697d9f81a633c9d6",
+    "name": "RS-1 R1 relative strength + L1030 baseline (rejected)",
+    "qc_project": 40263902
+   },
+   "spec_hash": "90440237f4242dd5",
+   "status": "done"
+  },
+  "QC-RS-D0": {
+   "added_at": "2026-12-03T15:44:32Z",
+   "evidence": "recovery/2026-12-03/qc_backtest_index.txt",
+   "evidence_sha": "0b1cf33aff62e646",
+   "external_result": "qc:40263902/193d70386ad17b6ad24c6e6ee679c1b5",
+   "history": [
+    {
+     "at": "2026-12-03T15:44:32Z",
+     "from": null,
+     "imported": true,
+     "to": "done"
+    }
+   ],
+   "id": "QC-RS-D0",
+   "note": "RS-D0 R1 trade dump 1/2",
+   "spec": {
+    "backtest_id": "193d70386ad17b6ad24c6e6ee679c1b5",
+    "name": "RS-D0 R1 trade dump 1/2",
+    "qc_project": 40263902
+   },
+   "spec_hash": "6c7f879109a583b2",
+   "status": "done"
+  },
+  "QC-RS-D1": {
+   "added_at": "2026-12-03T15:44:32Z",
+   "evidence": "recovery/2026-12-03/qc_backtest_index.txt",
+   "evidence_sha": "0b1cf33aff62e646",
+   "external_result": "qc:40263902/52b57c69870b11e4bde818045ed7e785",
+   "history": [
+    {
+     "at": "2026-12-03T15:44:32Z",
+     "from": null,
+     "imported": true,
+     "to": "done"
+    }
+   ],
+   "id": "QC-RS-D1",
+   "note": "RS-D1 R1 trade dump 2/2",
+   "spec": {
+    "backtest_id": "52b57c69870b11e4bde818045ed7e785",
+    "name": "RS-D1 R1 trade dump 2/2",
+    "qc_project": 40263902
+   },
+   "spec_hash": "09f84e4d2eb8155c",
+   "status": "done"
+  },
+  "QC-RS-L0": {
+   "added_at": "2026-12-03T15:44:32Z",
+   "evidence": "recovery/2026-12-03/qc_backtest_index.txt",
+   "evidence_sha": "0b1cf33aff62e646",
+   "external_result": "qc:40263902/dba1e7b5eb96b2b12db5d6b504becdf1",
+   "history": [
+    {
+     "at": "2026-12-03T15:44:32Z",
+     "from": null,
+     "imported": true,
+     "to": "done"
+    }
+   ],
+   "id": "QC-RS-L0",
+   "note": "RS-L0 L1030 trade dump 1/2",
+   "spec": {
+    "backtest_id": "dba1e7b5eb96b2b12db5d6b504becdf1",
+    "name": "RS-L0 L1030 trade dump 1/2",
+    "qc_project": 40263902
+   },
+   "spec_hash": "a8604ffedc4f5612",
+   "status": "done"
+  },
+  "QC-RS-L1": {
+   "added_at": "2026-12-03T15:44:32Z",
+   "evidence": "recovery/2026-12-03/qc_backtest_index.txt",
+   "evidence_sha": "0b1cf33aff62e646",
+   "external_result": "qc:40263902/6c80cc9c6af79ada3c75162d0fa64b23",
+   "history": [
+    {
+     "at": "2026-12-03T15:44:32Z",
+     "from": null,
+     "imported": true,
+     "to": "done"
+    }
+   ],
+   "id": "QC-RS-L1",
+   "note": "RS-L1 L1030 trade dump 2/2",
+   "spec": {
+    "backtest_id": "6c80cc9c6af79ada3c75162d0fa64b23",
+    "name": "RS-L1 L1030 trade dump 2/2",
+    "qc_project": 40263902
+   },
+   "spec_hash": "06f141afe0cfeffa",
+   "status": "done"
+  },
+  "QC-V2-01": {
+   "added_at": "2026-12-03T15:44:32Z",
+   "evidence": "recovery/2026-12-03/reports/ALPHA_TERMINAL_AMD_25k_dual_model_report.md",
+   "evidence_sha": "afd2a8442199307e",
+   "external_result": "qc:40263902/4803c8a1153bb3731ea0765cc6cf309d",
+   "history": [
+    {
+     "at": "2026-12-03T15:44:32Z",
+     "from": null,
+     "imported": true,
+     "to": "done"
+    }
+   ],
+   "id": "QC-V2-01",
+   "note": "V2-01",
+   "spec": {
+    "backtest_id": "4803c8a1153bb3731ea0765cc6cf309d",
+    "name": "V2-01",
+    "qc_project": 40263902
+   },
+   "spec_hash": "f3fa761479f38db7",
+   "status": "done"
+  },
+  "QC-V2-02": {
+   "added_at": "2026-12-03T15:44:32Z",
+   "evidence": "recovery/2026-12-03/reports/ALPHA_TERMINAL_AMD_v2_results.md",
+   "evidence_sha": "e2e460aec4574a54",
+   "external_result": "qc:40263902/b5ae4f02aaff1775049fe7ef6ad147c6",
+   "history": [
+    {
+     "at": "2026-12-03T15:44:32Z",
+     "from": null,
+     "imported": true,
+     "to": "done"
+    }
+   ],
+   "id": "QC-V2-02",
+   "note": "V2-02 tick CVD divergence hidden / regular / any",
+   "spec": {
+    "backtest_id": "b5ae4f02aaff1775049fe7ef6ad147c6",
+    "name": "V2-02 tick CVD divergence hidden / regular / any",
+    "qc_project": 40263902
+   },
+   "spec_hash": "6f1f90a2c81d0c30",
+   "status": "done"
+  },
+  "QC-V2-03": {
+   "added_at": "2026-12-03T15:44:32Z",
+   "evidence": "recovery/2026-12-03/reports/ALPHA_TERMINAL_AMD_25k_dual_model_report.md",
+   "evidence_sha": "afd2a8442199307e",
+   "external_result": "qc:40263902/79c10e479a458a0bffca0531485f9d51",
+   "history": [
+    {
+     "at": "2026-12-03T15:44:32Z",
+     "from": null,
+     "imported": true,
+     "to": "done"
+    }
+   ],
+   "id": "QC-V2-03",
+   "note": "V2-03 TradingView-style CVD",
+   "spec": {
+    "backtest_id": "79c10e479a458a0bffca0531485f9d51",
+    "name": "V2-03 TradingView-style CVD",
+    "qc_project": 40263902
+   },
+   "spec_hash": "a2e7822ea42d0cce",
+   "status": "done"
+  },
+  "QC-V2-04": {
+   "added_at": "2026-12-03T15:44:32Z",
+   "evidence": "recovery/2026-12-03/reports/ALPHA_TERMINAL_AMD_v2_results.md",
+   "evidence_sha": "e2e460aec4574a54",
+   "external_result": "qc:40263902/780c37655172c86b514e685cbf4d6695",
+   "history": [
+    {
+     "at": "2026-12-03T15:44:32Z",
+     "from": null,
+     "imported": true,
+     "to": "done"
+    }
+   ],
+   "id": "QC-V2-04",
+   "note": "V2-04 structural stops",
+   "spec": {
+    "backtest_id": "780c37655172c86b514e685cbf4d6695",
+    "name": "V2-04 structural stops",
+    "qc_project": 40263902
+   },
+   "spec_hash": "e1b27e8860ba9dfe",
+   "status": "done"
+  },
+  "QC-V2-05": {
+   "added_at": "2026-12-03T15:44:32Z",
+   "evidence": "recovery/2026-12-03/reports/ALPHA_TERMINAL_AMD_v2_results.md",
+   "evidence_sha": "e2e460aec4574a54",
+   "external_result": "qc:40263902/566784d455e092f33207886c659bdbb1",
+   "history": [
+    {
+     "at": "2026-12-03T15:44:32Z",
+     "from": null,
+     "imported": true,
+     "to": "done"
+    }
+   ],
+   "id": "QC-V2-05",
+   "note": "V2-05 leg50 / leg25 / PD-array stops",
+   "spec": {
+    "backtest_id": "566784d455e092f33207886c659bdbb1",
+    "name": "V2-05 leg50 / leg25 / PD-array stops",
+    "qc_project": 40263902
+   },
+   "spec_hash": "6c47afe073086d6e",
+   "status": "done"
+  },
+  "QC-V2-06": {
+   "added_at": "2026-12-03T15:44:32Z",
+   "evidence": "recovery/2026-12-03/reports/ALPHA_TERMINAL_AMD_v2_results.md",
+   "evidence_sha": "e2e460aec4574a54",
+   "external_result": "qc:40263902/69c05c4621a46d81daca6a8e9f2c76b1",
+   "history": [
+    {
+     "at": "2026-12-03T15:44:32Z",
+     "from": null,
+     "imported": true,
+     "to": "done"
+    }
+   ],
+   "id": "QC-V2-06",
+   "note": "V2-06 overlapping 5m+15m projections",
+   "spec": {
+    "backtest_id": "69c05c4621a46d81daca6a8e9f2c76b1",
+    "name": "V2-06 overlapping 5m+15m projections",
+    "qc_project": 40263902
+   },
+   "spec_hash": "1e7e0edf8146da27",
+   "status": "done"
+  },
+  "QC-V2-07": {
+   "added_at": "2026-12-03T15:44:32Z",
+   "evidence": "recovery/2026-12-03/reports/ALPHA_TERMINAL_AMD_v2_results.md",
+   "evidence_sha": "e2e460aec4574a54",
+   "external_result": "qc:40263902/31cf0cbc29144b7e6353180c7396db57",
+   "history": [
+    {
+     "at": "2026-12-03T15:44:32Z",
+     "from": null,
+     "imported": true,
+     "to": "done"
+    }
+   ],
+   "id": "QC-V2-07",
+   "note": "V2-07 scalp models",
+   "spec": {
+    "backtest_id": "31cf0cbc29144b7e6353180c7396db57",
+    "name": "V2-07 scalp models",
+    "qc_project": 40263902
+   },
+   "spec_hash": "2b60bd0f1666c74b",
+   "status": "done"
+  },
+  "QC-V2-08": {
+   "added_at": "2026-12-03T15:44:32Z",
+   "evidence": "recovery/2026-12-03/reports/ALPHA_TERMINAL_AMD_v2_results.md",
+   "evidence_sha": "e2e460aec4574a54",
+   "external_result": "qc:40263902/ebfd18f5f5bb90e309bcd758d3a5298a",
+   "history": [
+    {
+     "at": "2026-12-03T15:44:32Z",
+     "from": null,
+     "imported": true,
+     "to": "done"
+    }
+   ],
+   "id": "QC-V2-08",
+   "note": "V2-08 extended models",
+   "spec": {
+    "backtest_id": "ebfd18f5f5bb90e309bcd758d3a5298a",
+    "name": "V2-08 extended models",
+    "qc_project": 40263902
+   },
+   "spec_hash": "8124a47d5aad17e3",
+   "status": "done"
+  },
+  "QC-V2-09": {
+   "added_at": "2026-12-03T15:44:32Z",
+   "evidence": "recovery/2026-12-03/reports/ALPHA_TERMINAL_AMD_v2_results.md",
+   "evidence_sha": "e2e460aec4574a54",
+   "external_result": "qc:40263902/31d7c0eb17dddf05ec874e4d80f83bf8",
+   "history": [
+    {
+     "at": "2026-12-03T15:44:32Z",
+     "from": null,
+     "imported": true,
+     "to": "done"
+    }
+   ],
+   "id": "QC-V2-09",
+   "note": "V2-09 extended trailing",
+   "spec": {
+    "backtest_id": "31d7c0eb17dddf05ec874e4d80f83bf8",
+    "name": "V2-09 extended trailing",
+    "qc_project": 40263902
+   },
+   "spec_hash": "829ba2c2dd535ed3",
+   "status": "done"
+  },
+  "QC-V2-10": {
+   "added_at": "2026-12-03T15:44:32Z",
+   "evidence": "recovery/2026-12-03/reports/ALPHA_TERMINAL_AMD_v2_results.md",
+   "evidence_sha": "e2e460aec4574a54",
+   "external_result": "qc:40263902/fa241e457468fe0e882cd39fe8df67a7",
+   "history": [
+    {
+     "at": "2026-12-03T15:44:32Z",
+     "from": null,
+     "imported": true,
+     "to": "done"
+    }
+   ],
+   "id": "QC-V2-10",
+   "note": "V2-10 break-even variants",
+   "spec": {
+    "backtest_id": "fa241e457468fe0e882cd39fe8df67a7",
+    "name": "V2-10 break-even variants",
+    "qc_project": 40263902
+   },
+   "spec_hash": "dfc403fd16a4d09f",
+   "status": "done"
+  },
+  "QC-V2-11": {
+   "added_at": "2026-12-03T15:44:32Z",
+   "evidence": "recovery/2026-12-03/reports/ALPHA_TERMINAL_AMD_v2_results.md",
+   "evidence_sha": "e2e460aec4574a54",
+   "external_result": "qc:40263902/1247ff68d61c70f8c08a9ccd76672e63",
+   "history": [
+    {
+     "at": "2026-12-03T15:44:32Z",
+     "from": null,
+     "imported": true,
+     "to": "done"
+    }
+   ],
+   "id": "QC-V2-11",
+   "note": "V2-11 targets",
+   "spec": {
+    "backtest_id": "1247ff68d61c70f8c08a9ccd76672e63",
+    "name": "V2-11 targets",
+    "qc_project": 40263902
+   },
+   "spec_hash": "b902a9db90ea607e",
+   "status": "done"
+  },
+  "QC-V2-12": {
+   "added_at": "2026-12-03T15:44:32Z",
+   "evidence": "recovery/2026-12-03/reports/ALPHA_TERMINAL_AMD_v2_results.md",
+   "evidence_sha": "e2e460aec4574a54",
+   "external_result": "qc:40263902/a240764432bdf274a27417f76ac6ecfb",
+   "history": [
+    {
+     "at": "2026-12-03T15:44:32Z",
+     "from": null,
+     "imported": true,
+     "to": "done"
+    }
+   ],
+   "id": "QC-V2-12",
+   "note": "V2-12 hidden divergence + structural stop",
+   "spec": {
+    "backtest_id": "a240764432bdf274a27417f76ac6ecfb",
+    "name": "V2-12 hidden divergence + structural stop",
+    "qc_project": 40263902
+   },
+   "spec_hash": "3eb95877a4a4ac6c",
+   "status": "done"
+  },
+  "QC-V2-13": {
+   "added_at": "2026-12-03T15:44:32Z",
+   "evidence": "recovery/2026-12-03/reports/ALPHA_TERMINAL_AMD_v2_results.md",
+   "evidence_sha": "e2e460aec4574a54",
+   "external_result": "qc:40263902/e1ff0140276e1f582142df4b10a89e53",
+   "history": [
+    {
+     "at": "2026-12-03T15:44:32Z",
+     "from": null,
+     "imported": true,
+     "to": "done"
+    }
+   ],
+   "id": "QC-V2-13",
+   "note": "V2-13 TradingView CVD anchor",
+   "spec": {
+    "backtest_id": "e1ff0140276e1f582142df4b10a89e53",
+    "name": "V2-13 TradingView CVD anchor",
+    "qc_project": 40263902
+   },
+   "spec_hash": "95aa461ad5ed3b42",
+   "status": "done"
+  },
+  "QC-V2-EX": {
+   "added_at": "2026-12-03T15:44:32Z",
+   "evidence": "recovery/2026-12-03/reports/ALPHA_TERMINAL_AMD_v2_results.md",
+   "evidence_sha": "e2e460aec4574a54",
+   "external_result": "qc:40263902/09b1c759de563ab4ddf269f74cf79680",
+   "history": [
+    {
+     "at": "2026-12-03T15:44:32Z",
+     "from": null,
+     "imported": true,
+     "to": "failed"
+    }
+   ],
+   "id": "QC-V2-EX",
+   "note": "Runtime Error: V2-EX annotated examples (rerun as V2-EX2)",
+   "spec": {
+    "backtest_id": "09b1c759de563ab4ddf269f74cf79680",
+    "name": "V2-EX annotated examples (rerun as V2-EX2)",
+    "qc_project": 40263902
+   },
+   "spec_hash": "4c355cb998f96a5b",
+   "status": "failed"
+  },
+  "QC-V2-EX2": {
+   "added_at": "2026-12-03T15:44:32Z",
+   "evidence": "recovery/2026-12-03/reports/ALPHA_TERMINAL_AMD_v2_results.md",
+   "evidence_sha": "e2e460aec4574a54",
+   "external_result": "qc:40263902/023c35fcb45057c82d9718aa1ac53f0f",
+   "history": [
+    {
+     "at": "2026-12-03T15:44:32Z",
+     "from": null,
+     "imported": true,
+     "to": "done"
+    }
+   ],
+   "id": "QC-V2-EX2",
+   "note": "V2-EX2 annotated examples",
+   "spec": {
+    "backtest_id": "023c35fcb45057c82d9718aa1ac53f0f",
+    "name": "V2-EX2 annotated examples",
+    "qc_project": 40263902
+   },
+   "spec_hash": "007a2bd9954c66f9",
+   "status": "done"
+  },
+  "QC-XI-1": {
+   "added_at": "2026-12-03T15:44:32Z",
+   "evidence": "recovery/2026-12-03/reports/ALPHA_TERMINAL_NB1_diagnosis_and_exits_2026-12-02.md",
+   "evidence_sha": "9970bf92938b4a88",
+   "external_result": "qc:40263902/652f6e2eea1ec3ecae9568e8c767657d",
+   "history": [
+    {
+     "at": "2026-12-03T15:44:32Z",
+     "from": null,
+     "imported": true,
+     "to": "done"
+    }
+   ],
+   "id": "QC-XI-1",
+   "note": "XI-1 NB-1 decision interval 15 / 5 min",
+   "spec": {
+    "backtest_id": "652f6e2eea1ec3ecae9568e8c767657d",
+    "name": "XI-1 NB-1 decision interval 15 / 5 min",
+    "qc_project": 40263902
+   },
+   "spec_hash": "118810e8814b061a",
+   "status": "done"
+  },
+  "QC-XM-M2K0": {
+   "added_at": "2026-12-03T15:44:32Z",
+   "evidence": "recovery/2026-12-03/qc_backtest_index.txt",
+   "evidence_sha": "0b1cf33aff62e646",
+   "external_result": "qc:40263902/8f688df092eff311d9c6164b5b8dc724",
+   "history": [
+    {
+     "at": "2026-12-03T15:44:32Z",
+     "from": null,
+     "imported": true,
+     "to": "failed"
+    }
+   ],
+   "id": "QC-XM-M2K0",
+   "note": "Runtime Error: XM-M2K0 (roll-parser bug; rerun below)",
+   "spec": {
+    "backtest_id": "8f688df092eff311d9c6164b5b8dc724",
+    "name": "XM-M2K0 (roll-parser bug; rerun below)",
+    "qc_project": 40263902
+   },
+   "spec_hash": "db9924a04afd7128",
+   "status": "failed"
+  },
+  "QC-XM-M2K0-ef1214ef": {
+   "added_at": "2026-12-03T15:44:32Z",
+   "evidence": "recovery/2026-12-03/qc_backtest_index.txt",
+   "evidence_sha": "0b1cf33aff62e646",
+   "external_result": "qc:40263902/ef1214ef81c4091f3a992c854114b46d",
+   "history": [
+    {
+     "at": "2026-12-03T15:44:32Z",
+     "from": null,
+     "imported": true,
+     "to": "done"
+    }
+   ],
+   "id": "QC-XM-M2K0-ef1214ef",
+   "note": "XM-M2K0 rerun part 1/3",
+   "spec": {
+    "backtest_id": "ef1214ef81c4091f3a992c854114b46d",
+    "name": "XM-M2K0 rerun part 1/3",
+    "qc_project": 40263902
+   },
+   "spec_hash": "26de434ed103162e",
+   "status": "done"
+  },
+  "QC-XM-M2K1": {
+   "added_at": "2026-12-03T15:44:32Z",
+   "evidence": "recovery/2026-12-03/qc_backtest_index.txt",
+   "evidence_sha": "0b1cf33aff62e646",
+   "external_result": "qc:40263902/049d056b170dd1b04560b6d34fab5318",
+   "history": [
+    {
+     "at": "2026-12-03T15:44:32Z",
+     "from": null,
+     "imported": true,
+     "to": "done"
+    }
+   ],
+   "id": "QC-XM-M2K1",
+   "note": "XM-M2K1 part 2/3",
+   "spec": {
+    "backtest_id": "049d056b170dd1b04560b6d34fab5318",
+    "name": "XM-M2K1 part 2/3",
+    "qc_project": 40263902
+   },
+   "spec_hash": "4a00653089b34e76",
+   "status": "done"
+  },
+  "QC-XM-M2K2": {
+   "added_at": "2026-12-03T15:44:32Z",
+   "evidence": "recovery/2026-12-03/qc_backtest_index.txt",
+   "evidence_sha": "0b1cf33aff62e646",
+   "external_result": "qc:40263902/71a9a1c9a183b1d46821a8a06b74f0a9",
+   "history": [
+    {
+     "at": "2026-12-03T15:44:32Z",
+     "from": null,
+     "imported": true,
+     "to": "done"
+    }
+   ],
+   "id": "QC-XM-M2K2",
+   "note": "XM-M2K2 part 3/3",
+   "spec": {
+    "backtest_id": "71a9a1c9a183b1d46821a8a06b74f0a9",
+    "name": "XM-M2K2 part 3/3",
+    "qc_project": 40263902
+   },
+   "spec_hash": "99125ff6f720168b",
+   "status": "done"
+  },
+  "QC-XM-MCL0": {
+   "added_at": "2026-12-03T15:44:32Z",
+   "evidence": "recovery/2026-12-03/qc_backtest_index.txt",
+   "evidence_sha": "0b1cf33aff62e646",
+   "external_result": "qc:40263902/23dac0e6fb016945c7e747669079c790",
+   "history": [
+    {
+     "at": "2026-12-03T15:44:32Z",
+     "from": null,
+     "imported": true,
+     "to": "done"
+    }
+   ],
+   "id": "QC-XM-MCL0",
+   "note": "XM-MCL0 part 1/3",
+   "spec": {
+    "backtest_id": "23dac0e6fb016945c7e747669079c790",
+    "name": "XM-MCL0 part 1/3",
+    "qc_project": 40263902
+   },
+   "spec_hash": "55c3d85fefe71e06",
+   "status": "done"
+  },
+  "QC-XM-MCL1": {
+   "added_at": "2026-12-03T15:44:32Z",
+   "evidence": "recovery/2026-12-03/qc_backtest_index.txt",
+   "evidence_sha": "0b1cf33aff62e646",
+   "external_result": "qc:40263902/3cdcbd045cbfbd796a617ca50491f964",
+   "history": [
+    {
+     "at": "2026-12-03T15:44:32Z",
+     "from": null,
+     "imported": true,
+     "to": "done"
+    }
+   ],
+   "id": "QC-XM-MCL1",
+   "note": "XM-MCL1 part 2/3",
+   "spec": {
+    "backtest_id": "3cdcbd045cbfbd796a617ca50491f964",
+    "name": "XM-MCL1 part 2/3",
+    "qc_project": 40263902
+   },
+   "spec_hash": "98fc97f76bb8803d",
+   "status": "done"
+  },
+  "QC-XM-MCL2": {
+   "added_at": "2026-12-03T15:44:32Z",
+   "evidence": "recovery/2026-12-03/qc_backtest_index.txt",
+   "evidence_sha": "0b1cf33aff62e646",
+   "external_result": "qc:40263902/c444e778b9f4e69bd95d2b7af120b3f1",
+   "history": [
+    {
+     "at": "2026-12-03T15:44:32Z",
+     "from": null,
+     "imported": true,
+     "to": "done"
+    }
+   ],
+   "id": "QC-XM-MCL2",
+   "note": "XM-MCL2 part 3/3",
+   "spec": {
+    "backtest_id": "c444e778b9f4e69bd95d2b7af120b3f1",
+    "name": "XM-MCL2 part 3/3",
+    "qc_project": 40263902
+   },
+   "spec_hash": "ac3ec912b6d107b4",
+   "status": "done"
+  },
+  "QC-XM-MES0": {
+   "added_at": "2026-12-03T15:44:32Z",
+   "evidence": "recovery/2026-12-03/qc_backtest_index.txt",
+   "evidence_sha": "0b1cf33aff62e646",
+   "external_result": "qc:40263902/b8dddba68571da3518c81737af38cef0",
+   "history": [
+    {
+     "at": "2026-12-03T15:44:32Z",
+     "from": null,
+     "imported": true,
+     "to": "done"
+    }
+   ],
+   "id": "QC-XM-MES0",
+   "note": "XM-MES0 NB-1 on MES part 1/3",
+   "spec": {
+    "backtest_id": "b8dddba68571da3518c81737af38cef0",
+    "name": "XM-MES0 NB-1 on MES part 1/3",
+    "qc_project": 40263902
+   },
+   "spec_hash": "144868e8ae6d8352",
+   "status": "done"
+  },
+  "QC-XM-MES1": {
+   "added_at": "2026-12-03T15:44:32Z",
+   "evidence": "recovery/2026-12-03/qc_backtest_index.txt",
+   "evidence_sha": "0b1cf33aff62e646",
+   "external_result": "qc:40263902/17e07850c000ffeab72f6f91cb721e4a",
+   "history": [
+    {
+     "at": "2026-12-03T15:44:32Z",
+     "from": null,
+     "imported": true,
+     "to": "done"
+    }
+   ],
+   "id": "QC-XM-MES1",
+   "note": "XM-MES1 part 2/3",
+   "spec": {
+    "backtest_id": "17e07850c000ffeab72f6f91cb721e4a",
+    "name": "XM-MES1 part 2/3",
+    "qc_project": 40263902
+   },
+   "spec_hash": "def2f262c61a569b",
+   "status": "done"
+  },
+  "QC-XM-MES2": {
+   "added_at": "2026-12-03T15:44:32Z",
+   "evidence": "recovery/2026-12-03/qc_backtest_index.txt",
+   "evidence_sha": "0b1cf33aff62e646",
+   "external_result": "qc:40263902/5864548c581aa0da4ae534171bd9b4c7",
+   "history": [
+    {
+     "at": "2026-12-03T15:44:32Z",
+     "from": null,
+     "imported": true,
+     "to": "done"
+    }
+   ],
+   "id": "QC-XM-MES2",
+   "note": "XM-MES2 part 3/3",
+   "spec": {
+    "backtest_id": "5864548c581aa0da4ae534171bd9b4c7",
+    "name": "XM-MES2 part 3/3",
+    "qc_project": 40263902
+   },
+   "spec_hash": "773df51ef82d8302",
+   "status": "done"
+  },
+  "QC-XM-MGC0": {
+   "added_at": "2026-12-03T15:44:32Z",
+   "evidence": "recovery/2026-12-03/qc_backtest_index.txt",
+   "evidence_sha": "0b1cf33aff62e646",
+   "external_result": "qc:40263902/7841d54c7c4b151e022ef2dc6b0af959",
+   "history": [
+    {
+     "at": "2026-12-03T15:44:32Z",
+     "from": null,
+     "imported": true,
+     "to": "done"
+    }
+   ],
+   "id": "QC-XM-MGC0",
+   "note": "XM-MGC0 part 1/3",
+   "spec": {
+    "backtest_id": "7841d54c7c4b151e022ef2dc6b0af959",
+    "name": "XM-MGC0 part 1/3",
+    "qc_project": 40263902
+   },
+   "spec_hash": "68b4617a992f247a",
+   "status": "done"
+  },
+  "QC-XM-MGC1": {
+   "added_at": "2026-12-03T15:44:32Z",
+   "evidence": "recovery/2026-12-03/qc_backtest_index.txt",
+   "evidence_sha": "0b1cf33aff62e646",
+   "external_result": "qc:40263902/9dea7f087e8104f49884ecaaa18ff42d",
+   "history": [
+    {
+     "at": "2026-12-03T15:44:32Z",
+     "from": null,
+     "imported": true,
+     "to": "done"
+    }
+   ],
+   "id": "QC-XM-MGC1",
+   "note": "XM-MGC1 part 2/3",
+   "spec": {
+    "backtest_id": "9dea7f087e8104f49884ecaaa18ff42d",
+    "name": "XM-MGC1 part 2/3",
+    "qc_project": 40263902
+   },
+   "spec_hash": "0f76af6599b008ae",
+   "status": "done"
+  },
+  "QC-XM-MGC2": {
+   "added_at": "2026-12-03T15:44:32Z",
+   "evidence": "recovery/2026-12-03/qc_backtest_index.txt",
+   "evidence_sha": "0b1cf33aff62e646",
+   "external_result": "qc:40263902/683c8622af78b646083ee959ff305b6a",
+   "history": [
+    {
+     "at": "2026-12-03T15:44:32Z",
+     "from": null,
+     "imported": true,
+     "to": "done"
+    }
+   ],
+   "id": "QC-XM-MGC2",
+   "note": "XM-MGC2 part 3/3",
+   "spec": {
+    "backtest_id": "683c8622af78b646083ee959ff305b6a",
+    "name": "XM-MGC2 part 3/3",
+    "qc_project": 40263902
+   },
+   "spec_hash": "70dd21dcae04c3fb",
+   "status": "done"
+  },
+  "QC-XM-MYM0": {
+   "added_at": "2026-12-03T15:44:32Z",
+   "evidence": "recovery/2026-12-03/qc_backtest_index.txt",
+   "evidence_sha": "0b1cf33aff62e646",
+   "external_result": "qc:40263902/5bf994365b46a7b560e5d31499e18ccf",
+   "history": [
+    {
+     "at": "2026-12-03T15:44:32Z",
+     "from": null,
+     "imported": true,
+     "to": "done"
+    }
+   ],
+   "id": "QC-XM-MYM0",
+   "note": "XM-MYM0 part 1/3",
+   "spec": {
+    "backtest_id": "5bf994365b46a7b560e5d31499e18ccf",
+    "name": "XM-MYM0 part 1/3",
+    "qc_project": 40263902
+   },
+   "spec_hash": "b9a680b118473dd0",
+   "status": "done"
+  },
+  "QC-XM-MYM1": {
+   "added_at": "2026-12-03T15:44:32Z",
+   "evidence": "recovery/2026-12-03/qc_backtest_index.txt",
+   "evidence_sha": "0b1cf33aff62e646",
+   "external_result": "qc:40263902/556baa1701de3f49ff2e40d40ebd0fd3",
+   "history": [
+    {
+     "at": "2026-12-03T15:44:32Z",
+     "from": null,
+     "imported": true,
+     "to": "done"
+    }
+   ],
+   "id": "QC-XM-MYM1",
+   "note": "XM-MYM1 part 2/3",
+   "spec": {
+    "backtest_id": "556baa1701de3f49ff2e40d40ebd0fd3",
+    "name": "XM-MYM1 part 2/3",
+    "qc_project": 40263902
+   },
+   "spec_hash": "f9bce3eb30a7040f",
+   "status": "done"
+  },
+  "QC-XM-MYM2": {
+   "added_at": "2026-12-03T15:44:32Z",
+   "evidence": "recovery/2026-12-03/qc_backtest_index.txt",
+   "evidence_sha": "0b1cf33aff62e646",
+   "external_result": "qc:40263902/aae37ecaad3d729356aed7c3589a3a3a",
+   "history": [
+    {
+     "at": "2026-12-03T15:44:32Z",
+     "from": null,
+     "imported": true,
+     "to": "done"
+    }
+   ],
+   "id": "QC-XM-MYM2",
+   "note": "XM-MYM2 part 3/3",
+   "spec": {
+    "backtest_id": "aae37ecaad3d729356aed7c3589a3a3a",
+    "name": "XM-MYM2 part 3/3",
+    "qc_project": 40263902
+   },
+   "spec_hash": "a6c60df9058cb116",
+   "status": "done"
+  },
+  "QC-XT-1": {
+   "added_at": "2026-12-03T15:44:32Z",
+   "evidence": "recovery/2026-12-03/reports/ALPHA_TERMINAL_external_bot_research_2026-12-02.md",
+   "evidence_sha": "8e77df1a005ab0a0",
+   "external_result": "qc:40263902/10e4f6d7963cf385574242f58a6689f8",
+   "history": [
+    {
+     "at": "2026-12-03T15:44:32Z",
+     "from": null,
+     "imported": true,
+     "to": "done"
+    }
+   ],
+   "id": "QC-XT-1",
+   "note": "XT-1 public ORB (Zarattini-Aziz) 5/15/30 min",
+   "spec": {
+    "backtest_id": "10e4f6d7963cf385574242f58a6689f8",
+    "name": "XT-1 public ORB (Zarattini-Aziz) 5/15/30 min",
+    "qc_project": 40263902
+   },
+   "spec_hash": "b5108fb6d0ca0196",
+   "status": "done"
+  },
+  "QC-XT-2": {
+   "added_at": "2026-12-03T15:44:32Z",
+   "evidence": "recovery/2026-12-03/reports/ALPHA_TERMINAL_external_bot_research_2026-12-02.md",
+   "evidence_sha": "8e77df1a005ab0a0",
+   "external_result": "qc:40263902/408d356e17d63c9eca033959873c7a47",
+   "history": [
+    {
+     "at": "2026-12-03T15:44:32Z",
+     "from": null,
+     "imported": true,
+     "to": "done"
+    }
+   ],
+   "id": "QC-XT-2",
+   "note": "XT-2 classic opening-range breakout",
+   "spec": {
+    "backtest_id": "408d356e17d63c9eca033959873c7a47",
+    "name": "XT-2 classic opening-range breakout",
+    "qc_project": 40263902
+   },
+   "spec_hash": "3c4e98600c818ebc",
+   "status": "done"
+  },
+  "QC-XT-3": {
+   "added_at": "2026-12-03T15:44:32Z",
+   "evidence": "recovery/2026-12-03/reports/ALPHA_TERMINAL_NB1_FROZEN.md",
+   "evidence_sha": "775f4c451c401a54",
+   "external_result": "qc:40263902/5dbc2f8b77cb02abd998e1cdca1b4a47",
+   "history": [
+    {
+     "at": "2026-12-03T15:44:32Z",
+     "from": null,
+     "imported": true,
+     "to": "done"
+    }
+   ],
+   "id": "QC-XT-3",
+   "note": "XT-3 noise-area intraday momentum (Beat the Market) on MNQ",
+   "spec": {
+    "backtest_id": "5dbc2f8b77cb02abd998e1cdca1b4a47",
+    "name": "XT-3 noise-area intraday momentum (Beat the Market) on MNQ",
+    "qc_project": 40263902
+   },
+   "spec_hash": "6a651ef53673309c",
+   "status": "done"
+  },
+  "QC-XT-4": {
+   "added_at": "2026-12-03T15:44:32Z",
+   "evidence": "recovery/2026-12-03/reports/ALPHA_TERMINAL_external_bot_research_2026-12-02.md",
+   "evidence_sha": "8e77df1a005ab0a0",
+   "external_result": "qc:40263902/e30a73e76cae888d6a85f0d6d66418d6",
+   "history": [
+    {
+     "at": "2026-12-03T15:44:32Z",
+     "from": null,
+     "imported": true,
+     "to": "done"
+    }
+   ],
+   "id": "QC-XT-4",
+   "note": "XT-4 cost stress ORB5 / NOISE",
+   "spec": {
+    "backtest_id": "e30a73e76cae888d6a85f0d6d66418d6",
+    "name": "XT-4 cost stress ORB5 / NOISE",
+    "qc_project": 40263902
+   },
+   "spec_hash": "d1fb4ef4b719fd9b",
+   "status": "done"
+  },
+  "QC-XT-5": {
+   "added_at": "2026-12-03T15:44:32Z",
+   "evidence": "recovery/2026-12-03/reports/ALPHA_TERMINAL_external_bot_research_2026-12-02.md",
+   "evidence_sha": "8e77df1a005ab0a0",
+   "external_result": "qc:40263902/9d697c4cba3a1ff795ccac827ff9d80a",
+   "history": [
+    {
+     "at": "2026-12-03T15:44:32Z",
+     "from": null,
+     "imported": true,
+     "to": "done"
+    }
+   ],
+   "id": "QC-XT-5",
+   "note": "XT-5 Chuk frozen noise-band rule",
+   "spec": {
+    "backtest_id": "9d697c4cba3a1ff795ccac827ff9d80a",
+    "name": "XT-5 Chuk frozen noise-band rule",
+    "qc_project": 40263902
+   },
+   "spec_hash": "ff6ce37cf8350bbc",
+   "status": "done"
+  },
+  "QC-XT-6": {
+   "added_at": "2026-12-03T15:44:32Z",
+   "evidence": "recovery/2026-12-03/reports/ALPHA_TERMINAL_external_bot_research_2026-12-02.md",
+   "evidence_sha": "8e77df1a005ab0a0",
+   "external_result": "qc:40263902/e260d4f51f81e9db65b23a422b643675",
+   "history": [
+    {
+     "at": "2026-12-03T15:44:32Z",
+     "from": null,
+     "imported": true,
+     "to": "done"
+    }
+   ],
+   "id": "QC-XT-6",
+   "note": "XT-6 noise-band variants (authors code vs paper)",
+   "spec": {
+    "backtest_id": "e260d4f51f81e9db65b23a422b643675",
+    "name": "XT-6 noise-band variants (authors code vs paper)",
+    "qc_project": 40263902
+   },
+   "spec_hash": "bae98d7934b363de",
+   "status": "done"
+  },
+  "QC-XT-7": {
+   "added_at": "2026-12-03T15:44:32Z",
+   "evidence": "recovery/2026-12-03/reports/ALPHA_TERMINAL_NB1_FROZEN.md",
+   "evidence_sha": "775f4c451c401a54",
+   "external_result": "qc:40263902/7b09ceb62c21252f877ecb5ace10df54",
+   "history": [
+    {
+     "at": "2026-12-03T15:44:32Z",
+     "from": null,
+     "imported": true,
+     "to": "done"
+    }
+   ],
+   "id": "QC-XT-7",
+   "note": "XT-7 noise-band full dev period (NB-1 origin)",
+   "spec": {
+    "backtest_id": "7b09ceb62c21252f877ecb5ace10df54",
+    "name": "XT-7 noise-band full dev period (NB-1 origin)",
+    "qc_project": 40263902
+   },
+   "spec_hash": "0f62c6099ce68844",
+   "status": "done"
+  },
+  "QC-XT-8": {
+   "added_at": "2026-12-03T15:44:32Z",
+   "evidence": "recovery/2026-12-03/reports/ALPHA_TERMINAL_external_bot_research_2026-12-02.md",
+   "evidence_sha": "8e77df1a005ab0a0",
+   "external_result": "qc:40263902/af283f5f26ec46b5d7d4ebbf982e8723",
+   "history": [
+    {
+     "at": "2026-12-03T15:44:32Z",
+     "from": null,
+     "imported": true,
+     "to": "done"
+    }
+   ],
+   "id": "QC-XT-8",
+   "note": "XT-8 noise-band stress and code variant",
+   "spec": {
+    "backtest_id": "af283f5f26ec46b5d7d4ebbf982e8723",
+    "name": "XT-8 noise-band stress and code variant",
+    "qc_project": 40263902
+   },
+   "spec_hash": "08d4117c78653085",
+   "status": "done"
+  },
   "RECOVER-QC-EXPERIMENTS": {
    "added_at": "2026-12-03T15:18:51Z",
    "history": [],
@@ -55,14 +2884,29 @@
   },
   "RECOVER-WINDOWS-RESEARCH": {
    "added_at": "2026-12-03T15:18:51Z",
-   "history": [],
+   "finished_at": "2026-12-03T15:44:34Z",
+   "history": [
+    {
+     "at": "2026-12-03T15:44:34Z",
+     "from": "queued",
+     "to": "running"
+    },
+    {
+     "at": "2026-12-03T15:44:34Z",
+     "from": "running",
+     "to": "done"
+    }
+   ],
    "id": "RECOVER-WINDOWS-RESEARCH",
-   "note": "BLOCKED: owner must push from the PC; not on the Mac or GitHub as of 2026-12-03",
+   "note": "recovered from ALPHA_TERMINAL_research_recovery_2026-12-03.zip (sha256 755d7dc7...); see recovery/2026-12-03/VERIFICATION.md",
+   "result": "recovery/2026-12-03/MANIFEST.md",
+   "result_sha": "bdec697a50d1f735",
    "spec": {
     "task": "recover NB-1/ORB-T code, configs, reports, trade exports, qc-logs from the Windows PC / Cowork outputs"
    },
    "spec_hash": "8da9eddeac8773d9",
-   "status": "queued"
+   "started_at": "2026-12-03T15:44:34Z",
+   "status": "done"
   }
  }
 }

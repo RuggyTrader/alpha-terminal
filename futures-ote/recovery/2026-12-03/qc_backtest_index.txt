@@ -1,0 +1,130 @@
+QuantConnect backtest index — ALPHA TERMINAL (exported 2026-12-03 from the runner state in the QuantConnect browser tab)
+Projects:
+  40263902  "ALPHA AMD Strategy Research MNQ 1m" (created 2026-12-01) — all NB-1 / ORB / ORB-T / cross-market / R1 runs below
+  40251350  "ALPHA OTE Research (MNQ 1m)" — OTE 5-year research (see ALPHA_TERMINAL_OTE_5yr_QuantConnect_research_2026-11-30.md)
+  40331732  labeling-study project (see ALPHA_TERMINAL_NB1_priority_research_2026-12-02.md)
+Each backtest's results are in its LOG as "ATQC2" JSON lines (read with API backtests/read/log, projectId 40263902).
+Format: backtestId | status | finished (UTC) | name
+4803c8a1153bb3731ea0765cc6cf309d|Completed||V2-01
+b5ae4f02aaff1775049fe7ef6ad147c6|Completed|2026-12-02T05:03|V2-02 tick CVD divergence hidden / regular / any
+79c10e479a458a0bffca0531485f9d51|Completed|2026-12-02T05:05|V2-03 TradingView-style CVD
+780c37655172c86b514e685cbf4d6695|Completed|2026-12-02T05:17|V2-04 structural stops
+566784d455e092f33207886c659bdbb1|Completed|2026-12-02T05:30|V2-05 leg50 / leg25 / PD-array stops
+69c05c4621a46d81daca6a8e9f2c76b1|Completed|2026-12-02T05:41|V2-06 overlapping 5m+15m projections
+31cf0cbc29144b7e6353180c7396db57|Completed|2026-12-02T05:52|V2-07 scalp models
+ebfd18f5f5bb90e309bcd758d3a5298a|Completed|2026-12-02T06:06|V2-08 extended models
+31d7c0eb17dddf05ec874e4d80f83bf8|Completed|2026-12-02T06:18|V2-09 extended trailing
+fa241e457468fe0e882cd39fe8df67a7|Completed|2026-12-02T11:30|V2-10 break-even variants
+1247ff68d61c70f8c08a9ccd76672e63|Completed|2026-12-02T15:34|V2-11 targets
+a240764432bdf274a27417f76ac6ecfb|Completed|2026-12-02T16:41|V2-12 hidden divergence + structural stop
+e1ff0140276e1f582142df4b10a89e53|Completed|2026-12-02T16:55|V2-13 TradingView CVD anchor
+09b1c759de563ab4ddf269f74cf79680|Runtime Error|2026-12-02T16:57|V2-EX annotated examples (rerun as V2-EX2)
+6b0c1eb6d282e982cca40f58ac92d40a|In Queue (stale)|2026-12-02T16:58|AMD-ES1 event study (superseded by AMD-ES2)
+383301d6c6f630ec6b00eebfe4d1d5dc|Completed|2026-12-02T17:13|AMD-AU0 visual audit part 1/5
+10e4f6d7963cf385574242f58a6689f8|Completed|2026-12-02T17:18|XT-1 public ORB (Zarattini-Aziz) 5/15/30 min
+408d356e17d63c9eca033959873c7a47|Completed|2026-12-02T17:22|XT-2 classic opening-range breakout
+5dbc2f8b77cb02abd998e1cdca1b4a47|Completed|2026-12-02T17:27|XT-3 noise-area intraday momentum (Beat the Market) on MNQ
+e30a73e76cae888d6a85f0d6d66418d6|Completed|2026-12-02T17:31|XT-4 cost stress ORB5 / NOISE
+9d697c4cba3a1ff795ccac827ff9d80a|Completed|2026-12-02T17:35|XT-5 Chuk frozen noise-band rule
+e260d4f51f81e9db65b23a422b643675|Completed|2026-12-02T17:40|XT-6 noise-band variants (authors code vs paper)
+7b09ceb62c21252f877ecb5ace10df54|Completed|2026-12-02T17:45|XT-7 noise-band full dev period (NB-1 origin)
+af283f5f26ec46b5d7d4ebbf982e8723|Completed|2026-12-02T17:49|XT-8 noise-band stress and code variant
+69959236d7fe481c41904f4e1341d157|Completed|2026-12-02T18:02|AMD-AU1 visual audit part 2/5
+a37430663ff36f354e91d28095c395db|Completed|2026-12-02T18:11|AMD-AU2 visual audit part 3/5
+7c2639c7e45702a57d4349b2019c2cf6|Completed|2026-12-02T18:19|AMD-AU3 visual audit part 4/5
+4f3cacd2edc5c825c575dcb7e77dffd8|Completed|2026-12-02T18:29|AMD-AU4 visual audit part 5/5
+25bf937d6b84e7bcb761235c9d157425|Completed|2026-12-02T18:33|NB-SZ1 NB-1 fixed vs dynamic sizing
+4bcb3732154ada00c29dd075cbf59002|Completed|2026-12-02T18:39|NB-SZ2 Chuk sizing comparison
+4dd63c735df28bee0719c08168ecd7e2|Completed|2026-12-02T18:44|NB-FT1 NB-1 feature predictive table
+a854cdd3f52599f47b07a26bd37cde90|Completed|2026-12-02T18:55|CTX-1 AMD with noise-band tags
+e6b4b0486861760f4e1c3cec2c8ba031|Completed|2026-12-02T19:04|CTX-2
+b9e5700e6c0cc637fb16e2ba08948098|Completed|2026-12-02T19:13|CTX-3
+1b2d935aec0639547bd6ad20b34942d6|Completed|2026-12-02T19:23|CTX-4
+ac64deca8ed68348897123ddfca357a1|Completed|2026-12-02T19:32|CTX-5
+3e057fd81983228485823ef9c3605558|Completed|2026-12-02T19:42|CTX-6
+fd3a6f6e7dbcde67fb989215cc1b267a|Completed|2026-12-02T22:07|AMD-ES2 event study with tick CVD
+023c35fcb45057c82d9718aa1ac53f0f|Completed|2026-12-02T22:14|V2-EX2 annotated examples
+8688ac3fbfb18040b670bc78a1156182|Completed|2026-12-02T22:20|R2-1 NB-1 regime tests (G, against-yesterday)
+ee42144018a7f4daaab8da4fcd629a59|Completed|2026-12-02T22:26|R2-2 ORB wide-range skip (W) / midpoint stop (M)
+1da6aeac6cddecd8184cbecd174d3f46|Runtime Error|2026-12-02T22:28|R2-3 ORB feature table (rerun as R2-3b)
+2c606218e38fbddba5ee7a09c4545f74|Completed|2026-12-02T22:32|R2-4 market intraday momentum (Gao; Baltussen)
+391501899bb75e2934c422af1b225bf8|Completed|2026-12-02T22:37|R2-5 overnight-intraday reversal + IMOM stress
+7c53c5f974f41e5e01bf215c612c926a|Completed|2026-12-02T22:41|R2-3b ORB feature table
+72cde19f0eeb8a2718b0b35eadc43d5b|Completed|2026-12-02T22:48|R2-6 complementarity with NB-1
+c7856403b1c677961afa3f7d36a355a6|Completed|2026-12-02T22:52|PL-1 account plans (pre-audit simulator; superseded)
+3bd43ef7815f169eb0677804159a740a|Completed|2026-12-02T22:56|PL-2 account plans Chuk / ORB (pre-audit; superseded)
+9afe8a2b88a959258a52e584fdba2ffb|Completed|2026-12-02T23:01|DP-NB0 trade dump NB-1 @B part 1/3
+0172775fa70c7e3869ae1937100b1e31|Completed|2026-12-02T23:06|DP-NB1 trade dump NB-1 @B part 2/3
+afa4d547a81d9e034ab73be217777a53|Completed|2026-12-02T23:11|DP-NB2 trade dump NB-1 @B part 3/3
+eb294bd34e0a65ef52f673ffe3eff325|Completed|2026-12-02T23:15|DP-NN0 NB-1 news-adjusted part 1/3
+f8ad2ac7ce479e26fbb81809be067605|Completed|2026-12-02T23:19|DP-NN1 part 2/3
+58f2c94815977b631d35b3f5c00bb1d4|Completed|2026-12-02T23:24|DP-NN2 part 3/3
+7ba334576c2912fd80c0eb7d8fa4cff5|Completed|2026-12-02T23:29|DP-CH0 trade dump CHUK @B part 1/4
+f21e73e5fcb5d79ca09c459768208025|Completed|2026-12-02T23:33|DP-CH1 part 2/4
+b4320126b33d41c55a7995f31136ef84|Completed|2026-12-02T23:37|DP-CH2 part 3/4
+c10c105e4b65749685c6a33abedad2d3|Completed|2026-12-02T23:42|DP-CH3 part 4/4
+3aa1b09945500d7774e88dbcc7068dc1|Completed|2026-12-02T23:47|DP-OR0 trade dump ORBB30:10 @B part 1/4
+fb73471e09d0fc7f2bfc2832f709beb4|Completed|2026-12-02T23:52|DP-OR1 part 2/4
+754c3f92829cf516d0b8f619b37fcfb6|Completed|2026-12-02T23:56|DP-OR2 part 3/4
+bdf844317f75d63873bbcf5ac41531cc|Completed|2026-12-03T00:19|DP-OR3 part 4/4
+4aadba7205104c1735a59f54f1208a7a|Completed|2026-12-03T00:00|R5-0 NB-1 profitability diagnosis
+dfb313ce64fb596467d45af744c77bea|Completed|2026-12-03T00:04|R5-1 NB-1 exits X1, X2
+9f8432cd6fd49c1b2c155d2257dacab5|Completed|2026-12-03T00:09|R5-2 NB-1 exits X3, X4
+29d2e3b8df666f4ddedf4c11e0df672e|Completed|2026-12-03T00:14|R5-3 NB-1 exits X5, X6
+d1019f234b2219fef00f74936d942c8f|Completed|2026-12-03T00:24|R3-1 stress: ORB-W and NOISE:V @S
+4f5d332f359fe809e47edeb9f88a0294|Completed|2026-12-03T00:28|DP-OW0 trade dump ORBB30:10:W part 1/4
+c3fb5f1b486c7a74aebd7dde17a9168b|Completed|2026-12-03T03:32|DP-OW1 part 2/4
+9876fd05ab96b490f50fec6139032fd3|Completed|2026-12-03T03:37|DP-OW2 part 3/4
+0d168c8f583d82bc3494340c24af5d2a|Completed|2026-12-03T03:41|DP-OW3 part 4/4
+b8dddba68571da3518c81737af38cef0|Completed|2026-12-03T00:32|XM-MES0 NB-1 on MES part 1/3
+17e07850c000ffeab72f6f91cb721e4a|Completed|2026-12-03T01:05|XM-MES1 part 2/3
+5864548c581aa0da4ae534171bd9b4c7|Completed|2026-12-03T01:39|XM-MES2 part 3/3
+8f688df092eff311d9c6164b5b8dc724|Runtime Error|2026-12-03T00:34|XM-M2K0 (roll-parser bug; rerun below)
+ef1214ef81c4091f3a992c854114b46d|Completed|2026-12-03T01:01|XM-M2K0 rerun part 1/3
+049d056b170dd1b04560b6d34fab5318|Completed|2026-12-03T01:09|XM-M2K1 part 2/3
+71a9a1c9a183b1d46821a8a06b74f0a9|Completed|2026-12-03T01:43|XM-M2K2 part 3/3
+5bf994365b46a7b560e5d31499e18ccf|Completed|2026-12-03T00:38|XM-MYM0 part 1/3
+556baa1701de3f49ff2e40d40ebd0fd3|Completed|2026-12-03T01:13|XM-MYM1 part 2/3
+aae37ecaad3d729356aed7c3589a3a3a|Completed|2026-12-03T01:47|XM-MYM2 part 3/3
+7841d54c7c4b151e022ef2dc6b0af959|Completed|2026-12-03T00:43|XM-MGC0 part 1/3
+9dea7f087e8104f49884ecaaa18ff42d|Completed|2026-12-03T01:17|XM-MGC1 part 2/3
+683c8622af78b646083ee959ff305b6a|Completed|2026-12-03T01:53|XM-MGC2 part 3/3
+23dac0e6fb016945c7e747669079c790|Completed|2026-12-03T00:52|XM-MCL0 part 1/3
+3cdcbd045cbfbd796a617ca50491f964|Completed|2026-12-03T01:30|XM-MCL1 part 2/3
+c444e778b9f4e69bd95d2b7af120b3f1|Completed|2026-12-03T01:56|XM-MCL2 part 3/3
+8dea3518ff5521805915068970b86a99|Runtime Error|2026-12-03T00:44|DF-MNQ (window bug; rerun below)
+9944dba85977b1c1d25674e393198b6e|Completed|2026-12-03T00:57|DF-MNQ rerun (Object Store not permitted on this tier; payload too large)
+652f6e2eea1ec3ecae9568e8c767657d|Completed|2026-12-03T00:49|XI-1 NB-1 decision interval 15 / 5 min
+efdfe9fa48e12f333823ddb4c56f86f1|Completed|2026-12-03T02:01|DS-MNQ day-level predictability
+777d24cfa840a367def4d1875476997b|Completed|2026-12-03T02:06|DS-MES
+24f6412a9d9f5b67750e71313c8afd23|Completed|2026-12-03T02:10|DS-M2K
+8be39a0d3081aeb9a020ae6232e825d5|Completed|2026-12-03T02:14|DS-MYM
+314c721ac0565ec1d225ea2fed592641|Completed|2026-12-03T02:18|DS-MGC
+137e6b6110bd8bcea5e369d9c013d428|Completed|2026-12-03T02:22|DS-MCL
+adf2159585bde369d785e6cb63020cb9|Completed|2026-12-03T02:27|DX-MNQ0 compact day export 1/3
+0dd058a304778437fa7fece7e5eddda5|Completed|2026-12-03T02:31|DX-MNQ1 2/3
+57af8faef50f946f336b3dadca5e3214|Completed|2026-12-03T02:36|DX-MNQ2 3/3
+b13dae381f2d0894bc86cddb23048713|Completed|2026-12-03T02:40|DX-MES0 1/3
+1f2e1f64404eb6b4b2ada207a208398e|Completed|2026-12-03T02:44|DX-MES1 2/3
+85777219e5ef508d4666e6973cae7be5|Completed|2026-12-03T02:49|DX-MES2 3/3
+abef475264457f12c6090d4f9a65b3a3|Completed|2026-12-03T02:53|DX-M2K0 1/3
+324b8a03d2a89d92bcc6a2b479f0e876|Completed|2026-12-03T03:10|DX-M2K1 2/3
+e5e390978bb9c022d1116f45141f01b9|Completed|2026-12-03T03:14|DX-M2K2 3/3
+16feda6265e02d048b2ba4708c065385|Completed|2026-12-03T03:19|DX-MYM0 1/3
+b1bc9fe3c3728ff9e77fb0621ceb8120|Completed|2026-12-03T03:23|DX-MYM1 2/3
+0de9561b89d4b5ebf2006da407804677|Completed|2026-12-03T03:28|DX-MYM2 3/3
+ad313814d44d0c7685205e2c8e0df832|Completed|2026-12-03T02:57|E1 NB-1 entry filter D2 (rejected)
+34162abf50ca82a15f4e14f88bcff390|Completed|2026-12-03T03:02|E1-D0 D2 trade dump 1/2
+1152a8e3622f3fda9df377d0cbe63eea|Completed|2026-12-03T03:06|E1-D1 D2 trade dump 2/2
+b5412ffd11779d8cbd400ff466471908|Completed|2026-12-03T03:46|DP-NV0 trade dump NOISE:V part 1/3
+1b94d3dfd3bbf6fefea6a1c7220ec129|Completed|2026-12-03T03:50|DP-NV1 part 2/3
+7ff347236f3008c83a3f9f64b2bf4830|Completed|2026-12-03T03:54|DP-NV2 part 3/3
+5a6a71774e8c86b0e92488ead43bb33f|Completed|2026-12-03T03:58|R4-1 ORB pre-registered T (yesterday-direction skip) and WT  <-- ORB-T result
+77e10a746b23e278697d9f81a633c9d6|Completed|2026-12-03T04:37|RS-1 R1 relative strength + L1030 baseline (rejected)
+193d70386ad17b6ad24c6e6ee679c1b5|Completed|2026-12-03T04:47|RS-D0 R1 trade dump 1/2
+52b57c69870b11e4bde818045ed7e785|Completed|2026-12-03T04:58|RS-D1 R1 trade dump 2/2
+dba1e7b5eb96b2b12db5d6b504becdf1|Completed|2026-12-03T05:03|RS-L0 L1030 trade dump 1/2
+6c80cc9c6af79ada3c75162d0fa64b23|Completed|2026-12-03T05:09|RS-L1 L1030 trade dump 2/2
+1c706b38a8845f268e7110c8b9b96bf4|Completed|2026-12-03T08:56|DP-OT0 trade dump ORB-T (ORBB30:10:T @B) part 1/3
+c2d656e399c95904040f931e4aa841c1|Completed|2026-12-03T10:44|DP-OT1 part 2/3
+bcaada31c3f3ed64e494231d11061239|Completed|2026-12-03T12:45|DP-OT2 part 3/3

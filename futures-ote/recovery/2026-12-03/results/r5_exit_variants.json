@@ -1,0 +1,17 @@
+{"source":"QC 40263902 runs R5-0..R5-3, R3-1 (raw ATQC2 logs preserved in seed-tab localStorage atq_<id>)",
+ "baseline_NB1":{"wk_avg":54.51,"pf":1.32,"dd":1783.66,"n":1193,"train_wk":37.00,"val_wk":78.57,"tpw":3.62},
+ "variants":{
+ "X1_vol_trail":{"wk_avg":51.6,"pf":1.27,"dd":1450.28,"n":1732,"train_wk":41.46,"val_wk":65.54,"wk_t":4.1,"years":{"2019":-131.4,"2020":599,"2021":1984.88,"2022":5466.58,"2023":3155.16,"2024":1840.34,"2025":4115.08}},
+ "X2_15min_checks":{"wk_avg":56.23,"pf":1.34,"dd":2139.42,"n":1367,"train_wk":43.8,"val_wk":73.32,"wk_t":3.45},
+ "X3_60min_time_stop":{"wk_avg":54.18,"pf":1.32,"dd":1595.66,"n":1280,"train_wk":33.33,"val_wk":82.84,"wk_t":3.51},
+ "X4_breakeven_1sigma":{"wk_avg":46.06,"pf":1.27,"dd":1452.24,"n":1306,"train_wk":38.36,"val_wk":56.63,"wk_t":3.64},
+ "X5_vwap_only_trail":{"wk_avg":60.07,"pf":1.33,"dd":2633.26,"n":998,"train_wk":55.66,"val_wk":66.13,"wk_t":3.91,"max_loss":-704.98},
+ "X6_2contracts_target_plus_runner":{"wk_avg":87.76,"pf":1.27,"dd":2610.98,"n":2386,"train_wk":57.03,"val_wk":130.0,"wk_t":3.65,"contracts":2}},
+ "R3-1_stress_S":{"NOISE_V":{"wk_avg":49.77,"pf":1.29,"dd":1905.5},"ORBB30_10_W":{"wk_avg":38.03,"pf":1.11,"dd":4722.5,"train_wk":26.92,"val_wk":53.31,"years":{"2019":-435,"2020":-3232.5,"2021":2109,"2022":6700,"2023":3333.5,"2024":3108.5,"2025":968}}},
+ "diag_NB1":{"gross":19754.5,"costs":1765.6,"wins":[493,74610.9],"losses":[700,-56622.0],"capture_winners_pct":63.4,
+  "exit_EOD":{"n":420,"net":64627.9,"post_close":0.5},"exit_TRAIL":{"n":771,"net":-45955.1,"post_close_avg":23.1,"post_max_avg":162.7},
+  "adv_first30":{"winners":33.2,"losers":86.2},"t_mfe_min":{"winners":143.3,"losers":20.5},"hold_min":{"winners":191.8,"losers":63.0},
+  "entry_vs_30min_earlier_avg":107.1,"no_trade_days":{"n":553,"move_ge_2_bands":13},
+  "by_prev_day_against_with":{"train":[14.48,5.94],"val":[30.58,13.3]},
+  "by_band_pct_0.5_0.7":{"train":-3.78,"val":-8.73},
+  "by_day_move_ge600":{"train":211.57,"val":282.55},"by_day_move_0_200":{"train":-37.15,"val":-62.47}}}

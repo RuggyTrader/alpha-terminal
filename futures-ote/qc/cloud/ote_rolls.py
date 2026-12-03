@@ -15,7 +15,7 @@ import pandas as pd
 ET = "America/New_York"
 MONTHS = "FGHJKMNQUVXZ"
 OUTRIGHT = re.compile(r"^MNQ([FGHJKMNQUVXZ])(\d{1,2})$")
-ANY_OUTRIGHT = re.compile(r"^[A-Z]{2,3}([FGHJKMNQUVXZ])(\d{1,2})$")
+ANY_OUTRIGHT = re.compile(r"^[A-Z][A-Z0-9]{1,2}([FGHJKMNQUVXZ])(\d{1,2})$")   # roots like M2K contain a digit
 
 
 def outright(root: str):

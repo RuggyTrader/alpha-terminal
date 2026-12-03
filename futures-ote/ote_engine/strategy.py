@@ -207,7 +207,7 @@ class Broker:
         self.pending = None
 
 
-def run(bars: Dict[str, List[float]], st: Settings, ex: Execution, window=None, overlay=None) -> Dict[str, Any]:
+def run(bars: Dict[str, List[float]], st: Settings, ex: Execution, window=None, overlay=None, ext=None) -> Dict[str, Any]:
     """bars: dict of lists t, o, h, l, c (chronological, one instrument). Returns trades, equity, diagnostics.
 
     window (research addition for contract rolls; not part of the Pine script): (trade_from, trade_until). Bars before
@@ -218,6 +218,12 @@ def run(bars: Dict[str, List[float]], st: Settings, ex: Execution, window=None, 
     leaves every result unchanged. Inside the trading window it may (a) refuse an order at placement (admit), (b) flatten a
     position inside a bar at an account threshold (on_bar: breach / soft daily-loss pause) and (c) flatten at a bar's close
     (end_of_bar: session end, news window). Strategy inputs and logic are not changed; refused orders are counted.
+
+    ext (research addition; not part of the Pine script): a pre-registered research variant (ote_engine.research.Ext).
+    Default None leaves every result unchanged (Configuration A). It may (a) move the limit-entry fib level (entry_ratio,
+    default 0.705), (b) replace the stop / TP2 of a plan (levels: fixed R multiple, leg-extension or standard-deviation
+    based) and (c) veto an order at placement (admit). It never changes indicators, PD arrays, structure or trade
+    management. bars may carry "v" (volume); only ext uses it.
     """
     t, O, Hh, Ll, C = bars["t"], bars["o"], bars["h"], bars["l"], bars["c"]
     n = len(C)
@@ -359,6 +365,7 @@ def run(bars: Dict[str, List[float]], st: Settings, ex: Execution, window=None, 
         if S["dir"] != 0 and not S["triggered"]:
             d = S["dir"]
             l618, l705, l786 = lvl(0.618), lvl(0.705), lvl(0.786)
+            le = l705 if ext is None else lvl(ext.entry_ratio)   # limit-entry level (Configuration A: 0.705)
             zHi, zLo = max(l618, l786), min(l618, l786)
             f = ob = rb = False
             for z in zones:
@@ -370,15 +377,23 @@ def run(bars: Dict[str, List[float]], st: Settings, ex: Execution, window=None, 
             slBase = S["legStart"] if st.sl_mode == "Swing origin (1.0)" else l786
             slPlan = slBase - a * st.sl_buf if d == 1 else slBase + a * st.sl_buf
             tp2v = lvl(st.tp2_ext)
+            if ext is not None:
+                slPlan, tp2v = ext.levels(dict(k=k, t=t, d=d, ep=le, legStart=S["legStart"], legEnd=S["legEnd"], O=O, H=Hh, L=Ll, C=C, V=bars.get("v"), B=bars), slPlan, tp2v)
             S["planSL"], S["planTP2"] = slPlan, tp2v
             armedNow = S["armed"] or ((l > l618) if d == 1 else (h < l618))
-            priceSide = (c > l705) if d == 1 else (c < l705)
-            ep = l705
+            priceSide = (c > le) if d == 1 else (c < le)
+            ep = le
             timing = armedNow and priceSide
             valid = (tp2v > ep > slPlan) if d == 1 else (tp2v < ep < slPlan)
             dirOk = st.allow_long if d == 1 else st.allow_short
             in_window = window is None or (window[0] <= t[k] < window[1] and not (k + 1 < n and t[k + 1] >= window[1]))
             place = timing and valid and dirOk and sc >= st.min_score and in_window
+            if place and ext is not None and not ext.admit(dict(k=k, t=t, d=d, legStart=S["legStart"], legEnd=S["legEnd"], legStartBar=S["legStartBar"],
+                                                                legEndBar=S["legEndBar"], ep=ep, sl=slPlan, tp=tp2v, a=a, zones=zones, fvg=f, ob=ob, rb=rb,
+                                                                O=O, H=Hh, L=Ll, C=C, A=A, PH=PH, PL=PL, swing_len=st.swing_len, zlo=zLo, zhi=zHi,
+                                                                V=bars.get("v"), B=bars)):
+                place = False
+                diag["ext_refused_bars"] = diag.get("ext_refused_bars", 0) + 1
             S["armed"] = armedNow
             if place:
                 qty = st.risk_usd / (abs(ep - slPlan) * pv)
@@ -386,13 +401,13 @@ def run(bars: Dict[str, List[float]], st: Settings, ex: Execution, window=None, 
                     qty = math.floor(qty + 1e-12)
                 elif ex.sizing == "fixed1":
                     qty = 1.0
-                if qty > 0 and overlay is not None and not overlay.admit(dict(k=k, t=t[k], setup=setup_id, side=d, qty=qty, price=round_to_mintick(l705, tick),
+                if qty > 0 and overlay is not None and not overlay.admit(dict(k=k, t=t[k], setup=setup_id, side=d, qty=qty, price=round_to_mintick(le, tick),
                                                                                stop=round_to_mintick(slPlan, tick), tp=round_to_mintick(tp2v, tick), last=c)):
                     br.cancel_all()
                     diag["account_refused_bars"] += 1
                     diag["account_refused_setups"].add(setup_id)
                 elif qty > 0:
-                    br.place_entry(d, qty, round_to_mintick(l705, tick))
+                    br.place_entry(d, qty, round_to_mintick(le, tick))
                     br.set_exit(round_to_mintick(tp2v, tick), round_to_mintick(slPlan, tick))
                     S["ordSL"], S["ordTP2"] = round_to_mintick(slPlan, tick), round_to_mintick(tp2v, tick)
                     diag["orders_placed_bars"] += 1

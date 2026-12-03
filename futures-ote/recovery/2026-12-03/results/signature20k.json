@@ -1,0 +1,75 @@
+{
+ "no-inactivity (reference)": {
+  "pass": 68.9,
+  "breach": 1.5,
+  "breach_ci95": [
+   0.0,
+   4.5
+  ],
+  "open": 29.5,
+  "days_to_pass": 205.0,
+  "wk_avg_in_eval": 51.48,
+  "surv30": 98.4,
+  "surv90": 76.4,
+  "surv180": 73.6,
+  "p_first_payout": 95.1,
+  "funded_status": {
+   "open": 48,
+   "breach": 48,
+   "live": 86
+  },
+  "trader_payout_per_attempt": 810.79,
+  "trader_payout_per_pass": 1176.1,
+  "net_per_attempt_after_fee": 530.79,
+  "payout_per_funded_month": 324.92,
+  "days_start_to_first_payout": 228
+ },
+ "v2 strict": {
+  "pass": 1.9,
+  "breach": 1.5,
+  "breach_ci95": [
+   0.0,
+   4.5
+  ],
+  "open": 0.0,
+  "days_to_pass": 39,
+  "wk_avg_in_eval": 43.46,
+  "surv30": 40.0,
+  "surv90": 0.0,
+  "surv180": 0.0,
+  "p_first_payout": 80.0,
+  "funded_status": {
+   "inactive": 5
+  },
+  "trader_payout_per_attempt": 4.47,
+  "trader_payout_per_pass": 235.83,
+  "net_per_attempt_after_fee": -275.53,
+  "payout_per_funded_month": 299.11,
+  "days_start_to_first_payout": 56.5
+ },
+ "v2 + HYPOTHETICAL activity trades": {
+  "pass": 68.6,
+  "breach": 1.5,
+  "breach_ci95": [
+   0.0,
+   4.5
+  ],
+  "open": 29.9,
+  "days_to_pass": 206,
+  "wk_avg_in_eval": 50.98,
+  "surv30": 98.3,
+  "surv90": 76.2,
+  "surv180": 73.5,
+  "p_first_payout": 95.0,
+  "funded_status": {
+   "open": 47,
+   "breach": 48,
+   "live": 86
+  },
+  "trader_payout_per_attempt": 800.88,
+  "trader_payout_per_pass": 1168.14,
+  "net_per_attempt_after_fee": 520.88,
+  "payout_per_funded_month": 323.47,
+  "days_start_to_first_payout": 227.5
+ }
+}

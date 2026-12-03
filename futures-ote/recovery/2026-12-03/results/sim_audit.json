@@ -1,0 +1,259 @@
+{
+ "Miami V2 | v1": {
+  "pass": 68.9,
+  "breach": 1.5,
+  "breach_ci95": [
+   0.0,
+   4.5
+  ],
+  "open": 29.5,
+  "days_to_pass": 205.0,
+  "wk_avg_in_eval": 51.48,
+  "surv30": 98.4,
+  "surv90": 96.2,
+  "surv180": 90.1,
+  "p_first_payout": 95.1,
+  "p_first_payout_complete_followup": 95.1,
+  "passes_complete_followup": 182,
+  "funded_status": {
+   "open": 164,
+   "breach": 18
+  },
+  "trader_payout_per_attempt": 1056.63,
+  "net_per_attempt_after_fee": 688.63,
+  "payout_per_funded_month": 268.23,
+  "days_start_to_first_payout": 235,
+  "keepalive_trades": [
+   0,
+   0
+  ]
+ },
+ "Builder | v1": {
+  "pass": 83.0,
+  "breach": 4.2,
+  "breach_ci95": [
+   0.0,
+   12.5
+  ],
+  "open": 12.9,
+  "days_to_pass": 158,
+  "wk_avg_in_eval": 53.45,
+  "surv30": 50.7,
+  "surv90": 3.7,
+  "surv180": 0.0,
+  "p_first_payout": 9.6,
+  "p_first_payout_complete_followup": 9.6,
+  "passes_complete_followup": 219,
+  "funded_status": {
+   "inactive": 219
+  },
+  "trader_payout_per_attempt": 21.38,
+  "net_per_attempt_after_fee": -83.62,
+  "payout_per_funded_month": 20.99,
+  "days_start_to_first_payout": 200,
+  "keepalive_trades": [
+   0,
+   0
+  ]
+ },
+ "Rapid EOD | v1": {
+  "pass": 68.6,
+  "breach": 4.2,
+  "breach_ci95": [
+   0.0,
+   12.5
+  ],
+  "open": 27.3,
+  "days_to_pass": 163,
+  "wk_avg_in_eval": 54.7,
+  "surv30": 100.0,
+  "surv90": 98.3,
+  "surv180": 96.7,
+  "p_first_payout": 71.3,
+  "p_first_payout_complete_followup": 71.3,
+  "passes_complete_followup": 181,
+  "funded_status": {
+   "open": 175,
+   "breach": 6
+  },
+  "trader_payout_per_attempt": 488.85,
+  "net_per_attempt_after_fee": 343.85,
+  "payout_per_funded_month": 121.03,
+  "days_start_to_first_payout": 291,
+  "keepalive_trades": [
+   0,
+   0
+  ]
+ },
+ "Miami V2 | v2": {
+  "pass": 6.1,
+  "breach": 1.5,
+  "breach_ci95": [
+   0.0,
+   4.5
+  ],
+  "open": 0.0,
+  "days_to_pass": 87.5,
+  "wk_avg_in_eval": 47.51,
+  "surv30": 100.0,
+  "surv90": 0.0,
+  "surv180": 0.0,
+  "p_first_payout": 81.2,
+  "p_first_payout_complete_followup": 81.2,
+  "passes_complete_followup": 16,
+  "funded_status": {
+   "inactive": 16
+  },
+  "trader_payout_per_attempt": 34.91,
+  "net_per_attempt_after_fee": -333.09,
+  "payout_per_funded_month": 385.88,
+  "days_start_to_first_payout": 94,
+  "keepalive_trades": [
+   0,
+   0
+  ]
+ },
+ "Builder | v2": {
+  "pass": 4.2,
+  "breach": 0.0,
+  "breach_ci95": [
+   0.0,
+   0.0
+  ],
+  "open": 0.0,
+  "days_to_pass": 38,
+  "wk_avg_in_eval": 44.67,
+  "surv30": 45.5,
+  "surv90": 0.0,
+  "surv180": 0.0,
+  "p_first_payout": 0.0,
+  "p_first_payout_complete_followup": 0.0,
+  "passes_complete_followup": 11,
+  "funded_status": {
+   "inactive": 11
+  },
+  "trader_payout_per_attempt": 0.0,
+  "net_per_attempt_after_fee": -105.0,
+  "payout_per_funded_month": 0.0,
+  "days_start_to_first_payout": null,
+  "keepalive_trades": [
+   0,
+   0
+  ]
+ },
+ "Rapid EOD | v2": {
+  "pass": 1.9,
+  "breach": 0.0,
+  "breach_ci95": [
+   0.0,
+   0.0
+  ],
+  "open": 0.0,
+  "days_to_pass": 45,
+  "wk_avg_in_eval": 44.71,
+  "surv30": 40.0,
+  "surv90": 0.0,
+  "surv180": 0.0,
+  "p_first_payout": 0.0,
+  "p_first_payout_complete_followup": 0.0,
+  "passes_complete_followup": 5,
+  "funded_status": {
+   "inactive": 5
+  },
+  "trader_payout_per_attempt": 0.0,
+  "net_per_attempt_after_fee": -145.0,
+  "payout_per_funded_month": 0.0,
+  "days_start_to_first_payout": null,
+  "keepalive_trades": [
+   0,
+   0
+  ]
+ },
+ "Miami V2 | v2+keepalive": {
+  "pass": 68.6,
+  "breach": 1.5,
+  "breach_ci95": [
+   0.0,
+   4.5
+  ],
+  "open": 29.9,
+  "days_to_pass": 204,
+  "wk_avg_in_eval": 51.14,
+  "surv30": 98.3,
+  "surv90": 96.1,
+  "surv180": 90.1,
+  "p_first_payout": 95.0,
+  "p_first_payout_complete_followup": 95.0,
+  "passes_complete_followup": 181,
+  "funded_status": {
+   "open": 163,
+   "breach": 18
+  },
+  "trader_payout_per_attempt": 1048.41,
+  "net_per_attempt_after_fee": 680.41,
+  "payout_per_funded_month": 267.8,
+  "days_start_to_first_payout": 234.5,
+  "keepalive_trades": [
+   33,
+   33
+  ]
+ },
+ "Builder | v2+keepalive": {
+  "pass": 82.2,
+  "breach": 4.2,
+  "breach_ci95": [
+   0.0,
+   12.5
+  ],
+  "open": 13.6,
+  "days_to_pass": 157,
+  "wk_avg_in_eval": 52.64,
+  "surv30": 100.0,
+  "surv90": 85.3,
+  "surv180": 82.9,
+  "p_first_payout": 50.7,
+  "p_first_payout_complete_followup": 50.7,
+  "passes_complete_followup": 217,
+  "funded_status": {
+   "open": 180,
+   "breach": 37
+  },
+  "trader_payout_per_attempt": 196.66,
+  "net_per_attempt_after_fee": 91.66,
+  "payout_per_funded_month": 44.92,
+  "days_start_to_first_payout": 237.0,
+  "keepalive_trades": [
+   58,
+   58
+  ]
+ },
+ "Rapid EOD | v2+keepalive": {
+  "pass": 68.6,
+  "breach": 4.2,
+  "breach_ci95": [
+   0.0,
+   12.5
+  ],
+  "open": 27.3,
+  "days_to_pass": 163,
+  "wk_avg_in_eval": 54.14,
+  "surv30": 100.0,
+  "surv90": 98.3,
+  "surv180": 96.7,
+  "p_first_payout": 70.2,
+  "p_first_payout_complete_followup": 70.2,
+  "passes_complete_followup": 181,
+  "funded_status": {
+   "open": 175,
+   "breach": 6
+  },
+  "trader_payout_per_attempt": 478.56,
+  "net_per_attempt_after_fee": 333.56,
+  "payout_per_funded_month": 118.59,
+  "days_start_to_first_payout": 291,
+  "keepalive_trades": [
+   58,
+   58
+  ]
+ }
+}

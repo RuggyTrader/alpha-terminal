@@ -4,9 +4,9 @@ MANIFEST: SHA-256 of every other project file (line endings and trailing spaces 
 cloud and stops on any difference. SELFTEST_SHA256: fingerprint of at_stream.selftest() computed by the local engine.
 """
 MANIFEST = {
-    "at_config.py": "a2f2ed72c8179a8abe6e4e5c5cd5745860da954b9d6a3ade4f68b5db83ef3997",
-    "at_stream.py": "13cc4c4b1f1aec96e3f0f38cab5a4cbf2f62aef5e7bf2ed3ecafbac311a9657e",
-    "main.py": "6078a7f33fa0f53d57a3b9ce5f2cdca251419bf2a79d1f7e35e3d8b4dc7099e8",
+    "at_config.py": "e2ad26871b4279ce4485c1495be096cf5c19111128469da66be4f97011ee069e",
+    "at_stream.py": "acf4d49a6185b60c51b5c78dd02f46b1f0dda0ceccd7b99a072a7a9208e2f0be",
+    "main.py": "47d73725316d5be13b9fe182ce7416a47950d5013ec9f125792213ab45107903",
     "mffu_account.py": "107b79c81dd7766d0ac93ab1ce9ee97e5399dbed9b0435414c0a1cb6caca03f2",
     "mffu_calendar.py": "67f2d1821b433055d7b25feaf13ec95785af74a75b99c15dd864d4cbe22cc282",
     "mffu_compliance.py": "91cfb7f0687bbca3b8a2e168b7e6ee558205a67fc2987e744e3b115d9ea6f03a",
@@ -14,17 +14,20 @@ MANIFEST = {
     "mffu_evaluate.py": "573700a946488185cbc3c0609d6b5ae7fd74d19d49c0be367e3bd6059986417a",
     "mffu_execution.py": "2e6efa696880f30e1a8d4aa5f61cf01bf453b3db8764dba7374007ca3aff542d",
     "mffu_experiments.py": "e420d0e65dc81763c71c6941d67f3b3b7e58cac5d1b5a677e59997d3ae207c78",
-    "mffu_instruments.py": "1594d8b4cce18b3248a98499b51a807facea01c286380c4e8bfe7c5163af880f",
+    "mffu_instruments.py": "40d974da0f8405f4f3cc4ef5ae0f0db9d669f3fda7af4123c82b760ed45d5665",
     "mffu_rules.py": "66050503003830eb4b3c7745b6e5a85ee03bd0b3b3d4614e96e173667f2d71eb",
     "mffu_sources.py": "f90a4d644f896006676204298ef88e0b9988017280b8a1a2ba52ba0303f5da38",
     "mffu_t1_calendar.py": "c0e75f21da6139d1536f80065996edfb0de7c6e585f6e1c5a24baa4ccd6092ca",
     "ote_data.py": "0860257ab784917ae5eac18e69982bd52dfff19799232e34842d58c2afe1cc7e",
     "ote_indicators.py": "0d51804c31e3a5f0a917eee189af30658befc7358dad4fe5d7d2638720055e71",
     "ote_locked.py": "1d8b59cef06529ca04df2c0ce13970cbb0998a6a77709ad360d177f1741a4938",
-    "ote_replay.py": "631f137789a63a2af40581f8de79774ddd97c50624b31ad43767082c96f9c1d9",
+    "ote_replay.py": "91c81c9cb74ac8771b8b17fc6ff6ac5898207606788abaf0679f5762e0c21d3f",
     "ote_report.py": "541e4454fc8a91fb1218fa9d9f88cdacff8084b7a52c099e955a04cf6734c6aa",
-    "ote_rolls.py": "db945c6a3ef41dc7b8b8f68f14ac736a6109d77ed451b19cde9f0b3995ca9a6a",
-    "ote_strategy.py": "87687337a040f22f425b0e684680344ba35c1aebee3770a6b83a6be75b73fc8d",
+    "ote_research.py": "bd13163b3fb678c2241f802f9d1f38cebf60bfd5e47cd281e43a7ae117089330",
+    "ote_research_features.py": "943698466aed15f8f0a475ca226ac90e808d1673f2edd239c85ac3117fd98a72",
+    "ote_rolls.py": "48667775f6e6582ed9b753e1bf0358e5a5e82b701a2208851ddcaf6309974342",
+    "ote_stdv_lab.py": "74dd97ffb717252581050381ef6771fcd1bd99992042bb29a64c4e91089f31f5",
+    "ote_strategy.py": "cac5cabd38472f5e459e7ff6dae080180df9198924612b3c1e8ca9c7b27953d1",
 }
-BUNDLE_SHA256 = "e191bb9a1ebfd595eb4f06c9b4918a1c28fe2d850f423ec7e1ed90eea84f32f0"
+BUNDLE_SHA256 = "cdcd8882dda60421386ce85de4188f1e00f9d59da938dfcf4aa089ea94481c02"
 SELFTEST_SHA256 = "b37fb9221c96e4a1dfa48c17ab9dd6087dedf52a7f72894167bcb00154b6b5f8"

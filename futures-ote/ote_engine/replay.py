@@ -76,12 +76,16 @@ class PeriodAccumulator:
         return res, [self.first, self.last]
 
 
-def run_segment(bars: Dict[str, List[Any]], seg: Dict[str, Any], lo, hi, st, ex, overlay=None, acc: Optional[PeriodAccumulator] = None):
+def run_segment(bars: Dict[str, List[Any]], seg: Dict[str, Any], lo, hi, st, ex, overlay=None, acc: Optional[PeriodAccumulator] = None, ext=None):
     """Run one roll segment. bars: that contract's own bars from (window start - WARMUP) up to the window end."""
     w = window(seg, lo, hi)
     if w is None:
         return None
-    r = run(bars, st, ex, window=w, overlay=overlay)
+    if ext is not None and getattr(ext, "standalone", None):     # research control: order-flow entries without OTE
+        from .research_features import standalone_run
+        r = standalone_run(bars, st, ex, w, ext)
+    else:
+        r = run(bars, st, ex, window=w, overlay=overlay, ext=ext)
     if acc is not None:
         acc.add(r, bars["t"], w[0], w[1], seg["symbol"])
     return r
@@ -93,16 +97,19 @@ def segment_bars(df: pd.DataFrame, seg: Dict[str, Any], lo, hi) -> Optional[Dict
         return None
     a, b = w
     sub = df[(df["symbol"] == seg["symbol"]) & (df["time"] >= a - WARMUP) & (df["time"] < b)]
-    return {"t": list(sub["time"]), "o": sub["open"].tolist(), "h": sub["high"].tolist(), "l": sub["low"].tolist(), "c": sub["close"].tolist()}
+    out = {"t": list(sub["time"]), "o": sub["open"].tolist(), "h": sub["high"].tolist(), "l": sub["low"].tolist(), "c": sub["close"].tolist()}
+    if "volume" in sub:
+        out["v"] = sub["volume"].tolist()
+    return out
 
 
-def run_period(df: pd.DataFrame, segs: List[Dict[str, Any]], lo, hi, st, ex, overlay=None):
+def run_period(df: pd.DataFrame, segs: List[Dict[str, Any]], lo, hi, st, ex, overlay=None, ext=None):
     """Local reference: every segment of the period, from a DataFrame of all contracts' bars."""
     acc = PeriodAccumulator()
     for s in segs:
         bars = segment_bars(df, s, lo, hi)
         if bars is not None:
-            run_segment(bars, s, lo, hi, st, ex, overlay, acc)
+            run_segment(bars, s, lo, hi, st, ex, overlay, acc, ext=ext)
     return acc.result()
 
 

@@ -67,7 +67,7 @@ def test_bundle_is_current_fits_free_tier_and_self_test_matches_local_engine():
     r = subprocess.run([sys.executable, "-B", os.path.join(QC, "build_bundle.py"), "--check"], capture_output=True, text=True, cwd=HERE)
     assert r.returncode == 0, r.stdout + r.stderr
     files = [f for f in os.listdir(CLOUD) if os.path.isfile(os.path.join(CLOUD, f))]
-    assert len(files) + 1 <= 25                                         # + the project's research.ipynb
+    assert len(files) <= 25                                             # research.ipynb deleted from the cloud project
     assert all(os.path.getsize(os.path.join(CLOUD, f)) <= 32_000 for f in files)
     bundle, selftest = I.committed_bundle()
     assert selftest == A.selftest()                                    # cloud fingerprint == this engine, from package sources
@@ -138,7 +138,8 @@ def _drive(tmp, data, params, cloud=CLOUD, cfg=None):
 
 
 def test_cloud_main_matches_reference_skips_non_genuine_bars_and_is_importable(data, tmp_path):
-    r, o = _drive(str(tmp_path), data, {"mode": "mffu", "period": "dev", "jobs": "builder-50k"})
+    # plain-text result lines (QuantConnect refuses compressed/encoded project code): one MFFU scenario per backtest fits
+    r, o = _drive(str(tmp_path), data, {"mode": "mffu", "period": "dev", "jobs": "builder-50k:C2_base"})
     assert r.returncode == 0, r.stderr[-3000:]
     assert o["universe"] == {"fill_forward": False, "extended": True} and o["filter"] == [0, 200]
     assert o["add_future"]["data_normalization_mode"] == "Raw" and o["add_future"]["fill_forward"] == "False"
@@ -146,7 +147,7 @@ def test_cloud_main_matches_reference_skips_non_genuine_bars_and_is_importable(d
     (p,) = A.decode_lines("\n".join(o["logs"])).values()
     assert p["sources"]["status"] == "VERIFIED" and p["orders_placed"] == 0 and p["external_execution"] == "DISABLED"
     lo = data.df["time"].min()
-    for sc in ("C2_base", "C3_conservative", "C4_stress", "C1_optimistic"):
+    for sc in ("C2_base",):
         assert A.canonical(p["runs"][f"builder-50k__{sc}"]) == A.canonical(_ref_mffu(data, lo, data.hold, "builder-50k", sc))
     cfg = N(DATA_START=(2023, 11, 1), DATA_END=data.cfg["DATA_END"], HOLDOUT_START=data.cfg["HOLDOUT_START"], DEV_RESULTS_SHA256=None)
     bundle, selftest = I.committed_bundle()

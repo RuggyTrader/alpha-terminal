@@ -1,0 +1,36 @@
+ M futures-ote/mffu/instruments.py
+ M futures-ote/ote_engine/replay.py
+ M futures-ote/ote_engine/rolls.py
+ M futures-ote/ote_engine/strategy.py
+ M futures-ote/qc/at_config.py
+ M futures-ote/qc/at_stream.py
+ M futures-ote/qc/build_bundle.py
+ M futures-ote/qc/cloud/at_build.py
+ M futures-ote/qc/cloud/at_config.py
+ M futures-ote/qc/cloud/at_stream.py
+ M futures-ote/qc/cloud/main.py
+ M futures-ote/qc/cloud/mffu_instruments.py
+ M futures-ote/qc/cloud/ote_replay.py
+ M futures-ote/qc/cloud/ote_rolls.py
+ M futures-ote/qc/cloud/ote_strategy.py
+ M futures-ote/qc/main.py
+ M futures-ote/tests/test_qc.py
+?? futures-ote/AMD.md
+?? futures-ote/LAB.md
+?? futures-ote/RESEARCH.md
+?? futures-ote/amd/
+?? futures-ote/ote_engine/research.py
+?? futures-ote/ote_engine/research_features.py
+?? futures-ote/ote_engine/stdv_lab.py
+?? futures-ote/qc/build_label_nb.py
+?? futures-ote/qc/cloud/ote_research.py
+?? futures-ote/qc/cloud/ote_research_features.py
+?? futures-ote/qc/cloud/ote_stdv_lab.py
+?? futures-ote/qc/cloud_amd/
+?? futures-ote/qc/cloud_label/
+?? futures-ote/qc/lab_analyze.py
+?? futures-ote/qc/research_import.py
+?? futures-ote/results/qc/
+?? futures-ote/tests/test_amd.py
+?? futures-ote/tests/test_lab.py
+?? futures-ote/tests/test_research.py

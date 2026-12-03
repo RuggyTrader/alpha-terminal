@@ -13,13 +13,11 @@ deterministic engine self-test, and source-integrity hashing used by main.py and
 """
 from __future__ import annotations
 
-import base64
 import bisect
 import datetime as dt
 import hashlib
 import json
 import random
-import zlib
 from typing import Any, Dict, List, Optional
 from zoneinfo import ZoneInfo
 
@@ -30,13 +28,14 @@ from ote_replay import (PeriodAccumulator, WARMUP, ambiguous, full_execution, ru
 from ote_strategy import Settings, Execution, run
 from ote_data import validate
 from mffu_experiments import CONFIGS, SCENARIOS, execution_for, make_overlay
+from ote_research import IDS as R_IDS, variant as r_variant, summary as r_summary
 
 ET = "America/New_York"
 _ETZ = ZoneInfo(ET)
 _UTC = dt.timezone.utc
 MONTHS = "FGHJKMNQUVXZ"
 SCHEMA = "alpha-terminal.qc-result.v1"
-PREFIX = "ATQC1"
+PREFIX = "ATQC2"           # plain-text JSON lines (QuantConnect does not allow compressed or encoded content in project files)
 LOG_BUDGET = 9000          # characters of result lines per backtest (free tier: 10 KB of logs per backtest)
 CHUNK = 3000               # characters per log line (QuantConnect caps a line at 8,192)
 PRUNE_DAYS = 12            # non-front contracts keep this much history (warm-up needs 10 days)
@@ -97,6 +96,22 @@ class MffuJob:
         return account_view(self.ov, rep)
 
 
+class ResearchJob:
+    """One pre-registered OTE research variant (ote_engine.research.VARIANTS) under one MFFU cost scenario, 1 MNQ contract."""
+
+    def __init__(self, vid: str, scenario: str, spec):
+        self.name, self.vid, self.sc = f"{vid}__{scenario}", vid, scenario
+        self.st, self.ext = r_variant(vid)
+        self.ex, self.acc = execution_for(scenario, spec), PeriodAccumulator()
+
+    def segment(self, bars, seg, lo, hi, st, bar_at):
+        run_segment(bars, seg, lo, hi, self.st, self.ex, None, self.acc, ext=self.ext)
+
+    def result(self, hold_start):
+        res, times = self.acc.result()
+        return r_summary(res, times)
+
+
 def make_jobs(mode: str, spec: str, instrument, news) -> List[Any]:
     """mode 'full': spec = comma list of S0..S3 scenarios (each with all 3 sizings); mode 'mffu': comma list of config ids or
     config:scenario items (a bare config id means all 4 pre-registered cost scenarios). Unknown names are refused."""
@@ -117,6 +132,21 @@ def make_jobs(mode: str, spec: str, instrument, news) -> List[Any]:
             if cid not in ids or (sc and sc not in SCENARIOS):
                 raise ValueError(f"unknown MFFU job {it}")
             jobs += [MffuJob(cid, s, instrument, news) for s in ([sc] if sc else SCENARIOS)]
+    elif mode == "research":   # items: variant id (C2_base) or id:scenario
+        for it in items:
+            vid, _, sc = it.partition(":")
+            sc = sc or "C2_base"
+            if vid not in R_IDS or sc not in SCENARIOS:
+                raise ValueError(f"unknown research job {it}")
+            jobs.append(ResearchJob(vid, sc, instrument))
+    elif mode == "lab":        # STDV + CVD + PD-array lab (ote_engine/stdv_lab.py): STUDY[=fams] and model ids
+        from ote_stdv_lab import lab_jobs
+        jobs = [ResearchJob("A", "C2_base", instrument) if it == "A" else None for it in items]
+        rest = lab_jobs([it for it in items if it != "A"], instrument)
+        jobs = [j if j is not None else rest.pop(0) for j in jobs]
+    elif mode == "amd":        # independent AMD + STDV + CVD + PD-array strategy (amd/), its own QuantConnect project
+        from amd_model import amd_jobs
+        jobs = amd_jobs(items)
     else:
         raise ValueError(f"unknown mode {mode}")
     names = [j.name for j in jobs]
@@ -128,8 +158,10 @@ def make_jobs(mode: str, spec: str, instrument, news) -> List[Any]:
 class Stream:
     """Feed bars with add() in non-decreasing time order (all contracts of one minute together), then call finish()."""
 
-    def __init__(self, root: str, lo: Optional[pd.Timestamp], hi: Optional[pd.Timestamp], jobs: List[Any], st: Optional[Settings] = None, tick: float = 0.25):
+    def __init__(self, root: str, lo: Optional[pd.Timestamp], hi: Optional[pd.Timestamp], jobs: List[Any], st: Optional[Settings] = None, tick: float = 0.25,
+                 extra: tuple = ()):
         self.root, self.lo, self.hi, self.jobs, self.st, self.tick = root, lo, hi, jobs, st or Settings(), tick
+        self.extra = tuple(extra)   # per-minute order-flow fields built from ticks (qc/main.py data=tick), e.g. bv, sv
         self.bufs: Dict[str, Dict[str, list]] = {}
         self.day = None
         self.next_day_ns = None
@@ -144,7 +176,7 @@ class Stream:
         self.last_t = -1
 
     # ------------------------------------------------------------ input
-    def add(self, sym: str, t_ns: int, o: float, h: float, l: float, c: float, v: float):
+    def add(self, sym: str, t_ns: int, o: float, h: float, l: float, c: float, v: float, x: Optional[Dict[str, float]] = None):
         if t_ns < self.last_t:
             raise ValueError("bars must arrive in time order")
         self.last_t = t_ns
@@ -164,8 +196,10 @@ class Stream:
         self.day_vol[sym] = self.day_vol.get(sym, 0.0) + v
         b = self.bufs.get(sym)
         if b is None:
-            b = self.bufs[sym] = {"t": [], "o": [], "h": [], "l": [], "c": [], "v": []}
+            b = self.bufs[sym] = {"t": [], "o": [], "h": [], "l": [], "c": [], "v": [], **{k: [] for k in self.extra}}
         b["t"].append(t_ns); b["o"].append(o); b["h"].append(h); b["l"].append(l); b["c"].append(c); b["v"].append(v)
+        for k in self.extra:
+            b[k].append((x or {}).get(k, 0.0))
         cv = self.coverage.get(sym)
         if cv is None:
             cv = self.coverage[sym] = {"first": t_ns, "last": t_ns, "days": 0, "_d": None}
@@ -226,7 +260,9 @@ class Stream:
             return
         a, bb = w
         j0, j1 = bisect.bisect_left(t_all, (a - WARMUP).value), bisect.bisect_left(t_all, bb.value)
-        bars = {"t": ns_to_et(t_all[j0:j1]), "o": b["o"][j0:j1], "h": b["h"][j0:j1], "l": b["l"][j0:j1], "c": b["c"][j0:j1]}
+        bars = {"t": ns_to_et(t_all[j0:j1]), "o": b["o"][j0:j1], "h": b["h"][j0:j1], "l": b["l"][j0:j1], "c": b["c"][j0:j1], "v": b["v"][j0:j1]}
+        for k in self.extra:
+            bars[k] = b[k][j0:j1]
         pos = {tt: k for k, tt in enumerate(bars["t"])}
 
         def bar_at(contract, t):
@@ -269,11 +305,13 @@ def canonical(obj) -> bytes:
 
 
 def encode(payload: Dict[str, Any]) -> List[str]:
+    """Readable plain-text log lines: the canonical JSON split into chunks, plus a checksum line. Spaces (which only occur
+    inside JSON strings, the separators being compact) are written as \\u0020 so a log viewer cannot trim them."""
     raw = canonical(payload)
-    blob = base64.b64encode(zlib.compress(raw, 9)).decode()
+    text = raw.decode().replace(" ", "\\u0020")
     sha = hashlib.sha256(raw).hexdigest()
     pid = sha[:12]
-    parts = [blob[i:i + CHUNK] for i in range(0, len(blob), CHUNK)] or [""]
+    parts = [text[i:i + CHUNK] for i in range(0, len(text), CHUNK)] or [""]
     lines = [f"{PREFIX} {pid} {i + 1}/{len(parts)} {p}" for i, p in enumerate(parts)]
     lines.append(f"{PREFIX} {pid} END sha256={sha} bytes={len(raw)}")
     return lines
@@ -290,7 +328,7 @@ def decode_lines(text: str) -> Dict[str, Dict[str, Any]]:
     totals: Dict[str, int] = {}
     ends: Dict[str, tuple] = {}
     for line in text.splitlines():
-        m = re.search(rf"{PREFIX} ([0-9a-f]{{12}}) (\d+)/(\d+) ([A-Za-z0-9+/=]*)\s*$", line)
+        m = re.search(rf"{PREFIX} ([0-9a-f]{{12}}) (\d+)/(\d+) (\S*)\s*$", line)
         if m:
             chunks.setdefault(m.group(1), {})[int(m.group(2))] = m.group(4)
             totals[m.group(1)] = int(m.group(3))
@@ -303,7 +341,8 @@ def decode_lines(text: str) -> Dict[str, Dict[str, Any]]:
         got = chunks.get(pid, {})
         if totals.get(pid) is None or sorted(got) != list(range(1, totals[pid] + 1)):
             raise ValueError(f"payload {pid}: missing log lines (got {sorted(got)} of {totals.get(pid)})")
-        raw = zlib.decompress(base64.b64decode("".join(got[i] for i in sorted(got))))
+        obj = json.loads("".join(got[i] for i in sorted(got)))
+        raw = canonical(obj)
         if len(raw) != n or hashlib.sha256(raw).hexdigest() != sha or sha[:12] != pid:
             raise ValueError(f"payload {pid}: checksum mismatch")
         out[pid] = json.loads(raw)
@@ -361,10 +400,21 @@ def selftest() -> str:
 
 
 # ---------------------------------------------------------------- run plan (pre-registered boundaries, holdout seal)
+def sample_window(spec: str, cfg):
+    """'YYYY-MM-DD:YYYY-MM-DD' -> (start, end) inside the development period only (tick-data runs are too heavy for the
+    whole period on the free tier). Refuses any window that reaches the sealed holdout."""
+    a, b = spec.split(":")
+    lo, hi = pd.Timestamp(a).tz_localize(ET), pd.Timestamp(b).tz_localize(ET)
+    hold = pd.Timestamp(cfg.HOLDOUT_START).tz_localize(ET)
+    if not (lo < hi <= hold):
+        raise ValueError("sample window must lie inside the development period (before HOLDOUT_START)")
+    return lo, hi
+
+
 def plan(mode: str, period: str, cfg) -> Dict[str, Any]:
     """Backtest dates and the replay period for one run. cfg is at_config. Raises instead of running anything unsealed."""
-    if mode not in ("coverage", "full", "mffu"):
-        raise ValueError(f"mode must be coverage, full or mffu (got {mode!r})")
+    if mode not in ("coverage", "full", "mffu", "research", "lab", "amd"):
+        raise ValueError(f"mode must be coverage, full, mffu, research, lab or amd (got {mode!r})")
     start = tuple(cfg.DATA_START)
     if mode == "coverage":
         return {"start": start, "end": None, "lo": None, "hi": None, "hold_start": None, "period": "coverage"}
@@ -377,6 +427,18 @@ def plan(mode: str, period: str, cfg) -> Dict[str, Any]:
     if period == "dev":
         last = (hold - pd.Timedelta(days=1)).date()
         return {"start": start, "end": (last.year, last.month, last.day), "lo": None, "hi": hold, "hold_start": hold, "period": "dev"}
+    if period == "holdout" and mode == "amd":
+        if not getattr(cfg, "AMD_DEV_SHA256", None) or not getattr(cfg, "AMD_FINALISTS", None):
+            raise ValueError("REFUSED: the AMD holdout is sealed until the AMD development results are committed and AMD_DEV_SHA256 / AMD_FINALISTS are set")
+        return {"start": start, "end": (end_t.year, end_t.month, end_t.day), "lo": hold, "hi": end_t + pd.Timedelta(minutes=1), "hold_start": hold, "period": "holdout"}
+    if period == "holdout" and mode == "lab":
+        if not getattr(cfg, "LAB_DEV_SHA256", None) or not getattr(cfg, "LAB_FINALISTS", None):
+            raise ValueError("REFUSED: the lab holdout is sealed until the lab development results are committed and LAB_DEV_SHA256 / LAB_FINALISTS are set")
+        return {"start": start, "end": (end_t.year, end_t.month, end_t.day), "lo": hold, "hi": end_t + pd.Timedelta(minutes=1), "hold_start": hold, "period": "holdout"}
+    if period == "holdout" and mode == "research":
+        if not getattr(cfg, "RESEARCH_DEV_SHA256", None) or not getattr(cfg, "RESEARCH_FINALISTS", None):
+            raise ValueError("REFUSED: the research holdout is sealed until the development results are committed and RESEARCH_DEV_SHA256 / RESEARCH_FINALISTS are set")
+        return {"start": start, "end": (end_t.year, end_t.month, end_t.day), "lo": hold, "hi": end_t + pd.Timedelta(minutes=1), "hold_start": hold, "period": "holdout"}
     if period == "holdout":
         if not cfg.DEV_RESULTS_SHA256:
             raise ValueError("REFUSED: the holdout is sealed until the development results are imported, committed and their SHA-256 is set in at_config.py")
@@ -401,6 +463,30 @@ def build_payload(*, mode, period, jobs_spec, p, stream, result, bundle, sources
     if mode == "coverage" and stream.last_ns is not None:
         end = ns_to_et([stream.last_ns])[0]
         out["proposed"] = {"DATA_END": end.strftime("%Y-%m-%d %H:%M"), "HOLDOUT_START": holdout_start_for(end).strftime("%Y-%m-%d")}
+    return out
+
+
+def compact(payload: Dict[str, Any]) -> Dict[str, Any]:
+    """Plain-text results are ~3x larger than the old compressed lines; when a coverage/full payload does not fit the
+    free tier's log budget, keep the same information in a shorter form (dates and counts only, no market data)."""
+    out = dict(payload)
+    cov = out.get("coverage")
+    if cov:
+        segs = cov.get("front_segments", [])
+        out["coverage"] = {"first_bar_et": cov.get("first_bar_et"), "last_bar_et": cov.get("last_bar_et"), "bars_used": cov.get("bars_used"),
+                           "bars_after_period_ignored": cov.get("bars_after_period_ignored"), "contracts": len(cov.get("contracts", {})),
+                           "contract_days": {k: v["session_days"] for k, v in cov.get("contracts", {}).items()},
+                           "front_segments": [[x["symbol"], x["from"][:10], x["to"][:16], int(x["capped_at_expiry"])] for x in segs]}
+    val = out.get("validation_front")
+    if val:
+        tot = {k: 0 for k in VALIDATION_KEYS if k != "off_tick_share"}
+        worst_off = 0.0
+        for v in val.values():
+            for k in tot:
+                tot[k] += v.get(k) or 0
+            worst_off = max(worst_off, v.get("off_tick_share") or 0.0)
+        out["validation_front"] = {"contracts": len(val), "totals": tot, "max_off_tick_share": worst_off}
+    out["compacted"] = True
     return out
 
 

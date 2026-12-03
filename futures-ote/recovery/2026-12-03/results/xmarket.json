@@ -1,0 +1,154 @@
+{
+ "roots": {
+  "MNQ": {
+   "n": 1193,
+   "weeks": 327,
+   "tpw": 3.65,
+   "net": 17988.86,
+   "wk_avg": 55.01,
+   "wk_med": 0.0,
+   "pf": 1.318,
+   "win": 41.3,
+   "exp": 15.08,
+   "avg_win": 151.34,
+   "avg_loss": -80.89,
+   "sharpe": 1.41,
+   "max_dd": 1783.66,
+   "ret_dd": 1.6,
+   "worst_trade": -446.98,
+   "best_trade": 3628.52,
+   "years": {
+    "2019": -235.76,
+    "2020": 1869.14,
+    "2021": 979.72,
+    "2022": 4454.28,
+    "2023": 3041.22,
+    "2024": 4393.16,
+    "2025": 3487.1
+   },
+   "train": {
+    "wk": 37.59,
+    "t": 2.48,
+    "weeks": 188
+   },
+   "val": {
+    "wk": 78.57,
+    "t": 2.61,
+    "weeks": 139
+   },
+   "wk_ci95": [
+    28.49,
+    86.53
+   ],
+   "corr_daily_mnq": 1.0,
+   "same_day_share_with_mnq_pct": 100.0,
+   "first_day": "2019-05-28"
+  }
+ },
+ "note": "ALPHA TERMINAL \u2014 cross-market NB-1 (frozen rule, unchanged parameters) analysis from QC trade dumps. SIMULATED only.\n\nInputs: results/dumps/NB.json (MNQ) and results/dumps/XM_<ROOT>.json (3 parts each, N:DUMP_i_3:X:NOISE@B with root=<ROOT>).\nPer root: weekly avg/median (incl. no-trade weeks), PF, win rate, expectancy, annualised Sharpe (weekly), max DD,\nper-year net, train (<2023) / validation (>=2023) weekly averages and t, daily-P&L correlation with MNQ and same-day\noverlap. Portfolio: chronological shared-account simulation (acctsim, Miami V2 / Rapid EOD rules) where all trades of\none day are merged into one pseudo-trade with net = sum and adverse excursion = SUM of adverse excursions (assumes all\npositions hit their worst point at the same moment: conservative for intraday trailing/static floors).\n",
+ "eligible_for_portfolio": [],
+ "portfolios": {
+  "MNQ x1": {
+   "period_start": "2019-05-28",
+   "wk_avg": 55.01,
+   "wk_med": 0.0,
+   "pf": 1.404,
+   "sharpe": 1.41,
+   "max_dd": 1674.74,
+   "ret_dd": 1.71,
+   "train": {
+    "wk": 37.59,
+    "t": 2.48,
+    "weeks": 188
+   },
+   "val": {
+    "wk": 78.57,
+    "t": 2.61,
+    "weeks": 139
+   },
+   "miami": {
+    "eval_pass": 62.8,
+    "eval_breach": 5.1,
+    "eval_open": 32.1,
+    "days_to_pass_med": 203.5,
+    "surv90": 93.0,
+    "surv180": 88.4,
+    "p_first_payout": 93.0,
+    "funded_breach": 11.6,
+    "days_to_first_payout_med": 28.0,
+    "payouts_per_pass": 3.28,
+    "gross_payout_per_pass": 1780.28,
+    "trader_payout_per_pass": 1424.22,
+    "trader_per_attempt": 894.04,
+    "net_per_attempt": 526.04
+   },
+   "rapid": {
+    "eval_pass": 67.2,
+    "eval_breach": 4.0,
+    "eval_open": 28.8,
+    "days_to_pass_med": 169.0,
+    "surv90": 98.4,
+    "surv180": 96.7,
+    "p_first_payout": 70.1,
+    "funded_breach": 3.3,
+    "days_to_first_payout_med": 84,
+    "payouts_per_pass": 1.29,
+    "gross_payout_per_pass": 865.41,
+    "trader_payout_per_pass": 778.87,
+    "trader_per_attempt": 523.03,
+    "net_per_attempt": 378.03
+   }
+  },
+  "MNQ x2": {
+   "period_start": "2019-05-28",
+   "wk_avg": 110.02,
+   "wk_med": 0.0,
+   "pf": 1.404,
+   "sharpe": 1.41,
+   "max_dd": 3349.48,
+   "ret_dd": 1.71,
+   "train": {
+    "wk": 75.18,
+    "t": 2.48,
+    "weeks": 188
+   },
+   "val": {
+    "wk": 157.14,
+    "t": 2.61,
+    "weeks": 139
+   },
+   "miami": {
+    "eval_pass": 66.8,
+    "eval_breach": 33.2,
+    "eval_open": 0.0,
+    "days_to_pass_med": 95,
+    "surv90": 20.8,
+    "surv180": 0.0,
+    "p_first_payout": 58.5,
+    "funded_breach": 100.0,
+    "days_to_first_payout_med": 8,
+    "payouts_per_pass": 1.77,
+    "gross_payout_per_pass": 1169.04,
+    "trader_payout_per_pass": 935.23,
+    "trader_per_attempt": 624.62,
+    "net_per_attempt": 256.62
+   },
+   "rapid": {
+    "eval_pass": 40.5,
+    "eval_breach": 52.9,
+    "eval_open": 6.6,
+    "days_to_pass_med": 107,
+    "surv90": 52.3,
+    "surv180": 19.8,
+    "p_first_payout": 64.0,
+    "funded_breach": 80.2,
+    "days_to_first_payout_med": 49,
+    "payouts_per_pass": 2.14,
+    "gross_payout_per_pass": 1548.83,
+    "trader_payout_per_pass": 1393.95,
+    "trader_per_attempt": 564.7,
+    "net_per_attempt": 419.7
+   }
+  }
+ }
+}

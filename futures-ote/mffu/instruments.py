@@ -40,7 +40,15 @@ MNQ = FuturesSpec("MNQ", "Micro E-mini Nasdaq-100", "NQ", 2.0, 0.25, 0.50, 0.1, 
                   "Trading terminates at 9:30 a.m. ET on the 3rd Friday of the contract month", "C1")
 MES = FuturesSpec("MES", "Micro E-mini S&P 500", "ES", 5.0, 0.25, 1.25, 0.1, "HMUZ",
                   "Trading terminates at 9:30 a.m. ET on the 3rd Friday of the contract month", "C2")
-INSTRUMENTS = {"MNQ": MNQ, "MES": MES}
+M2K = FuturesSpec("M2K", "Micro E-mini Russell 2000", "RTY", 5.0, 0.1, 0.50, 0.1, "HMUZ",
+                  "Trading terminates at 9:30 a.m. ET on the 3rd Friday of the contract month", "C3")
+MYM = FuturesSpec("MYM", "Micro E-mini Dow", "YM", 0.5, 1.0, 0.50, 0.1, "HMUZ",
+                  "Trading terminates at 9:30 a.m. ET on the 3rd Friday of the contract month", "C4")
+MGC = FuturesSpec("MGC", "Micro Gold", "GC", 10.0, 0.1, 1.00, 0.1, "GJMQVZ",
+                  "Trading terminates on the 3rd last business day of the contract month", "C5")
+MCL = FuturesSpec("MCL", "Micro WTI Crude Oil", "CL", 100.0, 0.01, 1.00, 0.1, "FGHJKMNQUVXZ",
+                  "Trading terminates 4 business days before the CL termination day", "C6")
+INSTRUMENTS = {"MNQ": MNQ, "MES": MES, "M2K": M2K, "MYM": MYM, "MGC": MGC, "MCL": MCL}
 
 
 def validate_qty(qty) -> int:

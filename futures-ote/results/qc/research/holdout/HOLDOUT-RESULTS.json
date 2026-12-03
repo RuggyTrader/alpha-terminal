@@ -1,0 +1,66 @@
+{
+ "period": "holdout 2025-09-01 .. 2026-09-01 ET (unseen; run once after sealing dev SHA 10c6fc9a...)",
+ "payload_bundle": "2b6c843fb73a9d8b",
+ "runs": {
+  "A__C2_base": {
+   "n": 3807,
+   "net": -7144.86,
+   "gross_precomm": -1510.5,
+   "pf": 0.87,
+   "win": 36.85,
+   "max_dd_intraday": 7289.18,
+   "wk_avg": -134.81,
+   "wk_med": -97,
+   "wk_pos": "19/53",
+   "wk_t": -2.13
+  },
+  "A__C3_conservative": {
+   "n": 3740,
+   "net": -11453.5,
+   "gross_precomm": -233.5,
+   "pf": 0.81,
+   "win": 33.98,
+   "max_dd_intraday": 11577,
+   "wk_avg": -216.1,
+   "wk_med": -154,
+   "wk_pos": "14/53",
+   "wk_t": -3.41
+  },
+  "P2E__C2_base": {
+   "n": 432,
+   "net": -4612.86,
+   "gross_precomm": -3973.5,
+   "pf": 0.78,
+   "win": 21.53,
+   "max_dd_intraday": 4908.8,
+   "wk_avg": -87.04,
+   "wk_med": -89.74,
+   "wk_pos": "23/53",
+   "wk_t": -2.04
+  },
+  "P2E__C3_conservative": {
+   "n": 427,
+   "net": -5993,
+   "gross_precomm": -4712,
+   "pf": 0.73,
+   "win": 20.84,
+   "max_dd_intraday": 6248.5,
+   "wk_avg": -113.08,
+   "wk_med": -131.5,
+   "wk_pos": "21/53",
+   "wk_t": -2.67
+  },
+  "P2F__C2_base": {
+   "n": 290,
+   "net": -3011.2,
+   "gross_precomm": -2582,
+   "pf": 0.77,
+   "win": 28.62,
+   "max_dd_intraday": 3396.06,
+   "wk_avg": -56.82,
+   "wk_med": -70.42,
+   "wk_pos": "20/53",
+   "wk_t": -2.2
+  }
+ }
+}

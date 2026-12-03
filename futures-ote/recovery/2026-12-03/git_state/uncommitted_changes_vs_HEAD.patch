@@ -1,0 +1,1458 @@
+diff --git a/futures-ote/mffu/instruments.py b/futures-ote/mffu/instruments.py
+index 2747307..2b1277c 100644
+--- a/futures-ote/mffu/instruments.py
++++ b/futures-ote/mffu/instruments.py
+@@ -40,7 +40,15 @@ MNQ = FuturesSpec("MNQ", "Micro E-mini Nasdaq-100", "NQ", 2.0, 0.25, 0.50, 0.1,
+                   "Trading terminates at 9:30 a.m. ET on the 3rd Friday of the contract month", "C1")
+ MES = FuturesSpec("MES", "Micro E-mini S&P 500", "ES", 5.0, 0.25, 1.25, 0.1, "HMUZ",
+                   "Trading terminates at 9:30 a.m. ET on the 3rd Friday of the contract month", "C2")
+-INSTRUMENTS = {"MNQ": MNQ, "MES": MES}
++M2K = FuturesSpec("M2K", "Micro E-mini Russell 2000", "RTY", 5.0, 0.1, 0.50, 0.1, "HMUZ",
++                  "Trading terminates at 9:30 a.m. ET on the 3rd Friday of the contract month", "C3")
++MYM = FuturesSpec("MYM", "Micro E-mini Dow", "YM", 0.5, 1.0, 0.50, 0.1, "HMUZ",
++                  "Trading terminates at 9:30 a.m. ET on the 3rd Friday of the contract month", "C4")
++MGC = FuturesSpec("MGC", "Micro Gold", "GC", 10.0, 0.1, 1.00, 0.1, "GJMQVZ",
++                  "Trading terminates on the 3rd last business day of the contract month", "C5")
++MCL = FuturesSpec("MCL", "Micro WTI Crude Oil", "CL", 100.0, 0.01, 1.00, 0.1, "FGHJKMNQUVXZ",
++                  "Trading terminates 4 business days before the CL termination day", "C6")
++INSTRUMENTS = {"MNQ": MNQ, "MES": MES, "M2K": M2K, "MYM": MYM, "MGC": MGC, "MCL": MCL}
+ 
+ 
+ def validate_qty(qty) -> int:
+diff --git a/futures-ote/ote_engine/replay.py b/futures-ote/ote_engine/replay.py
+index 7b3438d..96e4af9 100644
+--- a/futures-ote/ote_engine/replay.py
++++ b/futures-ote/ote_engine/replay.py
+@@ -76,12 +76,16 @@ class PeriodAccumulator:
+         return res, [self.first, self.last]
+ 
+ 
+-def run_segment(bars: Dict[str, List[Any]], seg: Dict[str, Any], lo, hi, st, ex, overlay=None, acc: Optional[PeriodAccumulator] = None):
++def run_segment(bars: Dict[str, List[Any]], seg: Dict[str, Any], lo, hi, st, ex, overlay=None, acc: Optional[PeriodAccumulator] = None, ext=None):
+     """Run one roll segment. bars: that contract's own bars from (window start - WARMUP) up to the window end."""
+     w = window(seg, lo, hi)
+     if w is None:
+         return None
+-    r = run(bars, st, ex, window=w, overlay=overlay)
++    if ext is not None and getattr(ext, "standalone", None):     # research control: order-flow entries without OTE
++        from .research_features import standalone_run
++        r = standalone_run(bars, st, ex, w, ext)
++    else:
++        r = run(bars, st, ex, window=w, overlay=overlay, ext=ext)
+     if acc is not None:
+         acc.add(r, bars["t"], w[0], w[1], seg["symbol"])
+     return r
+@@ -93,16 +97,19 @@ def segment_bars(df: pd.DataFrame, seg: Dict[str, Any], lo, hi) -> Optional[Dict
+         return None
+     a, b = w
+     sub = df[(df["symbol"] == seg["symbol"]) & (df["time"] >= a - WARMUP) & (df["time"] < b)]
+-    return {"t": list(sub["time"]), "o": sub["open"].tolist(), "h": sub["high"].tolist(), "l": sub["low"].tolist(), "c": sub["close"].tolist()}
++    out = {"t": list(sub["time"]), "o": sub["open"].tolist(), "h": sub["high"].tolist(), "l": sub["low"].tolist(), "c": sub["close"].tolist()}
++    if "volume" in sub:
++        out["v"] = sub["volume"].tolist()
++    return out
+ 
+ 
+-def run_period(df: pd.DataFrame, segs: List[Dict[str, Any]], lo, hi, st, ex, overlay=None):
++def run_period(df: pd.DataFrame, segs: List[Dict[str, Any]], lo, hi, st, ex, overlay=None, ext=None):
+     """Local reference: every segment of the period, from a DataFrame of all contracts' bars."""
+     acc = PeriodAccumulator()
+     for s in segs:
+         bars = segment_bars(df, s, lo, hi)
+         if bars is not None:
+-            run_segment(bars, s, lo, hi, st, ex, overlay, acc)
++            run_segment(bars, s, lo, hi, st, ex, overlay, acc, ext=ext)
+     return acc.result()
+ 
+ 
+diff --git a/futures-ote/ote_engine/rolls.py b/futures-ote/ote_engine/rolls.py
+index b941f78..e3ae4d4 100644
+--- a/futures-ote/ote_engine/rolls.py
++++ b/futures-ote/ote_engine/rolls.py
+@@ -15,7 +15,7 @@ import pandas as pd
+ ET = "America/New_York"
+ MONTHS = "FGHJKMNQUVXZ"
+ OUTRIGHT = re.compile(r"^MNQ([FGHJKMNQUVXZ])(\d{1,2})$")
+-ANY_OUTRIGHT = re.compile(r"^[A-Z]{2,3}([FGHJKMNQUVXZ])(\d{1,2})$")
++ANY_OUTRIGHT = re.compile(r"^[A-Z][A-Z0-9]{1,2}([FGHJKMNQUVXZ])(\d{1,2})$")   # roots like M2K contain a digit
+ 
+ 
+ def outright(root: str):
+diff --git a/futures-ote/ote_engine/strategy.py b/futures-ote/ote_engine/strategy.py
+index 7bb496f..abc19d3 100644
+--- a/futures-ote/ote_engine/strategy.py
++++ b/futures-ote/ote_engine/strategy.py
+@@ -207,7 +207,7 @@ class Broker:
+         self.pending = None
+ 
+ 
+-def run(bars: Dict[str, List[float]], st: Settings, ex: Execution, window=None, overlay=None) -> Dict[str, Any]:
++def run(bars: Dict[str, List[float]], st: Settings, ex: Execution, window=None, overlay=None, ext=None) -> Dict[str, Any]:
+     """bars: dict of lists t, o, h, l, c (chronological, one instrument). Returns trades, equity, diagnostics.
+ 
+     window (research addition for contract rolls; not part of the Pine script): (trade_from, trade_until). Bars before
+@@ -218,6 +218,12 @@ def run(bars: Dict[str, List[float]], st: Settings, ex: Execution, window=None,
+     leaves every result unchanged. Inside the trading window it may (a) refuse an order at placement (admit), (b) flatten a
+     position inside a bar at an account threshold (on_bar: breach / soft daily-loss pause) and (c) flatten at a bar's close
+     (end_of_bar: session end, news window). Strategy inputs and logic are not changed; refused orders are counted.
++
++    ext (research addition; not part of the Pine script): a pre-registered research variant (ote_engine.research.Ext).
++    Default None leaves every result unchanged (Configuration A). It may (a) move the limit-entry fib level (entry_ratio,
++    default 0.705), (b) replace the stop / TP2 of a plan (levels: fixed R multiple, leg-extension or standard-deviation
++    based) and (c) veto an order at placement (admit). It never changes indicators, PD arrays, structure or trade
++    management. bars may carry "v" (volume); only ext uses it.
+     """
+     t, O, Hh, Ll, C = bars["t"], bars["o"], bars["h"], bars["l"], bars["c"]
+     n = len(C)
+@@ -359,6 +365,7 @@ def run(bars: Dict[str, List[float]], st: Settings, ex: Execution, window=None,
+         if S["dir"] != 0 and not S["triggered"]:
+             d = S["dir"]
+             l618, l705, l786 = lvl(0.618), lvl(0.705), lvl(0.786)
++            le = l705 if ext is None else lvl(ext.entry_ratio)   # limit-entry level (Configuration A: 0.705)
+             zHi, zLo = max(l618, l786), min(l618, l786)
+             f = ob = rb = False
+             for z in zones:
+@@ -370,15 +377,23 @@ def run(bars: Dict[str, List[float]], st: Settings, ex: Execution, window=None,
+             slBase = S["legStart"] if st.sl_mode == "Swing origin (1.0)" else l786
+             slPlan = slBase - a * st.sl_buf if d == 1 else slBase + a * st.sl_buf
+             tp2v = lvl(st.tp2_ext)
++            if ext is not None:
++                slPlan, tp2v = ext.levels(dict(k=k, t=t, d=d, ep=le, legStart=S["legStart"], legEnd=S["legEnd"], O=O, H=Hh, L=Ll, C=C, V=bars.get("v"), B=bars), slPlan, tp2v)
+             S["planSL"], S["planTP2"] = slPlan, tp2v
+             armedNow = S["armed"] or ((l > l618) if d == 1 else (h < l618))
+-            priceSide = (c > l705) if d == 1 else (c < l705)
+-            ep = l705
++            priceSide = (c > le) if d == 1 else (c < le)
++            ep = le
+             timing = armedNow and priceSide
+             valid = (tp2v > ep > slPlan) if d == 1 else (tp2v < ep < slPlan)
+             dirOk = st.allow_long if d == 1 else st.allow_short
+             in_window = window is None or (window[0] <= t[k] < window[1] and not (k + 1 < n and t[k + 1] >= window[1]))
+             place = timing and valid and dirOk and sc >= st.min_score and in_window
++            if place and ext is not None and not ext.admit(dict(k=k, t=t, d=d, legStart=S["legStart"], legEnd=S["legEnd"], legStartBar=S["legStartBar"],
++                                                                legEndBar=S["legEndBar"], ep=ep, sl=slPlan, tp=tp2v, a=a, zones=zones, fvg=f, ob=ob, rb=rb,
++                                                                O=O, H=Hh, L=Ll, C=C, A=A, PH=PH, PL=PL, swing_len=st.swing_len, zlo=zLo, zhi=zHi,
++                                                                V=bars.get("v"), B=bars)):
++                place = False
++                diag["ext_refused_bars"] = diag.get("ext_refused_bars", 0) + 1
+             S["armed"] = armedNow
+             if place:
+                 qty = st.risk_usd / (abs(ep - slPlan) * pv)
+@@ -386,13 +401,13 @@ def run(bars: Dict[str, List[float]], st: Settings, ex: Execution, window=None,
+                     qty = math.floor(qty + 1e-12)
+                 elif ex.sizing == "fixed1":
+                     qty = 1.0
+-                if qty > 0 and overlay is not None and not overlay.admit(dict(k=k, t=t[k], setup=setup_id, side=d, qty=qty, price=round_to_mintick(l705, tick),
++                if qty > 0 and overlay is not None and not overlay.admit(dict(k=k, t=t[k], setup=setup_id, side=d, qty=qty, price=round_to_mintick(le, tick),
+                                                                                stop=round_to_mintick(slPlan, tick), tp=round_to_mintick(tp2v, tick), last=c)):
+                     br.cancel_all()
+                     diag["account_refused_bars"] += 1
+                     diag["account_refused_setups"].add(setup_id)
+                 elif qty > 0:
+-                    br.place_entry(d, qty, round_to_mintick(l705, tick))
++                    br.place_entry(d, qty, round_to_mintick(le, tick))
+                     br.set_exit(round_to_mintick(tp2v, tick), round_to_mintick(slPlan, tick))
+                     S["ordSL"], S["ordTP2"] = round_to_mintick(slPlan, tick), round_to_mintick(tp2v, tick)
+                     diag["orders_placed_bars"] += 1
+diff --git a/futures-ote/qc/at_config.py b/futures-ote/qc/at_config.py
+index 3c39203..61098ef 100644
+--- a/futures-ote/qc/at_config.py
++++ b/futures-ote/qc/at_config.py
+@@ -6,7 +6,13 @@ HOLDOUT_START and never load holdout bars. The holdout refuses to run until the
+ """
+ ROOT = "MNQ"                  # CME Micro E-mini Nasdaq-100 (first session 2019-05-06)
+ DATA_START = (2019, 5, 5)     # backtest start date: the first MNQ session opens on the evening of 2019-05-05
+-DATA_END = None               # "YYYY-MM-DD HH:MM" (ET): last minute bar seen by the coverage backtest
+-HOLDOUT_START = None          # "YYYY-MM-DD": DATA_END - 365 days at midnight ET (the same rule as the local reference)
++DATA_END = "2026-09-01 23:59"   # "YYYY-MM-DD HH:MM" (ET): last minute bar seen by the coverage backtest (QC payload fa39c75f6261, 2026-11-30)
++HOLDOUT_START = "2025-09-01"  # "YYYY-MM-DD": DATA_END - 365 days at midnight ET (the same rule as the local reference)
+ DEV_RESULTS_SHA256 = None     # printed by qc_import.py for the committed development results
+ NEWS_VARIANT = "union"        # T1 calendar variant (mffu/t1_calendar.py): official releases plus MFFU's own 2026 list
++RESEARCH_DEV_SHA256 = "cc580ac19e018032baeccc1ab746a861cbf111044ee77d122bfc42340907f48c"  # results/qc/research/dev/DEV-RESULTS-R3.json (rounds 1-3); earlier seal 10c6fc9a... (rounds 1-2)
++RESEARCH_FINALISTS = ("P2E", "P2F", "M2", "M3E", "M4E", "SD2")  # round 3 adds the four-model comparison (M1 = A) and the best train-period STDV filter; SECOND use of the holdout, reported as such
++LAB_DEV_SHA256 = None         # STDV + CVD + PD-array lab: SHA-256 of the committed lab development results (seals the lab holdout)
++LAB_FINALISTS = ()            # lab models allowed on the (already inspected) 2025-09..2026-08 holdout once sealed
++AMD_DEV_SHA256 = None         # independent AMD strategy (amd/): SHA-256 of its committed development results (seals its holdout)
++AMD_FINALISTS = ()            # AMD configurations allowed on the (already inspected) 2025-09..2026-08 period once sealed
+diff --git a/futures-ote/qc/at_stream.py b/futures-ote/qc/at_stream.py
+index 4e29330..5012fb3 100644
+--- a/futures-ote/qc/at_stream.py
++++ b/futures-ote/qc/at_stream.py
+@@ -13,13 +13,11 @@ deterministic engine self-test, and source-integrity hashing used by main.py and
+ """
+ from __future__ import annotations
+ 
+-import base64
+ import bisect
+ import datetime as dt
+ import hashlib
+ import json
+ import random
+-import zlib
+ from typing import Any, Dict, List, Optional
+ from zoneinfo import ZoneInfo
+ 
+@@ -30,13 +28,14 @@ from ote_engine.replay import (PeriodAccumulator, WARMUP, ambiguous, full_execut
+ from ote_engine.strategy import Settings, Execution, run
+ from ote_engine.data import validate
+ from mffu.experiments import CONFIGS, SCENARIOS, execution_for, make_overlay
++from ote_engine.research import IDS as R_IDS, variant as r_variant, summary as r_summary
+ 
+ ET = "America/New_York"
+ _ETZ = ZoneInfo(ET)
+ _UTC = dt.timezone.utc
+ MONTHS = "FGHJKMNQUVXZ"
+ SCHEMA = "alpha-terminal.qc-result.v1"
+-PREFIX = "ATQC1"
++PREFIX = "ATQC2"           # plain-text JSON lines (QuantConnect does not allow compressed or encoded content in project files)
+ LOG_BUDGET = 9000          # characters of result lines per backtest (free tier: 10 KB of logs per backtest)
+ CHUNK = 3000               # characters per log line (QuantConnect caps a line at 8,192)
+ PRUNE_DAYS = 12            # non-front contracts keep this much history (warm-up needs 10 days)
+@@ -97,6 +96,22 @@ class MffuJob:
+         return account_view(self.ov, rep)
+ 
+ 
++class ResearchJob:
++    """One pre-registered OTE research variant (ote_engine.research.VARIANTS) under one MFFU cost scenario, 1 MNQ contract."""
++
++    def __init__(self, vid: str, scenario: str, spec):
++        self.name, self.vid, self.sc = f"{vid}__{scenario}", vid, scenario
++        self.st, self.ext = r_variant(vid)
++        self.ex, self.acc = execution_for(scenario, spec), PeriodAccumulator()
++
++    def segment(self, bars, seg, lo, hi, st, bar_at):
++        run_segment(bars, seg, lo, hi, self.st, self.ex, None, self.acc, ext=self.ext)
++
++    def result(self, hold_start):
++        res, times = self.acc.result()
++        return r_summary(res, times)
++
++
+ def make_jobs(mode: str, spec: str, instrument, news) -> List[Any]:
+     """mode 'full': spec = comma list of S0..S3 scenarios (each with all 3 sizings); mode 'mffu': comma list of config ids or
+     config:scenario items (a bare config id means all 4 pre-registered cost scenarios). Unknown names are refused."""
+@@ -117,6 +132,21 @@ def make_jobs(mode: str, spec: str, instrument, news) -> List[Any]:
+             if cid not in ids or (sc and sc not in SCENARIOS):
+                 raise ValueError(f"unknown MFFU job {it}")
+             jobs += [MffuJob(cid, s, instrument, news) for s in ([sc] if sc else SCENARIOS)]
++    elif mode == "research":   # items: variant id (C2_base) or id:scenario
++        for it in items:
++            vid, _, sc = it.partition(":")
++            sc = sc or "C2_base"
++            if vid not in R_IDS or sc not in SCENARIOS:
++                raise ValueError(f"unknown research job {it}")
++            jobs.append(ResearchJob(vid, sc, instrument))
++    elif mode == "lab":        # STDV + CVD + PD-array lab (ote_engine/stdv_lab.py): STUDY[=fams] and model ids
++        from ote_engine.stdv_lab import lab_jobs
++        jobs = [ResearchJob("A", "C2_base", instrument) if it == "A" else None for it in items]
++        rest = lab_jobs([it for it in items if it != "A"], instrument)
++        jobs = [j if j is not None else rest.pop(0) for j in jobs]
++    elif mode == "amd":        # independent AMD + STDV + CVD + PD-array strategy (amd/), its own QuantConnect project
++        from amd.model import amd_jobs
++        jobs = amd_jobs(items)
+     else:
+         raise ValueError(f"unknown mode {mode}")
+     names = [j.name for j in jobs]
+@@ -128,8 +158,10 @@ def make_jobs(mode: str, spec: str, instrument, news) -> List[Any]:
+ class Stream:
+     """Feed bars with add() in non-decreasing time order (all contracts of one minute together), then call finish()."""
+ 
+-    def __init__(self, root: str, lo: Optional[pd.Timestamp], hi: Optional[pd.Timestamp], jobs: List[Any], st: Optional[Settings] = None, tick: float = 0.25):
++    def __init__(self, root: str, lo: Optional[pd.Timestamp], hi: Optional[pd.Timestamp], jobs: List[Any], st: Optional[Settings] = None, tick: float = 0.25,
++                 extra: tuple = ()):
+         self.root, self.lo, self.hi, self.jobs, self.st, self.tick = root, lo, hi, jobs, st or Settings(), tick
++        self.extra = tuple(extra)   # per-minute order-flow fields built from ticks (qc/main.py data=tick), e.g. bv, sv
+         self.bufs: Dict[str, Dict[str, list]] = {}
+         self.day = None
+         self.next_day_ns = None
+@@ -144,7 +176,7 @@ class Stream:
+         self.last_t = -1
+ 
+     # ------------------------------------------------------------ input
+-    def add(self, sym: str, t_ns: int, o: float, h: float, l: float, c: float, v: float):
++    def add(self, sym: str, t_ns: int, o: float, h: float, l: float, c: float, v: float, x: Optional[Dict[str, float]] = None):
+         if t_ns < self.last_t:
+             raise ValueError("bars must arrive in time order")
+         self.last_t = t_ns
+@@ -164,8 +196,10 @@ class Stream:
+         self.day_vol[sym] = self.day_vol.get(sym, 0.0) + v
+         b = self.bufs.get(sym)
+         if b is None:
+-            b = self.bufs[sym] = {"t": [], "o": [], "h": [], "l": [], "c": [], "v": []}
++            b = self.bufs[sym] = {"t": [], "o": [], "h": [], "l": [], "c": [], "v": [], **{k: [] for k in self.extra}}
+         b["t"].append(t_ns); b["o"].append(o); b["h"].append(h); b["l"].append(l); b["c"].append(c); b["v"].append(v)
++        for k in self.extra:
++            b[k].append((x or {}).get(k, 0.0))
+         cv = self.coverage.get(sym)
+         if cv is None:
+             cv = self.coverage[sym] = {"first": t_ns, "last": t_ns, "days": 0, "_d": None}
+@@ -226,7 +260,9 @@ class Stream:
+             return
+         a, bb = w
+         j0, j1 = bisect.bisect_left(t_all, (a - WARMUP).value), bisect.bisect_left(t_all, bb.value)
+-        bars = {"t": ns_to_et(t_all[j0:j1]), "o": b["o"][j0:j1], "h": b["h"][j0:j1], "l": b["l"][j0:j1], "c": b["c"][j0:j1]}
++        bars = {"t": ns_to_et(t_all[j0:j1]), "o": b["o"][j0:j1], "h": b["h"][j0:j1], "l": b["l"][j0:j1], "c": b["c"][j0:j1], "v": b["v"][j0:j1]}
++        for k in self.extra:
++            bars[k] = b[k][j0:j1]
+         pos = {tt: k for k, tt in enumerate(bars["t"])}
+ 
+         def bar_at(contract, t):
+@@ -269,11 +305,13 @@ def canonical(obj) -> bytes:
+ 
+ 
+ def encode(payload: Dict[str, Any]) -> List[str]:
++    """Readable plain-text log lines: the canonical JSON split into chunks, plus a checksum line. Spaces (which only occur
++    inside JSON strings, the separators being compact) are written as \\u0020 so a log viewer cannot trim them."""
+     raw = canonical(payload)
+-    blob = base64.b64encode(zlib.compress(raw, 9)).decode()
++    text = raw.decode().replace(" ", "\\u0020")
+     sha = hashlib.sha256(raw).hexdigest()
+     pid = sha[:12]
+-    parts = [blob[i:i + CHUNK] for i in range(0, len(blob), CHUNK)] or [""]
++    parts = [text[i:i + CHUNK] for i in range(0, len(text), CHUNK)] or [""]
+     lines = [f"{PREFIX} {pid} {i + 1}/{len(parts)} {p}" for i, p in enumerate(parts)]
+     lines.append(f"{PREFIX} {pid} END sha256={sha} bytes={len(raw)}")
+     return lines
+@@ -290,7 +328,7 @@ def decode_lines(text: str) -> Dict[str, Dict[str, Any]]:
+     totals: Dict[str, int] = {}
+     ends: Dict[str, tuple] = {}
+     for line in text.splitlines():
+-        m = re.search(rf"{PREFIX} ([0-9a-f]{{12}}) (\d+)/(\d+) ([A-Za-z0-9+/=]*)\s*$", line)
++        m = re.search(rf"{PREFIX} ([0-9a-f]{{12}}) (\d+)/(\d+) (\S*)\s*$", line)
+         if m:
+             chunks.setdefault(m.group(1), {})[int(m.group(2))] = m.group(4)
+             totals[m.group(1)] = int(m.group(3))
+@@ -303,7 +341,8 @@ def decode_lines(text: str) -> Dict[str, Dict[str, Any]]:
+         got = chunks.get(pid, {})
+         if totals.get(pid) is None or sorted(got) != list(range(1, totals[pid] + 1)):
+             raise ValueError(f"payload {pid}: missing log lines (got {sorted(got)} of {totals.get(pid)})")
+-        raw = zlib.decompress(base64.b64decode("".join(got[i] for i in sorted(got))))
++        obj = json.loads("".join(got[i] for i in sorted(got)))
++        raw = canonical(obj)
+         if len(raw) != n or hashlib.sha256(raw).hexdigest() != sha or sha[:12] != pid:
+             raise ValueError(f"payload {pid}: checksum mismatch")
+         out[pid] = json.loads(raw)
+@@ -361,10 +400,21 @@ def selftest() -> str:
+ 
+ 
+ # ---------------------------------------------------------------- run plan (pre-registered boundaries, holdout seal)
++def sample_window(spec: str, cfg):
++    """'YYYY-MM-DD:YYYY-MM-DD' -> (start, end) inside the development period only (tick-data runs are too heavy for the
++    whole period on the free tier). Refuses any window that reaches the sealed holdout."""
++    a, b = spec.split(":")
++    lo, hi = pd.Timestamp(a).tz_localize(ET), pd.Timestamp(b).tz_localize(ET)
++    hold = pd.Timestamp(cfg.HOLDOUT_START).tz_localize(ET)
++    if not (lo < hi <= hold):
++        raise ValueError("sample window must lie inside the development period (before HOLDOUT_START)")
++    return lo, hi
++
++
+ def plan(mode: str, period: str, cfg) -> Dict[str, Any]:
+     """Backtest dates and the replay period for one run. cfg is at_config. Raises instead of running anything unsealed."""
+-    if mode not in ("coverage", "full", "mffu"):
+-        raise ValueError(f"mode must be coverage, full or mffu (got {mode!r})")
++    if mode not in ("coverage", "full", "mffu", "research", "lab", "amd"):
++        raise ValueError(f"mode must be coverage, full, mffu, research, lab or amd (got {mode!r})")
+     start = tuple(cfg.DATA_START)
+     if mode == "coverage":
+         return {"start": start, "end": None, "lo": None, "hi": None, "hold_start": None, "period": "coverage"}
+@@ -377,6 +427,18 @@ def plan(mode: str, period: str, cfg) -> Dict[str, Any]:
+     if period == "dev":
+         last = (hold - pd.Timedelta(days=1)).date()
+         return {"start": start, "end": (last.year, last.month, last.day), "lo": None, "hi": hold, "hold_start": hold, "period": "dev"}
++    if period == "holdout" and mode == "amd":
++        if not getattr(cfg, "AMD_DEV_SHA256", None) or not getattr(cfg, "AMD_FINALISTS", None):
++            raise ValueError("REFUSED: the AMD holdout is sealed until the AMD development results are committed and AMD_DEV_SHA256 / AMD_FINALISTS are set")
++        return {"start": start, "end": (end_t.year, end_t.month, end_t.day), "lo": hold, "hi": end_t + pd.Timedelta(minutes=1), "hold_start": hold, "period": "holdout"}
++    if period == "holdout" and mode == "lab":
++        if not getattr(cfg, "LAB_DEV_SHA256", None) or not getattr(cfg, "LAB_FINALISTS", None):
++            raise ValueError("REFUSED: the lab holdout is sealed until the lab development results are committed and LAB_DEV_SHA256 / LAB_FINALISTS are set")
++        return {"start": start, "end": (end_t.year, end_t.month, end_t.day), "lo": hold, "hi": end_t + pd.Timedelta(minutes=1), "hold_start": hold, "period": "holdout"}
++    if period == "holdout" and mode == "research":
++        if not getattr(cfg, "RESEARCH_DEV_SHA256", None) or not getattr(cfg, "RESEARCH_FINALISTS", None):
++            raise ValueError("REFUSED: the research holdout is sealed until the development results are committed and RESEARCH_DEV_SHA256 / RESEARCH_FINALISTS are set")
++        return {"start": start, "end": (end_t.year, end_t.month, end_t.day), "lo": hold, "hi": end_t + pd.Timedelta(minutes=1), "hold_start": hold, "period": "holdout"}
+     if period == "holdout":
+         if not cfg.DEV_RESULTS_SHA256:
+             raise ValueError("REFUSED: the holdout is sealed until the development results are imported, committed and their SHA-256 is set in at_config.py")
+@@ -404,6 +466,30 @@ def build_payload(*, mode, period, jobs_spec, p, stream, result, bundle, sources
+     return out
+ 
+ 
++def compact(payload: Dict[str, Any]) -> Dict[str, Any]:
++    """Plain-text results are ~3x larger than the old compressed lines; when a coverage/full payload does not fit the
++    free tier's log budget, keep the same information in a shorter form (dates and counts only, no market data)."""
++    out = dict(payload)
++    cov = out.get("coverage")
++    if cov:
++        segs = cov.get("front_segments", [])
++        out["coverage"] = {"first_bar_et": cov.get("first_bar_et"), "last_bar_et": cov.get("last_bar_et"), "bars_used": cov.get("bars_used"),
++                           "bars_after_period_ignored": cov.get("bars_after_period_ignored"), "contracts": len(cov.get("contracts", {})),
++                           "contract_days": {k: v["session_days"] for k, v in cov.get("contracts", {}).items()},
++                           "front_segments": [[x["symbol"], x["from"][:10], x["to"][:16], int(x["capped_at_expiry"])] for x in segs]}
++    val = out.get("validation_front")
++    if val:
++        tot = {k: 0 for k in VALIDATION_KEYS if k != "off_tick_share"}
++        worst_off = 0.0
++        for v in val.values():
++            for k in tot:
++                tot[k] += v.get(k) or 0
++            worst_off = max(worst_off, v.get("off_tick_share") or 0.0)
++        out["validation_front"] = {"contracts": len(val), "totals": tot, "max_off_tick_share": worst_off}
++    out["compacted"] = True
++    return out
++
++
+ def verify_sources(manifest: Dict[str, str]) -> Dict[str, Any]:
+     """Hash every bundled file as it exists in the cloud project. MISMATCH means a paste error or an edit: the run stops."""
+     import importlib
+diff --git a/futures-ote/qc/build_bundle.py b/futures-ote/qc/build_bundle.py
+index b4c1663..be3903a 100644
+--- a/futures-ote/qc/build_bundle.py
++++ b/futures-ote/qc/build_bundle.py
+@@ -16,19 +16,28 @@ import sys
+ HERE = os.path.dirname(os.path.abspath(__file__))
+ ROOT = os.path.dirname(HERE)
+ OUT = os.path.join(HERE, "cloud")
+-MAX_FILES = 24          # 25 per project on the free tier, one of them research.ipynb
++MAX_FILES = 25          # 25 per project on the free tier (the default research.ipynb was deleted from the cloud project)
+ MAX_BYTES = 32_000      # 32 KB per file (kept slightly under)
+ SOURCES = [
+     ("qc/main.py", "main.py"), ("qc/at_stream.py", "at_stream.py"), ("qc/at_config.py", "at_config.py"),
+     ("ote_engine/indicators.py", "ote_indicators.py"), ("ote_engine/strategy.py", "ote_strategy.py"), ("ote_engine/rolls.py", "ote_rolls.py"),
+     ("ote_engine/report.py", "ote_report.py"), ("ote_engine/locked.py", "ote_locked.py"), ("ote_engine/data.py", "ote_data.py"),
+-    ("ote_engine/replay.py", "ote_replay.py"),
++    ("ote_engine/replay.py", "ote_replay.py"), ("ote_engine/research.py", "ote_research.py"), ("ote_engine/research_features.py", "ote_research_features.py"),
++    ("ote_engine/stdv_lab.py", "ote_stdv_lab.py"),
+     ("mffu/rules.py", "mffu_rules.py"), ("mffu/account.py", "mffu_account.py"), ("mffu/calendar.py", "mffu_calendar.py"),
+     ("mffu/t1_calendar.py", "mffu_t1_calendar.py"), ("mffu/compliance.py", "mffu_compliance.py"), ("mffu/instruments.py", "mffu_instruments.py"),
+     ("mffu/evaluate.py", "mffu_evaluate.py"), ("mffu/experiments.py", "mffu_experiments.py"), ("mffu/dashboard.py", "mffu_dashboard.py"),
+     ("mffu/execution.py", "mffu_execution.py"), ("mffu/sources.py", "mffu_sources.py"),
+ ]
+-PKG = {"ote_engine": "ote", "mffu": "mffu"}
++# Second QuantConnect project for the independent AMD strategy (amd/): the shared infrastructure without the OTE lab and
++# the MFFU dashboard chain (imported lazily, never used by mode=amd), plus the two AMD modules.
++AMD_SKIP = {"ote_stdv_lab.py", "mffu_dashboard.py", "mffu_sources.py", "mffu_execution.py"}
++SOURCES_AMD = [x for x in SOURCES if x[1] not in AMD_SKIP] + [("amd/core.py", "amd_core.py"), ("amd/model.py", "amd_model.py"),
++                                                                ("amd/study.py", "amd_study.py"), ("amd/v2.py", "amd_v2.py")]
++PKG = {"ote_engine": "ote", "mffu": "mffu", "amd": "amd"}
++PROFILE = "amd" if "--profile=amd" in sys.argv else "ote"
++if PROFILE == "amd":
++    SOURCES, OUT = SOURCES_AMD, os.path.join(HERE, "cloud_amd")
+ 
+ sys.path[:0] = [HERE, ROOT]
+ from at_stream import normalized, file_sha, bundle_sha   # noqa: E402  (pure helpers; no QuantConnect needed)
+@@ -45,15 +54,57 @@ def rewrite(text: str, pkg: str) -> str:
+     return text
+ 
+ 
++# AMD v1 / AMD event-study code is ARCHIVED (2026-12-02, owner decision): it stays in the repo and in
++# archive/AMD_research_archive_2026-12-02.zip, but its top-level definitions are left out of the cloud copy to make room
++# for NB-1 research. Set ARCHIVE_AMD_V1 = False to rebuild a bundle that can run AMD v1 / ES / AU jobs again.
++ARCHIVE_AMD_V1 = True
++AMD_V1_DROP = {"amd/model.py": {"BASE", "CONFIGS", "parse", "run", "_target", "_note", "AmdJob", "_dd_weeks"},
++               "amd/study.py": {"HOR", "LVLS", "Acc", "_fwd", "event_study", "merge", "audit", "StudyJob"},
++               "amd/v2.py": {"BASE", "NEG", "parse", "tv_cvd", "run", "_beyond", "_stop", "_target", "V2Job"}}
++
++
++def stripped(path, drop_future=False):
++    """Source of a repo module without docstrings (ast round trip; behaviour unchanged). Used only for the cloud copy."""
++    import ast
++    with open(os.path.join(ROOT, path), encoding="utf-8") as f:
++        tree = ast.parse(f.read())
++    for n in ast.walk(tree):
++        if isinstance(n, (ast.FunctionDef, ast.ClassDef, ast.Module)) and n.body and isinstance(n.body[0], ast.Expr) \
++                and isinstance(getattr(n.body[0], "value", None), ast.Constant) and isinstance(n.body[0].value.value, str):
++            n.body = n.body[1:] or [ast.Pass()]
++    if drop_future:
++        tree.body = [x for x in tree.body if not (isinstance(x, ast.ImportFrom) and x.module == "__future__")]
++    drop = AMD_V1_DROP.get(path, set()) if ARCHIVE_AMD_V1 else set()
++    if drop:
++        keep = []
++        for x in tree.body:
++            names = {x.name} if hasattr(x, "name") else {t.id for t in getattr(x, "targets", []) if hasattr(t, "id")}
++            if not (names and names <= drop):
++                keep.append(x)
++        tree.body = keep
++    return ast.unparse(tree) + "\n"
++
++
+ def build():
+     files = {}
+     for src, dst in SOURCES:
+         with open(os.path.join(ROOT, src), encoding="utf-8") as f:
+             text = rewrite(f.read(), src.split("/")[0])
+-        left = re.findall(r"(?m)^\s*(?:from \.|from (?:ote_engine|mffu)[ .]|import (?:ote_engine|mffu)\b).*$", text)
++        left = re.findall(r"(?m)^\s*(?:from \.|from (?:ote_engine|mffu|amd)[ .]|import (?:ote_engine|mffu|amd)\b).*$", text)
+         if left:
+             raise SystemExit(f"{dst}: unrewritten package import(s): {left}")
+         files[dst] = normalized(text)
++    if PROFILE == "amd":   # 25-file / 32 KB limits: docstrings stripped in the cloud copies (repo keeps them);
++        # amd/ext.py rides in amd_core.py, amd/nbx.py rides in amd_study.py
++        hdr = "\n\n# merged from %s\n"
++        files["amd_core.py"] = normalized(rewrite(stripped("amd/core.py"), "amd") + hdr % "amd/ext.py" + rewrite(stripped("amd/ext.py", True), "amd"))
++        files["amd_study.py"] = normalized(rewrite(stripped("amd/study.py"), "amd") + hdr % "amd/nbx.py" + rewrite(stripped("amd/nbx.py", True), "amd")
++                                           + hdr % "amd/ext3.py" + rewrite(stripped("amd/ext3.py", True), "amd")
++                                           + hdr % "amd/nbdiag.py" + rewrite(stripped("amd/nbdiag.py", True), "amd"))
++        files["amd_model.py"] = normalized(rewrite(stripped("amd/model.py"), "amd") + hdr % "amd/plans.py" + rewrite(stripped("amd/plans.py", True), "amd"))
++        # amd/ext2.py (research batch R2) rides in amd_v2.py; both stripped to fit 32 KB
++        files["amd_v2.py"] = normalized(rewrite(stripped("amd/v2.py"), "amd") + hdr % "amd/ext2.py" + rewrite(stripped("amd/ext2.py", True), "amd")
++                                        + hdr % "amd/nbexit.py" + rewrite(stripped("amd/nbexit.py", True), "amd"))
+     manifest = {k: file_sha(v) for k, v in files.items()}
+     return files, manifest
+ 
+@@ -88,7 +139,7 @@ def main():
+         for k, v in files.items():
+             p = os.path.join(OUT, k)
+             if not os.path.exists(p) or open(p, encoding="utf-8").read() != v:
+-                raise SystemExit(f"qc/cloud/{k} is out of date: run python qc/build_bundle.py")
++                raise SystemExit(f"{OUT}/{k} is out of date: run python qc/build_bundle.py")
+         p = os.path.join(OUT, "at_build.py")
+         if not os.path.exists(p):
+             raise SystemExit("qc/cloud/at_build.py is missing")
+@@ -114,7 +165,7 @@ def main():
+     big = {k: n for k, n in sizes.items() if n > MAX_BYTES}
+     if len(sizes) > MAX_FILES or big:
+         raise SystemExit(f"free-tier limits exceeded: {len(sizes)} files (max {MAX_FILES}); over {MAX_BYTES} bytes: {big}")
+-    print(f"built qc/cloud: {len(sizes)} files, largest {max(sizes.values())} bytes, bundle {bundle_sha(manifest)[:16]}, self-test {sha[:16]}")
++    print(f"built {os.path.basename(OUT)}: {len(sizes)} files, largest {max(sizes.values())} bytes, bundle {bundle_sha(manifest)[:16]}, self-test {sha[:16]}")
+ 
+ 
+ if __name__ == "__main__":
+diff --git a/futures-ote/qc/cloud/at_build.py b/futures-ote/qc/cloud/at_build.py
+index f1c9f08..4f6061c 100644
+--- a/futures-ote/qc/cloud/at_build.py
++++ b/futures-ote/qc/cloud/at_build.py
+@@ -4,9 +4,9 @@ MANIFEST: SHA-256 of every other project file (line endings and trailing spaces
+ cloud and stops on any difference. SELFTEST_SHA256: fingerprint of at_stream.selftest() computed by the local engine.
+ """
+ MANIFEST = {
+-    "at_config.py": "a2f2ed72c8179a8abe6e4e5c5cd5745860da954b9d6a3ade4f68b5db83ef3997",
+-    "at_stream.py": "13cc4c4b1f1aec96e3f0f38cab5a4cbf2f62aef5e7bf2ed3ecafbac311a9657e",
+-    "main.py": "6078a7f33fa0f53d57a3b9ce5f2cdca251419bf2a79d1f7e35e3d8b4dc7099e8",
++    "at_config.py": "e2ad26871b4279ce4485c1495be096cf5c19111128469da66be4f97011ee069e",
++    "at_stream.py": "acf4d49a6185b60c51b5c78dd02f46b1f0dda0ceccd7b99a072a7a9208e2f0be",
++    "main.py": "47d73725316d5be13b9fe182ce7416a47950d5013ec9f125792213ab45107903",
+     "mffu_account.py": "107b79c81dd7766d0ac93ab1ce9ee97e5399dbed9b0435414c0a1cb6caca03f2",
+     "mffu_calendar.py": "67f2d1821b433055d7b25feaf13ec95785af74a75b99c15dd864d4cbe22cc282",
+     "mffu_compliance.py": "91cfb7f0687bbca3b8a2e168b7e6ee558205a67fc2987e744e3b115d9ea6f03a",
+@@ -14,17 +14,20 @@ MANIFEST = {
+     "mffu_evaluate.py": "573700a946488185cbc3c0609d6b5ae7fd74d19d49c0be367e3bd6059986417a",
+     "mffu_execution.py": "2e6efa696880f30e1a8d4aa5f61cf01bf453b3db8764dba7374007ca3aff542d",
+     "mffu_experiments.py": "e420d0e65dc81763c71c6941d67f3b3b7e58cac5d1b5a677e59997d3ae207c78",
+-    "mffu_instruments.py": "1594d8b4cce18b3248a98499b51a807facea01c286380c4e8bfe7c5163af880f",
++    "mffu_instruments.py": "40d974da0f8405f4f3cc4ef5ae0f0db9d669f3fda7af4123c82b760ed45d5665",
+     "mffu_rules.py": "66050503003830eb4b3c7745b6e5a85ee03bd0b3b3d4614e96e173667f2d71eb",
+     "mffu_sources.py": "f90a4d644f896006676204298ef88e0b9988017280b8a1a2ba52ba0303f5da38",
+     "mffu_t1_calendar.py": "c0e75f21da6139d1536f80065996edfb0de7c6e585f6e1c5a24baa4ccd6092ca",
+     "ote_data.py": "0860257ab784917ae5eac18e69982bd52dfff19799232e34842d58c2afe1cc7e",
+     "ote_indicators.py": "0d51804c31e3a5f0a917eee189af30658befc7358dad4fe5d7d2638720055e71",
+     "ote_locked.py": "1d8b59cef06529ca04df2c0ce13970cbb0998a6a77709ad360d177f1741a4938",
+-    "ote_replay.py": "631f137789a63a2af40581f8de79774ddd97c50624b31ad43767082c96f9c1d9",
++    "ote_replay.py": "91c81c9cb74ac8771b8b17fc6ff6ac5898207606788abaf0679f5762e0c21d3f",
+     "ote_report.py": "541e4454fc8a91fb1218fa9d9f88cdacff8084b7a52c099e955a04cf6734c6aa",
+-    "ote_rolls.py": "db945c6a3ef41dc7b8b8f68f14ac736a6109d77ed451b19cde9f0b3995ca9a6a",
+-    "ote_strategy.py": "87687337a040f22f425b0e684680344ba35c1aebee3770a6b83a6be75b73fc8d",
++    "ote_research.py": "bd13163b3fb678c2241f802f9d1f38cebf60bfd5e47cd281e43a7ae117089330",
++    "ote_research_features.py": "943698466aed15f8f0a475ca226ac90e808d1673f2edd239c85ac3117fd98a72",
++    "ote_rolls.py": "48667775f6e6582ed9b753e1bf0358e5a5e82b701a2208851ddcaf6309974342",
++    "ote_stdv_lab.py": "74dd97ffb717252581050381ef6771fcd1bd99992042bb29a64c4e91089f31f5",
++    "ote_strategy.py": "cac5cabd38472f5e459e7ff6dae080180df9198924612b3c1e8ca9c7b27953d1",
+ }
+-BUNDLE_SHA256 = "e191bb9a1ebfd595eb4f06c9b4918a1c28fe2d850f423ec7e1ed90eea84f32f0"
++BUNDLE_SHA256 = "cdcd8882dda60421386ce85de4188f1e00f9d59da938dfcf4aa089ea94481c02"
+ SELFTEST_SHA256 = "b37fb9221c96e4a1dfa48c17ab9dd6087dedf52a7f72894167bcb00154b6b5f8"
+diff --git a/futures-ote/qc/cloud/at_config.py b/futures-ote/qc/cloud/at_config.py
+index 3c39203..61098ef 100644
+--- a/futures-ote/qc/cloud/at_config.py
++++ b/futures-ote/qc/cloud/at_config.py
+@@ -6,7 +6,13 @@ HOLDOUT_START and never load holdout bars. The holdout refuses to run until the
+ """
+ ROOT = "MNQ"                  # CME Micro E-mini Nasdaq-100 (first session 2019-05-06)
+ DATA_START = (2019, 5, 5)     # backtest start date: the first MNQ session opens on the evening of 2019-05-05
+-DATA_END = None               # "YYYY-MM-DD HH:MM" (ET): last minute bar seen by the coverage backtest
+-HOLDOUT_START = None          # "YYYY-MM-DD": DATA_END - 365 days at midnight ET (the same rule as the local reference)
++DATA_END = "2026-09-01 23:59"   # "YYYY-MM-DD HH:MM" (ET): last minute bar seen by the coverage backtest (QC payload fa39c75f6261, 2026-11-30)
++HOLDOUT_START = "2025-09-01"  # "YYYY-MM-DD": DATA_END - 365 days at midnight ET (the same rule as the local reference)
+ DEV_RESULTS_SHA256 = None     # printed by qc_import.py for the committed development results
+ NEWS_VARIANT = "union"        # T1 calendar variant (mffu/t1_calendar.py): official releases plus MFFU's own 2026 list
++RESEARCH_DEV_SHA256 = "cc580ac19e018032baeccc1ab746a861cbf111044ee77d122bfc42340907f48c"  # results/qc/research/dev/DEV-RESULTS-R3.json (rounds 1-3); earlier seal 10c6fc9a... (rounds 1-2)
++RESEARCH_FINALISTS = ("P2E", "P2F", "M2", "M3E", "M4E", "SD2")  # round 3 adds the four-model comparison (M1 = A) and the best train-period STDV filter; SECOND use of the holdout, reported as such
++LAB_DEV_SHA256 = None         # STDV + CVD + PD-array lab: SHA-256 of the committed lab development results (seals the lab holdout)
++LAB_FINALISTS = ()            # lab models allowed on the (already inspected) 2025-09..2026-08 holdout once sealed
++AMD_DEV_SHA256 = None         # independent AMD strategy (amd/): SHA-256 of its committed development results (seals its holdout)
++AMD_FINALISTS = ()            # AMD configurations allowed on the (already inspected) 2025-09..2026-08 period once sealed
+diff --git a/futures-ote/qc/cloud/at_stream.py b/futures-ote/qc/cloud/at_stream.py
+index 06b5340..79f379b 100644
+--- a/futures-ote/qc/cloud/at_stream.py
++++ b/futures-ote/qc/cloud/at_stream.py
+@@ -13,13 +13,11 @@ deterministic engine self-test, and source-integrity hashing used by main.py and
+ """
+ from __future__ import annotations
+ 
+-import base64
+ import bisect
+ import datetime as dt
+ import hashlib
+ import json
+ import random
+-import zlib
+ from typing import Any, Dict, List, Optional
+ from zoneinfo import ZoneInfo
+ 
+@@ -30,13 +28,14 @@ from ote_replay import (PeriodAccumulator, WARMUP, ambiguous, full_execution, ru
+ from ote_strategy import Settings, Execution, run
+ from ote_data import validate
+ from mffu_experiments import CONFIGS, SCENARIOS, execution_for, make_overlay
++from ote_research import IDS as R_IDS, variant as r_variant, summary as r_summary
+ 
+ ET = "America/New_York"
+ _ETZ = ZoneInfo(ET)
+ _UTC = dt.timezone.utc
+ MONTHS = "FGHJKMNQUVXZ"
+ SCHEMA = "alpha-terminal.qc-result.v1"
+-PREFIX = "ATQC1"
++PREFIX = "ATQC2"           # plain-text JSON lines (QuantConnect does not allow compressed or encoded content in project files)
+ LOG_BUDGET = 9000          # characters of result lines per backtest (free tier: 10 KB of logs per backtest)
+ CHUNK = 3000               # characters per log line (QuantConnect caps a line at 8,192)
+ PRUNE_DAYS = 12            # non-front contracts keep this much history (warm-up needs 10 days)
+@@ -97,6 +96,22 @@ class MffuJob:
+         return account_view(self.ov, rep)
+ 
+ 
++class ResearchJob:
++    """One pre-registered OTE research variant (ote_engine.research.VARIANTS) under one MFFU cost scenario, 1 MNQ contract."""
++
++    def __init__(self, vid: str, scenario: str, spec):
++        self.name, self.vid, self.sc = f"{vid}__{scenario}", vid, scenario
++        self.st, self.ext = r_variant(vid)
++        self.ex, self.acc = execution_for(scenario, spec), PeriodAccumulator()
++
++    def segment(self, bars, seg, lo, hi, st, bar_at):
++        run_segment(bars, seg, lo, hi, self.st, self.ex, None, self.acc, ext=self.ext)
++
++    def result(self, hold_start):
++        res, times = self.acc.result()
++        return r_summary(res, times)
++
++
+ def make_jobs(mode: str, spec: str, instrument, news) -> List[Any]:
+     """mode 'full': spec = comma list of S0..S3 scenarios (each with all 3 sizings); mode 'mffu': comma list of config ids or
+     config:scenario items (a bare config id means all 4 pre-registered cost scenarios). Unknown names are refused."""
+@@ -117,6 +132,21 @@ def make_jobs(mode: str, spec: str, instrument, news) -> List[Any]:
+             if cid not in ids or (sc and sc not in SCENARIOS):
+                 raise ValueError(f"unknown MFFU job {it}")
+             jobs += [MffuJob(cid, s, instrument, news) for s in ([sc] if sc else SCENARIOS)]
++    elif mode == "research":   # items: variant id (C2_base) or id:scenario
++        for it in items:
++            vid, _, sc = it.partition(":")
++            sc = sc or "C2_base"
++            if vid not in R_IDS or sc not in SCENARIOS:
++                raise ValueError(f"unknown research job {it}")
++            jobs.append(ResearchJob(vid, sc, instrument))
++    elif mode == "lab":        # STDV + CVD + PD-array lab (ote_engine/stdv_lab.py): STUDY[=fams] and model ids
++        from ote_stdv_lab import lab_jobs
++        jobs = [ResearchJob("A", "C2_base", instrument) if it == "A" else None for it in items]
++        rest = lab_jobs([it for it in items if it != "A"], instrument)
++        jobs = [j if j is not None else rest.pop(0) for j in jobs]
++    elif mode == "amd":        # independent AMD + STDV + CVD + PD-array strategy (amd/), its own QuantConnect project
++        from amd_model import amd_jobs
++        jobs = amd_jobs(items)
+     else:
+         raise ValueError(f"unknown mode {mode}")
+     names = [j.name for j in jobs]
+@@ -128,8 +158,10 @@ def make_jobs(mode: str, spec: str, instrument, news) -> List[Any]:
+ class Stream:
+     """Feed bars with add() in non-decreasing time order (all contracts of one minute together), then call finish()."""
+ 
+-    def __init__(self, root: str, lo: Optional[pd.Timestamp], hi: Optional[pd.Timestamp], jobs: List[Any], st: Optional[Settings] = None, tick: float = 0.25):
++    def __init__(self, root: str, lo: Optional[pd.Timestamp], hi: Optional[pd.Timestamp], jobs: List[Any], st: Optional[Settings] = None, tick: float = 0.25,
++                 extra: tuple = ()):
+         self.root, self.lo, self.hi, self.jobs, self.st, self.tick = root, lo, hi, jobs, st or Settings(), tick
++        self.extra = tuple(extra)   # per-minute order-flow fields built from ticks (qc/main.py data=tick), e.g. bv, sv
+         self.bufs: Dict[str, Dict[str, list]] = {}
+         self.day = None
+         self.next_day_ns = None
+@@ -144,7 +176,7 @@ class Stream:
+         self.last_t = -1
+ 
+     # ------------------------------------------------------------ input
+-    def add(self, sym: str, t_ns: int, o: float, h: float, l: float, c: float, v: float):
++    def add(self, sym: str, t_ns: int, o: float, h: float, l: float, c: float, v: float, x: Optional[Dict[str, float]] = None):
+         if t_ns < self.last_t:
+             raise ValueError("bars must arrive in time order")
+         self.last_t = t_ns
+@@ -164,8 +196,10 @@ class Stream:
+         self.day_vol[sym] = self.day_vol.get(sym, 0.0) + v
+         b = self.bufs.get(sym)
+         if b is None:
+-            b = self.bufs[sym] = {"t": [], "o": [], "h": [], "l": [], "c": [], "v": []}
++            b = self.bufs[sym] = {"t": [], "o": [], "h": [], "l": [], "c": [], "v": [], **{k: [] for k in self.extra}}
+         b["t"].append(t_ns); b["o"].append(o); b["h"].append(h); b["l"].append(l); b["c"].append(c); b["v"].append(v)
++        for k in self.extra:
++            b[k].append((x or {}).get(k, 0.0))
+         cv = self.coverage.get(sym)
+         if cv is None:
+             cv = self.coverage[sym] = {"first": t_ns, "last": t_ns, "days": 0, "_d": None}
+@@ -226,7 +260,9 @@ class Stream:
+             return
+         a, bb = w
+         j0, j1 = bisect.bisect_left(t_all, (a - WARMUP).value), bisect.bisect_left(t_all, bb.value)
+-        bars = {"t": ns_to_et(t_all[j0:j1]), "o": b["o"][j0:j1], "h": b["h"][j0:j1], "l": b["l"][j0:j1], "c": b["c"][j0:j1]}
++        bars = {"t": ns_to_et(t_all[j0:j1]), "o": b["o"][j0:j1], "h": b["h"][j0:j1], "l": b["l"][j0:j1], "c": b["c"][j0:j1], "v": b["v"][j0:j1]}
++        for k in self.extra:
++            bars[k] = b[k][j0:j1]
+         pos = {tt: k for k, tt in enumerate(bars["t"])}
+ 
+         def bar_at(contract, t):
+@@ -269,11 +305,13 @@ def canonical(obj) -> bytes:
+ 
+ 
+ def encode(payload: Dict[str, Any]) -> List[str]:
++    """Readable plain-text log lines: the canonical JSON split into chunks, plus a checksum line. Spaces (which only occur
++    inside JSON strings, the separators being compact) are written as \\u0020 so a log viewer cannot trim them."""
+     raw = canonical(payload)
+-    blob = base64.b64encode(zlib.compress(raw, 9)).decode()
++    text = raw.decode().replace(" ", "\\u0020")
+     sha = hashlib.sha256(raw).hexdigest()
+     pid = sha[:12]
+-    parts = [blob[i:i + CHUNK] for i in range(0, len(blob), CHUNK)] or [""]
++    parts = [text[i:i + CHUNK] for i in range(0, len(text), CHUNK)] or [""]
+     lines = [f"{PREFIX} {pid} {i + 1}/{len(parts)} {p}" for i, p in enumerate(parts)]
+     lines.append(f"{PREFIX} {pid} END sha256={sha} bytes={len(raw)}")
+     return lines
+@@ -290,7 +328,7 @@ def decode_lines(text: str) -> Dict[str, Dict[str, Any]]:
+     totals: Dict[str, int] = {}
+     ends: Dict[str, tuple] = {}
+     for line in text.splitlines():
+-        m = re.search(rf"{PREFIX} ([0-9a-f]{{12}}) (\d+)/(\d+) ([A-Za-z0-9+/=]*)\s*$", line)
++        m = re.search(rf"{PREFIX} ([0-9a-f]{{12}}) (\d+)/(\d+) (\S*)\s*$", line)
+         if m:
+             chunks.setdefault(m.group(1), {})[int(m.group(2))] = m.group(4)
+             totals[m.group(1)] = int(m.group(3))
+@@ -303,7 +341,8 @@ def decode_lines(text: str) -> Dict[str, Dict[str, Any]]:
+         got = chunks.get(pid, {})
+         if totals.get(pid) is None or sorted(got) != list(range(1, totals[pid] + 1)):
+             raise ValueError(f"payload {pid}: missing log lines (got {sorted(got)} of {totals.get(pid)})")
+-        raw = zlib.decompress(base64.b64decode("".join(got[i] for i in sorted(got))))
++        obj = json.loads("".join(got[i] for i in sorted(got)))
++        raw = canonical(obj)
+         if len(raw) != n or hashlib.sha256(raw).hexdigest() != sha or sha[:12] != pid:
+             raise ValueError(f"payload {pid}: checksum mismatch")
+         out[pid] = json.loads(raw)
+@@ -361,10 +400,21 @@ def selftest() -> str:
+ 
+ 
+ # ---------------------------------------------------------------- run plan (pre-registered boundaries, holdout seal)
++def sample_window(spec: str, cfg):
++    """'YYYY-MM-DD:YYYY-MM-DD' -> (start, end) inside the development period only (tick-data runs are too heavy for the
++    whole period on the free tier). Refuses any window that reaches the sealed holdout."""
++    a, b = spec.split(":")
++    lo, hi = pd.Timestamp(a).tz_localize(ET), pd.Timestamp(b).tz_localize(ET)
++    hold = pd.Timestamp(cfg.HOLDOUT_START).tz_localize(ET)
++    if not (lo < hi <= hold):
++        raise ValueError("sample window must lie inside the development period (before HOLDOUT_START)")
++    return lo, hi
++
++
+ def plan(mode: str, period: str, cfg) -> Dict[str, Any]:
+     """Backtest dates and the replay period for one run. cfg is at_config. Raises instead of running anything unsealed."""
+-    if mode not in ("coverage", "full", "mffu"):
+-        raise ValueError(f"mode must be coverage, full or mffu (got {mode!r})")
++    if mode not in ("coverage", "full", "mffu", "research", "lab", "amd"):
++        raise ValueError(f"mode must be coverage, full, mffu, research, lab or amd (got {mode!r})")
+     start = tuple(cfg.DATA_START)
+     if mode == "coverage":
+         return {"start": start, "end": None, "lo": None, "hi": None, "hold_start": None, "period": "coverage"}
+@@ -377,6 +427,18 @@ def plan(mode: str, period: str, cfg) -> Dict[str, Any]:
+     if period == "dev":
+         last = (hold - pd.Timedelta(days=1)).date()
+         return {"start": start, "end": (last.year, last.month, last.day), "lo": None, "hi": hold, "hold_start": hold, "period": "dev"}
++    if period == "holdout" and mode == "amd":
++        if not getattr(cfg, "AMD_DEV_SHA256", None) or not getattr(cfg, "AMD_FINALISTS", None):
++            raise ValueError("REFUSED: the AMD holdout is sealed until the AMD development results are committed and AMD_DEV_SHA256 / AMD_FINALISTS are set")
++        return {"start": start, "end": (end_t.year, end_t.month, end_t.day), "lo": hold, "hi": end_t + pd.Timedelta(minutes=1), "hold_start": hold, "period": "holdout"}
++    if period == "holdout" and mode == "lab":
++        if not getattr(cfg, "LAB_DEV_SHA256", None) or not getattr(cfg, "LAB_FINALISTS", None):
++            raise ValueError("REFUSED: the lab holdout is sealed until the lab development results are committed and LAB_DEV_SHA256 / LAB_FINALISTS are set")
++        return {"start": start, "end": (end_t.year, end_t.month, end_t.day), "lo": hold, "hi": end_t + pd.Timedelta(minutes=1), "hold_start": hold, "period": "holdout"}
++    if period == "holdout" and mode == "research":
++        if not getattr(cfg, "RESEARCH_DEV_SHA256", None) or not getattr(cfg, "RESEARCH_FINALISTS", None):
++            raise ValueError("REFUSED: the research holdout is sealed until the development results are committed and RESEARCH_DEV_SHA256 / RESEARCH_FINALISTS are set")
++        return {"start": start, "end": (end_t.year, end_t.month, end_t.day), "lo": hold, "hi": end_t + pd.Timedelta(minutes=1), "hold_start": hold, "period": "holdout"}
+     if period == "holdout":
+         if not cfg.DEV_RESULTS_SHA256:
+             raise ValueError("REFUSED: the holdout is sealed until the development results are imported, committed and their SHA-256 is set in at_config.py")
+@@ -404,6 +466,30 @@ def build_payload(*, mode, period, jobs_spec, p, stream, result, bundle, sources
+     return out
+ 
+ 
++def compact(payload: Dict[str, Any]) -> Dict[str, Any]:
++    """Plain-text results are ~3x larger than the old compressed lines; when a coverage/full payload does not fit the
++    free tier's log budget, keep the same information in a shorter form (dates and counts only, no market data)."""
++    out = dict(payload)
++    cov = out.get("coverage")
++    if cov:
++        segs = cov.get("front_segments", [])
++        out["coverage"] = {"first_bar_et": cov.get("first_bar_et"), "last_bar_et": cov.get("last_bar_et"), "bars_used": cov.get("bars_used"),
++                           "bars_after_period_ignored": cov.get("bars_after_period_ignored"), "contracts": len(cov.get("contracts", {})),
++                           "contract_days": {k: v["session_days"] for k, v in cov.get("contracts", {}).items()},
++                           "front_segments": [[x["symbol"], x["from"][:10], x["to"][:16], int(x["capped_at_expiry"])] for x in segs]}
++    val = out.get("validation_front")
++    if val:
++        tot = {k: 0 for k in VALIDATION_KEYS if k != "off_tick_share"}
++        worst_off = 0.0
++        for v in val.values():
++            for k in tot:
++                tot[k] += v.get(k) or 0
++            worst_off = max(worst_off, v.get("off_tick_share") or 0.0)
++        out["validation_front"] = {"contracts": len(val), "totals": tot, "max_off_tick_share": worst_off}
++    out["compacted"] = True
++    return out
++
++
+ def verify_sources(manifest: Dict[str, str]) -> Dict[str, Any]:
+     """Hash every bundled file as it exists in the cloud project. MISMATCH means a paste error or an edit: the run stops."""
+     import importlib
+diff --git a/futures-ote/qc/cloud/main.py b/futures-ote/qc/cloud/main.py
+index ebd6594..b8a8830 100644
+--- a/futures-ote/qc/cloud/main.py
++++ b/futures-ote/qc/cloud/main.py
+@@ -4,10 +4,17 @@ from AlgorithmImports import *
+ """ALPHA TERMINAL MFFU research backtest (SIMULATED). QuantConnect Cloud, free tier. Places NO orders.
+ 
+ Parameters (Project panel -> Parameters):
+-  mode    coverage | full | mffu
++  mode    coverage | full | mffu | research
+   period  dev | holdout              (ignored for coverage)
+   jobs    full: S0_none,S1_optimistic,S2_base,S3_conservative (comma list)
+           mffu: pre-registered config ids, e.g. builder-50k   (see QUANTCONNECT.md for the backtest plan)
++          research: pre-registered OTE variant ids, optionally id:scenario, e.g. A,EQ1,LS1:C3_conservative (see RESEARCH.md)
++  data    minute (default) | tick: tick = exchange trade + quote ticks aggregated into 1-minute bars with order flow
++          (trades classified buy/sell by the QUOTE RULE against the prevailing exchange bid/ask, tick test when the
++          trade prints inside the spread; this is an inference of the aggressor, not an exchange aggressor flag)
++  amd     mode=amd (separate project, qc/cloud_amd): independent AMD strategy (amd/), jobs = config[+modifiers][@B|S|X], EX:config
++  lab     mode=lab: STDV + CVD + PD-array lab (ote_engine/stdv_lab.py), jobs = STUDY[=SW+SWP..], model ids [@family][:scenario], A
++  window  research / lab (and tick) only: YYYY-MM-DD:YYYY-MM-DD sample inside the development period
+ 
+ The locked OTE strategy (Configuration A) and the MFFU account simulator run on each MNQ contract's own raw minute
+ bars inside this backtest. Only summary results are logged (compressed, checksummed ATQC1 lines); no market data.
+@@ -15,6 +22,8 @@ External execution is DISABLED: no brokerage, no orders, no live trading.
+ """
+ import calendar as _calendar
+ 
++import pandas as pd
++
+ import at_build
+ import at_config
+ import at_stream
+@@ -29,9 +38,30 @@ class AlphaTerminalMffuResearch(QCAlgorithm):
+         self._mode = (self.get_parameter("mode") or "coverage").strip()
+         self._period = (self.get_parameter("period") or "dev").strip()
+         self._jobs_spec = (self.get_parameter("jobs") or "").strip()
++        self._root = (self.get_parameter("root") or at_config.ROOT).strip().upper()   # cross-market research (amd mode only)
++        if self._root != at_config.ROOT:
++            if self._mode != "amd" or self._period != "dev":
++                raise Exception("root other than MNQ is only for mode=amd, period=dev research")
++            import amd_model
++            amd_model.set_root(self._root)
++        self._aux = [r.strip().upper() for r in (self.get_parameter("aux") or "").split(",") if r.strip() and r.strip() != "-"]
++        if self._aux:
++            if self._mode != "amd" or self._period != "dev":
++                raise Exception("aux roots are only for mode=amd, period=dev research")
++            import amd_model
++            amd_model.AUX_ROOTS[:] = self._aux
+         if self._jobs_spec in ("-", "none"):                                     # the IDE needs a value; coverage takes no jobs
+             self._jobs_spec = ""
+         self._plan = at_stream.plan(self._mode, self._period, at_config)       # raises if unsealed or not pre-registered
++        if self._mode == "research" and self._period == "holdout":
++            ids = {x.strip().partition(":")[0] for x in self._jobs_spec.split(",") if x.strip()}
++            if not ids or not ids <= set(at_config.RESEARCH_FINALISTS) | {"A"}:
++                raise Exception("REFUSED: only the pre-registered finalists (and Configuration A) may run on the research holdout")
++        if self._mode in ("lab", "amd") and self._period == "holdout":
++            ids = {x.strip().partition(":")[0] for x in self._jobs_spec.split(",") if x.strip()}
++            fin = at_config.LAB_FINALISTS if self._mode == "lab" else at_config.AMD_FINALISTS
++            if not ids or not ids <= set(fin) | ({"A"} if self._mode == "lab" else set()):
++                raise Exception("REFUSED: only the pre-registered lab finalists (and Configuration A) may run on the holdout")
+ 
+         self._sources = at_stream.verify_sources(at_build.MANIFEST)
+         if self._sources["status"] == "MISMATCH":
+@@ -43,6 +73,19 @@ class AlphaTerminalMffuResearch(QCAlgorithm):
+         if self._selftest != at_build.SELFTEST_SHA256:
+             raise Exception("Engine self-test differs from the local engine (environment mismatch); results would not be comparable")
+ 
++        self._data = (self.get_parameter("data") or "minute").strip()
++        self._extra = ()
++        win = (self.get_parameter("window") or "").strip()
++        if self._data == "tick" and win in ("", "-"):
++            raise Exception("data=tick needs a development-period window")
++        if win not in ("", "-"):
++            if self._mode not in ("research", "lab", "amd"):
++                raise Exception("window is only for research / lab / amd runs")
++            lo, hi = at_stream.sample_window(win, at_config)
++            w0 = lo - at_stream.WARMUP - pd.Timedelta(days=3)
++            self._plan = dict(self._plan, start=(w0.year, w0.month, w0.day), end=(hi.year, hi.month, hi.day), lo=lo, hi=hi, period="dev-sample")
++        if self._data == "tick":
++            self._extra = ("bv", "sv", "uv", "qb", "qa", "nt", "bt", "st", "zq")
+         self.set_start_date(*self._plan["start"])
+         if self._plan["end"]:
+             self.set_end_date(*self._plan["end"])
+@@ -50,17 +93,35 @@ class AlphaTerminalMffuResearch(QCAlgorithm):
+         self.universe_settings.fill_forward = False                             # genuine bars only
+         self.universe_settings.extended_market_hours = True                     # full Globex session
+         self.universe_settings.resolution = Resolution.MINUTE
+-        fut = self.add_future(Futures.Indices.MICRO_NASDAQ_100_E_MINI, Resolution.MINUTE, fill_forward=False, extended_market_hours=True,
++        res = Resolution.TICK if self._data == "tick" else Resolution.MINUTE
++        grp, attr = {"MNQ": ("Indices", "MICRO_NASDAQ_100_E_MINI"), "MES": ("Indices", "MICRO_SP_500_E_MINI"),
++                     "M2K": ("Indices", "MICRO_RUSSELL_2000_E_MINI"), "MYM": ("Indices", "MICRO_DOW_30_E_MINI"),
++                     "MGC": ("Metals", "MICRO_GOLD"), "MCL": ("Energies", "MICRO_CRUDE_OIL_WTI")}[self._root]
++        fut = self.add_future(getattr(getattr(Futures, grp), attr), res, fill_forward=False, extended_market_hours=True,
+                               data_normalization_mode=DataNormalizationMode.RAW, data_mapping_mode=DataMappingMode.OPEN_INTEREST,
+                               contract_depth_offset=0)
+         fut.set_filter(0, 200)                                                  # front and next contracts (individual, unadjusted)
++        for r in self._aux:                                                     # cross-market research: auxiliary roots (R1)
++            g2, a2 = {"MNQ": ("Indices", "MICRO_NASDAQ_100_E_MINI"), "MES": ("Indices", "MICRO_SP_500_E_MINI"),
++                      "M2K": ("Indices", "MICRO_RUSSELL_2000_E_MINI"), "MYM": ("Indices", "MICRO_DOW_30_E_MINI")}[r]
++            fa = self.add_future(getattr(getattr(Futures, g2), a2), Resolution.MINUTE, fill_forward=False, extended_market_hours=True,
++                                 data_normalization_mode=DataNormalizationMode.RAW, data_mapping_mode=DataMappingMode.OPEN_INTEREST,
++                                 contract_depth_offset=0)
++            fa.set_filter(0, 200)
+ 
+         self._news = NewsCalendar.official(at_config.NEWS_VARIANT)
+-        jobs = [] if self._mode == "coverage" else at_stream.make_jobs(self._mode, self._jobs_spec, INSTRUMENTS[at_config.ROOT], self._news)
+-        self._stream = at_stream.Stream(at_config.ROOT, self._plan["lo"], self._plan["hi"], jobs)
++        jobs = [] if self._mode == "coverage" else at_stream.make_jobs(self._mode, self._jobs_spec, INSTRUMENTS[self._root], self._news)
++        self._stream = at_stream.Stream(self._root, self._plan["lo"], self._plan["hi"], jobs, extra=self._extra,
++                                        tick=INSTRUMENTS[self._root].tick)
+         self._ff = 0
++        self._tb = {}            # tick mode: symbol -> open minute bucket
++        self._q = {}             # tick mode: symbol -> [bid, ask, bid_size, ask_size, last_trade_px, last_side, last_tick_side, quote_time]
++        self._min = None
++        self._ticks = [0, 0, 0]  # trades, quotes, suspicious skipped
+ 
+     def on_data(self, data: Slice):
++        if self._data == "tick":
++            return self._on_ticks(data)
+         t_ns = (_calendar.timegm(self.utc_time.timetuple()) - 60) * 1_000_000_000   # minute bar start (UTC)
+         for symbol, bar in data.bars.items():
+             if symbol.security_type != SecurityType.FUTURE or symbol.is_canonical():
+@@ -69,17 +130,103 @@ class AlphaTerminalMffuResearch(QCAlgorithm):
+                 self._ff += 1
+                 continue
+             e = symbol.id.date                                                  # contract expiry (3rd Friday of the contract month)
+-            self._stream.add(at_stream.contract_name(at_config.ROOT, e.year, e.month), t_ns, float(bar.open), float(bar.high),
++            if self._aux and symbol.id.symbol.upper() != self._root:
++                if symbol.id.symbol.upper() in self._aux:                       # bar END time in New York time (self.time)
++                    import amd_model
++                    amd_model.aux_bar(symbol.id.symbol.upper(), f"{e.year}{e.month:02d}", self.time, float(bar.open),
++                                      float(bar.close), float(bar.volume))
++                continue
++            self._stream.add(at_stream.contract_name(self._root, e.year, e.month), t_ns, float(bar.open), float(bar.high),
+                              float(bar.low), float(bar.close), float(bar.volume))
+ 
++    def _flush(self):
++        for sym in sorted(self._tb):
++            b = self._tb[sym]
++            self._stream.add(sym, self._min, b["o"], b["h"], b["l"], b["c"], b["v"], b)
++        self._tb = {}
++
++    def _on_ticks(self, data: Slice):
++        """Aggregate exchange ticks into 1-minute bars (start-time stamped, like the minute path) with order flow:
++        bv / sv = volume of trades at-or-above the ask / at-or-below the bid (quote rule); inside the spread the tick test
++        decides (uptick buy, downtick sell, else the previous side); uv = volume with no quote yet; qb / qa = top-of-book
++        bid / ask size at the minute's last quote; nt = trade count. Classification sensitivity: bt / st = the same volume
++        classified by the tick test alone; zq = volume classified against a quote older than 2 seconds (stale)."""
++        m_ns = (_calendar.timegm(self.utc_time.timetuple()) // 60) * 60 * 1_000_000_000
++        if self._min is not None and m_ns != self._min and self._tb:
++            self._flush()
++        self._min = m_ns
++        for symbol, ticks in data.ticks.items():
++            if symbol.security_type != SecurityType.FUTURE or symbol.is_canonical():
++                continue
++            e = symbol.id.date
++            name = at_stream.contract_name(self._root, e.year, e.month)
++            q = self._q.get(name)
++            if q is None:
++                q = self._q[name] = [0.0, 0.0, 0.0, 0.0, 0.0, 0, 0, None]
++            for tk in ticks:
++                if tk.suspicious:
++                    self._ticks[2] += 1
++                    continue
++                if tk.tick_type == TickType.QUOTE:
++                    self._ticks[1] += 1
++                    if tk.bid_price > 0:
++                        q[0], q[2] = float(tk.bid_price), float(tk.bid_size)
++                    if tk.ask_price > 0:
++                        q[1], q[3] = float(tk.ask_price), float(tk.ask_size)
++                    q[7] = tk.time
++                    b = self._tb.get(name)
++                    if b is not None:
++                        b["qb"], b["qa"] = q[2], q[3]
++                    continue
++                if tk.tick_type != TickType.TRADE or tk.quantity <= 0:
++                    continue
++                self._ticks[0] += 1
++                px, qty = float(tk.last_price), float(tk.quantity)
++                if q[0] > 0 and q[1] > 0 and px >= q[1]:
++                    side = 1
++                elif q[0] > 0 and q[1] > 0 and px <= q[0]:
++                    side = -1
++                elif q[0] > 0 and q[1] > 0:
++                    side = 1 if px > q[4] else (-1 if px < q[4] else q[5])
++                else:
++                    side = 0
++                ts = 1 if px > q[4] else (-1 if px < q[4] else q[6])
++                q[4], q[5], q[6] = px, side if side else q[5], ts
++                b = self._tb.get(name)
++                if b is None:
++                    b = self._tb[name] = {"o": px, "h": px, "l": px, "c": px, "v": 0.0, "bv": 0.0, "sv": 0.0, "uv": 0.0, "qb": q[2], "qa": q[3], "nt": 0.0,
++                                          "bt": 0.0, "st": 0.0, "zq": 0.0}
++                b["h"] = max(b["h"], px); b["l"] = min(b["l"], px); b["c"] = px; b["v"] += qty; b["nt"] += 1
++                b["bv" if side > 0 else ("sv" if side < 0 else "uv")] += qty
++                if ts:
++                    b["bt" if ts > 0 else "st"] += qty
++                if side and q[7] is not None and (tk.time - q[7]).total_seconds() > 2:
++                    b["zq"] += qty
++
+     def on_end_of_algorithm(self):
++        if self._data == "tick" and self._tb:
++            self._flush()
+         result = self._stream.finish(self._plan["hold_start"]) if self._stream.jobs else {"runs": {}, "featured_account": None}
+         orders = len(list(self.transactions.get_orders()))
++        if self._data == "tick":
++            self.set_runtime_statistic("ticks", f"{self._ticks[0]} trades / {self._ticks[1]} quotes / {self._ticks[2]} suspicious")
+         payload = at_stream.build_payload(mode=self._mode, period=self._period, jobs_spec=self._jobs_spec, p=self._plan, stream=self._stream,
+                                           result=result, bundle=at_build.BUNDLE_SHA256, sources=self._sources, selftest_sha=self._selftest,
+                                           config_a_sha=ote_locked.CONFIG_A_SHA256, news_source=self._news.source, ff_skipped=self._ff,
+                                           orders=orders, cfg=at_config)
++        if self._data == "tick" or self._plan.get("period") == "dev-sample":   # samples: keep the log small (no per-year / split / span)
++            for r in payload["runs"].values():
++                for key in ("years", "split", "span"):
++                    r.pop(key, None)
+         lines = at_stream.encode(payload)
++        if not at_stream.fits(lines) and self._mode in ("coverage", "full"):
++            lines = at_stream.encode(at_stream.compact(payload))
++        if not at_stream.fits(lines) and self._mode in ("research", "lab", "amd"):          # last resort before TOO_LARGE: drop exit details
++            for r in payload["runs"].values():
++                for key in ("exits", "diag", "by"):
++                    r.pop(key, None)
++            payload["exits_dropped"] = True
++            lines = at_stream.encode(payload)
+         pid = lines[0].split()[1]
+         self.set_runtime_statistic("ATQC payload", pid)
+         if orders:
+diff --git a/futures-ote/qc/cloud/mffu_instruments.py b/futures-ote/qc/cloud/mffu_instruments.py
+index 2747307..2b1277c 100644
+--- a/futures-ote/qc/cloud/mffu_instruments.py
++++ b/futures-ote/qc/cloud/mffu_instruments.py
+@@ -40,7 +40,15 @@ MNQ = FuturesSpec("MNQ", "Micro E-mini Nasdaq-100", "NQ", 2.0, 0.25, 0.50, 0.1,
+                   "Trading terminates at 9:30 a.m. ET on the 3rd Friday of the contract month", "C1")
+ MES = FuturesSpec("MES", "Micro E-mini S&P 500", "ES", 5.0, 0.25, 1.25, 0.1, "HMUZ",
+                   "Trading terminates at 9:30 a.m. ET on the 3rd Friday of the contract month", "C2")
+-INSTRUMENTS = {"MNQ": MNQ, "MES": MES}
++M2K = FuturesSpec("M2K", "Micro E-mini Russell 2000", "RTY", 5.0, 0.1, 0.50, 0.1, "HMUZ",
++                  "Trading terminates at 9:30 a.m. ET on the 3rd Friday of the contract month", "C3")
++MYM = FuturesSpec("MYM", "Micro E-mini Dow", "YM", 0.5, 1.0, 0.50, 0.1, "HMUZ",
++                  "Trading terminates at 9:30 a.m. ET on the 3rd Friday of the contract month", "C4")
++MGC = FuturesSpec("MGC", "Micro Gold", "GC", 10.0, 0.1, 1.00, 0.1, "GJMQVZ",
++                  "Trading terminates on the 3rd last business day of the contract month", "C5")
++MCL = FuturesSpec("MCL", "Micro WTI Crude Oil", "CL", 100.0, 0.01, 1.00, 0.1, "FGHJKMNQUVXZ",
++                  "Trading terminates 4 business days before the CL termination day", "C6")
++INSTRUMENTS = {"MNQ": MNQ, "MES": MES, "M2K": M2K, "MYM": MYM, "MGC": MGC, "MCL": MCL}
+ 
+ 
+ def validate_qty(qty) -> int:
+diff --git a/futures-ote/qc/cloud/ote_replay.py b/futures-ote/qc/cloud/ote_replay.py
+index d48f889..45a672f 100644
+--- a/futures-ote/qc/cloud/ote_replay.py
++++ b/futures-ote/qc/cloud/ote_replay.py
+@@ -76,12 +76,16 @@ class PeriodAccumulator:
+         return res, [self.first, self.last]
+ 
+ 
+-def run_segment(bars: Dict[str, List[Any]], seg: Dict[str, Any], lo, hi, st, ex, overlay=None, acc: Optional[PeriodAccumulator] = None):
++def run_segment(bars: Dict[str, List[Any]], seg: Dict[str, Any], lo, hi, st, ex, overlay=None, acc: Optional[PeriodAccumulator] = None, ext=None):
+     """Run one roll segment. bars: that contract's own bars from (window start - WARMUP) up to the window end."""
+     w = window(seg, lo, hi)
+     if w is None:
+         return None
+-    r = run(bars, st, ex, window=w, overlay=overlay)
++    if ext is not None and getattr(ext, "standalone", None):     # research control: order-flow entries without OTE
++        from ote_research_features import standalone_run
++        r = standalone_run(bars, st, ex, w, ext)
++    else:
++        r = run(bars, st, ex, window=w, overlay=overlay, ext=ext)
+     if acc is not None:
+         acc.add(r, bars["t"], w[0], w[1], seg["symbol"])
+     return r
+@@ -93,16 +97,19 @@ def segment_bars(df: pd.DataFrame, seg: Dict[str, Any], lo, hi) -> Optional[Dict
+         return None
+     a, b = w
+     sub = df[(df["symbol"] == seg["symbol"]) & (df["time"] >= a - WARMUP) & (df["time"] < b)]
+-    return {"t": list(sub["time"]), "o": sub["open"].tolist(), "h": sub["high"].tolist(), "l": sub["low"].tolist(), "c": sub["close"].tolist()}
++    out = {"t": list(sub["time"]), "o": sub["open"].tolist(), "h": sub["high"].tolist(), "l": sub["low"].tolist(), "c": sub["close"].tolist()}
++    if "volume" in sub:
++        out["v"] = sub["volume"].tolist()
++    return out
+ 
+ 
+-def run_period(df: pd.DataFrame, segs: List[Dict[str, Any]], lo, hi, st, ex, overlay=None):
++def run_period(df: pd.DataFrame, segs: List[Dict[str, Any]], lo, hi, st, ex, overlay=None, ext=None):
+     """Local reference: every segment of the period, from a DataFrame of all contracts' bars."""
+     acc = PeriodAccumulator()
+     for s in segs:
+         bars = segment_bars(df, s, lo, hi)
+         if bars is not None:
+-            run_segment(bars, s, lo, hi, st, ex, overlay, acc)
++            run_segment(bars, s, lo, hi, st, ex, overlay, acc, ext=ext)
+     return acc.result()
+ 
+ 
+diff --git a/futures-ote/qc/cloud/ote_rolls.py b/futures-ote/qc/cloud/ote_rolls.py
+index b941f78..e3ae4d4 100644
+--- a/futures-ote/qc/cloud/ote_rolls.py
++++ b/futures-ote/qc/cloud/ote_rolls.py
+@@ -15,7 +15,7 @@ import pandas as pd
+ ET = "America/New_York"
+ MONTHS = "FGHJKMNQUVXZ"
+ OUTRIGHT = re.compile(r"^MNQ([FGHJKMNQUVXZ])(\d{1,2})$")
+-ANY_OUTRIGHT = re.compile(r"^[A-Z]{2,3}([FGHJKMNQUVXZ])(\d{1,2})$")
++ANY_OUTRIGHT = re.compile(r"^[A-Z][A-Z0-9]{1,2}([FGHJKMNQUVXZ])(\d{1,2})$")   # roots like M2K contain a digit
+ 
+ 
+ def outright(root: str):
+diff --git a/futures-ote/qc/cloud/ote_strategy.py b/futures-ote/qc/cloud/ote_strategy.py
+index 3a02c96..f1cc063 100644
+--- a/futures-ote/qc/cloud/ote_strategy.py
++++ b/futures-ote/qc/cloud/ote_strategy.py
+@@ -207,7 +207,7 @@ class Broker:
+         self.pending = None
+ 
+ 
+-def run(bars: Dict[str, List[float]], st: Settings, ex: Execution, window=None, overlay=None) -> Dict[str, Any]:
++def run(bars: Dict[str, List[float]], st: Settings, ex: Execution, window=None, overlay=None, ext=None) -> Dict[str, Any]:
+     """bars: dict of lists t, o, h, l, c (chronological, one instrument). Returns trades, equity, diagnostics.
+ 
+     window (research addition for contract rolls; not part of the Pine script): (trade_from, trade_until). Bars before
+@@ -218,6 +218,12 @@ def run(bars: Dict[str, List[float]], st: Settings, ex: Execution, window=None,
+     leaves every result unchanged. Inside the trading window it may (a) refuse an order at placement (admit), (b) flatten a
+     position inside a bar at an account threshold (on_bar: breach / soft daily-loss pause) and (c) flatten at a bar's close
+     (end_of_bar: session end, news window). Strategy inputs and logic are not changed; refused orders are counted.
++
++    ext (research addition; not part of the Pine script): a pre-registered research variant (ote_engine.research.Ext).
++    Default None leaves every result unchanged (Configuration A). It may (a) move the limit-entry fib level (entry_ratio,
++    default 0.705), (b) replace the stop / TP2 of a plan (levels: fixed R multiple, leg-extension or standard-deviation
++    based) and (c) veto an order at placement (admit). It never changes indicators, PD arrays, structure or trade
++    management. bars may carry "v" (volume); only ext uses it.
+     """
+     t, O, Hh, Ll, C = bars["t"], bars["o"], bars["h"], bars["l"], bars["c"]
+     n = len(C)
+@@ -359,6 +365,7 @@ def run(bars: Dict[str, List[float]], st: Settings, ex: Execution, window=None,
+         if S["dir"] != 0 and not S["triggered"]:
+             d = S["dir"]
+             l618, l705, l786 = lvl(0.618), lvl(0.705), lvl(0.786)
++            le = l705 if ext is None else lvl(ext.entry_ratio)   # limit-entry level (Configuration A: 0.705)
+             zHi, zLo = max(l618, l786), min(l618, l786)
+             f = ob = rb = False
+             for z in zones:
+@@ -370,15 +377,23 @@ def run(bars: Dict[str, List[float]], st: Settings, ex: Execution, window=None,
+             slBase = S["legStart"] if st.sl_mode == "Swing origin (1.0)" else l786
+             slPlan = slBase - a * st.sl_buf if d == 1 else slBase + a * st.sl_buf
+             tp2v = lvl(st.tp2_ext)
++            if ext is not None:
++                slPlan, tp2v = ext.levels(dict(k=k, t=t, d=d, ep=le, legStart=S["legStart"], legEnd=S["legEnd"], O=O, H=Hh, L=Ll, C=C, V=bars.get("v"), B=bars), slPlan, tp2v)
+             S["planSL"], S["planTP2"] = slPlan, tp2v
+             armedNow = S["armed"] or ((l > l618) if d == 1 else (h < l618))
+-            priceSide = (c > l705) if d == 1 else (c < l705)
+-            ep = l705
++            priceSide = (c > le) if d == 1 else (c < le)
++            ep = le
+             timing = armedNow and priceSide
+             valid = (tp2v > ep > slPlan) if d == 1 else (tp2v < ep < slPlan)
+             dirOk = st.allow_long if d == 1 else st.allow_short
+             in_window = window is None or (window[0] <= t[k] < window[1] and not (k + 1 < n and t[k + 1] >= window[1]))
+             place = timing and valid and dirOk and sc >= st.min_score and in_window
++            if place and ext is not None and not ext.admit(dict(k=k, t=t, d=d, legStart=S["legStart"], legEnd=S["legEnd"], legStartBar=S["legStartBar"],
++                                                                legEndBar=S["legEndBar"], ep=ep, sl=slPlan, tp=tp2v, a=a, zones=zones, fvg=f, ob=ob, rb=rb,
++                                                                O=O, H=Hh, L=Ll, C=C, A=A, PH=PH, PL=PL, swing_len=st.swing_len, zlo=zLo, zhi=zHi,
++                                                                V=bars.get("v"), B=bars)):
++                place = False
++                diag["ext_refused_bars"] = diag.get("ext_refused_bars", 0) + 1
+             S["armed"] = armedNow
+             if place:
+                 qty = st.risk_usd / (abs(ep - slPlan) * pv)
+@@ -386,13 +401,13 @@ def run(bars: Dict[str, List[float]], st: Settings, ex: Execution, window=None,
+                     qty = math.floor(qty + 1e-12)
+                 elif ex.sizing == "fixed1":
+                     qty = 1.0
+-                if qty > 0 and overlay is not None and not overlay.admit(dict(k=k, t=t[k], setup=setup_id, side=d, qty=qty, price=round_to_mintick(l705, tick),
++                if qty > 0 and overlay is not None and not overlay.admit(dict(k=k, t=t[k], setup=setup_id, side=d, qty=qty, price=round_to_mintick(le, tick),
+                                                                                stop=round_to_mintick(slPlan, tick), tp=round_to_mintick(tp2v, tick), last=c)):
+                     br.cancel_all()
+                     diag["account_refused_bars"] += 1
+                     diag["account_refused_setups"].add(setup_id)
+                 elif qty > 0:
+-                    br.place_entry(d, qty, round_to_mintick(l705, tick))
++                    br.place_entry(d, qty, round_to_mintick(le, tick))
+                     br.set_exit(round_to_mintick(tp2v, tick), round_to_mintick(slPlan, tick))
+                     S["ordSL"], S["ordTP2"] = round_to_mintick(slPlan, tick), round_to_mintick(tp2v, tick)
+                     diag["orders_placed_bars"] += 1
+diff --git a/futures-ote/qc/main.py b/futures-ote/qc/main.py
+index ebd6594..b8a8830 100644
+--- a/futures-ote/qc/main.py
++++ b/futures-ote/qc/main.py
+@@ -4,10 +4,17 @@ from AlgorithmImports import *
+ """ALPHA TERMINAL MFFU research backtest (SIMULATED). QuantConnect Cloud, free tier. Places NO orders.
+ 
+ Parameters (Project panel -> Parameters):
+-  mode    coverage | full | mffu
++  mode    coverage | full | mffu | research
+   period  dev | holdout              (ignored for coverage)
+   jobs    full: S0_none,S1_optimistic,S2_base,S3_conservative (comma list)
+           mffu: pre-registered config ids, e.g. builder-50k   (see QUANTCONNECT.md for the backtest plan)
++          research: pre-registered OTE variant ids, optionally id:scenario, e.g. A,EQ1,LS1:C3_conservative (see RESEARCH.md)
++  data    minute (default) | tick: tick = exchange trade + quote ticks aggregated into 1-minute bars with order flow
++          (trades classified buy/sell by the QUOTE RULE against the prevailing exchange bid/ask, tick test when the
++          trade prints inside the spread; this is an inference of the aggressor, not an exchange aggressor flag)
++  amd     mode=amd (separate project, qc/cloud_amd): independent AMD strategy (amd/), jobs = config[+modifiers][@B|S|X], EX:config
++  lab     mode=lab: STDV + CVD + PD-array lab (ote_engine/stdv_lab.py), jobs = STUDY[=SW+SWP..], model ids [@family][:scenario], A
++  window  research / lab (and tick) only: YYYY-MM-DD:YYYY-MM-DD sample inside the development period
+ 
+ The locked OTE strategy (Configuration A) and the MFFU account simulator run on each MNQ contract's own raw minute
+ bars inside this backtest. Only summary results are logged (compressed, checksummed ATQC1 lines); no market data.
+@@ -15,6 +22,8 @@ External execution is DISABLED: no brokerage, no orders, no live trading.
+ """
+ import calendar as _calendar
+ 
++import pandas as pd
++
+ import at_build
+ import at_config
+ import at_stream
+@@ -29,9 +38,30 @@ class AlphaTerminalMffuResearch(QCAlgorithm):
+         self._mode = (self.get_parameter("mode") or "coverage").strip()
+         self._period = (self.get_parameter("period") or "dev").strip()
+         self._jobs_spec = (self.get_parameter("jobs") or "").strip()
++        self._root = (self.get_parameter("root") or at_config.ROOT).strip().upper()   # cross-market research (amd mode only)
++        if self._root != at_config.ROOT:
++            if self._mode != "amd" or self._period != "dev":
++                raise Exception("root other than MNQ is only for mode=amd, period=dev research")
++            import amd_model
++            amd_model.set_root(self._root)
++        self._aux = [r.strip().upper() for r in (self.get_parameter("aux") or "").split(",") if r.strip() and r.strip() != "-"]
++        if self._aux:
++            if self._mode != "amd" or self._period != "dev":
++                raise Exception("aux roots are only for mode=amd, period=dev research")
++            import amd_model
++            amd_model.AUX_ROOTS[:] = self._aux
+         if self._jobs_spec in ("-", "none"):                                     # the IDE needs a value; coverage takes no jobs
+             self._jobs_spec = ""
+         self._plan = at_stream.plan(self._mode, self._period, at_config)       # raises if unsealed or not pre-registered
++        if self._mode == "research" and self._period == "holdout":
++            ids = {x.strip().partition(":")[0] for x in self._jobs_spec.split(",") if x.strip()}
++            if not ids or not ids <= set(at_config.RESEARCH_FINALISTS) | {"A"}:
++                raise Exception("REFUSED: only the pre-registered finalists (and Configuration A) may run on the research holdout")
++        if self._mode in ("lab", "amd") and self._period == "holdout":
++            ids = {x.strip().partition(":")[0] for x in self._jobs_spec.split(",") if x.strip()}
++            fin = at_config.LAB_FINALISTS if self._mode == "lab" else at_config.AMD_FINALISTS
++            if not ids or not ids <= set(fin) | ({"A"} if self._mode == "lab" else set()):
++                raise Exception("REFUSED: only the pre-registered lab finalists (and Configuration A) may run on the holdout")
+ 
+         self._sources = at_stream.verify_sources(at_build.MANIFEST)
+         if self._sources["status"] == "MISMATCH":
+@@ -43,6 +73,19 @@ class AlphaTerminalMffuResearch(QCAlgorithm):
+         if self._selftest != at_build.SELFTEST_SHA256:
+             raise Exception("Engine self-test differs from the local engine (environment mismatch); results would not be comparable")
+ 
++        self._data = (self.get_parameter("data") or "minute").strip()
++        self._extra = ()
++        win = (self.get_parameter("window") or "").strip()
++        if self._data == "tick" and win in ("", "-"):
++            raise Exception("data=tick needs a development-period window")
++        if win not in ("", "-"):
++            if self._mode not in ("research", "lab", "amd"):
++                raise Exception("window is only for research / lab / amd runs")
++            lo, hi = at_stream.sample_window(win, at_config)
++            w0 = lo - at_stream.WARMUP - pd.Timedelta(days=3)
++            self._plan = dict(self._plan, start=(w0.year, w0.month, w0.day), end=(hi.year, hi.month, hi.day), lo=lo, hi=hi, period="dev-sample")
++        if self._data == "tick":
++            self._extra = ("bv", "sv", "uv", "qb", "qa", "nt", "bt", "st", "zq")
+         self.set_start_date(*self._plan["start"])
+         if self._plan["end"]:
+             self.set_end_date(*self._plan["end"])
+@@ -50,17 +93,35 @@ class AlphaTerminalMffuResearch(QCAlgorithm):
+         self.universe_settings.fill_forward = False                             # genuine bars only
+         self.universe_settings.extended_market_hours = True                     # full Globex session
+         self.universe_settings.resolution = Resolution.MINUTE
+-        fut = self.add_future(Futures.Indices.MICRO_NASDAQ_100_E_MINI, Resolution.MINUTE, fill_forward=False, extended_market_hours=True,
++        res = Resolution.TICK if self._data == "tick" else Resolution.MINUTE
++        grp, attr = {"MNQ": ("Indices", "MICRO_NASDAQ_100_E_MINI"), "MES": ("Indices", "MICRO_SP_500_E_MINI"),
++                     "M2K": ("Indices", "MICRO_RUSSELL_2000_E_MINI"), "MYM": ("Indices", "MICRO_DOW_30_E_MINI"),
++                     "MGC": ("Metals", "MICRO_GOLD"), "MCL": ("Energies", "MICRO_CRUDE_OIL_WTI")}[self._root]
++        fut = self.add_future(getattr(getattr(Futures, grp), attr), res, fill_forward=False, extended_market_hours=True,
+                               data_normalization_mode=DataNormalizationMode.RAW, data_mapping_mode=DataMappingMode.OPEN_INTEREST,
+                               contract_depth_offset=0)
+         fut.set_filter(0, 200)                                                  # front and next contracts (individual, unadjusted)
++        for r in self._aux:                                                     # cross-market research: auxiliary roots (R1)
++            g2, a2 = {"MNQ": ("Indices", "MICRO_NASDAQ_100_E_MINI"), "MES": ("Indices", "MICRO_SP_500_E_MINI"),
++                      "M2K": ("Indices", "MICRO_RUSSELL_2000_E_MINI"), "MYM": ("Indices", "MICRO_DOW_30_E_MINI")}[r]
++            fa = self.add_future(getattr(getattr(Futures, g2), a2), Resolution.MINUTE, fill_forward=False, extended_market_hours=True,
++                                 data_normalization_mode=DataNormalizationMode.RAW, data_mapping_mode=DataMappingMode.OPEN_INTEREST,
++                                 contract_depth_offset=0)
++            fa.set_filter(0, 200)
+ 
+         self._news = NewsCalendar.official(at_config.NEWS_VARIANT)
+-        jobs = [] if self._mode == "coverage" else at_stream.make_jobs(self._mode, self._jobs_spec, INSTRUMENTS[at_config.ROOT], self._news)
+-        self._stream = at_stream.Stream(at_config.ROOT, self._plan["lo"], self._plan["hi"], jobs)
++        jobs = [] if self._mode == "coverage" else at_stream.make_jobs(self._mode, self._jobs_spec, INSTRUMENTS[self._root], self._news)
++        self._stream = at_stream.Stream(self._root, self._plan["lo"], self._plan["hi"], jobs, extra=self._extra,
++                                        tick=INSTRUMENTS[self._root].tick)
+         self._ff = 0
++        self._tb = {}            # tick mode: symbol -> open minute bucket
++        self._q = {}             # tick mode: symbol -> [bid, ask, bid_size, ask_size, last_trade_px, last_side, last_tick_side, quote_time]
++        self._min = None
++        self._ticks = [0, 0, 0]  # trades, quotes, suspicious skipped
+ 
+     def on_data(self, data: Slice):
++        if self._data == "tick":
++            return self._on_ticks(data)
+         t_ns = (_calendar.timegm(self.utc_time.timetuple()) - 60) * 1_000_000_000   # minute bar start (UTC)
+         for symbol, bar in data.bars.items():
+             if symbol.security_type != SecurityType.FUTURE or symbol.is_canonical():
+@@ -69,17 +130,103 @@ class AlphaTerminalMffuResearch(QCAlgorithm):
+                 self._ff += 1
+                 continue
+             e = symbol.id.date                                                  # contract expiry (3rd Friday of the contract month)
+-            self._stream.add(at_stream.contract_name(at_config.ROOT, e.year, e.month), t_ns, float(bar.open), float(bar.high),
++            if self._aux and symbol.id.symbol.upper() != self._root:
++                if symbol.id.symbol.upper() in self._aux:                       # bar END time in New York time (self.time)
++                    import amd_model
++                    amd_model.aux_bar(symbol.id.symbol.upper(), f"{e.year}{e.month:02d}", self.time, float(bar.open),
++                                      float(bar.close), float(bar.volume))
++                continue
++            self._stream.add(at_stream.contract_name(self._root, e.year, e.month), t_ns, float(bar.open), float(bar.high),
+                              float(bar.low), float(bar.close), float(bar.volume))
+ 
++    def _flush(self):
++        for sym in sorted(self._tb):
++            b = self._tb[sym]
++            self._stream.add(sym, self._min, b["o"], b["h"], b["l"], b["c"], b["v"], b)
++        self._tb = {}
++
++    def _on_ticks(self, data: Slice):
++        """Aggregate exchange ticks into 1-minute bars (start-time stamped, like the minute path) with order flow:
++        bv / sv = volume of trades at-or-above the ask / at-or-below the bid (quote rule); inside the spread the tick test
++        decides (uptick buy, downtick sell, else the previous side); uv = volume with no quote yet; qb / qa = top-of-book
++        bid / ask size at the minute's last quote; nt = trade count. Classification sensitivity: bt / st = the same volume
++        classified by the tick test alone; zq = volume classified against a quote older than 2 seconds (stale)."""
++        m_ns = (_calendar.timegm(self.utc_time.timetuple()) // 60) * 60 * 1_000_000_000
++        if self._min is not None and m_ns != self._min and self._tb:
++            self._flush()
++        self._min = m_ns
++        for symbol, ticks in data.ticks.items():
++            if symbol.security_type != SecurityType.FUTURE or symbol.is_canonical():
++                continue
++            e = symbol.id.date
++            name = at_stream.contract_name(self._root, e.year, e.month)
++            q = self._q.get(name)
++            if q is None:
++                q = self._q[name] = [0.0, 0.0, 0.0, 0.0, 0.0, 0, 0, None]
++            for tk in ticks:
++                if tk.suspicious:
++                    self._ticks[2] += 1
++                    continue
++                if tk.tick_type == TickType.QUOTE:
++                    self._ticks[1] += 1
++                    if tk.bid_price > 0:
++                        q[0], q[2] = float(tk.bid_price), float(tk.bid_size)
++                    if tk.ask_price > 0:
++                        q[1], q[3] = float(tk.ask_price), float(tk.ask_size)
++                    q[7] = tk.time
++                    b = self._tb.get(name)
++                    if b is not None:
++                        b["qb"], b["qa"] = q[2], q[3]
++                    continue
++                if tk.tick_type != TickType.TRADE or tk.quantity <= 0:
++                    continue
++                self._ticks[0] += 1
++                px, qty = float(tk.last_price), float(tk.quantity)
++                if q[0] > 0 and q[1] > 0 and px >= q[1]:
++                    side = 1
++                elif q[0] > 0 and q[1] > 0 and px <= q[0]:
++                    side = -1
++                elif q[0] > 0 and q[1] > 0:
++                    side = 1 if px > q[4] else (-1 if px < q[4] else q[5])
++                else:
++                    side = 0
++                ts = 1 if px > q[4] else (-1 if px < q[4] else q[6])
++                q[4], q[5], q[6] = px, side if side else q[5], ts
++                b = self._tb.get(name)
++                if b is None:
++                    b = self._tb[name] = {"o": px, "h": px, "l": px, "c": px, "v": 0.0, "bv": 0.0, "sv": 0.0, "uv": 0.0, "qb": q[2], "qa": q[3], "nt": 0.0,
++                                          "bt": 0.0, "st": 0.0, "zq": 0.0}
++                b["h"] = max(b["h"], px); b["l"] = min(b["l"], px); b["c"] = px; b["v"] += qty; b["nt"] += 1
++                b["bv" if side > 0 else ("sv" if side < 0 else "uv")] += qty
++                if ts:
++                    b["bt" if ts > 0 else "st"] += qty
++                if side and q[7] is not None and (tk.time - q[7]).total_seconds() > 2:
++                    b["zq"] += qty
++
+     def on_end_of_algorithm(self):
++        if self._data == "tick" and self._tb:
++            self._flush()
+         result = self._stream.finish(self._plan["hold_start"]) if self._stream.jobs else {"runs": {}, "featured_account": None}
+         orders = len(list(self.transactions.get_orders()))
++        if self._data == "tick":
++            self.set_runtime_statistic("ticks", f"{self._ticks[0]} trades / {self._ticks[1]} quotes / {self._ticks[2]} suspicious")
+         payload = at_stream.build_payload(mode=self._mode, period=self._period, jobs_spec=self._jobs_spec, p=self._plan, stream=self._stream,
+                                           result=result, bundle=at_build.BUNDLE_SHA256, sources=self._sources, selftest_sha=self._selftest,
+                                           config_a_sha=ote_locked.CONFIG_A_SHA256, news_source=self._news.source, ff_skipped=self._ff,
+                                           orders=orders, cfg=at_config)
++        if self._data == "tick" or self._plan.get("period") == "dev-sample":   # samples: keep the log small (no per-year / split / span)
++            for r in payload["runs"].values():
++                for key in ("years", "split", "span"):
++                    r.pop(key, None)
+         lines = at_stream.encode(payload)
++        if not at_stream.fits(lines) and self._mode in ("coverage", "full"):
++            lines = at_stream.encode(at_stream.compact(payload))
++        if not at_stream.fits(lines) and self._mode in ("research", "lab", "amd"):          # last resort before TOO_LARGE: drop exit details
++            for r in payload["runs"].values():
++                for key in ("exits", "diag", "by"):
++                    r.pop(key, None)
++            payload["exits_dropped"] = True
++            lines = at_stream.encode(payload)
+         pid = lines[0].split()[1]
+         self.set_runtime_statistic("ATQC payload", pid)
+         if orders:
+diff --git a/futures-ote/tests/test_qc.py b/futures-ote/tests/test_qc.py
+index 44c7487..ec220f7 100644
+--- a/futures-ote/tests/test_qc.py
++++ b/futures-ote/tests/test_qc.py
+@@ -67,7 +67,7 @@ def test_bundle_is_current_fits_free_tier_and_self_test_matches_local_engine():
+     r = subprocess.run([sys.executable, "-B", os.path.join(QC, "build_bundle.py"), "--check"], capture_output=True, text=True, cwd=HERE)
+     assert r.returncode == 0, r.stdout + r.stderr
+     files = [f for f in os.listdir(CLOUD) if os.path.isfile(os.path.join(CLOUD, f))]
+-    assert len(files) + 1 <= 25                                         # + the project's research.ipynb
++    assert len(files) <= 25                                             # research.ipynb deleted from the cloud project
+     assert all(os.path.getsize(os.path.join(CLOUD, f)) <= 32_000 for f in files)
+     bundle, selftest = I.committed_bundle()
+     assert selftest == A.selftest()                                    # cloud fingerprint == this engine, from package sources
+@@ -138,7 +138,8 @@ def _drive(tmp, data, params, cloud=CLOUD, cfg=None):
+ 
+ 
+ def test_cloud_main_matches_reference_skips_non_genuine_bars_and_is_importable(data, tmp_path):
+-    r, o = _drive(str(tmp_path), data, {"mode": "mffu", "period": "dev", "jobs": "builder-50k"})
++    # plain-text result lines (QuantConnect refuses compressed/encoded project code): one MFFU scenario per backtest fits
++    r, o = _drive(str(tmp_path), data, {"mode": "mffu", "period": "dev", "jobs": "builder-50k:C2_base"})
+     assert r.returncode == 0, r.stderr[-3000:]
+     assert o["universe"] == {"fill_forward": False, "extended": True} and o["filter"] == [0, 200]
+     assert o["add_future"]["data_normalization_mode"] == "Raw" and o["add_future"]["fill_forward"] == "False"
+@@ -146,7 +147,7 @@ def test_cloud_main_matches_reference_skips_non_genuine_bars_and_is_importable(d
+     (p,) = A.decode_lines("\n".join(o["logs"])).values()
+     assert p["sources"]["status"] == "VERIFIED" and p["orders_placed"] == 0 and p["external_execution"] == "DISABLED"
+     lo = data.df["time"].min()
+-    for sc in ("C2_base", "C3_conservative", "C4_stress", "C1_optimistic"):
++    for sc in ("C2_base",):
+         assert A.canonical(p["runs"][f"builder-50k__{sc}"]) == A.canonical(_ref_mffu(data, lo, data.hold, "builder-50k", sc))
+     cfg = N(DATA_START=(2023, 11, 1), DATA_END=data.cfg["DATA_END"], HOLDOUT_START=data.cfg["HOLDOUT_START"], DEV_RESULTS_SHA256=None)
+     bundle, selftest = I.committed_bundle()

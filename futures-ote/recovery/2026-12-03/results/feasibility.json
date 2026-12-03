@@ -1,0 +1,92 @@
+{
+ "base": {
+  "trades": 1193,
+  "weeks": 327,
+  "trades_per_week": 3.65,
+  "net": 17988.86,
+  "wk_avg": 55.01,
+  "wk_med": 0.0,
+  "wk_sd": 280.59,
+  "pct_weeks_zero": 10.1,
+  "pct_weeks_neg": 40.4,
+  "exp_trade": 15.08,
+  "win_rate": 41.3,
+  "avg_win": 151.34,
+  "avg_loss": -80.89,
+  "pf": 1.318,
+  "max_dd": 1783.66,
+  "max_loss_streak_trades": 11,
+  "max_losing_weeks_run": 5,
+  "worst_week": -701.28,
+  "best_week": 3063.16,
+  "dd52_med": 806.1,
+  "dd52_p95": 1455.2,
+  "prof52_p05": 230.6,
+  "prof52_med": 2650.5,
+  "p_losing_year": 3.7,
+  "t_stat_weekly": 3.55
+ },
+ "ratio_annual_profit_to_dd52p95": 1.97,
+ "rows": [
+  {
+   "target": 100,
+   "mnq_equiv_at_nb1": 1.8,
+   "exp_per_trade_needed_at_nb1_freq": 27.4,
+   "trades_per_week_needed_at_nb1_exp": 6.6,
+   "dd_hist_scaled": 3242,
+   "dd52_p95_scaled": 2645,
+   "worst_week_scaled": -1275,
+   "accts_25k_at_1mnq": 2,
+   "dd_allowance_needed_same_ratio": 2645,
+   "points_per_trade_needed": 13.7
+  },
+  {
+   "target": 250,
+   "mnq_equiv_at_nb1": 4.5,
+   "exp_per_trade_needed_at_nb1_freq": 68.5,
+   "trades_per_week_needed_at_nb1_exp": 16.6,
+   "dd_hist_scaled": 8106,
+   "dd52_p95_scaled": 6613,
+   "worst_week_scaled": -3187,
+   "accts_25k_at_1mnq": 5,
+   "dd_allowance_needed_same_ratio": 6613,
+   "points_per_trade_needed": 34.3
+  },
+  {
+   "target": 500,
+   "mnq_equiv_at_nb1": 9.1,
+   "exp_per_trade_needed_at_nb1_freq": 137.0,
+   "trades_per_week_needed_at_nb1_exp": 33.2,
+   "dd_hist_scaled": 16212,
+   "dd52_p95_scaled": 13226,
+   "worst_week_scaled": -6374,
+   "accts_25k_at_1mnq": 10,
+   "dd_allowance_needed_same_ratio": 13226,
+   "points_per_trade_needed": 68.5
+  },
+  {
+   "target": 1000,
+   "mnq_equiv_at_nb1": 18.2,
+   "exp_per_trade_needed_at_nb1_freq": 274.1,
+   "trades_per_week_needed_at_nb1_exp": 66.3,
+   "dd_hist_scaled": 32423,
+   "dd52_p95_scaled": 26453,
+   "worst_week_scaled": -12748,
+   "accts_25k_at_1mnq": 20,
+   "dd_allowance_needed_same_ratio": 26453,
+   "points_per_trade_needed": 137.0
+  },
+  {
+   "target": 2000,
+   "mnq_equiv_at_nb1": 36.4,
+   "exp_per_trade_needed_at_nb1_freq": 548.2,
+   "trades_per_week_needed_at_nb1_exp": 132.6,
+   "dd_hist_scaled": 64846,
+   "dd52_p95_scaled": 52906,
+   "worst_week_scaled": -25496,
+   "accts_25k_at_1mnq": 39,
+   "dd_allowance_needed_same_ratio": 52906,
+   "points_per_trade_needed": 274.1
+  }
+ ]
+}

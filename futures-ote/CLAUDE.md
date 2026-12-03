@@ -35,47 +35,66 @@ Read this before any futures research work. It applies to everything under `futu
   - Never delete or rewrite results, logs, queue history or failed experiments.
   - Corrections are new entries that reference the old ones.
 
-## 3. Candidates (owner-reported; NOT YET VERIFIED in this repository)
+## 3. Candidates (recovered and verified 2026-12-03)
 
-The owner reported these figures on 2026-12-03 from earlier Claude Cowork research. As of that date, **their
-definitions, code, QuantConnect projects, trade exports and logs are not in this repository or on the Mac.** They are
-probably on the Windows PC or in the owner's QuantConnect account.
+Recovered 2026-12-03 from `ALPHA_TERMINAL_research_recovery_2026-12-03.zip` and verified in Claude Code. See
+`recovery/2026-12-03/VERIFICATION.md` and `recovery/2026-12-03/MANIFEST.md`.
 
-**Until recovered:**
-- treat the figures as **unverified**;
-- do not reconstruct either strategy from memory or guesswork.
+**Both are FROZEN CONTROLS:**
+- never edit their code or parameters;
+- every variant is a separate item;
+- `tests/test_amd.py::test_nb1_frozen` guards NB-1.
 
-| Id | Instrument | Avg weekly net | Profit factor | Max drawdown | Definition |
-|---|---|---|---|---|---|
-| NB-1 | 1 MNQ | $54.51 | 1.32 | $1,784 | **NOT RECOVERED** |
-| ORB-T | 1 MNQ | $65.42 | 1.36 | $2,946 | **NOT RECOVERED** (name suggests an opening-range breakout variant; unconfirmed) |
+| Id | Definition (code) | Avg weekly net | PF | Max DD | Train / validation weekly | Status |
+|---|---|---|---|---|---|---|
+| **NB-1** | `X:NOISE@B`: `amd/ext.py` `run_noise` (+ `_mod`, `_Sim`, `_days`, `run`) and `amd/model.py` `execution("B")`; source SHA-256 `fbba7f98…cd8f5` | **$54.51** | 1.32 | $1,784 | $37.00 (t 2.47) / $78.57 (t 2.60) | **Reproduced locally from its export (exact).** In-sample on used data; needs prospective paper testing |
+| **ORB-T** | `X:ORBB30:10:T@B`: `amd/ext2.py` `run_orb_x(m=30, k_tp=10, no_trend=True)`. A 30-minute opening-range breakout with a 10× range target and the stop at the opposite side of the range; at most 1 trade per day; the day is skipped when the breakout is in yesterday's RTH direction | **$65.42** | 1.36 | $2,946 | $44.52 / $94.14 | Code recovered. **Figures not yet reproduced**: its trade export (DP-OT0..2) is still in QuantConnect |
+
+**Shared parameters:**
+- 1 MNQ;
+- cost B = $0.74/side plus 1 tick on market and stop fills;
+- QuantConnect project **40263902**;
+- window 2019-05-07 → 2025-08-31 (330 weeks);
+- train < 2023, validation ≥ 2023. The validation period was inspected during development, so it is not a clean
+  holdout. 2025-09 → 2026-08 was used in earlier ALPHA research.
+
+**Multiple testing:** ≈ 142 tradable trials so far on this MNQ dataset. NB-1's full-period t 3.54 is borderline after
+Bonferroni (p ≈ 0.05).
 
 **Scale of the gap:**
-- Together they report ~$120/week against the $2,000/week target, a factor of ~17.
-- Getting there by contract count alone would scale drawdown ~17× too, to roughly $50k combined before any
-  diversification benefit.
-- See §6: that is not an acceptable path by itself.
-
-**When recovered**, replace each NOT RECOVERED cell with a link to the committed definition, and record:
-- data period;
-- QuantConnect project and backtest ids;
-- cost model (commission per side, slippage ticks);
-- in-sample vs out-of-sample split.
+- NB-1 + ORB-T at 1 MNQ each report about $120/week against the $2,000/week target, a factor of ~17.
+- The contract-size study found size is not the lever: above 1 MNQ, breaches rise faster than passes.
 
 ## 4. Experiments: completed and rejected (committed evidence only)
 
+**The queue (`research/queue.json`) holds all 123 QuantConnect backtests of project 40263902:**
+- 118 done;
+- 5 failed (4 runtime errors, each re-run, and 1 superseded stale run);
+- each with its backtest id and local evidence.
+
+`research.queue add` refuses to queue any of them again.
+
 | Area | Result | Source |
 |---|---|---|
-| Crypto OTE (rounds 1–6) | FAILED: negative after fees; negative before fees on independent markets | `docs/research/FAILED-CANDIDATES.md` |
-| Crypto families (round 7) | 0 eligible; long-only trend and momentum INCONCLUSIVE | `docs/research/round7/REPORT.md` |
-| Futures OTE (MNQ, phase 1) | Engine built; no performance claim; OTE retired | `PHASE1-STATUS.md` |
-| MFFU account simulator | Foundation built (rules, news calendar, compliance gate) | `MFFU-FOUNDATION.md`, `mffu/` |
-| QuantConnect Cloud pipeline (OTE) | Bundle and import built; superseded by the no-OTE rule | `QUANTCONNECT.md`, `qc/` |
-| NB-1, ORB-T, cross-market runs | **Results not in the repository** | to recover (§7) |
+| Crypto OTE (rounds 1–6) | FAILED | `../docs/research/FAILED-CANDIDATES.md` |
+| Futures OTE (MNQ) | retired | `PHASE1-STATUS.md`, `recovery/2026-12-03/reports/ALPHA_TERMINAL_OTE_5yr_QuantConnect_research_2026-11-30.md` |
+| AMD v1 (49 configs) and v2 (~45 + CTX-1..6) | ARCHIVED; best +$16.90/week, t 1.16; no significant edge | `recovery/2026-12-03/reports/ALPHA_TERMINAL_AMD_v2_results.md` |
+| NB-1 | frozen candidate | `recovery/2026-12-03/reports/ALPHA_TERMINAL_NB1_FROZEN.md` |
+| NB-1 exit variants X1–X6, decision intervals I5 / I15 | none improves both halves | `…NB1_diagnosis_and_exits_2026-12-02.md` |
+| NB-1 contract sizing (Miami V2 / Builder / Rapid EOD) | size is not the lever | `…NB1_contract_size_study_2026-12-02.md` |
+| Account simulator audit (v2 official activity rules) | without an activity trade, frozen NB-1 fails almost every account; keep-alive trades are hypothetical | `…account_simulator_audit_2026-12-03.md` |
+| NB-1 cross-market (MES, M2K, MYM, MGC, MCL) | does not generalise. MES is weak (validation t 0.22). Every combination is worse than NB-1 ×1 in profit per drawdown | `…cross_market_NB1_2026-12-03.md` |
+| ORB, ORB-W, ORB-WT, ORB-T (R4-1) | ORB-T is the best; NB-1 + ORB-W was rejected (Miami breach 37.8%) | `…R1_relative_strength_2026-12-03.md` |
+| NOISE:V (the authors' code) | $59.04/week; the same family and quiet weeks as NB-1 | same |
 
-**Rejected configurations:** every OTE / Fibonacci variant, crypto mean reversion, volatility squeeze and short-side
-trend. Add each newly rejected configuration to `research/queue.json` with status `rejected` and its reason. Never
-delete one.
+**Rejected (never re-run):**
+- every OTE / Fibonacci variant;
+- AMD v1 and v2;
+- D2 (false-break entry filter, E1);
+- R1 relative strength (RS-1);
+- NB-1 on M2K, MYM, MGC and MCL;
+- NB-1 + ORB-W;
+- crypto mean reversion, volatility squeeze and short-side trend.
 
 ## 5. Validation requirements (every candidate, before any claim)
 
@@ -105,19 +124,21 @@ delete one.
 - **Better entries and filters:** pre-registered, with a holdout. Drawdown overlays are tested walk-forward
   (`research/drawdown.py`).
 
-## 7. Recovery checklist (owner actions; the session cannot do these itself)
+## 7. Last verified checkpoint and next steps (2026-12-03)
 
-1. **On the Windows PC**, commit and push the NB-1 / ORB-T research (code, configs, reports, trade exports, queue) to a
-   new branch.
-   - Do not commit market data.
-   - Check `%USERPROFILE%\AlphaTerminal\research\futures-ote\qc-logs\` and the Cowork session's outputs folder.
-2. **Or, in Claude Code's browser pane**, sign in to QuantConnect yourself. Claude can then read the project list and
-   the backtest logs and results, read-only.
-3. **Trade exports for the simulators:** see `research/README.md`. The required CSV columns are:
-   - `entry_time`, `exit_time` (ISO, with time zone);
-   - `net_pnl` (USD per trade after costs).
+**Last verified checkpoint:** the R1 report (R1 rejected; ORB-T R4-1 positive in both halves), plus the DP-OT0..2
+trade export that QuantConnect completed but nobody has analysed.
 
-   Optional columns: `gross_pnl`, `costs`, `direction`, `contracts`, `mae`.
+**Next, in order:**
+1. **ORB-T export (owner action).** Sign in to QuantConnect in Claude Code's browser pane so the logs of DP-OT0..2
+   (backtest ids in `recovery/2026-12-03/qc_backtest_index.txt`) can be read. Save the three dump parts as
+   `recovery/2026-12-03/results/dumps/OT.json`.
+2. **Shared-account test.** Run
+   `~/.venvs/alpha-futures/bin/python -m research.nb1_orbt --orbt recovery/2026-12-03/results/dumps/OT.json`.
+   - Pre-registered: `research/prereg/NB1-ORBT-SHARED-ACCOUNT.md`.
+   - The ORB-T reproduction gate runs first.
+3. **ORB-T drawdown overlays** (`research/drawdown.py`), pre-registered in `research/prereg/ORB-T-DRAWDOWN.md`.
+4. **Recover the remaining raw logs** for the records: XM, DS, DX, E1, RS, DP-OR / OW / NV / CH.
 
 ## 8. Workflow (durable; resumes after interruption)
 
@@ -126,6 +147,12 @@ delete one.
   - Each experiment has a spec hash.
   - A `done` spec is never re-run.
   - A `running` spec found after a crash is reported as `stale`; resume or fail it explicitly.
+- **Recovered originals (unchanged):** `recovery/2026-12-03/simulator/` (`acctsim.py`: the corrected two-stage
+  account simulator; `xmarket.py`; `run_sizing.py`, which still has its cloud paths `/home/claude/work` and is kept as
+  recovered). Run from `recovery/2026-12-03/` with `PYTHONPATH=simulator`.
+- **Python environment:** `~/.venvs/alpha-futures` (Python 3.9, pandas 2.2.3, pytest, matplotlib) for the recovered
+  `amd/` code and its 161 tests. `qc/build_bundle.py --check` fails cosmetically on 3.9 (`ast.unparse`); run it on 3.12
+  before any re-upload.
 - **Local analysis:** `research/account.py` (shared account, weekly statistics, bootstrap, prop-rule breaches) and
   `research/drawdown.py` (walk-forward drawdown overlays). They need standard-library Python 3.9+ only.
 - **QuantConnect Cloud:** only for bar-level historical backtests. The free tier has no API, so runs are pasted into

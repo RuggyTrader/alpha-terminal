@@ -115,6 +115,26 @@ class Queue:
     def reject(self, exp_id: str, note: str) -> dict:
         return self._transition(exp_id, "rejected", ("queued", "running", "done", "failed"), note=note, rejected_at=now_iso())
 
+    def record_external(self, exp_id: str, spec: dict, status: str, external: str, evidence: str = "", note: str = "") -> dict:
+        """Imports an experiment that already ran elsewhere (e.g. a QuantConnect backtest) so it is never repeated.
+        `external` names where the result lives (e.g. "qc:40263902/<backtestId>"); `evidence` is an optional local file
+        (a report) whose hash is recorded. Idempotent: re-importing the same id with the same spec is a no-op."""
+        if status not in ("done", "failed", "rejected"):
+            raise ValueError("an imported experiment must be done, failed or rejected")
+        state, h = self.load(), spec_hash(spec)
+        cur = state["experiments"].get(exp_id)
+        if cur is not None:
+            if cur["spec_hash"] != h:
+                raise ValueError(f"id {exp_id} exists with a different spec; history is never overwritten")
+            return cur
+        ev_sha = file_hash(Path(evidence)) if evidence else None
+        e = {"id": exp_id, "spec": spec, "spec_hash": h, "status": status, "added_at": now_iso(), "note": note, "history": [{"from": None, "to": status, "at": now_iso(), "imported": True}],
+             "external_result": external, "evidence": evidence or None, "evidence_sha": ev_sha}
+        state["experiments"][exp_id] = e
+        self._save(state)
+        self._journal({"event": "import", "id": exp_id, "status": status, "spec_hash": h, "external_result": external})
+        return e
+
     def next(self):
         q = [e for e in self.load()["experiments"].values() if e["status"] == "queued"]
         return sorted(q, key=lambda e: (e["added_at"], e["id"]))[0] if q else None
@@ -129,7 +149,11 @@ class Queue:
         """Every done experiment's result file still exists with the recorded hash."""
         bad = []
         for e in self.load()["experiments"].values():
-            if e["status"] == "done":
+            if e.get("external_result"):
+                ev = e.get("evidence")
+                if ev and (not Path(ev).exists() or file_hash(Path(ev)) != e["evidence_sha"]):
+                    bad.append(e["id"])
+            elif e["status"] == "done":
                 p = Path(e["result"])
                 if not p.exists() or file_hash(p) != e["result_sha"]:
                     bad.append(e["id"])
