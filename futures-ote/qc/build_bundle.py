@@ -104,7 +104,8 @@ def build():
         files["amd_model.py"] = normalized(rewrite(stripped("amd/model.py"), "amd") + hdr % "amd/plans.py" + rewrite(stripped("amd/plans.py", True), "amd"))
         # amd/ext2.py (research batch R2) rides in amd_v2.py; both stripped to fit 32 KB
         files["amd_v2.py"] = normalized(rewrite(stripped("amd/v2.py"), "amd") + hdr % "amd/ext2.py" + rewrite(stripped("amd/ext2.py", True), "amd")
-                                        + hdr % "amd/nbexit.py" + rewrite(stripped("amd/nbexit.py", True), "amd"))
+                                        + hdr % "amd/nbexit.py" + rewrite(stripped("amd/nbexit.py", True), "amd")
+                                        + hdr % "amd/pred.py" + rewrite(stripped("amd/pred.py", True), "amd"))
     manifest = {k: file_sha(v) for k, v in files.items()}
     return files, manifest
 

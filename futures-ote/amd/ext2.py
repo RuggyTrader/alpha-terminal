@@ -211,12 +211,14 @@ def parse_x(item: str) -> Dict[str, Any]:
         return {"kind": "cooc"}
     if p[0] == "ON" and len(p) > 1 and p[1] in ("A", "B", "C"):
         return {"kind": "overnight", "variant": p[1]}
+    if p[0] == "PRED" and len(p) > 1 and p[1] in ("BASE", "MOM", "LOGIT", "GBM"):
+        return {"kind": "pred", "model": p[1]}
     return _parse0(item)
 
 
 def run_x(bars, ex, window, cfg):
     k0 = cfg["kind"]
-    if k0 not in ("noise_x", "orb_x", "imom_g", "imom_b", "cooc", "noise_exit", "overnight"):
+    if k0 not in ("noise_x", "orb_x", "imom_g", "imom_b", "cooc", "noise_exit", "overnight", "pred"):
         return _run0(bars, ex, window, cfg)
     T = bars["t"]
     lo, hi = 0, len(T)
@@ -233,6 +235,12 @@ def run_x(bars, ex, window, cfg):
         tr, dg = run_noise_x(bars, ex, lo, hi, cfg["gate"], cfg["no_trend"])
     elif k0 == "overnight":
         tr, dg = run_overnight(bars, ex, lo, hi, cfg["variant"])
+    elif k0 == "pred":
+        try:
+            from .pred import run_pred
+        except ImportError:                              # cloud bundle: amd/pred.py rides in amd_v2.py
+            from .v2 import run_pred
+        tr, dg = run_pred(bars, ex, lo, hi, cfg["model"])
     elif k0 == "orb_x":
         tr, dg = run_orb_x(bars, ex, lo, hi, cfg["m"], cfg["k"], cfg["w"], cfg["mid"], no_trend=cfg.get("nt", False))
     else:
