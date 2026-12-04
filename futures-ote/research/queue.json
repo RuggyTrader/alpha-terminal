@@ -159,15 +159,23 @@
   },
   "FC2A-GBM-B": {
    "added_at": "2026-12-04T15:57:24Z",
+   "finished_at": "2026-12-04T16:49:26Z",
    "history": [
     {
      "at": "2026-12-04T16:24:52Z",
      "from": "queued",
      "to": "running"
+    },
+    {
+     "at": "2026-12-04T16:49:26Z",
+     "from": "running",
+     "to": "done"
     }
    ],
    "id": "FC2A-GBM-B",
-   "note": "FC-2A GBM",
+   "note": "QC backtest (GBM, bundle b8d8e30b = commit 2635949), payload 6545 bytes verified in page (SHA-256, self-test, sources VERIFIED), joined with qcjoin",
+   "result": "results/fc2/runs_GBM_B.json",
+   "result_sha": "29f158da64f456e2",
    "spec": {
     "job": "X:FC2:GBM@B",
     "period": "dev",
@@ -177,7 +185,7 @@
    },
    "spec_hash": "881b7608e824402d",
    "started_at": "2026-12-04T16:24:52Z",
-   "status": "running"
+   "status": "done"
   },
   "FC2A-LIN-B": {
    "added_at": "2026-12-04T15:57:24Z",
@@ -221,7 +229,13 @@
   },
   "FC2B-OTF-B": {
    "added_at": "2026-12-04T15:52:24Z",
-   "history": [],
+   "history": [
+    {
+     "at": "2026-12-04T16:48:36Z",
+     "from": "queued",
+     "to": "running"
+    }
+   ],
    "id": "FC2B-OTF-B",
    "note": "FC-2B forecast target",
    "spec": {
@@ -231,7 +245,8 @@
     "qc_project": 40263902
    },
    "spec_hash": "baeb99d0a6f623e5",
-   "status": "queued"
+   "started_at": "2026-12-04T16:48:36Z",
+   "status": "running"
   },
   "FC2C-BASE-B": {
    "added_at": "2026-12-04T15:52:24Z",
