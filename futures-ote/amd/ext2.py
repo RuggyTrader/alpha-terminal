@@ -213,7 +213,7 @@ def parse_x(item: str) -> Dict[str, Any]:
         return {"kind": "overnight", "variant": p[1]}
     if p[0] == "PRED" and len(p) > 1 and p[1] in ("BASE", "MOM", "LOGIT", "GBM"):
         return {"kind": "pred", "model": p[1]}
-    if p[0] == "U" and len(p) > 1 and p[1] in ("NB", "OT", "A", "B", "C", "D", "E", "F", "G"):
+    if p[0] == "U" and len(p) > 1 and p[1] in ("NB", "OT", "A", "B", "C", "D", "E", "F", "G", "FH", "F0", "FI", "FR"):
         return {"kind": "unified", "pol": p[1]}
     return _parse0(item)
 
@@ -279,6 +279,17 @@ class XJob2(XJob):
             super().__init__(f"X:ORB5@{sc or 'B'}")
         self.cfg = parse_x(spec)
         self.name = item if "@" in item else f"{item}@{self.sc}"
+
+    def warm(self, bars, seg):
+        """Holdout runs only: a segment that ends before the trading window, passed so the frozen-F HAR forecast can
+        rebuild its daily-variance history exactly as in the development run. Nothing trades (lo = hi = len)."""
+        if self.cfg.get("kind") == "unified" and self.cfg["pol"] in ("FH", "F0", "FI", "FR"):
+            try:
+                from .unified import run_unified
+            except ImportError:                          # cloud bundle: amd/unified.py rides in amd_model.py
+                from .model import run_unified
+            n = len(bars["t"])
+            run_unified(bars, self.ex, n, n, self.cfg["pol"])
 
     def segment(self, bars, seg, lo, hi, st, bar_at):
         try:

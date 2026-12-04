@@ -257,6 +257,14 @@ class Stream:
             self.validation[s["symbol"]] = {k: v[k] for k in VALIDATION_KEYS}
         w = window(s, self.lo, self.hi) if self.hi is not None else window(s, self.lo, s["end"] + pd.Timedelta(minutes=1))
         if w is None:
+            if self.lo is not None and s["end"] <= self.lo and any(hasattr(j, "warm") for j in self.jobs):
+                # H-1: segments before the holdout reach only jobs with a warm() hook (history for a frozen forecast;
+                # nothing trades and no result is reported from them)
+                j0, j1 = bisect.bisect_left(t_all, (s["start"] - WARMUP).value), bisect.bisect_left(t_all, s["end"].value)
+                wb = {"t": ns_to_et(t_all[j0:j1]), "o": b["o"][j0:j1], "h": b["h"][j0:j1], "l": b["l"][j0:j1], "c": b["c"][j0:j1], "v": b["v"][j0:j1]}
+                for j in self.jobs:
+                    if hasattr(j, "warm"):
+                        j.warm(wb, s)
             return
         a, bb = w
         j0, j1 = bisect.bisect_left(t_all, (a - WARMUP).value), bisect.bisect_left(t_all, bb.value)

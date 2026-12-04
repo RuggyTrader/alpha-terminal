@@ -137,3 +137,61 @@ def test_ols_and_dispatch():
     b = trend_bars(seed=1, days=40)
     r = ext2.run_x(b, EX, None, ext2.parse_x("X:U:B"))
     assert "days" in r["diag"]
+
+
+def _segments(b, cut_days=(20, 120, 200)):
+    days = ext._days(b["t"], 0, len(b["t"]))
+    return [days[i][1] for i in cut_days] + [len(b["t"])]
+
+
+def test_frozen_fh_reproduces_f_and_warm_path(monkeypatch):
+    """FH with F's own estimated cut-offs and map frozen as constants trades exactly as F; a holdout-style run that only
+    warms the earlier segments (no trading) gives the same trades in the last segment."""
+    monkeypatch.setattr(unified, "HAR_MIN", 60)
+    b = trend_bars(start="2022-06-05 18:00", days=330, seed=5)
+    cuts = _segments(b)
+    unified.STORE.clear()
+    f_tr = []
+    for a, z in zip(cuts, cuts[1:]):
+        f_tr += unified.run_unified(b, EX, a, z, "F")[0]
+    st = unified.STORE["F|" + EX.name]
+    monkeypatch.setattr(unified, "FROZEN_CUT", st["cut"])
+    monkeypatch.setitem(unified.FROZEN_MAP, "FH", tuple(st["map"]))
+    unified.STORE.clear()
+    fh_tr = []
+    for a, z in zip(cuts, cuts[1:]):
+        fh_tr += unified.run_unified(b, EX, a, z, "FH")[0]
+    assert f_tr and key(fh_tr) == key(f_tr)
+    unified.STORE.clear()                                # holdout style: earlier segments only warm the forecast
+    for a, z in zip(cuts[:-2], cuts[1:-1]):
+        sub = {k_: v_[:z] for k_, v_ in b.items()}
+        n = len(sub["t"])
+        assert unified.run_unified(sub, EX, n, n, "FH")[0] == []
+    last = unified.run_unified(b, EX, cuts[-2], cuts[-1], "FH")[0]
+    assert key(last) == key([x for x in fh_tr if x.entry_bar >= cuts[-2]])
+
+
+@pytest.mark.parametrize("pol", ["F0", "FI", "FR"])
+def test_selection_controls_run(monkeypatch, pol):
+    monkeypatch.setattr(unified, "HAR_MIN", 60)
+    unified.STORE.clear()
+    b = trend_bars(start="2022-06-05 18:00", days=330, seed=5)
+    cuts = _segments(b)
+    tr = []
+    for a, z in zip(cuts, cuts[1:]):
+        tr += unified.run_unified(b, EX, a, z, pol)[0]
+    assert all(x.entry_time.date() >= unified.SPLIT_DAY for x in tr)
+    if pol == "F0":
+        assert {x.meta["own"] for x in tr} <= {"OT"}
+
+
+def test_warm_hook_dispatch():
+    j = ext2.XJob2("X:U:FH@B")
+    unified.STORE.clear()
+    b = trend_bars(seed=1, days=60)
+    j.warm(b, {})
+    assert unified.STORE["FH|" + EX.name]["lv"]
+    j2 = ext2.XJob2("X:U:NB@B")
+    unified.STORE.clear()
+    j2.warm(b, {})
+    assert not unified.STORE

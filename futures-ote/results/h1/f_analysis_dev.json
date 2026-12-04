@@ -1,0 +1,473 @@
+{
+ "B": {
+  "check_F_val_net_equals_tercile_sum": true,
+  "F_val": {
+   "n": 433,
+   "net": 14013.16,
+   "wk": 100.81
+  },
+  "trades_per_week": {
+   "val_weeks_139": 3.12,
+   "all_330_weeks_incl_train_no_trading": 1.31
+  },
+  "all_27_tercile_maps_val": {
+   "NB/NB/NB": {
+    "val_n": 499,
+    "val_net": 10921.48,
+    "val_wk": 78.57,
+    "train_n": 497,
+    "train_net": 6110.94
+   },
+   "NB/NB/OT": {
+    "val_n": 481,
+    "val_net": 13885.62,
+    "val_wk": 99.9,
+    "train_n": 411,
+    "train_net": 7320.72
+   },
+   "NB/NB/-": {
+    "val_n": 455,
+    "val_net": 7534.6,
+    "val_wk": 54.21,
+    "train_n": 306,
+    "train_net": 3499.62
+   },
+   "NB/OT/NB": {
+    "val_n": 451,
+    "val_net": 11049.02,
+    "val_wk": 79.49,
+    "train_n": 426,
+    "train_net": 7545.02
+   },
+   "NB/OT/OT": {
+    "val_n": 433,
+    "val_net": 14013.16,
+    "val_wk": 100.81,
+    "train_n": 340,
+    "train_net": 8754.8
+   },
+   "NB/OT/-": {
+    "val_n": 407,
+    "val_net": 7662.14,
+    "val_wk": 55.12,
+    "train_n": 235,
+    "train_net": 4933.7
+   },
+   "NB/-/NB": {
+    "val_n": 355,
+    "val_net": 8981.6,
+    "val_wk": 64.62,
+    "train_n": 331,
+    "train_net": 3954.62
+   },
+   "NB/-/OT": {
+    "val_n": 337,
+    "val_net": 11945.74,
+    "val_wk": 85.94,
+    "train_n": 245,
+    "train_net": 5164.4
+   },
+   "NB/-/-": {
+    "val_n": 311,
+    "val_net": 5594.72,
+    "val_wk": 40.25,
+    "train_n": 140,
+    "train_net": 1343.3
+   },
+   "OT/NB/NB": {
+    "val_n": 401,
+    "val_net": 9993.52,
+    "val_wk": 71.9,
+    "train_n": 448,
+    "train_net": 5453.46
+   },
+   "OT/NB/OT": {
+    "val_n": 383,
+    "val_net": 12957.66,
+    "val_wk": 93.22,
+    "train_n": 362,
+    "train_net": 6663.24
+   },
+   "OT/NB/-": {
+    "val_n": 357,
+    "val_net": 6606.64,
+    "val_wk": 47.53,
+    "train_n": 257,
+    "train_net": 2842.14
+   },
+   "OT/OT/NB": {
+    "val_n": 353,
+    "val_net": 10121.06,
+    "val_wk": 72.81,
+    "train_n": 377,
+    "train_net": 6887.54
+   },
+   "OT/OT/OT": {
+    "val_n": 335,
+    "val_net": 13085.2,
+    "val_wk": 94.14,
+    "train_n": 291,
+    "train_net": 8097.32
+   },
+   "OT/OT/-": {
+    "val_n": 309,
+    "val_net": 6734.18,
+    "val_wk": 48.45,
+    "train_n": 186,
+    "train_net": 4276.22
+   },
+   "OT/-/NB": {
+    "val_n": 257,
+    "val_net": 8053.64,
+    "val_wk": 57.94,
+    "train_n": 282,
+    "train_net": 3297.14
+   },
+   "OT/-/OT": {
+    "val_n": 239,
+    "val_net": 11017.78,
+    "val_wk": 79.26,
+    "train_n": 196,
+    "train_net": 4506.92
+   },
+   "OT/-/-": {
+    "val_n": 213,
+    "val_net": 4666.76,
+    "val_wk": 33.57,
+    "train_n": 91,
+    "train_net": 685.82
+   },
+   "-/NB/NB": {
+    "val_n": 188,
+    "val_net": 5326.76,
+    "val_wk": 38.32,
+    "train_n": 357,
+    "train_net": 4767.64
+   },
+   "-/NB/OT": {
+    "val_n": 170,
+    "val_net": 8290.9,
+    "val_wk": 59.65,
+    "train_n": 271,
+    "train_net": 5977.42
+   },
+   "-/NB/-": {
+    "val_n": 144,
+    "val_net": 1939.88,
+    "val_wk": 13.96,
+    "train_n": 166,
+    "train_net": 2156.32
+   },
+   "-/OT/NB": {
+    "val_n": 140,
+    "val_net": 5454.3,
+    "val_wk": 39.24,
+    "train_n": 286,
+    "train_net": 6201.72
+   },
+   "-/OT/OT": {
+    "val_n": 122,
+    "val_net": 8418.44,
+    "val_wk": 60.56,
+    "train_n": 200,
+    "train_net": 7411.5
+   },
+   "-/OT/-": {
+    "val_n": 96,
+    "val_net": 2067.42,
+    "val_wk": 14.87,
+    "train_n": 95,
+    "train_net": 3590.4
+   },
+   "-/-/NB": {
+    "val_n": 44,
+    "val_net": 3386.88,
+    "val_wk": 24.37,
+    "train_n": 191,
+    "train_net": 2611.32
+   },
+   "-/-/OT": {
+    "val_n": 26,
+    "val_net": 6351.02,
+    "val_wk": 45.69,
+    "train_n": 105,
+    "train_net": 3821.1
+   },
+   "-/-/-": {
+    "val_n": 0,
+    "val_net": 0,
+    "val_wk": 0.0,
+    "train_n": 0,
+    "train_net": 0
+   }
+  },
+  "F_rank_of_27_in_val": 1,
+  "best_val_map": "NB/OT/OT",
+  "train_selected_map": "NB/OT/OT",
+  "F_minus_ORB-T_always_val_wk": 6.68,
+  "F_minus_NB-1_always_val_wk": 22.24,
+  "selection_gain_sources": {
+   "low_tercile_NB_minus_OT_net": 927.96,
+   "low_tercile_per_trade": {
+    "NB": 17.99,
+    "OT": 21.91
+   },
+   "low_tercile_trades": {
+    "NB": 311,
+    "OT": 213
+   },
+   "high_tercile_share_of_F_net": 0.453
+  },
+  "F_val_wk_without_largest_win": 76.11,
+  "label": "F@B: DEVELOPMENT validation 2023-01..2025-08 (inspected); nets only, drawdowns need runs"
+ },
+ "S": {
+  "check_F_val_net_equals_tercile_sum": true,
+  "F_val": {
+   "n": 433,
+   "net": 12922.0,
+   "wk": 92.96
+  },
+  "trades_per_week": {
+   "val_weeks_139": 3.12,
+   "all_330_weeks_incl_train_no_trading": 1.31
+  },
+  "all_27_tercile_maps_val": {
+   "NB/NB/NB": {
+    "val_n": 499,
+    "val_net": 9664.0,
+    "val_wk": 69.53,
+    "train_n": 497,
+    "train_net": 4858.5
+   },
+   "NB/NB/OT": {
+    "val_n": 481,
+    "val_net": 12673.5,
+    "val_wk": 91.18,
+    "train_n": 411,
+    "train_net": 6285.0
+   },
+   "NB/NB/-": {
+    "val_n": 455,
+    "val_net": 6388.0,
+    "val_wk": 45.96,
+    "train_n": 306,
+    "train_net": 2728.5
+   },
+   "NB/OT/NB": {
+    "val_n": 451,
+    "val_net": 9912.5,
+    "val_wk": 71.31,
+    "train_n": 426,
+    "train_net": 6471.5
+   },
+   "NB/OT/OT": {
+    "val_n": 433,
+    "val_net": 12922.0,
+    "val_wk": 92.96,
+    "train_n": 340,
+    "train_net": 7898.0
+   },
+   "NB/OT/-": {
+    "val_n": 407,
+    "val_net": 6636.5,
+    "val_wk": 47.74,
+    "train_n": 235,
+    "train_net": 4341.5
+   },
+   "NB/-/NB": {
+    "val_n": 355,
+    "val_net": 8087.0,
+    "val_wk": 58.18,
+    "train_n": 331,
+    "train_net": 3120.5
+   },
+   "NB/-/OT": {
+    "val_n": 337,
+    "val_net": 11096.5,
+    "val_wk": 79.83,
+    "train_n": 245,
+    "train_net": 4547.0
+   },
+   "NB/-/-": {
+    "val_n": 311,
+    "val_net": 4811.0,
+    "val_wk": 34.61,
+    "train_n": 140,
+    "train_net": 990.5
+   },
+   "OT/NB/NB": {
+    "val_n": 401,
+    "val_net": 8983.0,
+    "val_wk": 64.63,
+    "train_n": 448,
+    "train_net": 4324.5
+   },
+   "OT/NB/OT": {
+    "val_n": 383,
+    "val_net": 11992.5,
+    "val_wk": 86.28,
+    "train_n": 362,
+    "train_net": 5751.0
+   },
+   "OT/NB/-": {
+    "val_n": 357,
+    "val_net": 5707.0,
+    "val_wk": 41.06,
+    "train_n": 257,
+    "train_net": 2194.5
+   },
+   "OT/OT/NB": {
+    "val_n": 353,
+    "val_net": 9231.5,
+    "val_wk": 66.41,
+    "train_n": 377,
+    "train_net": 5937.5
+   },
+   "OT/OT/OT": {
+    "val_n": 335,
+    "val_net": 12241.0,
+    "val_wk": 88.06,
+    "train_n": 291,
+    "train_net": 7364.0
+   },
+   "OT/OT/-": {
+    "val_n": 309,
+    "val_net": 5955.5,
+    "val_wk": 42.85,
+    "train_n": 186,
+    "train_net": 3807.5
+   },
+   "OT/-/NB": {
+    "val_n": 257,
+    "val_net": 7406.0,
+    "val_wk": 53.28,
+    "train_n": 282,
+    "train_net": 2586.5
+   },
+   "OT/-/OT": {
+    "val_n": 239,
+    "val_net": 10415.5,
+    "val_wk": 74.93,
+    "train_n": 196,
+    "train_net": 4013.0
+   },
+   "OT/-/-": {
+    "val_n": 213,
+    "val_net": 4130.0,
+    "val_wk": 29.71,
+    "train_n": 91,
+    "train_net": 456.5
+   },
+   "-/NB/NB": {
+    "val_n": 188,
+    "val_net": 4853.0,
+    "val_wk": 34.91,
+    "train_n": 357,
+    "train_net": 3868.0
+   },
+   "-/NB/OT": {
+    "val_n": 170,
+    "val_net": 7862.5,
+    "val_wk": 56.56,
+    "train_n": 271,
+    "train_net": 5294.5
+   },
+   "-/NB/-": {
+    "val_n": 144,
+    "val_net": 1577.0,
+    "val_wk": 11.35,
+    "train_n": 166,
+    "train_net": 1738.0
+   },
+   "-/OT/NB": {
+    "val_n": 140,
+    "val_net": 5101.5,
+    "val_wk": 36.7,
+    "train_n": 286,
+    "train_net": 5481.0
+   },
+   "-/OT/OT": {
+    "val_n": 122,
+    "val_net": 8111.0,
+    "val_wk": 58.35,
+    "train_n": 200,
+    "train_net": 6907.5
+   },
+   "-/OT/-": {
+    "val_n": 96,
+    "val_net": 1825.5,
+    "val_wk": 13.13,
+    "train_n": 95,
+    "train_net": 3351.0
+   },
+   "-/-/NB": {
+    "val_n": 44,
+    "val_net": 3276.0,
+    "val_wk": 23.57,
+    "train_n": 191,
+    "train_net": 2130.0
+   },
+   "-/-/OT": {
+    "val_n": 26,
+    "val_net": 6285.5,
+    "val_wk": 45.22,
+    "train_n": 105,
+    "train_net": 3556.5
+   },
+   "-/-/-": {
+    "val_n": 0,
+    "val_net": 0,
+    "val_wk": 0.0,
+    "train_n": 0,
+    "train_net": 0
+   }
+  },
+  "F_rank_of_27_in_val": 1,
+  "best_val_map": "NB/OT/OT",
+  "train_selected_map": "NB/OT/OT",
+  "F_minus_ORB-T_always_val_wk": 4.9,
+  "F_minus_NB-1_always_val_wk": 23.44,
+  "selection_gain_sources": {
+   "low_tercile_NB_minus_OT_net": 681.0,
+   "low_tercile_per_trade": {
+    "NB": 15.47,
+    "OT": 19.39
+   },
+   "low_tercile_trades": {
+    "NB": 311,
+    "OT": 213
+   },
+   "high_tercile_share_of_F_net": 0.486
+  },
+  "F_val_wk_without_largest_win": 68.28,
+  "label": "F@S: DEVELOPMENT validation 2023-01..2025-08 (inspected); nets only, drawdowns need runs"
+ },
+ "standalone_val_without_largest_win_B": {
+  "X:U:NB@B": 52.47,
+  "X:U:OT@B": 69.44
+ },
+ "largest_wins_B": {
+  "X:U:NB@B": [
+   "2025-04-09T12:30",
+   "L",
+   3628.52,
+   75.0,
+   "EOD"
+  ],
+  "X:U:OT@B": [
+   "2025-04-09T10:00",
+   "L",
+   3433.52,
+   4.8,
+   "EOD"
+  ],
+  "X:U:F@B": [
+   "2025-04-09T10:00",
+   "L",
+   3433.52,
+   4.8,
+   "EOD"
+  ]
+ }
+}

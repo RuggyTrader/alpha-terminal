@@ -254,7 +254,9 @@ try:
 except ImportError:
     from amd_core import _Sim, _days, _mod, RTH_OPEN
 LOOK, M_OR, K_TP = (14, 30, 10.0)
-POLICIES = ('NB', 'OT', 'A', 'B', 'C', 'D', 'E', 'F', 'G')
+POLICIES = ('NB', 'OT', 'A', 'B', 'C', 'D', 'E', 'F', 'G', 'FH', 'F0', 'FI', 'FR')
+FROZEN_CUT = (-9.4901, -8.7987)
+FROZEN_MAP = {'FH': ('NB', 'OT', 'OT'), 'F0': ('-', 'OT', 'OT'), 'FI': ('OT', 'NB', 'NB')}
 SPLIT_DAY = _dt.date(2023, 1, 1)
 HAR_MIN = 250
 STORE: Dict[str, dict] = {}
@@ -427,7 +429,24 @@ def run_unified(bars, ex, lo, hi, pol):
             sig = {mm: sum((hh.get(mm, 0.0) for hh in hist[-LOOK:])) / LOOK for mm in moves} if len(hist) >= LOOK and prev_close is not None else None
             ctx = {'op': op, 'pc': prev_close, 'sig': sig, 'yd0': yd0}
             elig = {'NB': {'NB'}, 'OT': {'OT'}, 'D': {'OT'}, 'E': {'NB'}}.get(pol, {'NB', 'OT'})
-            if pol == 'F':
+            if pol in ('FH', 'F0', 'FI', 'FR'):
+                lvd = st['lv']
+                past = sorted((x for x in lvd if x < d))
+                if not fitted:
+                    coef, fitted = (_har_fit([lvd[x] for x in past]), True)
+                elig = set()
+                if coef is not None and len(past) >= 22 and (d >= SPLIT_DAY):
+                    lv = [lvd[x] for x in past[-22:]] + [0.0]
+                    f = sum((c_ * x_ for c_, x_ in zip(coef, _har_x(lv, 22))))
+                    t = (f >= FROZEN_CUT[0]) + (f >= FROZEN_CUT[1])
+                    if pol == 'FR':
+                        m = 'NB' if d.toordinal() * 2654435761 % 2 ** 32 % 3 == 0 else 'OT'
+                    else:
+                        m = FROZEN_MAP[pol][t]
+                    elig = {m} - {'-'}
+                    dg[f'fz_t{t}'] = dg.get(f'fz_t{t}', 0) + 1
+                _day(bars, ex, sim, a, b, ctx, 'B', elig, dg)
+            elif pol == 'F':
                 lvd = st['lv']
                 past = sorted((x for x in lvd if x < d))
                 if not fitted:

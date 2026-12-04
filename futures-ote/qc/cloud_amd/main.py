@@ -58,7 +58,8 @@ class AlphaTerminalMffuResearch(QCAlgorithm):
             if not ids or not ids <= set(at_config.RESEARCH_FINALISTS) | {"A"}:
                 raise Exception("REFUSED: only the pre-registered finalists (and Configuration A) may run on the research holdout")
         if self._mode in ("lab", "amd") and self._period == "holdout":
-            ids = {x.strip().partition(":")[0] for x in self._jobs_spec.split(",") if x.strip()}
+            ids = {(x.strip().partition("@")[0] if self._mode == "amd" else x.strip().partition(":")[0])   # amd: full job id
+                   for x in self._jobs_spec.split(",") if x.strip()}
             fin = at_config.LAB_FINALISTS if self._mode == "lab" else at_config.AMD_FINALISTS
             if not ids or not ids <= set(fin) | ({"A"} if self._mode == "lab" else set()):
                 raise Exception("REFUSED: only the pre-registered lab finalists (and Configuration A) may run on the holdout")

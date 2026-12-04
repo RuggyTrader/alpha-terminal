@@ -11,6 +11,90 @@
    "spec_hash": "414c5610e21cf859",
    "status": "queued"
   },
+  "H1-DEV-F0-B": {
+   "added_at": "2026-12-04T03:21:20Z",
+   "history": [],
+   "id": "H1-DEV-F0-B",
+   "note": "H-1 dev gate / selection control",
+   "spec": {
+    "job": "X:U:F0@B",
+    "period": "dev",
+    "prereg": "research/prereg/H-1-F-HOLDOUT.md",
+    "qc_project": 40263902
+   },
+   "spec_hash": "c26c8d164b662942",
+   "status": "queued"
+  },
+  "H1-DEV-FH-B": {
+   "added_at": "2026-12-04T03:21:20Z",
+   "history": [],
+   "id": "H1-DEV-FH-B",
+   "note": "H-1 dev gate / selection control",
+   "spec": {
+    "job": "X:U:FH@B",
+    "period": "dev",
+    "prereg": "research/prereg/H-1-F-HOLDOUT.md",
+    "qc_project": 40263902
+   },
+   "spec_hash": "f0166546f7d62b02",
+   "status": "queued"
+  },
+  "H1-DEV-FI-B": {
+   "added_at": "2026-12-04T03:21:20Z",
+   "history": [],
+   "id": "H1-DEV-FI-B",
+   "note": "H-1 dev gate / selection control",
+   "spec": {
+    "job": "X:U:FI@B",
+    "period": "dev",
+    "prereg": "research/prereg/H-1-F-HOLDOUT.md",
+    "qc_project": 40263902
+   },
+   "spec_hash": "e0ce8a161e5cf077",
+   "status": "queued"
+  },
+  "H1-DEV-FR-B": {
+   "added_at": "2026-12-04T03:21:20Z",
+   "history": [],
+   "id": "H1-DEV-FR-B",
+   "note": "H-1 dev gate / selection control",
+   "spec": {
+    "job": "X:U:FR@B",
+    "period": "dev",
+    "prereg": "research/prereg/H-1-F-HOLDOUT.md",
+    "qc_project": 40263902
+   },
+   "spec_hash": "6d4fb6dc9c0102b1",
+   "status": "queued"
+  },
+  "H1-HOLDOUT-B": {
+   "added_at": "2026-12-04T03:21:20Z",
+   "history": [],
+   "id": "H1-HOLDOUT-B",
+   "note": "H-1 one-time holdout",
+   "spec": {
+    "jobs": "X:U:FH@B,X:U:E@B,X:U:NB@B,X:U:OT@B",
+    "period": "holdout",
+    "prereg": "research/prereg/H-1-F-HOLDOUT.md",
+    "qc_project": 40263902
+   },
+   "spec_hash": "8117b49f706a5289",
+   "status": "queued"
+  },
+  "H1-HOLDOUT-S": {
+   "added_at": "2026-12-04T03:21:20Z",
+   "history": [],
+   "id": "H1-HOLDOUT-S",
+   "note": "H-1 one-time holdout",
+   "spec": {
+    "jobs": "X:U:FH@S,X:U:E@S,X:U:NB@S,X:U:OT@S",
+    "period": "holdout",
+    "prereg": "research/prereg/H-1-F-HOLDOUT.md",
+    "qc_project": 40263902
+   },
+   "spec_hash": "40aba01aa9482928",
+   "status": "queued"
+  },
   "NB1-ORBT-SHARED-ACCOUNT": {
    "added_at": "2026-12-03T15:18:51Z",
    "finished_at": "2026-12-03T19:39:27Z",

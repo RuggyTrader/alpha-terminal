@@ -204,3 +204,9 @@
 {"at": "2026-12-04T01:51:57Z", "event": "running", "id": "U1-F-S", "started_at": "2026-12-04T01:51:57Z"}
 {"at": "2026-12-04T02:18:20Z", "event": "done", "finished_at": "2026-12-04T02:18:20Z", "id": "U1-F-S", "note": "QC backtest U1-5, payload verified", "result": "results/u1/runs_5_S.json", "result_sha": "d5abbe244462f8ab"}
 {"at": "2026-12-04T02:18:40Z", "event": "add", "id": "U1-F-HOLDOUT", "note": "U-1 finalist confirmation; blocked until pre-registered", "spec_hash": "8879eee5110a071a"}
+{"at": "2026-12-04T03:21:20Z", "event": "add", "id": "H1-DEV-FH-B", "note": "H-1 dev gate / selection control", "spec_hash": "f0166546f7d62b02"}
+{"at": "2026-12-04T03:21:20Z", "event": "add", "id": "H1-DEV-F0-B", "note": "H-1 dev gate / selection control", "spec_hash": "c26c8d164b662942"}
+{"at": "2026-12-04T03:21:20Z", "event": "add", "id": "H1-DEV-FI-B", "note": "H-1 dev gate / selection control", "spec_hash": "e0ce8a161e5cf077"}
+{"at": "2026-12-04T03:21:20Z", "event": "add", "id": "H1-DEV-FR-B", "note": "H-1 dev gate / selection control", "spec_hash": "6d4fb6dc9c0102b1"}
+{"at": "2026-12-04T03:21:20Z", "event": "add", "id": "H1-HOLDOUT-B", "note": "H-1 one-time holdout", "spec_hash": "8117b49f706a5289"}
+{"at": "2026-12-04T03:21:20Z", "event": "add", "id": "H1-HOLDOUT-S", "note": "H-1 one-time holdout", "spec_hash": "40aba01aa9482928"}
