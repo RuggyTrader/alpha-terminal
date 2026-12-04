@@ -1,0 +1,487 @@
+{
+ "bars_used": 3240355,
+ "bundle_sha256": "9df880857d13e2ebe84eb7e10667d02d0efd3b4caf99a54270ba5870be6442e2",
+ "config_a_sha256": "ab5168761da91e0cb3a4215c08091dd74e80bdfc3ec692bff94ed0c4ccecaf18",
+ "data": "QuantConnect US Futures (AlgoSeek) MNQ 1-minute trade bars, individual contracts, raw (unadjusted) prices",
+ "data_end": "2026-09-01 23:59",
+ "data_start": [
+  2019,
+  5,
+  5
+ ],
+ "dev_results_sha256": null,
+ "external_execution": "DISABLED",
+ "featured_account": null,
+ "fill_forward_bars_skipped": 0,
+ "first_bar_et": "2019-05-07 00:00 EDT",
+ "holdout_start": "2025-09-01",
+ "jobs_spec": "X:U:E@S,X:U:NB@S",
+ "label": "SIMULATED research results computed inside QuantConnect Cloud. Summary statistics only; no market data.",
+ "last_bar_et": "2025-08-31 23:59 EDT",
+ "mode": "amd",
+ "news_calendar": "t1_calendar.py (union; Federal Reserve + BLS releases, retrieved 2026-11-27)",
+ "orders_placed": 0,
+ "period": "dev",
+ "runs": {
+  "X:U:E@S": {
+   "al": -81.45,
+   "avg": 12.96,
+   "aw": 152.24,
+   "by": {
+    "dir_L": [
+     605,
+     11933.5,
+     277
+    ],
+    "dir_S": [
+     588,
+     3533.0,
+     205
+    ],
+    "ex_EOD": [
+     420,
+     63569.5,
+     357
+    ],
+    "ex_STOP": [
+     27,
+     -5772.5,
+     0
+    ],
+    "ex_TRAIL": [
+     746,
+     -42330.5,
+     125
+    ]
+   },
+   "comm": 3579.0,
+   "ddi": 1892.0,
+   "ddr": 1892.0,
+   "dg": {
+    "be_exits": 0,
+    "hold_loss": 62.9,
+    "hold_win": 194.3,
+    "losers_reached_1R": 357,
+    "losers_reached_2R": 208,
+    "loss_streak": 11,
+    "max_loss": -487.5,
+    "max_win": 3626.0,
+    "mfe_R_hist(<.5,<1,<2,<3,<5,5+)": [
+     235,
+     152,
+     217,
+     149,
+     171,
+     269
+    ],
+    "n_losers": 711,
+    "wins_at_least": {
+     "1000": 1,
+     "2000": 1,
+     "250": 94,
+     "3000": 1,
+     "500": 21
+    }
+   },
+   "diag": {
+    "c_block": 0,
+    "days": 1575,
+    "nb_busy": 0,
+    "nb_rev_ot": 0,
+    "nb_take": 0,
+    "ot_busy": 0,
+    "ot_rev_nb": 0,
+    "ot_take": 0
+   },
+   "ev": {
+    "builder_eod": {
+     "breach": 5.0,
+     "days_med": 50.0,
+     "open": 88.8,
+     "pass": 6.2
+    },
+    "builder_strict": {
+     "breach": 11.5,
+     "days_med": 49.0,
+     "open": 82.6,
+     "pass": 5.9
+    },
+    "rapid": {
+     "breach": 23.1,
+     "days_med": 49.0,
+     "open": 71.0,
+     "pass": 5.9
+    },
+    "starts": 321
+   },
+   "evk": {
+    "2": {
+     "builder_eod": [
+      28.3,
+      36.4
+     ],
+     "builder_strict": [
+      26.2,
+      45.2
+     ],
+     "rapid": [
+      16.2,
+      68.8
+     ]
+    },
+    "3": {
+     "builder_eod": [
+      32.7,
+      57.9
+     ],
+     "builder_strict": [
+      27.4,
+      65.7
+     ],
+     "rapid": [
+      9.0,
+      88.5
+     ]
+    },
+    "5": {
+     "builder_eod": [
+      38.0,
+      60.7
+     ],
+     "builder_strict": [
+      29.9,
+      70.1
+     ],
+     "rapid": [
+      2.5,
+      97.5
+     ]
+    }
+   },
+   "gexp": 15.96,
+   "gross": 19045.5,
+   "long": 11933.5,
+   "n": 1193,
+   "net": 15466.5,
+   "per_day": 9.82,
+   "pf": 1.27,
+   "rr_real": -6.913,
+   "short": 3533.0,
+   "split": {
+    "train": {
+     "gross": 7582.0,
+     "n": 694,
+     "net": 5500.0,
+     "pf": 1.17,
+     "weeks": 191,
+     "wk_avg": 28.8,
+     "wk_med": 0.0,
+     "wk_pos": 85,
+     "wk_t": 1.95
+    },
+    "val": {
+     "gross": 11463.5,
+     "n": 499,
+     "net": 9966.5,
+     "pf": 1.38,
+     "weeks": 139,
+     "wk_avg": 71.7,
+     "wk_med": 12.5,
+     "wk_pos": 73,
+     "wk_t": 2.37
+    }
+   },
+   "stop_pts": 30.92,
+   "top": [
+    [
+     "2025-04-09T12:30",
+     "L",
+     3626.0,
+     74.2,
+     "EOD"
+    ],
+    [
+     "2020-09-03T10:00",
+     "S",
+     800.5,
+     45.8,
+     "EOD"
+    ],
+    [
+     "2025-04-04T10:30",
+     "S",
+     755.5,
+     3.0,
+     "EOD"
+    ],
+    [
+     "2022-08-26T10:30",
+     "S",
+     731.0,
+     3.7,
+     "EOD"
+    ],
+    [
+     "2024-09-03T10:00",
+     "S",
+     705.5,
+     6.5,
+     "EOD"
+    ]
+   ],
+   "tpw": 3.62,
+   "weeks": 330,
+   "win": 40.4,
+   "wk_avg": 46.87,
+   "wk_med": 0.0,
+   "wk_pct": 0.187,
+   "wk_pos": 158,
+   "wk_t": 3.05,
+   "years": {
+    "2019": -518.0,
+    "2020": 1454.5,
+    "2021": 596.0,
+    "2022": 3967.5,
+    "2023": 2713.0,
+    "2024": 4211.0,
+    "2025": 3042.5
+   }
+  },
+  "X:U:NB@S": {
+   "al": -82.14,
+   "avg": 12.56,
+   "aw": 152.24,
+   "by": {
+    "dir_L": [
+     605,
+     11461.0,
+     277
+    ],
+    "dir_S": [
+     588,
+     3521.5,
+     205
+    ],
+    "ex_EOD": [
+     420,
+     63569.5,
+     357
+    ],
+    "ex_REV": [
+     2,
+     -689.0,
+     0
+    ],
+    "ex_TRAIL": [
+     771,
+     -47898.0,
+     125
+    ]
+   },
+   "comm": 3579.0,
+   "ddi": 1889.5,
+   "ddr": 1889.5,
+   "dg": {
+    "be_exits": 0,
+    "hold_loss": 63.4,
+    "hold_win": 194.3,
+    "losers_reached_1R": 357,
+    "losers_reached_2R": 208,
+    "loss_streak": 11,
+    "max_loss": -449.5,
+    "max_win": 3626.0,
+    "mfe_R_hist(<.5,<1,<2,<3,<5,5+)": [
+     235,
+     152,
+     217,
+     149,
+     171,
+     269
+    ],
+    "n_losers": 711,
+    "wins_at_least": {
+     "1000": 1,
+     "2000": 1,
+     "250": 94,
+     "3000": 1,
+     "500": 21
+    }
+   },
+   "diag": {
+    "c_block": 0,
+    "days": 1575,
+    "nb_busy": 0,
+    "nb_rev_ot": 0,
+    "nb_take": 0,
+    "ot_busy": 0,
+    "ot_rev_nb": 0,
+    "ot_take": 0
+   },
+   "ev": {
+    "builder_eod": {
+     "breach": 5.0,
+     "days_med": 45.0,
+     "open": 90.0,
+     "pass": 5.0
+    },
+    "builder_strict": {
+     "breach": 11.5,
+     "days_med": 45.0,
+     "open": 83.8,
+     "pass": 4.7
+    },
+    "rapid": {
+     "breach": 24.3,
+     "days_med": 45.0,
+     "open": 71.0,
+     "pass": 4.7
+    },
+    "starts": 321
+   },
+   "evk": {
+    "2": {
+     "builder_eod": [
+      26.2,
+      37.4
+     ],
+     "builder_strict": [
+      24.3,
+      46.7
+     ],
+     "rapid": [
+      15.3,
+      69.8
+     ]
+    },
+    "3": {
+     "builder_eod": [
+      32.1,
+      58.3
+     ],
+     "builder_strict": [
+      26.8,
+      66.4
+     ],
+     "rapid": [
+      9.0,
+      88.5
+     ]
+    },
+    "5": {
+     "builder_eod": [
+      37.1,
+      61.7
+     ],
+     "builder_strict": [
+      29.9,
+      70.1
+     ],
+     "rapid": [
+      2.5,
+      97.5
+     ]
+    }
+   },
+   "gexp": 15.56,
+   "gross": 18561.5,
+   "long": 11461.0,
+   "n": 1193,
+   "net": 14982.5,
+   "per_day": 9.51,
+   "pf": 1.26,
+   "rr_real": -6.93,
+   "short": 3521.5,
+   "split": {
+    "train": {
+     "gross": 7400.5,
+     "n": 694,
+     "net": 5318.5,
+     "pf": 1.17,
+     "weeks": 191,
+     "wk_avg": 27.85,
+     "wk_med": 0.0,
+     "wk_pos": 85,
+     "wk_t": 1.86
+    },
+    "val": {
+     "gross": 11161.0,
+     "n": 499,
+     "net": 9664.0,
+     "pf": 1.36,
+     "weeks": 139,
+     "wk_avg": 69.53,
+     "wk_med": 12.5,
+     "wk_pos": 72,
+     "wk_t": 2.3
+    }
+   },
+   "stop_pts": 30.92,
+   "top": [
+    [
+     "2025-04-09T12:30",
+     "L",
+     3626.0,
+     74.2,
+     "EOD"
+    ],
+    [
+     "2020-09-03T10:00",
+     "S",
+     800.5,
+     45.8,
+     "EOD"
+    ],
+    [
+     "2025-04-04T10:30",
+     "S",
+     755.5,
+     3.0,
+     "EOD"
+    ],
+    [
+     "2022-08-26T10:30",
+     "S",
+     731.0,
+     3.7,
+     "EOD"
+    ],
+    [
+     "2024-09-03T10:00",
+     "S",
+     705.5,
+     6.5,
+     "EOD"
+    ]
+   ],
+   "tpw": 3.62,
+   "weeks": 330,
+   "win": 40.4,
+   "wk_avg": 45.4,
+   "wk_med": 0.0,
+   "wk_pct": 0.182,
+   "wk_pos": 157,
+   "wk_t": 2.95,
+   "years": {
+    "2019": -518.0,
+    "2020": 1410.5,
+    "2021": 511.0,
+    "2022": 3915.0,
+    "2023": 2572.5,
+    "2024": 3932.0,
+    "2025": 3159.5
+   }
+  }
+ },
+ "schema": "alpha-terminal.qc-result.v1",
+ "selftest_sha256": "b37fb9221c96e4a1dfa48c17ab9dd6087dedf52a7f72894167bcb00154b6b5f8",
+ "sources": {
+  "files": 24,
+  "mismatched": [],
+  "status": "VERIFIED",
+  "unreadable": []
+ },
+ "window": [
+  "2019-05-07 00:00:00-04:00",
+  "2025-09-01 00:00:00-04:00"
+ ]
+}

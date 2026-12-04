@@ -176,3 +176,31 @@
 {"at": "2026-12-03T23:44:47Z", "event": "add", "id": "U1-E-B", "note": "U-1 policy E cost B", "spec_hash": "627d7df2eaaa55f1"}
 {"at": "2026-12-03T23:44:47Z", "event": "add", "id": "U1-F-B", "note": "U-1 policy F cost B", "spec_hash": "d4f39739134e4245"}
 {"at": "2026-12-03T23:44:47Z", "event": "add", "id": "U1-G-B", "note": "U-1 policy G cost B", "spec_hash": "1a79a7ad4ec9d2d3"}
+{"at": "2026-12-03T23:51:12Z", "event": "running", "id": "U1-NB-B", "started_at": "2026-12-03T23:51:12Z"}
+{"at": "2026-12-03T23:51:13Z", "event": "running", "id": "U1-OT-B", "started_at": "2026-12-03T23:51:13Z"}
+{"at": "2026-12-03T23:51:13Z", "event": "running", "id": "U1-A-B", "started_at": "2026-12-03T23:51:13Z"}
+{"at": "2026-12-03T23:51:13Z", "event": "running", "id": "U1-B-B", "started_at": "2026-12-03T23:51:13Z"}
+{"at": "2026-12-04T00:21:36Z", "event": "done", "finished_at": "2026-12-04T00:21:36Z", "id": "U1-NB-B", "note": "QC backtest U1-1 (project 40263902), payload verified in page and after transfer", "result": "results/u1/runs_1_B.json", "result_sha": "cac1b9563fc2be9e"}
+{"at": "2026-12-04T00:21:36Z", "event": "done", "finished_at": "2026-12-04T00:21:36Z", "id": "U1-OT-B", "note": "QC backtest U1-1 (project 40263902), payload verified in page and after transfer", "result": "results/u1/runs_1_B.json", "result_sha": "cac1b9563fc2be9e"}
+{"at": "2026-12-04T00:21:36Z", "event": "done", "finished_at": "2026-12-04T00:21:36Z", "id": "U1-A-B", "note": "QC backtest U1-1 (project 40263902), payload verified in page and after transfer", "result": "results/u1/runs_1_B.json", "result_sha": "cac1b9563fc2be9e"}
+{"at": "2026-12-04T00:21:36Z", "event": "done", "finished_at": "2026-12-04T00:21:36Z", "id": "U1-B-B", "note": "QC backtest U1-1 (project 40263902), payload verified in page and after transfer", "result": "results/u1/runs_1_B.json", "result_sha": "cac1b9563fc2be9e"}
+{"at": "2026-12-04T00:21:36Z", "event": "running", "id": "U1-C-B", "started_at": "2026-12-04T00:21:36Z"}
+{"at": "2026-12-04T00:21:36Z", "event": "running", "id": "U1-D-B", "started_at": "2026-12-04T00:21:36Z"}
+{"at": "2026-12-04T00:21:36Z", "event": "running", "id": "U1-E-B", "started_at": "2026-12-04T00:21:36Z"}
+{"at": "2026-12-04T00:21:36Z", "event": "running", "id": "U1-G-B", "started_at": "2026-12-04T00:21:36Z"}
+{"at": "2026-12-04T00:53:14Z", "event": "done", "finished_at": "2026-12-04T00:53:14Z", "id": "U1-C-B", "note": "QC backtest U1-2 (project 40263902), payload verified in page and after transfer", "result": "results/u1/runs_2_B.json", "result_sha": "a45465ddc02769c4"}
+{"at": "2026-12-04T00:53:14Z", "event": "done", "finished_at": "2026-12-04T00:53:14Z", "id": "U1-D-B", "note": "QC backtest U1-2 (project 40263902), payload verified in page and after transfer", "result": "results/u1/runs_2_B.json", "result_sha": "a45465ddc02769c4"}
+{"at": "2026-12-04T00:53:14Z", "event": "done", "finished_at": "2026-12-04T00:53:14Z", "id": "U1-E-B", "note": "QC backtest U1-2 (project 40263902), payload verified in page and after transfer", "result": "results/u1/runs_2_B.json", "result_sha": "a45465ddc02769c4"}
+{"at": "2026-12-04T00:53:14Z", "event": "done", "finished_at": "2026-12-04T00:53:14Z", "id": "U1-G-B", "note": "QC backtest U1-2 (project 40263902), payload verified in page and after transfer", "result": "results/u1/runs_2_B.json", "result_sha": "a45465ddc02769c4"}
+{"at": "2026-12-04T00:53:19Z", "event": "add", "id": "U1-E-S", "note": "U-1 criterion 4 stress cost S", "spec_hash": "846b24a83f1e4fef"}
+{"at": "2026-12-04T00:53:19Z", "event": "add", "id": "U1-NB-S", "note": "U-1 criterion 4 stress cost S", "spec_hash": "1bdbf240d7294d11"}
+{"at": "2026-12-04T00:53:23Z", "event": "running", "id": "U1-F-B", "started_at": "2026-12-04T00:53:23Z"}
+{"at": "2026-12-04T01:33:24Z", "event": "done", "finished_at": "2026-12-04T01:33:24Z", "id": "U1-F-B", "note": "QC backtest U1-3, payload verified", "result": "results/u1/runs_3_B.json", "result_sha": "92f83b14a2f57751"}
+{"at": "2026-12-04T01:33:24Z", "event": "add", "id": "U1-F-S", "note": "U-1 criterion 4 stress cost S", "spec_hash": "c275c9a7dfaecbca"}
+{"at": "2026-12-04T01:51:56Z", "event": "running", "id": "U1-E-S", "started_at": "2026-12-04T01:51:56Z"}
+{"at": "2026-12-04T01:51:57Z", "event": "done", "finished_at": "2026-12-04T01:51:56Z", "id": "U1-E-S", "note": "QC backtest U1-4, payload verified", "result": "results/u1/runs_4_S.json", "result_sha": "90af88c9297c5a7b"}
+{"at": "2026-12-04T01:51:57Z", "event": "running", "id": "U1-NB-S", "started_at": "2026-12-04T01:51:57Z"}
+{"at": "2026-12-04T01:51:57Z", "event": "done", "finished_at": "2026-12-04T01:51:57Z", "id": "U1-NB-S", "note": "QC backtest U1-4, payload verified", "result": "results/u1/runs_4_S.json", "result_sha": "90af88c9297c5a7b"}
+{"at": "2026-12-04T01:51:57Z", "event": "running", "id": "U1-F-S", "started_at": "2026-12-04T01:51:57Z"}
+{"at": "2026-12-04T02:18:20Z", "event": "done", "finished_at": "2026-12-04T02:18:20Z", "id": "U1-F-S", "note": "QC backtest U1-5, payload verified", "result": "results/u1/runs_5_S.json", "result_sha": "d5abbe244462f8ab"}
+{"at": "2026-12-04T02:18:40Z", "event": "add", "id": "U1-F-HOLDOUT", "note": "U-1 finalist confirmation; blocked until pre-registered", "spec_hash": "8879eee5110a071a"}

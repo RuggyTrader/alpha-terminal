@@ -3139,9 +3139,23 @@
   },
   "U1-A-B": {
    "added_at": "2026-12-03T23:44:46Z",
-   "history": [],
+   "finished_at": "2026-12-04T00:21:36Z",
+   "history": [
+    {
+     "at": "2026-12-03T23:51:13Z",
+     "from": "queued",
+     "to": "running"
+    },
+    {
+     "at": "2026-12-04T00:21:36Z",
+     "from": "running",
+     "to": "done"
+    }
+   ],
    "id": "U1-A-B",
-   "note": "U-1 policy A cost B",
+   "note": "QC backtest U1-1 (project 40263902), payload verified in page and after transfer",
+   "result": "results/u1/runs_1_B.json",
+   "result_sha": "cac1b9563fc2be9e",
    "spec": {
     "job": "X:U:A@B",
     "period": "dev",
@@ -3149,13 +3163,28 @@
     "qc_project": 40263902
    },
    "spec_hash": "1c0f858b79c6225c",
-   "status": "queued"
+   "started_at": "2026-12-03T23:51:13Z",
+   "status": "done"
   },
   "U1-B-B": {
    "added_at": "2026-12-03T23:44:47Z",
-   "history": [],
+   "finished_at": "2026-12-04T00:21:36Z",
+   "history": [
+    {
+     "at": "2026-12-03T23:51:13Z",
+     "from": "queued",
+     "to": "running"
+    },
+    {
+     "at": "2026-12-04T00:21:36Z",
+     "from": "running",
+     "to": "done"
+    }
+   ],
    "id": "U1-B-B",
-   "note": "U-1 policy B cost B",
+   "note": "QC backtest U1-1 (project 40263902), payload verified in page and after transfer",
+   "result": "results/u1/runs_1_B.json",
+   "result_sha": "cac1b9563fc2be9e",
    "spec": {
     "job": "X:U:B@B",
     "period": "dev",
@@ -3163,13 +3192,28 @@
     "qc_project": 40263902
    },
    "spec_hash": "9dfe840e9f978370",
-   "status": "queued"
+   "started_at": "2026-12-03T23:51:13Z",
+   "status": "done"
   },
   "U1-C-B": {
    "added_at": "2026-12-03T23:44:47Z",
-   "history": [],
+   "finished_at": "2026-12-04T00:53:14Z",
+   "history": [
+    {
+     "at": "2026-12-04T00:21:36Z",
+     "from": "queued",
+     "to": "running"
+    },
+    {
+     "at": "2026-12-04T00:53:14Z",
+     "from": "running",
+     "to": "done"
+    }
+   ],
    "id": "U1-C-B",
-   "note": "U-1 policy C cost B",
+   "note": "QC backtest U1-2 (project 40263902), payload verified in page and after transfer",
+   "result": "results/u1/runs_2_B.json",
+   "result_sha": "a45465ddc02769c4",
    "spec": {
     "job": "X:U:C@B",
     "period": "dev",
@@ -3177,13 +3221,28 @@
     "qc_project": 40263902
    },
    "spec_hash": "f5c724292ab5ea25",
-   "status": "queued"
+   "started_at": "2026-12-04T00:21:36Z",
+   "status": "done"
   },
   "U1-D-B": {
    "added_at": "2026-12-03T23:44:47Z",
-   "history": [],
+   "finished_at": "2026-12-04T00:53:14Z",
+   "history": [
+    {
+     "at": "2026-12-04T00:21:36Z",
+     "from": "queued",
+     "to": "running"
+    },
+    {
+     "at": "2026-12-04T00:53:14Z",
+     "from": "running",
+     "to": "done"
+    }
+   ],
    "id": "U1-D-B",
-   "note": "U-1 policy D cost B",
+   "note": "QC backtest U1-2 (project 40263902), payload verified in page and after transfer",
+   "result": "results/u1/runs_2_B.json",
+   "result_sha": "a45465ddc02769c4",
    "spec": {
     "job": "X:U:D@B",
     "period": "dev",
@@ -3191,13 +3250,28 @@
     "qc_project": 40263902
    },
    "spec_hash": "8631d5a0c9ec21cc",
-   "status": "queued"
+   "started_at": "2026-12-04T00:21:36Z",
+   "status": "done"
   },
   "U1-E-B": {
    "added_at": "2026-12-03T23:44:47Z",
-   "history": [],
+   "finished_at": "2026-12-04T00:53:14Z",
+   "history": [
+    {
+     "at": "2026-12-04T00:21:36Z",
+     "from": "queued",
+     "to": "running"
+    },
+    {
+     "at": "2026-12-04T00:53:14Z",
+     "from": "running",
+     "to": "done"
+    }
+   ],
    "id": "U1-E-B",
-   "note": "U-1 policy E cost B",
+   "note": "QC backtest U1-2 (project 40263902), payload verified in page and after transfer",
+   "result": "results/u1/runs_2_B.json",
+   "result_sha": "a45465ddc02769c4",
    "spec": {
     "job": "X:U:E@B",
     "period": "dev",
@@ -3205,13 +3279,57 @@
     "qc_project": 40263902
    },
    "spec_hash": "627d7df2eaaa55f1",
-   "status": "queued"
+   "started_at": "2026-12-04T00:21:36Z",
+   "status": "done"
+  },
+  "U1-E-S": {
+   "added_at": "2026-12-04T00:53:19Z",
+   "finished_at": "2026-12-04T01:51:56Z",
+   "history": [
+    {
+     "at": "2026-12-04T01:51:56Z",
+     "from": "queued",
+     "to": "running"
+    },
+    {
+     "at": "2026-12-04T01:51:56Z",
+     "from": "running",
+     "to": "done"
+    }
+   ],
+   "id": "U1-E-S",
+   "note": "QC backtest U1-4, payload verified",
+   "result": "results/u1/runs_4_S.json",
+   "result_sha": "90af88c9297c5a7b",
+   "spec": {
+    "job": "X:U:E@S",
+    "period": "dev",
+    "prereg": "research/prereg/U-1-UNIFIED-ENGINE.md",
+    "qc_project": 40263902
+   },
+   "spec_hash": "846b24a83f1e4fef",
+   "started_at": "2026-12-04T01:51:56Z",
+   "status": "done"
   },
   "U1-F-B": {
    "added_at": "2026-12-03T23:44:47Z",
-   "history": [],
+   "finished_at": "2026-12-04T01:33:24Z",
+   "history": [
+    {
+     "at": "2026-12-04T00:53:23Z",
+     "from": "queued",
+     "to": "running"
+    },
+    {
+     "at": "2026-12-04T01:33:24Z",
+     "from": "running",
+     "to": "done"
+    }
+   ],
    "id": "U1-F-B",
-   "note": "U-1 policy F cost B",
+   "note": "QC backtest U1-3, payload verified",
+   "result": "results/u1/runs_3_B.json",
+   "result_sha": "92f83b14a2f57751",
    "spec": {
     "job": "X:U:F@B",
     "period": "dev",
@@ -3219,13 +3337,71 @@
     "qc_project": 40263902
    },
    "spec_hash": "d4f39739134e4245",
+   "started_at": "2026-12-04T00:53:23Z",
+   "status": "done"
+  },
+  "U1-F-HOLDOUT": {
+   "added_at": "2026-12-04T02:18:40Z",
+   "history": [],
+   "id": "U1-F-HOLDOUT",
+   "note": "U-1 finalist confirmation; blocked until pre-registered",
+   "spec": {
+    "jobs": "X:U:F,X:U:E,X:U:NB,X:U:OT @B,@S",
+    "needs": "pre-registered unsealing of the amd holdout gate",
+    "period": "holdout",
+    "qc_project": 40263902
+   },
+   "spec_hash": "8879eee5110a071a",
    "status": "queued"
+  },
+  "U1-F-S": {
+   "added_at": "2026-12-04T01:33:24Z",
+   "finished_at": "2026-12-04T02:18:20Z",
+   "history": [
+    {
+     "at": "2026-12-04T01:51:57Z",
+     "from": "queued",
+     "to": "running"
+    },
+    {
+     "at": "2026-12-04T02:18:20Z",
+     "from": "running",
+     "to": "done"
+    }
+   ],
+   "id": "U1-F-S",
+   "note": "QC backtest U1-5, payload verified",
+   "result": "results/u1/runs_5_S.json",
+   "result_sha": "d5abbe244462f8ab",
+   "spec": {
+    "job": "X:U:F@S",
+    "period": "dev",
+    "prereg": "research/prereg/U-1-UNIFIED-ENGINE.md",
+    "qc_project": 40263902
+   },
+   "spec_hash": "c275c9a7dfaecbca",
+   "started_at": "2026-12-04T01:51:57Z",
+   "status": "done"
   },
   "U1-G-B": {
    "added_at": "2026-12-03T23:44:47Z",
-   "history": [],
+   "finished_at": "2026-12-04T00:53:14Z",
+   "history": [
+    {
+     "at": "2026-12-04T00:21:36Z",
+     "from": "queued",
+     "to": "running"
+    },
+    {
+     "at": "2026-12-04T00:53:14Z",
+     "from": "running",
+     "to": "done"
+    }
+   ],
    "id": "U1-G-B",
-   "note": "U-1 policy G cost B",
+   "note": "QC backtest U1-2 (project 40263902), payload verified in page and after transfer",
+   "result": "results/u1/runs_2_B.json",
+   "result_sha": "a45465ddc02769c4",
    "spec": {
     "job": "X:U:G@B",
     "period": "dev",
@@ -3233,13 +3409,28 @@
     "qc_project": 40263902
    },
    "spec_hash": "1a79a7ad4ec9d2d3",
-   "status": "queued"
+   "started_at": "2026-12-04T00:21:36Z",
+   "status": "done"
   },
   "U1-NB-B": {
    "added_at": "2026-12-03T23:44:46Z",
-   "history": [],
+   "finished_at": "2026-12-04T00:21:36Z",
+   "history": [
+    {
+     "at": "2026-12-03T23:51:12Z",
+     "from": "queued",
+     "to": "running"
+    },
+    {
+     "at": "2026-12-04T00:21:36Z",
+     "from": "running",
+     "to": "done"
+    }
+   ],
    "id": "U1-NB-B",
-   "note": "U-1 policy NB cost B",
+   "note": "QC backtest U1-1 (project 40263902), payload verified in page and after transfer",
+   "result": "results/u1/runs_1_B.json",
+   "result_sha": "cac1b9563fc2be9e",
    "spec": {
     "job": "X:U:NB@B",
     "period": "dev",
@@ -3247,13 +3438,57 @@
     "qc_project": 40263902
    },
    "spec_hash": "b6fc03e10a96b3a4",
-   "status": "queued"
+   "started_at": "2026-12-03T23:51:12Z",
+   "status": "done"
+  },
+  "U1-NB-S": {
+   "added_at": "2026-12-04T00:53:19Z",
+   "finished_at": "2026-12-04T01:51:57Z",
+   "history": [
+    {
+     "at": "2026-12-04T01:51:57Z",
+     "from": "queued",
+     "to": "running"
+    },
+    {
+     "at": "2026-12-04T01:51:57Z",
+     "from": "running",
+     "to": "done"
+    }
+   ],
+   "id": "U1-NB-S",
+   "note": "QC backtest U1-4, payload verified",
+   "result": "results/u1/runs_4_S.json",
+   "result_sha": "90af88c9297c5a7b",
+   "spec": {
+    "job": "X:U:NB@S",
+    "period": "dev",
+    "prereg": "research/prereg/U-1-UNIFIED-ENGINE.md",
+    "qc_project": 40263902
+   },
+   "spec_hash": "1bdbf240d7294d11",
+   "started_at": "2026-12-04T01:51:57Z",
+   "status": "done"
   },
   "U1-OT-B": {
    "added_at": "2026-12-03T23:44:46Z",
-   "history": [],
+   "finished_at": "2026-12-04T00:21:36Z",
+   "history": [
+    {
+     "at": "2026-12-03T23:51:13Z",
+     "from": "queued",
+     "to": "running"
+    },
+    {
+     "at": "2026-12-04T00:21:36Z",
+     "from": "running",
+     "to": "done"
+    }
+   ],
    "id": "U1-OT-B",
-   "note": "U-1 policy OT cost B",
+   "note": "QC backtest U1-1 (project 40263902), payload verified in page and after transfer",
+   "result": "results/u1/runs_1_B.json",
+   "result_sha": "cac1b9563fc2be9e",
    "spec": {
     "job": "X:U:OT@B",
     "period": "dev",
@@ -3261,7 +3496,8 @@
     "qc_project": 40263902
    },
    "spec_hash": "3b131d46d672d8e1",
-   "status": "queued"
+   "started_at": "2026-12-03T23:51:13Z",
+   "status": "done"
   },
   "VS1-NB1-MAE": {
    "added_at": "2026-12-03T22:00:23Z",

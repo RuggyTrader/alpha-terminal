@@ -58,7 +58,7 @@ Recovered 2026-12-03 from `ALPHA_TERMINAL_research_recovery_2026-12-03.zip` and 
 - train < 2023, validation ≥ 2023. The validation period was inspected during development, so it is not a clean
   holdout. 2025-09 → 2026-08 was used in earlier ALPHA research.
 
-**Multiple testing:** ≈ 154 tradable trials (after ON-1, VS-1, PRED-1) so far on this MNQ dataset. NB-1's full-period t 3.54 is borderline after
+**Multiple testing:** ≈ 161 tradable trials (after ON-1, VS-1, PRED-1, U-1) so far on this MNQ dataset. NB-1's full-period t 3.54 is borderline after
 Bonferroni (p ≈ 0.05).
 
 **Scale of the gap:**
@@ -91,6 +91,8 @@ Bonferroni (p ≈ 0.05).
 | **ON-1 overnight drift A/B/C** (Boyarchenko et al. 2023; pre-registered `41c4238`) | **FAILED**: selected ON:B $34.65/week, t 2.11 < 3.0, ret_dd 0.45 < 1.0; loses 2022–2023; holdout preserved unseen | `reports/2026-12-03_ON1_overnight_drift_and_2000_feasibility.md` |
 | **VS-1 volatility sizing** (pre-registered `9c74e84`; final NB-1/ORB-T optimisation) | NB-1 VS-SD and VS-MAE pass the validation gate (VS-SD val ret_dd 4.03 vs 2.27) but act as skip filters and **worsen** train (1.45 → 0.79) and the full period: weak, queued for holdout confirmation. ORB-T both FAILED | `reports/2026-12-03_VS1_PRED1_results.md` |
 | **PRED-1 ML feature predictability** (pre-registered `e63a830`, code `7ed5ec3`) | INFORMATION ONLY: LOGIT AUC 0.5245 (SE 0.005), log-loss < BASE, but −$4.94/week after costs; GBM miscalibrated (log-loss > BASE). Corr(p, forward return) ≈ 0.01 | same |
+| **U-1 unified engine** (pre-registered `618829b`; one engine, one position, ≤ 1 MNQ) | Parity exact (NB, OT). A/B/C/D/G FAILED: sharing one contract gives $75–81/week but profit/DD 1.30–1.52 < NB-1 1.59. E (NB-1 + opening-range stop) passes but negligible (+$1.47/week). **F (HAR volatility forecast picks NB-1 on low, ORB-T on mid/high days) = finalist**: validation $100.81/week, DD $2,153, profit/DD 2.43 vs NB-1 2.29; stress $92.96; holdout candidate only. VF-1 HAR forecast passes the information gate (val corr 0.75) | `reports/2026-12-03_U1_unified_engine.md` |
+| MyFundedFutures rules for one automated bot | six items need written clarification (automation, close-and-reverse, non-T1 news, Builder daily loss, inactivity, account counts) | `reports/2026-12-03_MFF_policy_review.md` |
 | $2,000/week feasibility | NOT reachable by scaling: 16–36 contracts, scaled max DD $61k–89k, worst week −$25k to −$34k | same, `results/feasibility_2000.json` |
 
 **Rejected (never re-run):**
@@ -104,6 +106,7 @@ Bonferroni (p ≈ 0.05).
 - ON-1 overnight drift (A/B/C; no re-tuning of times, stops or filters);
 - ORB-T volatility sizing (VS-1); further NB-1 / ORB-T sizing, filter or exit optimisation (owner: stop optimising them);
 - PRED-1 LOGIT/GBM as trading models (60-minute direction label; no re-tuning);
+- U-1 policies A, B, C, D, G (no re-tuning of the integration rules);
 - crypto mean reversion, volatility squeeze and short-side trend.
 
 ## 5. Validation requirements (every candidate, before any claim)
@@ -136,7 +139,7 @@ Bonferroni (p ≈ 0.05).
 
 ## 7. Last verified checkpoint and next steps (updated 2026-12-03)
 
-**Checkpoint (latest):** VS-1 and PRED-1 run (`reports/2026-12-03_VS1_PRED1_results.md`). Earlier: ORB-T export recovered and reproduced exactly. The NB-1 + ORB-T shared account and the ORB-T drawdown
+**Checkpoint (latest):** U-1 unified engine run (`reports/2026-12-03_U1_unified_engine.md`); finalist F awaits a pre-registered holdout unsealing (`U1-F-HOLDOUT`). Before that: VS-1 and PRED-1 (`reports/2026-12-03_VS1_PRED1_results.md`). Earlier: ORB-T export recovered and reproduced exactly. The NB-1 + ORB-T shared account and the ORB-T drawdown
 overlays have run, and both were rejected by their pre-registrations. Report:
 `reports/2026-12-03_ORBT_recovery_shared_account_drawdown.md`.
 
@@ -145,6 +148,7 @@ overlays have run, and both were rejected by their pre-registrations. Report:
 - More contracts, more markets, exit and entry tweaks and loss-skip overlays have all been tested and rejected.
 
 **Next research** (each pre-registered; NB-1 / ORB-T optimisation has ended at the owner's request):
+0. `U1-F-HOLDOUT`: pre-register holdout acceptance, then unseal 2025-09 → 2026-08 once for F, E, NB-1 and ORB-T (B and S).
 1. Labels with an economic link: volatility / range-expansion forecasting (HAR), or target-before-stop
    meta-labelling of NB-1's frozen entries. These reuse `amd/pred.py`'s walk-forward machinery. Replace the binned
    AUC with exact rank statistics.
