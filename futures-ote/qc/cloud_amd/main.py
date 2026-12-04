@@ -21,6 +21,7 @@ bars inside this backtest. Only summary results are logged (compressed, checksum
 External execution is DISABLED: no brokerage, no orders, no live trading.
 """
 import calendar as _calendar
+import datetime as _dt
 
 import pandas as pd
 
@@ -82,6 +83,15 @@ class AlphaTerminalMffuResearch(QCAlgorithm):
             raise Exception("Engine self-test differs from the local engine (environment mismatch); results would not be comparable")
 
         self._data = (self.get_parameter("data") or "minute").strip()
+        self._of = None
+        p2 = (self.get_parameter("pred2") or "").strip()
+        if p2 not in ("", "-"):                                                 # PRED-2 order-flow study (amd/of.py)
+            if self._mode != "amd" or self._period != "dev" or p2 not in ("COV", "INFO") or self._data != "minute":
+                raise Exception("pred2 is COV or INFO, for mode=amd, period=dev research only")
+            import time as _time
+            import ote_data as _ofm                                             # cloud bundle: amd/of.py rides in ote_data.py
+            self._of = _ofm.OFStudy(p2, (self.get_parameter("pw") or "ALL").strip())
+            self._jobs_spec, self._wall0 = f"X:PRED2:{p2}@B", _time.time()
         self._extra = ()
         win = (self.get_parameter("window") or "").strip()
         if self._data == "tick" and win in ("", "-"):
@@ -99,16 +109,20 @@ class AlphaTerminalMffuResearch(QCAlgorithm):
             self.set_end_date(*self._plan["end"])
         self.set_cash(100000)                                                   # unused: nothing is ever traded
         self.universe_settings.fill_forward = False                             # genuine bars only
-        self.universe_settings.extended_market_hours = True                     # full Globex session
-        self.universe_settings.resolution = Resolution.MINUTE
-        res = Resolution.TICK if self._data == "tick" else Resolution.MINUTE
+        ext = self._of is None                                                  # PRED-2: regular trading hours only
+        self.universe_settings.extended_market_hours = ext                      # full Globex session
+        res = Resolution.TICK if self._data == "tick" or self._of is not None else Resolution.MINUTE
+        self.universe_settings.resolution = Resolution.TICK if self._of is not None else Resolution.MINUTE
         grp, attr = {"MNQ": ("Indices", "MICRO_NASDAQ_100_E_MINI"), "MES": ("Indices", "MICRO_SP_500_E_MINI"),
                      "M2K": ("Indices", "MICRO_RUSSELL_2000_E_MINI"), "MYM": ("Indices", "MICRO_DOW_30_E_MINI"),
                      "MGC": ("Metals", "MICRO_GOLD"), "MCL": ("Energies", "MICRO_CRUDE_OIL_WTI")}[self._root]
-        fut = self.add_future(getattr(getattr(Futures, grp), attr), res, fill_forward=False, extended_market_hours=True,
+        fut = self.add_future(getattr(getattr(Futures, grp), attr), res, fill_forward=False, extended_market_hours=ext,
                               data_normalization_mode=DataNormalizationMode.RAW, data_mapping_mode=DataMappingMode.OPEN_INTEREST,
                               contract_depth_offset=0)
-        fut.set_filter(0, 200)                                                  # front and next contracts (individual, unadjusted)
+        if self._of is not None:                                                # PRED-2: the front contract, sample weeks only
+            fut.set_filter(self._of_filter)
+        else:
+            fut.set_filter(0, 200)                                              # front and next contracts (individual, unadjusted)
         for r in self._aux:                                                     # cross-market research: auxiliary roots (R1)
             g2, a2 = {"MNQ": ("Indices", "MICRO_NASDAQ_100_E_MINI"), "MES": ("Indices", "MICRO_SP_500_E_MINI"),
                       "M2K": ("Indices", "MICRO_RUSSELL_2000_E_MINI"), "MYM": ("Indices", "MICRO_DOW_30_E_MINI")}[r]
@@ -137,7 +151,7 @@ class AlphaTerminalMffuResearch(QCAlgorithm):
                 amd_model.XA_META["missing"].append(r)
 
         self._news = NewsCalendar.official(at_config.NEWS_VARIANT)
-        jobs = [] if self._mode == "coverage" else at_stream.make_jobs(self._mode, self._jobs_spec, INSTRUMENTS[self._root], self._news)
+        jobs = [] if self._mode == "coverage" or self._of is not None else at_stream.make_jobs(self._mode, self._jobs_spec, INSTRUMENTS[self._root], self._news)
         self._stream = at_stream.Stream(self._root, self._plan["lo"], self._plan["hi"], jobs, extra=self._extra,
                                         tick=INSTRUMENTS[self._root].tick)
         self._ff = 0
@@ -146,7 +160,31 @@ class AlphaTerminalMffuResearch(QCAlgorithm):
         self._min = None
         self._ticks = [0, 0, 0]  # trades, quotes, suspicious skipped
 
+    def _of_filter(self, u):
+        """PRED-2: tick data is loaded only for the pre-registered sample weeks (plus the weekend before), front month."""
+        d = u.local_time.date()
+        if any(a - _dt.timedelta(days=3) <= d <= b for a, b in self._of.weeks):
+            return u.front_month()
+        return u.expiration(4000, 4001)                                         # no contract: nothing is loaded
+
+    def _on_of(self, data: Slice):
+        t = self.time
+        d, s = t.date(), t.hour * 3600 + t.minute * 60 + t.second
+        of = self._of
+        for symbol, ticks in data.ticks.items():
+            if symbol.security_type != SecurityType.FUTURE or symbol.is_canonical():
+                continue
+            for tk in ticks:
+                if tk.suspicious:
+                    continue
+                if tk.tick_type == TickType.QUOTE:
+                    of.quote(d, s, float(tk.bid_price), float(tk.bid_size), float(tk.ask_price), float(tk.ask_size))
+                elif tk.tick_type == TickType.TRADE and tk.quantity > 0:
+                    of.trade(d, s, float(tk.last_price), float(tk.quantity))
+
     def on_data(self, data: Slice):
+        if self._of is not None:
+            return self._on_of(data)
         if self._data == "tick":
             return self._on_ticks(data)
         t_ns = (_calendar.timegm(self.utc_time.timetuple()) - 60) * 1_000_000_000   # minute bar start (UTC)
@@ -244,7 +282,13 @@ class AlphaTerminalMffuResearch(QCAlgorithm):
     def on_end_of_algorithm(self):
         if self._data == "tick" and self._tb:
             self._flush()
-        result = self._stream.finish(self._plan["hold_start"]) if self._stream.jobs else {"runs": {}, "featured_account": None}
+        if self._of is not None:
+            import time as _time
+            r = self._of.finish()
+            r["wall_s"] = round(_time.time() - self._wall0, 1)
+            result = {"runs": {self._jobs_spec: r}, "featured_account": None}
+        else:
+            result = self._stream.finish(self._plan["hold_start"]) if self._stream.jobs else {"runs": {}, "featured_account": None}
         orders = len(list(self.transactions.get_orders()))
         if self._data == "tick":
             self.set_runtime_statistic("ticks", f"{self._ticks[0]} trades / {self._ticks[1]} quotes / {self._ticks[2]} suspicious")
@@ -252,6 +296,9 @@ class AlphaTerminalMffuResearch(QCAlgorithm):
                                           result=result, bundle=at_build.BUNDLE_SHA256, sources=self._sources, selftest_sha=self._selftest,
                                           config_a_sha=ote_locked.CONFIG_A_SHA256, news_source=self._news.source, ff_skipped=self._ff,
                                           orders=orders, cfg=at_config)
+        if self._of is not None:
+            payload["data"] = ("QuantConnect US Futures (AlgoSeek) MNQ tick trades and level-1 quotes (best bid / ask price and size), "
+                               "front contract, regular hours, PRED-2 sample weeks only; summary statistics only")
         if self._data == "tick" or self._plan.get("period") == "dev-sample":   # samples: keep the log small (no per-year / split / span)
             for r in payload["runs"].values():
                 for key in ("years", "split", "span"):

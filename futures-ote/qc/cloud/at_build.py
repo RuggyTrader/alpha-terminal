@@ -6,7 +6,7 @@ cloud and stops on any difference. SELFTEST_SHA256: fingerprint of at_stream.sel
 MANIFEST = {
     "at_config.py": "e48f0383c6face2838a4839e269907570af59da8d1982f1317329e4b448566ba",
     "at_stream.py": "23ba01a9a10240577f46fc0818d495833ac48ca748e0614c9d762191ee7eca04",
-    "main.py": "a055d61806343af6700b9c0ce2c3dc91ba2415c39beb89bdd8b80d35500aab66",
+    "main.py": "dca3e9b97c510131dd893070223b7182573bc6c0b6b1b8c46431eba13941fef5",
     "mffu_account.py": "107b79c81dd7766d0ac93ab1ce9ee97e5399dbed9b0435414c0a1cb6caca03f2",
     "mffu_calendar.py": "67f2d1821b433055d7b25feaf13ec95785af74a75b99c15dd864d4cbe22cc282",
     "mffu_compliance.py": "91cfb7f0687bbca3b8a2e168b7e6ee558205a67fc2987e744e3b115d9ea6f03a",
@@ -29,5 +29,5 @@ MANIFEST = {
     "ote_stdv_lab.py": "74dd97ffb717252581050381ef6771fcd1bd99992042bb29a64c4e91089f31f5",
     "ote_strategy.py": "cac5cabd38472f5e459e7ff6dae080180df9198924612b3c1e8ca9c7b27953d1",
 }
-BUNDLE_SHA256 = "74a51dc2027f763a00341886c7c632db531d7b49659102b97483a9a3aa9aa8bd"
+BUNDLE_SHA256 = "b88e54449c4fd301f397968f82f41daa505a02981c1d3ae926970ad9e150ccf0"
 SELFTEST_SHA256 = "b37fb9221c96e4a1dfa48c17ab9dd6087dedf52a7f72894167bcb00154b6b5f8"

@@ -28,3 +28,24 @@ def test_cloud_amd_modules_import_and_run():
                        capture_output=True, text=True, timeout=600)
     assert r.returncode == 0, r.stderr[-2000:]
     assert r.stdout.strip().endswith("OK True True True")
+
+
+CODE_OF = r'''
+import sys, datetime as dt
+sys.path[:0] = [".", sys.argv[1]]
+import ote_data
+s = ote_data.OFStudy("COV", "FIRST1")
+d = ote_data.of_weeks()[0][0]
+for i in range(0, ote_data.NSEC, 2):
+    s.quote(d, ote_data.RTH0 + i, 100.0 + (i // 600) * 0.25, 5, 100.25 + (i // 600) * 0.25, 5)
+    s.trade(d, ote_data.RTH0 + i + 1, 100.25 + (i // 600) * 0.25, 1)
+r = s.finish()
+print("OK", r["counts"]["days"], r["c10"]["n"] > 0)
+'''
+
+
+def test_cloud_pred2_module_runs_from_ote_data():
+    r = subprocess.run([sys.executable, "-c", CODE_OF, os.path.join(ROOT, "tests")], cwd=os.path.join(ROOT, "qc", "cloud_amd"),
+                       capture_output=True, text=True, timeout=600)
+    assert r.returncode == 0, r.stderr[-2000:]
+    assert r.stdout.strip().endswith("OK 1 True")

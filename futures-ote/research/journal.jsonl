@@ -261,3 +261,4 @@
 {"at": "2026-12-04T17:15:32Z", "event": "running", "id": "FC2C-VOL-B", "started_at": "2026-12-04T17:15:32Z"}
 {"at": "2026-12-04T17:15:56Z", "event": "done", "finished_at": "2026-12-04T17:15:56Z", "id": "FC2C-RAND-B", "note": "QC backtest (bundle b8d8e30b = commit 2635949), payload 3298 bytes verified in page, joined with qcjoin", "result": "results/fc2/runs_FC2C_RAND_B.json", "result_sha": "e9d2e6acfe86e7de"}
 {"at": "2026-12-04T17:21:06Z", "event": "done", "finished_at": "2026-12-04T17:21:06Z", "id": "FC2C-VOL-B", "note": "QC backtest (bundle b8d8e30b = commit 2635949), payload 3289 bytes verified in page, joined with qcjoin", "result": "results/fc2/runs_FC2C_VOL_B.json", "result_sha": "eb63ee4b12fcfc06"}
+{"at": "2026-12-04T20:40:13Z", "event": "add", "id": "PRED2-COV", "note": "data probe: tick counts, runtime, contemporaneous OFI check; decides ALL vs HALF", "spec_hash": "31dea9d20e9db230"}

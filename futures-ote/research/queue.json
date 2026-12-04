@@ -806,6 +806,22 @@
    "spec_hash": "ceaa67c45a301f17",
    "status": "rejected"
   },
+  "PRED2-COV": {
+   "added_at": "2026-12-04T20:40:13Z",
+   "history": [],
+   "id": "PRED2-COV",
+   "note": "data probe: tick counts, runtime, contemporaneous OFI check; decides ALL vs HALF",
+   "spec": {
+    "job": "X:PRED2:COV@B",
+    "period": "dev",
+    "pred2": "COV",
+    "prereg": "research/prereg/PRED-2-ORDER-FLOW.md",
+    "pw": "FIRST2",
+    "qc_project": 40263902
+   },
+   "spec_hash": "31dea9d20e9db230",
+   "status": "queued"
+  },
   "QC-AMD-AU0": {
    "added_at": "2026-12-03T15:44:32Z",
    "evidence": "recovery/2026-12-03/qc_backtest_index.txt",

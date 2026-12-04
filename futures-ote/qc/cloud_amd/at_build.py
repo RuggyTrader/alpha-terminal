@@ -10,7 +10,7 @@ MANIFEST = {
     "amd_v2.py": "6c346665940c1bde66c6ff9c81a7c6e7046c773c4a2e74ebf01a42c5446eb0a3",
     "at_config.py": "e48f0383c6face2838a4839e269907570af59da8d1982f1317329e4b448566ba",
     "at_stream.py": "23ba01a9a10240577f46fc0818d495833ac48ca748e0614c9d762191ee7eca04",
-    "main.py": "a055d61806343af6700b9c0ce2c3dc91ba2415c39beb89bdd8b80d35500aab66",
+    "main.py": "dca3e9b97c510131dd893070223b7182573bc6c0b6b1b8c46431eba13941fef5",
     "mffu_account.py": "107b79c81dd7766d0ac93ab1ce9ee97e5399dbed9b0435414c0a1cb6caca03f2",
     "mffu_calendar.py": "67f2d1821b433055d7b25feaf13ec95785af74a75b99c15dd864d4cbe22cc282",
     "mffu_compliance.py": "91cfb7f0687bbca3b8a2e168b7e6ee558205a67fc2987e744e3b115d9ea6f03a",
@@ -19,7 +19,7 @@ MANIFEST = {
     "mffu_instruments.py": "40d974da0f8405f4f3cc4ef5ae0f0db9d669f3fda7af4123c82b760ed45d5665",
     "mffu_rules.py": "66050503003830eb4b3c7745b6e5a85ee03bd0b3b3d4614e96e173667f2d71eb",
     "mffu_t1_calendar.py": "c0e75f21da6139d1536f80065996edfb0de7c6e585f6e1c5a24baa4ccd6092ca",
-    "ote_data.py": "0860257ab784917ae5eac18e69982bd52dfff19799232e34842d58c2afe1cc7e",
+    "ote_data.py": "6dbd008cd8c13a7ec2e58123fee341788fddde4122ab66864145ee0b7b4f0afb",
     "ote_indicators.py": "0d51804c31e3a5f0a917eee189af30658befc7358dad4fe5d7d2638720055e71",
     "ote_locked.py": "1d8b59cef06529ca04df2c0ce13970cbb0998a6a77709ad360d177f1741a4938",
     "ote_replay.py": "91c81c9cb74ac8771b8b17fc6ff6ac5898207606788abaf0679f5762e0c21d3f",
@@ -29,5 +29,5 @@ MANIFEST = {
     "ote_rolls.py": "48667775f6e6582ed9b753e1bf0358e5a5e82b701a2208851ddcaf6309974342",
     "ote_strategy.py": "cac5cabd38472f5e459e7ff6dae080180df9198924612b3c1e8ca9c7b27953d1",
 }
-BUNDLE_SHA256 = "b8d8e30bf61e9378bf0bdf37c55111b088ddce3b6d02652378520b560cd51233"
+BUNDLE_SHA256 = "54498d410044b074e72fb88966a53561ab8235eb810deb09df706f4823d883ec"
 SELFTEST_SHA256 = "b37fb9221c96e4a1dfa48c17ab9dd6087dedf52a7f72894167bcb00154b6b5f8"
