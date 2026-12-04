@@ -49,3 +49,23 @@ def test_cloud_pred2_module_runs_from_ote_data():
                        capture_output=True, text=True, timeout=600)
     assert r.returncode == 0, r.stderr[-2000:]
     assert r.stdout.strip().endswith("OK 1 True")
+
+
+CODE_EV = r'''
+import sys
+sys.path[:0] = [".", sys.argv[1]]
+import amd_model
+from test_unified import trend_bars
+b = trend_bars(start="2024-02-25 18:00", days=40, seed=3)
+j = amd_model.amd_jobs(["EV:EV1"])[0]
+j.segment(b, {"start": b["t"][0], "end": b["t"][-1], "symbol": "MNQH24"}, b["t"][0], b["t"][-1], None, None)
+r = j.result(None)
+print("OK", type(j).__module__, r["n"] > 0)
+'''
+
+
+def test_cloud_ev1_job_runs_from_ote_data():
+    r = subprocess.run([sys.executable, "-c", CODE_EV, os.path.join(ROOT, "tests")], cwd=os.path.join(ROOT, "qc", "cloud_amd"),
+                       capture_output=True, text=True, timeout=600)
+    assert r.returncode == 0, r.stderr[-2000:]
+    assert r.stdout.strip().endswith("OK ote_data True")

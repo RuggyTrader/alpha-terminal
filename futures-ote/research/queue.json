@@ -11,6 +11,21 @@
    "spec_hash": "414c5610e21cf859",
    "status": "queued"
   },
+  "EV1-DEV": {
+   "added_at": "2026-12-04T22:10:21Z",
+   "history": [],
+   "id": "EV1-DEV",
+   "note": "EV-1 event-conditioned price discovery (T1 releases, R0 reaction proxy, CONT/REV at H30/H120/EOD); dev period only",
+   "spec": {
+    "job": "EV:EV1",
+    "mode": "amd",
+    "period": "dev",
+    "prereg": "research/prereg/EV-1-EVENTS.md",
+    "qc_project": 40263902
+   },
+   "spec_hash": "4488be1337cabf7c",
+   "status": "queued"
+  },
   "FC1-BASE-B": {
    "added_at": "2026-12-04T14:34:14Z",
    "finished_at": "2026-12-04T14:49:27Z",
@@ -808,7 +823,13 @@
   },
   "PRED2-COV": {
    "added_at": "2026-12-04T20:40:13Z",
-   "history": [],
+   "history": [
+    {
+     "at": "2026-12-04T21:56:29Z",
+     "from": "queued",
+     "to": "running"
+    }
+   ],
    "id": "PRED2-COV",
    "note": "data probe: tick counts, runtime, contemporaneous OFI check; decides ALL vs HALF",
    "spec": {
@@ -820,7 +841,8 @@
     "qc_project": 40263902
    },
    "spec_hash": "31dea9d20e9db230",
-   "status": "queued"
+   "started_at": "2026-12-04T21:56:29Z",
+   "status": "running"
   },
   "QC-AMD-AU0": {
    "added_at": "2026-12-03T15:44:32Z",

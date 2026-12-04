@@ -585,6 +585,13 @@ def amd_jobs(items):
     from .v2 import job as V2Job
     out = []
     for it in items:
+        if it.startswith("EV:"):                         # EV-1 event study (amd/ev.py; rides in ote_data.py in the cloud)
+            try:
+                from .ev import EVJob
+            except ImportError:
+                from ote_data import EVJob
+            out.append(EVJob(it))
+            continue
         if it.startswith(("V", "X:", "N:", "EXV:")):
             out.append(V2Job(it))
             continue

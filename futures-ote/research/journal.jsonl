@@ -262,3 +262,5 @@
 {"at": "2026-12-04T17:15:56Z", "event": "done", "finished_at": "2026-12-04T17:15:56Z", "id": "FC2C-RAND-B", "note": "QC backtest (bundle b8d8e30b = commit 2635949), payload 3298 bytes verified in page, joined with qcjoin", "result": "results/fc2/runs_FC2C_RAND_B.json", "result_sha": "e9d2e6acfe86e7de"}
 {"at": "2026-12-04T17:21:06Z", "event": "done", "finished_at": "2026-12-04T17:21:06Z", "id": "FC2C-VOL-B", "note": "QC backtest (bundle b8d8e30b = commit 2635949), payload 3289 bytes verified in page, joined with qcjoin", "result": "results/fc2/runs_FC2C_VOL_B.json", "result_sha": "eb63ee4b12fcfc06"}
 {"at": "2026-12-04T20:40:13Z", "event": "add", "id": "PRED2-COV", "note": "data probe: tick counts, runtime, contemporaneous OFI check; decides ALL vs HALF", "spec_hash": "31dea9d20e9db230"}
+{"at": "2026-12-04T21:56:29Z", "event": "running", "id": "PRED2-COV", "started_at": "2026-12-04T21:56:29Z"}
+{"at": "2026-12-04T22:10:21Z", "event": "add", "id": "EV1-DEV", "note": "EV-1 event-conditioned price discovery (T1 releases, R0 reaction proxy, CONT/REV at H30/H120/EOD); dev period only", "spec_hash": "4488be1337cabf7c"}

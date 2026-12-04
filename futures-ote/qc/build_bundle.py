@@ -112,7 +112,9 @@ def build():
         # amd/ext2.py (research batch R2), amd/nbexit.py and amd/fc.py (FC-1) ride in amd_v2.py; amd/pred.py moved to amd_model.py (FC-1)
         # PRED-2 (2026-12-04): the project is at the 25-file limit, so amd/of.py rides in ote_data.py (the small OTE CSV loader,
         # unused in the cloud); main.py imports it as ote_data.
-        files["ote_data.py"] = normalized(files["ote_data.py"] + hdr % "amd/of.py" + rewrite(stripped("amd/of.py", True), "amd"))
+        # EV-1 (2026-12-04): amd/ev.py rides in ote_data.py as well (amd_model.amd_jobs imports EVJob from it).
+        files["ote_data.py"] = normalized(files["ote_data.py"] + hdr % "amd/of.py" + rewrite(stripped("amd/of.py", True), "amd")
+                                          + hdr % "amd/ev.py" + rewrite(stripped("amd/ev.py", True), "amd"))
         files["amd_v2.py"] = normalized(rewrite(stripped("amd/v2.py"), "amd") + hdr % "amd/ext2.py" + rewrite(stripped("amd/ext2.py", True), "amd")
                                         + hdr % "amd/fc.py" + rewrite(stripped("amd/fc.py", True), "amd")
                                         + hdr % "amd/fc2c.py" + rewrite(stripped("amd/fc2c.py", True), "amd"))
