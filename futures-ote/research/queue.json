@@ -13,9 +13,23 @@
   },
   "H1-DEV-F0-B": {
    "added_at": "2026-12-04T03:21:20Z",
-   "history": [],
+   "finished_at": "2026-12-04T03:45:22Z",
+   "history": [
+    {
+     "at": "2026-12-04T03:34:23Z",
+     "from": "queued",
+     "to": "running"
+    },
+    {
+     "at": "2026-12-04T03:45:22Z",
+     "from": "running",
+     "to": "done"
+    }
+   ],
    "id": "H1-DEV-F0-B",
-   "note": "H-1 dev gate / selection control",
+   "note": "QC backtest c5916f5dcad674e181499648f89bdd9c; FH parity exact 433 / 14013.16",
+   "result": "results/h1/runs_dev_B.json",
+   "result_sha": "f653bc738164eddd",
    "spec": {
     "job": "X:U:F0@B",
     "period": "dev",
@@ -23,13 +37,28 @@
     "qc_project": 40263902
    },
    "spec_hash": "c26c8d164b662942",
-   "status": "queued"
+   "started_at": "2026-12-04T03:34:23Z",
+   "status": "done"
   },
   "H1-DEV-FH-B": {
    "added_at": "2026-12-04T03:21:20Z",
-   "history": [],
+   "finished_at": "2026-12-04T03:45:22Z",
+   "history": [
+    {
+     "at": "2026-12-04T03:34:23Z",
+     "from": "queued",
+     "to": "running"
+    },
+    {
+     "at": "2026-12-04T03:45:22Z",
+     "from": "running",
+     "to": "done"
+    }
+   ],
    "id": "H1-DEV-FH-B",
-   "note": "H-1 dev gate / selection control",
+   "note": "QC backtest c5916f5dcad674e181499648f89bdd9c; FH parity exact 433 / 14013.16",
+   "result": "results/h1/runs_dev_B.json",
+   "result_sha": "f653bc738164eddd",
    "spec": {
     "job": "X:U:FH@B",
     "period": "dev",
@@ -37,13 +66,28 @@
     "qc_project": 40263902
    },
    "spec_hash": "f0166546f7d62b02",
-   "status": "queued"
+   "started_at": "2026-12-04T03:34:23Z",
+   "status": "done"
   },
   "H1-DEV-FI-B": {
    "added_at": "2026-12-04T03:21:20Z",
-   "history": [],
+   "finished_at": "2026-12-04T03:45:23Z",
+   "history": [
+    {
+     "at": "2026-12-04T03:34:23Z",
+     "from": "queued",
+     "to": "running"
+    },
+    {
+     "at": "2026-12-04T03:45:23Z",
+     "from": "running",
+     "to": "done"
+    }
+   ],
    "id": "H1-DEV-FI-B",
-   "note": "H-1 dev gate / selection control",
+   "note": "QC backtest c5916f5dcad674e181499648f89bdd9c; FH parity exact 433 / 14013.16",
+   "result": "results/h1/runs_dev_B.json",
+   "result_sha": "f653bc738164eddd",
    "spec": {
     "job": "X:U:FI@B",
     "period": "dev",
@@ -51,13 +95,28 @@
     "qc_project": 40263902
    },
    "spec_hash": "e0ce8a161e5cf077",
-   "status": "queued"
+   "started_at": "2026-12-04T03:34:23Z",
+   "status": "done"
   },
   "H1-DEV-FR-B": {
    "added_at": "2026-12-04T03:21:20Z",
-   "history": [],
+   "finished_at": "2026-12-04T03:45:23Z",
+   "history": [
+    {
+     "at": "2026-12-04T03:34:23Z",
+     "from": "queued",
+     "to": "running"
+    },
+    {
+     "at": "2026-12-04T03:45:23Z",
+     "from": "running",
+     "to": "done"
+    }
+   ],
    "id": "H1-DEV-FR-B",
-   "note": "H-1 dev gate / selection control",
+   "note": "QC backtest c5916f5dcad674e181499648f89bdd9c; FH parity exact 433 / 14013.16",
+   "result": "results/h1/runs_dev_B.json",
+   "result_sha": "f653bc738164eddd",
    "spec": {
     "job": "X:U:FR@B",
     "period": "dev",
@@ -65,7 +124,8 @@
     "qc_project": 40263902
    },
    "spec_hash": "6d4fb6dc9c0102b1",
-   "status": "queued"
+   "started_at": "2026-12-04T03:34:23Z",
+   "status": "done"
   },
   "H1-HOLDOUT-B": {
    "added_at": "2026-12-04T03:21:20Z",

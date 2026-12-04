@@ -4,7 +4,7 @@ MANIFEST: SHA-256 of every other project file (line endings and trailing spaces 
 cloud and stops on any difference. SELFTEST_SHA256: fingerprint of at_stream.selftest() computed by the local engine.
 """
 MANIFEST = {
-    "at_config.py": "e2ad26871b4279ce4485c1495be096cf5c19111128469da66be4f97011ee069e",
+    "at_config.py": "e48f0383c6face2838a4839e269907570af59da8d1982f1317329e4b448566ba",
     "at_stream.py": "23ba01a9a10240577f46fc0818d495833ac48ca748e0614c9d762191ee7eca04",
     "main.py": "792a8ba71bf6c1ac80e7a9b81b26c067099977b3af37f6a4b624d69dfe4a5387",
     "mffu_account.py": "107b79c81dd7766d0ac93ab1ce9ee97e5399dbed9b0435414c0a1cb6caca03f2",
@@ -29,5 +29,5 @@ MANIFEST = {
     "ote_stdv_lab.py": "74dd97ffb717252581050381ef6771fcd1bd99992042bb29a64c4e91089f31f5",
     "ote_strategy.py": "cac5cabd38472f5e459e7ff6dae080180df9198924612b3c1e8ca9c7b27953d1",
 }
-BUNDLE_SHA256 = "d9c9465e41f1b8738466ca42a9e602c30078efaed8ece98ad3c6892a0e32ff1e"
+BUNDLE_SHA256 = "64f575b52d27e7f1189a51186613668e5c8c0890ac3d41f3b03ab4a43a7598ab"
 SELFTEST_SHA256 = "b37fb9221c96e4a1dfa48c17ab9dd6087dedf52a7f72894167bcb00154b6b5f8"

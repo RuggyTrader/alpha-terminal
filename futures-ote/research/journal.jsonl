@@ -210,3 +210,11 @@
 {"at": "2026-12-04T03:21:20Z", "event": "add", "id": "H1-DEV-FR-B", "note": "H-1 dev gate / selection control", "spec_hash": "6d4fb6dc9c0102b1"}
 {"at": "2026-12-04T03:21:20Z", "event": "add", "id": "H1-HOLDOUT-B", "note": "H-1 one-time holdout", "spec_hash": "8117b49f706a5289"}
 {"at": "2026-12-04T03:21:20Z", "event": "add", "id": "H1-HOLDOUT-S", "note": "H-1 one-time holdout", "spec_hash": "40aba01aa9482928"}
+{"at": "2026-12-04T03:34:23Z", "event": "running", "id": "H1-DEV-FH-B", "started_at": "2026-12-04T03:34:23Z"}
+{"at": "2026-12-04T03:34:23Z", "event": "running", "id": "H1-DEV-F0-B", "started_at": "2026-12-04T03:34:23Z"}
+{"at": "2026-12-04T03:34:23Z", "event": "running", "id": "H1-DEV-FI-B", "started_at": "2026-12-04T03:34:23Z"}
+{"at": "2026-12-04T03:34:23Z", "event": "running", "id": "H1-DEV-FR-B", "started_at": "2026-12-04T03:34:23Z"}
+{"at": "2026-12-04T03:45:22Z", "event": "done", "finished_at": "2026-12-04T03:45:22Z", "id": "H1-DEV-FH-B", "note": "QC backtest c5916f5dcad674e181499648f89bdd9c; FH parity exact 433 / 14013.16", "result": "results/h1/runs_dev_B.json", "result_sha": "f653bc738164eddd"}
+{"at": "2026-12-04T03:45:22Z", "event": "done", "finished_at": "2026-12-04T03:45:22Z", "id": "H1-DEV-F0-B", "note": "QC backtest c5916f5dcad674e181499648f89bdd9c; FH parity exact 433 / 14013.16", "result": "results/h1/runs_dev_B.json", "result_sha": "f653bc738164eddd"}
+{"at": "2026-12-04T03:45:23Z", "event": "done", "finished_at": "2026-12-04T03:45:23Z", "id": "H1-DEV-FI-B", "note": "QC backtest c5916f5dcad674e181499648f89bdd9c; FH parity exact 433 / 14013.16", "result": "results/h1/runs_dev_B.json", "result_sha": "f653bc738164eddd"}
+{"at": "2026-12-04T03:45:23Z", "event": "done", "finished_at": "2026-12-04T03:45:23Z", "id": "H1-DEV-FR-B", "note": "QC backtest c5916f5dcad674e181499648f89bdd9c; FH parity exact 433 / 14013.16", "result": "results/h1/runs_dev_B.json", "result_sha": "f653bc738164eddd"}
