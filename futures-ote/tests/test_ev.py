@@ -80,3 +80,15 @@ def test_unknown_job_refused():
     except ValueError:
         return
     assert False
+
+
+def test_evaluator_round_trip_on_random_walk():
+    from research.ev1_eval import verdict, events
+    b = trend_bars(start="2022-09-25 18:00", days=120, seed=4)
+    j = ev.EVJob("EV:EV1")
+    j.segment(b, {"start": b["t"][0], "end": b["t"][-1], "symbol": "X"}, b["t"][0], b["t"][-1], None, None)
+    r = j.result(None)
+    evs = events(r)
+    assert [(t, ty, s) for t, ty, s, _ in evs] == [(t, ty, s) for t, ty, s, _ in sorted(j.rows)]
+    v = verdict(r)
+    assert v["n_events"] == r["n"] and v["verdict"].startswith("FAILED")
