@@ -245,3 +245,5 @@
 {"at": "2026-12-04T15:57:12Z", "event": "done", "finished_at": "2026-12-04T15:57:12Z", "id": "FC2A-COV", "note": "QC backtest 8d2262bc5ea4049b07a5c614788813f1; probe: all 8 futures roots 1575/1575 sessions (1566 normalised), VIX index 1566 (1557), DX (ICE) no data", "result": "results/fc2/runs_COV_B.json", "result_sha": "7302cec8eedecb14"}
 {"at": "2026-12-04T15:57:24Z", "event": "add", "id": "FC2A-LIN-B", "note": "FC-2A LIN", "spec_hash": "dfe298dd04a6ba76"}
 {"at": "2026-12-04T15:57:24Z", "event": "add", "id": "FC2A-GBM-B", "note": "FC-2A GBM", "spec_hash": "881b7608e824402d"}
+{"at": "2026-12-04T15:59:26Z", "event": "running", "id": "FC2A-LIN-B", "started_at": "2026-12-04T15:59:26Z"}
+{"at": "2026-12-04T16:04:16Z", "event": "failed", "finished_at": "2026-12-04T16:04:16Z", "id": "FC2A-LIN-B", "note": "runtime error at initialization (no results): cloud bundle cb54e40e merged amd/fc2c.py before amd/fc.py in amd_v2.py, so its fallback import of features was circular. Fixed in the bundle order (b8d8e30b) with a cloud-import test; re-run from failed"}

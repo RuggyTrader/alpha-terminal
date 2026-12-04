@@ -174,9 +174,21 @@
   },
   "FC2A-LIN-B": {
    "added_at": "2026-12-04T15:57:24Z",
-   "history": [],
+   "finished_at": "2026-12-04T16:04:16Z",
+   "history": [
+    {
+     "at": "2026-12-04T15:59:26Z",
+     "from": "queued",
+     "to": "running"
+    },
+    {
+     "at": "2026-12-04T16:04:16Z",
+     "from": "running",
+     "to": "failed"
+    }
+   ],
    "id": "FC2A-LIN-B",
-   "note": "FC-2A LIN",
+   "note": "runtime error at initialization (no results): cloud bundle cb54e40e merged amd/fc2c.py before amd/fc.py in amd_v2.py, so its fallback import of features was circular. Fixed in the bundle order (b8d8e30b) with a cloud-import test; re-run from failed",
    "spec": {
     "job": "X:FC2:LIN@B",
     "period": "dev",
@@ -185,7 +197,8 @@
     "xa": "ES,RTY,YM,ZN,VX,6E,GC,CL,VIX"
    },
    "spec_hash": "dfe298dd04a6ba76",
-   "status": "queued"
+   "started_at": "2026-12-04T15:59:26Z",
+   "status": "failed"
   },
   "FC2B-OTF-B": {
    "added_at": "2026-12-04T15:52:24Z",
