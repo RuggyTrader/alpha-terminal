@@ -129,9 +129,23 @@
   },
   "H1-HOLDOUT-B": {
    "added_at": "2026-12-04T03:21:20Z",
-   "history": [],
+   "finished_at": "2026-12-04T03:58:00Z",
+   "history": [
+    {
+     "at": "2026-12-04T03:48:45Z",
+     "from": "queued",
+     "to": "running"
+    },
+    {
+     "at": "2026-12-04T03:58:00Z",
+     "from": "running",
+     "to": "done"
+    }
+   ],
    "id": "H1-HOLDOUT-B",
-   "note": "H-1 one-time holdout",
+   "note": "QC backtest ae5562ea4642b080568bef6c6a693a16",
+   "result": "results/h1/runs_holdout_B.json",
+   "result_sha": "4b253977f709a6aa",
    "spec": {
     "jobs": "X:U:FH@B,X:U:E@B,X:U:NB@B,X:U:OT@B",
     "period": "holdout",
@@ -139,13 +153,28 @@
     "qc_project": 40263902
    },
    "spec_hash": "8117b49f706a5289",
-   "status": "queued"
+   "started_at": "2026-12-04T03:48:45Z",
+   "status": "done"
   },
   "H1-HOLDOUT-S": {
    "added_at": "2026-12-04T03:21:20Z",
-   "history": [],
+   "finished_at": "2026-12-04T04:04:10Z",
+   "history": [
+    {
+     "at": "2026-12-04T03:58:00Z",
+     "from": "queued",
+     "to": "running"
+    },
+    {
+     "at": "2026-12-04T04:04:10Z",
+     "from": "running",
+     "to": "done"
+    }
+   ],
    "id": "H1-HOLDOUT-S",
-   "note": "H-1 one-time holdout",
+   "note": "QC backtest 32f2520797afd6c72ccb251c962e7945",
+   "result": "results/h1/runs_holdout_S.json",
+   "result_sha": "77c3a41e80f77a0e",
    "spec": {
     "jobs": "X:U:FH@S,X:U:E@S,X:U:NB@S,X:U:OT@S",
     "period": "holdout",
@@ -153,7 +182,8 @@
     "qc_project": 40263902
    },
    "spec_hash": "40aba01aa9482928",
-   "status": "queued"
+   "started_at": "2026-12-04T03:58:00Z",
+   "status": "done"
   },
   "NB1-ORBT-SHARED-ACCOUNT": {
    "added_at": "2026-12-03T15:18:51Z",
@@ -3486,9 +3516,16 @@
   },
   "U1-F-HOLDOUT": {
    "added_at": "2026-12-04T02:18:40Z",
-   "history": [],
+   "history": [
+    {
+     "at": "2026-12-04T04:05:15Z",
+     "from": "queued",
+     "to": "rejected"
+    }
+   ],
    "id": "U1-F-HOLDOUT",
-   "note": "U-1 finalist confirmation; blocked until pre-registered",
+   "note": "superseded by H-1 (research/prereg/H-1-F-HOLDOUT.md): run as H1-HOLDOUT-B / H1-HOLDOUT-S with frozen FH; verdict FAILED (reports/2026-12-04_H1_F_holdout.md)",
+   "rejected_at": "2026-12-04T04:05:15Z",
    "spec": {
     "jobs": "X:U:F,X:U:E,X:U:NB,X:U:OT @B,@S",
     "needs": "pre-registered unsealing of the amd holdout gate",
@@ -3496,7 +3533,7 @@
     "qc_project": 40263902
    },
    "spec_hash": "8879eee5110a071a",
-   "status": "queued"
+   "status": "rejected"
   },
   "U1-F-S": {
    "added_at": "2026-12-04T01:33:24Z",

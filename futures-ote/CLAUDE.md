@@ -47,8 +47,8 @@ Recovered 2026-12-03 from `ALPHA_TERMINAL_research_recovery_2026-12-03.zip` and 
 
 | Id | Definition (code) | Avg weekly net | PF | Max DD | Train / validation weekly | Status |
 |---|---|---|---|---|---|---|
-| **NB-1** | `X:NOISE@B`: `amd/ext.py` `run_noise` (+ `_mod`, `_Sim`, `_days`, `run`) and `amd/model.py` `execution("B")`; source SHA-256 `fbba7f98…cd8f5` | **$54.51** | 1.32 | $1,784 | $37.00 (t 2.47) / $78.57 (t 2.60) | **Reproduced locally from its export (exact).** In-sample on used data; needs prospective paper testing |
-| **ORB-T** | `X:ORBB30:10:T@B`: `amd/ext2.py` `run_orb_x(m=30, k_tp=10, no_trend=True)`. A 30-minute opening-range breakout with a 10× range target and the stop at the opposite side of the range; at most 1 trade per day; the day is skipped when the breakout is in yesterday's RTH direction | **$65.42** | 1.36 | $2,946 | $44.52 / $94.14 | **Reproduced exactly from its export** (DP-OT0..2, 761 trades, `recovery/2026-12-03/results/dumps/OT.json`). Train half t 1.82 (not significant alone) |
+| **NB-1** | `X:NOISE@B`: `amd/ext.py` `run_noise` (+ `_mod`, `_Sim`, `_days`, `run`) and `amd/model.py` `execution("B")`; source SHA-256 `fbba7f98…cd8f5` | **$54.51** | 1.32 | $1,784 | $37.00 (t 2.47) / $78.57 (t 2.60) | **Reproduced locally from its export (exact).** **H-1 holdout 2025-09 → 2026-08: $17.20/week (t 0.25), PF 1.05, DD $3,211**; edge not confirmed |
+| **ORB-T** | `X:ORBB30:10:T@B`: `amd/ext2.py` `run_orb_x(m=30, k_tp=10, no_trend=True)`. A 30-minute opening-range breakout with a 10× range target and the stop at the opposite side of the range; at most 1 trade per day; the day is skipped when the breakout is in yesterday's RTH direction | **$65.42** | 1.36 | $2,946 | $44.52 / $94.14 | **Reproduced exactly from its export** (DP-OT0..2, 761 trades, `recovery/2026-12-03/results/dumps/OT.json`). Train half t 1.82 (not significant alone). **H-1 holdout: −$43.38/week, PF 0.87, DD $3,984** |
 
 **Shared parameters:**
 - 1 MNQ;
@@ -58,7 +58,7 @@ Recovered 2026-12-03 from `ALPHA_TERMINAL_research_recovery_2026-12-03.zip` and 
 - train < 2023, validation ≥ 2023. The validation period was inspected during development, so it is not a clean
   holdout. 2025-09 → 2026-08 was used in earlier ALPHA research.
 
-**Multiple testing:** ≈ 161 tradable trials (after ON-1, VS-1, PRED-1, U-1) so far on this MNQ dataset. NB-1's full-period t 3.54 is borderline after
+**Multiple testing:** ≈ 164 tradable trials (after ON-1, VS-1, PRED-1, U-1, H-1 controls F0/FI/FR) so far on this MNQ dataset. NB-1's full-period t 3.54 is borderline after
 Bonferroni (p ≈ 0.05).
 
 **Scale of the gap:**
@@ -92,6 +92,7 @@ Bonferroni (p ≈ 0.05).
 | **VS-1 volatility sizing** (pre-registered `9c74e84`; final NB-1/ORB-T optimisation) | NB-1 VS-SD and VS-MAE pass the validation gate (VS-SD val ret_dd 4.03 vs 2.27) but act as skip filters and **worsen** train (1.45 → 0.79) and the full period: weak, queued for holdout confirmation. ORB-T both FAILED | `reports/2026-12-03_VS1_PRED1_results.md` |
 | **PRED-1 ML feature predictability** (pre-registered `e63a830`, code `7ed5ec3`) | INFORMATION ONLY: LOGIT AUC 0.5245 (SE 0.005), log-loss < BASE, but −$4.94/week after costs; GBM miscalibrated (log-loss > BASE). Corr(p, forward return) ≈ 0.01 | same |
 | **U-1 unified engine** (pre-registered `618829b`; one engine, one position, ≤ 1 MNQ) | Parity exact (NB, OT). A/B/C/D/G FAILED: sharing one contract gives $75–81/week but profit/DD 1.30–1.52 < NB-1 1.59. E (NB-1 + opening-range stop) passes but negligible (+$1.47/week). **F (HAR volatility forecast picks NB-1 on low, ORB-T on mid/high days) = finalist**: validation $100.81/week, DD $2,153, profit/DD 2.43 vs NB-1 2.29; stress $92.96; holdout candidate only. VF-1 HAR forecast passes the information gate (val corr 0.75) | `reports/2026-12-03_U1_unified_engine.md` |
+| **H-1 F holdout** (pre-registered `f7e1ca9`, sealed `c50a0f0`; owner-approved one-time unsealing) | **FAILED** (H1, H2, H3 all fail). Frozen F reproduced exactly on dev (433 / $14,013.16), then lost −$71.06/week at B (−$78.33 at S), DD $6,237, worse than both modules (NB-1 $17.20, ORB-T −$43.38, E $21.39). All four negative without their largest win. Dev controls: F beat F0 / FI / FR on dev only. **The 2025-09 → 2026-08 holdout is spent** | `reports/2026-12-04_H1_F_holdout.md` |
 | MyFundedFutures rules for one automated bot | six items need written clarification (automation, close-and-reverse, non-T1 news, Builder daily loss, inactivity, account counts) | `reports/2026-12-03_MFF_policy_review.md` |
 | $2,000/week feasibility | NOT reachable by scaling: 16–36 contracts, scaled max DD $61k–89k, worst week −$25k to −$34k | same, `results/feasibility_2000.json` |
 
@@ -107,6 +108,7 @@ Bonferroni (p ≈ 0.05).
 - ORB-T volatility sizing (VS-1); further NB-1 / ORB-T sizing, filter or exit optimisation (owner: stop optimising them);
 - PRED-1 LOGIT/GBM as trading models (60-minute direction label; no re-tuning);
 - U-1 policies A, B, C, D, G (no re-tuning of the integration rules);
+- U-1 F / FH and any re-mapped, re-cut or re-forecast tercile selector of NB-1 / ORB-T (H-1 failed; never pick FI from the holdout);
 - crypto mean reversion, volatility squeeze and short-side trend.
 
 ## 5. Validation requirements (every candidate, before any claim)
@@ -137,9 +139,9 @@ Bonferroni (p ≈ 0.05).
 - **Better entries and filters:** pre-registered, with a holdout. Drawdown overlays are tested walk-forward
   (`research/drawdown.py`).
 
-## 7. Last verified checkpoint and next steps (updated 2026-12-03)
+## 7. Last verified checkpoint and next steps (updated 2026-12-04)
 
-**Checkpoint (latest):** U-1 unified engine run (`reports/2026-12-03_U1_unified_engine.md`); finalist F awaits a pre-registered holdout unsealing (`U1-F-HOLDOUT`). Before that: VS-1 and PRED-1 (`reports/2026-12-03_VS1_PRED1_results.md`). Earlier: ORB-T export recovered and reproduced exactly. The NB-1 + ORB-T shared account and the ORB-T drawdown
+**Checkpoint (latest):** H-1 (`reports/2026-12-04_H1_F_holdout.md`): F FAILED its one-time holdout; NB-1 and ORB-T did not hold their development edge on 2025-09 → 2026-08 either. The amd holdout is spent. Before that: U-1 unified engine (`reports/2026-12-03_U1_unified_engine.md`), VS-1 and PRED-1 (`reports/2026-12-03_VS1_PRED1_results.md`). Earlier: ORB-T export recovered and reproduced exactly. The NB-1 + ORB-T shared account and the ORB-T drawdown
 overlays have run, and both were rejected by their pre-registrations. Report:
 `reports/2026-12-03_ORBT_recovery_shared_account_drawdown.md`.
 
@@ -148,13 +150,13 @@ overlays have run, and both were rejected by their pre-registrations. Report:
 - More contracts, more markets, exit and entry tweaks and loss-skip overlays have all been tested and rejected.
 
 **Next research** (each pre-registered; NB-1 / ORB-T optimisation has ended at the owner's request):
-0. `U1-F-HOLDOUT`: pre-register holdout acceptance, then unseal 2025-09 → 2026-08 once for F, E, NB-1 and ORB-T (B and S).
+0. Done: H-1 (F holdout) FAILED. Every new candidate is developed on 2019-05 → 2025-08 with walk-forward, nested selection, then needs prospective validation on data after 2026-09-01 (its own pre-registration).
 1. Labels with an economic link: volatility / range-expansion forecasting (HAR), or target-before-stop
    meta-labelling of NB-1's frozen entries. These reuse `amd/pred.py`'s walk-forward machinery. Replace the binned
    AUC with exact rank statistics.
 2. PRED-2: exact tick order flow and level-1 quote imbalance on split windows. Allowed by PRED-1's information gate;
    low economic prior.
-3. `VS1-NB1-SD-HOLDOUT`: needs a pre-registered unsealing of the amd holdout gate.
+3. `VS1-NB1-SD-HOLDOUT`: the amd holdout is spent (NB-1's holdout result is known), so only prospective data can confirm it.
 4. A prospective paper record of NB-1 (the owner's decision).
 
 The ON-1 holdout must stay unseen.

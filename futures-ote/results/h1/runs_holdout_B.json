@@ -1,0 +1,918 @@
+{
+ "bars_used": 3829137,
+ "bundle_sha256": "957eed063cf6789cf7a9052f8787144bf150dcb506a041bb8ddf56db7c5c9b17",
+ "config_a_sha256": "ab5168761da91e0cb3a4215c08091dd74e80bdfc3ec692bff94ed0c4ccecaf18",
+ "data": "QuantConnect US Futures (AlgoSeek) MNQ 1-minute trade bars, individual contracts, raw (unadjusted) prices",
+ "data_end": "2026-09-01 23:59",
+ "data_start": [
+  2019,
+  5,
+  5
+ ],
+ "dev_results_sha256": null,
+ "external_execution": "DISABLED",
+ "featured_account": null,
+ "fill_forward_bars_skipped": 0,
+ "first_bar_et": "2019-05-07 00:00 EDT",
+ "holdout_start": "2025-09-01",
+ "jobs_spec": "X:U:FH@B,X:U:E@B,X:U:NB@B,X:U:OT@B",
+ "label": "SIMULATED research results computed inside QuantConnect Cloud. Summary statistics only; no market data.",
+ "last_bar_et": "2026-09-01 23:59 EDT",
+ "mode": "amd",
+ "news_calendar": "t1_calendar.py (union; Federal Reserve + BLS releases, retrieved 2026-11-27)",
+ "orders_placed": 0,
+ "period": "holdout",
+ "runs": {
+  "X:U:E@B": {
+   "al": -135.52,
+   "avg": 5.91,
+   "aw": 246.92,
+   "by": {
+    "dir_L": [
+     97,
+     189.44,
+     39
+    ],
+    "dir_S": [
+     95,
+     944.4,
+     32
+    ],
+    "ex_EOD": [
+     65,
+     13770.3,
+     48
+    ],
+    "ex_STOP": [
+     8,
+     -2601.34,
+     0
+    ],
+    "ex_TRAIL": [
+     119,
+     -10035.12,
+     23
+    ]
+   },
+   "comm": 284.16,
+   "ddi": 3053.2,
+   "ddr": 3053.2,
+   "dg": {
+    "be_exits": 0,
+    "hold_loss": 63.1,
+    "hold_win": 198.3,
+    "losers_reached_1R": 63,
+    "losers_reached_2R": 36,
+    "loss_streak": 9,
+    "max_loss": -610.98,
+    "max_win": 1580.02,
+    "mfe_R_hist(<.5,<1,<2,<3,<5,5+)": [
+     35,
+     25,
+     38,
+     14,
+     27,
+     53
+    ],
+    "n_losers": 121,
+    "wins_at_least": {
+     "1000": 2,
+     "2000": 0,
+     "250": 25,
+     "3000": 0,
+     "500": 10
+    }
+   },
+   "diag": {
+    "c_block": 0,
+    "days": 250,
+    "nb_busy": 0,
+    "nb_rev_ot": 0,
+    "nb_take": 0,
+    "ot_busy": 0,
+    "ot_rev_nb": 0,
+    "ot_take": 0
+   },
+   "ev": {
+    "builder_eod": {
+     "breach": 68.2,
+     "days_med": 11.0,
+     "open": 25.0,
+     "pass": 6.8
+    },
+    "builder_strict": {
+     "breach": 79.5,
+     "days_med": 11.0,
+     "open": 13.6,
+     "pass": 6.8
+    },
+    "rapid": {
+     "breach": 95.5,
+     "days_med": null,
+     "open": 4.5,
+     "pass": 0.0
+    },
+    "starts": 44
+   },
+   "evk": {
+    "2": {
+     "builder_eod": [
+      15.9,
+      84.1
+     ],
+     "builder_strict": [
+      13.6,
+      86.4
+     ],
+     "rapid": [
+      0.0,
+      100.0
+     ]
+    },
+    "3": {
+     "builder_eod": [
+      29.5,
+      70.5
+     ],
+     "builder_strict": [
+      27.3,
+      72.7
+     ],
+     "rapid": [
+      2.3,
+      97.7
+     ]
+    },
+    "5": {
+     "builder_eod": [
+      27.3,
+      72.7
+     ],
+     "builder_strict": [
+      20.5,
+      79.5
+     ],
+     "rapid": [
+      0.0,
+      100.0
+     ]
+    }
+   },
+   "gexp": 7.39,
+   "gross": 1418.0,
+   "long": 189.44,
+   "n": 192,
+   "net": 1133.84,
+   "per_day": 4.54,
+   "pf": 1.07,
+   "rr_real": -0.33,
+   "short": 944.4,
+   "split": {
+    "train": {
+     "gross": 0,
+     "n": 0,
+     "net": 0,
+     "pf": null,
+     "weeks": 0,
+     "wk_avg": null,
+     "wk_med": null,
+     "wk_pos": 0,
+     "wk_t": null
+    },
+    "val": {
+     "gross": 1418.0,
+     "n": 192,
+     "net": 1133.84,
+     "pf": 1.07,
+     "weeks": 53,
+     "wk_avg": 21.39,
+     "wk_med": -40.48,
+     "wk_pos": 17,
+     "wk_t": 0.31
+    }
+   },
+   "stop_pts": 49.57,
+   "top": [
+    [
+     "2025-10-10T11:00",
+     "S",
+     1580.02,
+     37.5,
+     "EOD"
+    ],
+    [
+     "2026-06-05T10:00",
+     "S",
+     1512.52,
+     4.3,
+     "EOD"
+    ],
+    [
+     "2026-08-04T10:00",
+     "L",
+     813.52,
+     6.1,
+     "EOD"
+    ],
+    [
+     "2026-07-29T15:30",
+     "S",
+     747.02,
+     26.5,
+     "EOD"
+    ],
+    [
+     "2026-06-11T13:30",
+     "L",
+     737.52,
+     4.0,
+     "EOD"
+    ]
+   ],
+   "tpw": 3.62,
+   "weeks": 53,
+   "win": 36.98,
+   "wk_avg": 21.39,
+   "wk_med": -40.48,
+   "wk_pct": 0.086,
+   "wk_pos": 17,
+   "wk_t": 0.31,
+   "years": {
+    "2025": 76.58,
+    "2026": 1057.26
+   }
+  },
+  "X:U:FH@B": {
+   "al": -192.82,
+   "avg": -24.61,
+   "aw": 250.89,
+   "by": {
+    "dir_L": [
+     78,
+     -2353.44,
+     34
+    ],
+    "dir_S": [
+     75,
+     -1412.5,
+     24
+    ],
+    "ex_EOD": [
+     64,
+     11699.78,
+     48
+    ],
+    "ex_REV": [
+     1,
+     -276.98,
+     0
+    ],
+    "ex_STOP": [
+     23,
+     -9814.54,
+     0
+    ],
+    "ex_TRAIL": [
+     65,
+     -5374.2,
+     10
+    ]
+   },
+   "comm": 226.44,
+   "ddi": 6236.86,
+   "ddr": 6236.86,
+   "dg": {
+    "be_exits": 0,
+    "hold_loss": 100.2,
+    "hold_win": 269.4,
+    "losers_reached_1R": 34,
+    "losers_reached_2R": 20,
+    "loss_streak": 6,
+    "max_loss": -783.98,
+    "max_win": 1580.02,
+    "mfe_R_hist(<.5,<1,<2,<3,<5,5+)": [
+     48,
+     29,
+     29,
+     6,
+     15,
+     26
+    ],
+    "n_losers": 95,
+    "wins_at_least": {
+     "1000": 2,
+     "2000": 0,
+     "250": 20,
+     "3000": 0,
+     "500": 6
+    }
+   },
+   "diag": {
+    "c_block": 0,
+    "days": 250,
+    "fz_t0": 134,
+    "fz_t1": 102,
+    "fz_t2": 14,
+    "nb_busy": 0,
+    "nb_rev_ot": 0,
+    "nb_take": 0,
+    "ot_busy": 0,
+    "ot_rev_nb": 0,
+    "ot_take": 0
+   },
+   "ev": {
+    "builder_eod": {
+     "breach": 86.4,
+     "days_med": 31.0,
+     "open": 2.3,
+     "pass": 11.4
+    },
+    "builder_strict": {
+     "breach": 86.4,
+     "days_med": 31.0,
+     "open": 2.3,
+     "pass": 11.4
+    },
+    "rapid": {
+     "breach": 97.7,
+     "days_med": null,
+     "open": 2.3,
+     "pass": 0.0
+    },
+    "starts": 44
+   },
+   "evk": {
+    "2": {
+     "builder_eod": [
+      27.3,
+      72.7
+     ],
+     "builder_strict": [
+      22.7,
+      77.3
+     ],
+     "rapid": [
+      2.3,
+      95.5
+     ]
+    },
+    "3": {
+     "builder_eod": [
+      29.5,
+      70.5
+     ],
+     "builder_strict": [
+      22.7,
+      77.3
+     ],
+     "rapid": [
+      2.3,
+      95.5
+     ]
+    },
+    "5": {
+     "builder_eod": [
+      22.7,
+      77.3
+     ],
+     "builder_strict": [
+      18.2,
+      81.8
+     ],
+     "rapid": [
+      0.0,
+      100.0
+     ]
+    }
+   },
+   "gexp": -23.13,
+   "gross": -3539.5,
+   "long": -2353.44,
+   "n": 153,
+   "net": -3765.94,
+   "per_day": -15.06,
+   "pf": 0.79,
+   "rr_real": -0.115,
+   "short": -1412.5,
+   "split": {
+    "train": {
+     "gross": 0,
+     "n": 0,
+     "net": 0,
+     "pf": null,
+     "weeks": 0,
+     "wk_avg": null,
+     "wk_med": null,
+     "wk_pos": 0,
+     "wk_t": null
+    },
+    "val": {
+     "gross": -3539.5,
+     "n": 153,
+     "net": -3765.94,
+     "pf": 0.79,
+     "weeks": 53,
+     "wk_avg": -71.06,
+     "wk_med": -97.48,
+     "wk_pos": 16,
+     "wk_t": -0.92
+    }
+   },
+   "stop_pts": 114.39,
+   "top": [
+    [
+     "2025-10-10T11:00",
+     "S",
+     1580.02,
+     37.5,
+     "EOD"
+    ],
+    [
+     "2026-06-05T10:00",
+     "S",
+     1512.52,
+     4.3,
+     "EOD"
+    ],
+    [
+     "2026-03-09T10:44",
+     "L",
+     929.02,
+     2.2,
+     "EOD"
+    ],
+    [
+     "2026-06-16T10:19",
+     "S",
+     878.52,
+     3.2,
+     "EOD"
+    ],
+    [
+     "2025-12-17T10:35",
+     "S",
+     703.52,
+     1.7,
+     "EOD"
+    ]
+   ],
+   "tpw": 2.89,
+   "weeks": 53,
+   "win": 37.91,
+   "wk_avg": -71.06,
+   "wk_med": -97.48,
+   "wk_pct": -0.284,
+   "wk_pos": 16,
+   "wk_t": -0.92,
+   "years": {
+    "2025": 1121.86,
+    "2026": -4887.8
+   }
+  },
+  "X:U:NB@B": {
+   "al": -137.35,
+   "avg": 4.75,
+   "aw": 246.92,
+   "by": {
+    "dir_L": [
+     97,
+     126.44,
+     39
+    ],
+    "dir_S": [
+     95,
+     785.4,
+     32
+    ],
+    "ex_EOD": [
+     65,
+     13770.3,
+     48
+    ],
+    "ex_REV": [
+     1,
+     -276.98,
+     0
+    ],
+    "ex_TRAIL": [
+     126,
+     -12581.48,
+     23
+    ]
+   },
+   "comm": 284.16,
+   "ddi": 3211.2,
+   "ddr": 3211.2,
+   "dg": {
+    "be_exits": 0,
+    "hold_loss": 63.6,
+    "hold_win": 198.3,
+    "losers_reached_1R": 63,
+    "losers_reached_2R": 36,
+    "loss_streak": 9,
+    "max_loss": -650.48,
+    "max_win": 1580.02,
+    "mfe_R_hist(<.5,<1,<2,<3,<5,5+)": [
+     35,
+     25,
+     38,
+     14,
+     27,
+     53
+    ],
+    "n_losers": 121,
+    "wins_at_least": {
+     "1000": 2,
+     "2000": 0,
+     "250": 25,
+     "3000": 0,
+     "500": 10
+    }
+   },
+   "diag": {
+    "c_block": 0,
+    "days": 250,
+    "nb_busy": 0,
+    "nb_rev_ot": 0,
+    "nb_take": 0,
+    "ot_busy": 0,
+    "ot_rev_nb": 0,
+    "ot_take": 0
+   },
+   "ev": {
+    "builder_eod": {
+     "breach": 79.5,
+     "days_med": 7.5,
+     "open": 15.9,
+     "pass": 4.5
+    },
+    "builder_strict": {
+     "breach": 81.8,
+     "days_med": 7.5,
+     "open": 13.6,
+     "pass": 4.5
+    },
+    "rapid": {
+     "breach": 95.5,
+     "days_med": null,
+     "open": 4.5,
+     "pass": 0.0
+    },
+    "starts": 44
+   },
+   "evk": {
+    "2": {
+     "builder_eod": [
+      15.9,
+      84.1
+     ],
+     "builder_strict": [
+      13.6,
+      86.4
+     ],
+     "rapid": [
+      0.0,
+      100.0
+     ]
+    },
+    "3": {
+     "builder_eod": [
+      29.5,
+      70.5
+     ],
+     "builder_strict": [
+      27.3,
+      72.7
+     ],
+     "rapid": [
+      2.3,
+      97.7
+     ]
+    },
+    "5": {
+     "builder_eod": [
+      27.3,
+      72.7
+     ],
+     "builder_strict": [
+      20.5,
+      79.5
+     ],
+     "rapid": [
+      0.0,
+      100.0
+     ]
+    }
+   },
+   "gexp": 6.23,
+   "gross": 1196.0,
+   "long": 126.44,
+   "n": 192,
+   "net": 911.84,
+   "per_day": 3.65,
+   "pf": 1.05,
+   "rr_real": -0.478,
+   "short": 785.4,
+   "split": {
+    "train": {
+     "gross": 0,
+     "n": 0,
+     "net": 0,
+     "pf": null,
+     "weeks": 0,
+     "wk_avg": null,
+     "wk_med": null,
+     "wk_pos": 0,
+     "wk_t": null
+    },
+    "val": {
+     "gross": 1196.0,
+     "n": 192,
+     "net": 911.84,
+     "pf": 1.05,
+     "weeks": 53,
+     "wk_avg": 17.2,
+     "wk_med": -40.48,
+     "wk_pos": 17,
+     "wk_t": 0.25
+    }
+   },
+   "stop_pts": 49.57,
+   "top": [
+    [
+     "2025-10-10T11:00",
+     "S",
+     1580.02,
+     37.5,
+     "EOD"
+    ],
+    [
+     "2026-06-05T10:00",
+     "S",
+     1512.52,
+     4.3,
+     "EOD"
+    ],
+    [
+     "2026-08-04T10:00",
+     "L",
+     813.52,
+     6.1,
+     "EOD"
+    ],
+    [
+     "2026-07-29T15:30",
+     "S",
+     747.02,
+     26.5,
+     "EOD"
+    ],
+    [
+     "2026-06-11T13:30",
+     "L",
+     737.52,
+     4.0,
+     "EOD"
+    ]
+   ],
+   "tpw": 3.62,
+   "weeks": 53,
+   "win": 36.98,
+   "wk_avg": 17.2,
+   "wk_med": -40.48,
+   "wk_pct": 0.069,
+   "wk_pos": 17,
+   "wk_t": 0.25,
+   "years": {
+    "2025": -136.92,
+    "2026": 1048.76
+   }
+  },
+  "X:U:OT@B": {
+   "al": -274.56,
+   "avg": -19.32,
+   "aw": 267.82,
+   "by": {
+    "dir_L": [
+     58,
+     -686.34,
+     34
+    ],
+    "dir_S": [
+     61,
+     -1612.78,
+     22
+    ],
+    "ex_EOD": [
+     80,
+     11809.1,
+     56
+    ],
+    "ex_STOP": [
+     39,
+     -14108.22,
+     0
+    ]
+   },
+   "comm": 176.12,
+   "ddi": 3984.4,
+   "ddr": 3984.4,
+   "dg": {
+    "be_exits": 0,
+    "hold_loss": 200.0,
+    "hold_win": 343.7,
+    "losers_reached_1R": 4,
+    "losers_reached_2R": 1,
+    "loss_streak": 7,
+    "max_loss": -783.98,
+    "max_win": 1505.52,
+    "mfe_R_hist(<.5,<1,<2,<3,<5,5+)": [
+     55,
+     31,
+     24,
+     6,
+     3,
+     0
+    ],
+    "n_losers": 63,
+    "wins_at_least": {
+     "1000": 1,
+     "2000": 0,
+     "250": 23,
+     "3000": 0,
+     "500": 8
+    }
+   },
+   "diag": {
+    "c_block": 0,
+    "days": 250,
+    "nb_busy": 0,
+    "nb_rev_ot": 0,
+    "nb_take": 0,
+    "ot_busy": 0,
+    "ot_rev_nb": 0,
+    "ot_take": 0
+   },
+   "ev": {
+    "builder_eod": {
+     "breach": 68.2,
+     "days_med": null,
+     "open": 31.8,
+     "pass": 0.0
+    },
+    "builder_strict": {
+     "breach": 75.0,
+     "days_med": null,
+     "open": 25.0,
+     "pass": 0.0
+    },
+    "rapid": {
+     "breach": 90.9,
+     "days_med": null,
+     "open": 9.1,
+     "pass": 0.0
+    },
+    "starts": 44
+   },
+   "evk": {
+    "2": {
+     "builder_eod": [
+      25.0,
+      72.7
+     ],
+     "builder_strict": [
+      13.6,
+      86.4
+     ],
+     "rapid": [
+      4.5,
+      95.5
+     ]
+    },
+    "3": {
+     "builder_eod": [
+      25.0,
+      75.0
+     ],
+     "builder_strict": [
+      15.9,
+      84.1
+     ],
+     "rapid": [
+      4.5,
+      95.5
+     ]
+    },
+    "5": {
+     "builder_eod": [
+      22.7,
+      77.3
+     ],
+     "builder_strict": [
+      15.9,
+      84.1
+     ],
+     "rapid": [
+      0.0,
+      100.0
+     ]
+    }
+   },
+   "gexp": -17.84,
+   "gross": -2123.0,
+   "long": -686.34,
+   "n": 119,
+   "net": -2299.12,
+   "per_day": -9.2,
+   "pf": 0.87,
+   "rr_real": -0.029,
+   "short": -1612.78,
+   "split": {
+    "train": {
+     "gross": 0,
+     "n": 0,
+     "net": 0,
+     "pf": null,
+     "weeks": 0,
+     "wk_avg": null,
+     "wk_med": null,
+     "wk_pos": 0,
+     "wk_t": null
+    },
+    "val": {
+     "gross": -2123.0,
+     "n": 119,
+     "net": -2299.12,
+     "pf": 0.87,
+     "weeks": 53,
+     "wk_avg": -43.38,
+     "wk_med": -37.44,
+     "wk_pos": 22,
+     "wk_t": -0.61
+    }
+   },
+   "stop_pts": 186.26,
+   "top": [
+    [
+     "2026-06-05T10:00",
+     "S",
+     1505.52,
+     2.3,
+     "EOD"
+    ],
+    [
+     "2026-03-09T10:44",
+     "L",
+     929.02,
+     2.2,
+     "EOD"
+    ],
+    [
+     "2026-06-16T10:19",
+     "S",
+     878.52,
+     3.2,
+     "EOD"
+    ],
+    [
+     "2025-12-17T10:35",
+     "S",
+     703.52,
+     1.7,
+     "EOD"
+    ],
+    [
+     "2026-08-05T10:23",
+     "S",
+     602.52,
+     1.8,
+     "EOD"
+    ]
+   ],
+   "tpw": 2.25,
+   "weeks": 53,
+   "win": 47.06,
+   "wk_avg": -43.38,
+   "wk_med": -37.44,
+   "wk_pct": -0.174,
+   "wk_pos": 22,
+   "wk_t": -0.61,
+   "years": {
+    "2025": -805.64,
+    "2026": -1493.48
+   }
+  }
+ },
+ "schema": "alpha-terminal.qc-result.v1",
+ "selftest_sha256": "b37fb9221c96e4a1dfa48c17ab9dd6087dedf52a7f72894167bcb00154b6b5f8",
+ "sources": {
+  "files": 24,
+  "mismatched": [],
+  "status": "VERIFIED",
+  "unreadable": []
+ },
+ "window": [
+  "2025-09-01 00:00:00-04:00",
+  "2026-09-02 00:00:00-04:00"
+ ]
+}

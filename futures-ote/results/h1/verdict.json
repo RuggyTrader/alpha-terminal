@@ -1,0 +1,715 @@
+{
+ "B": {
+  "E": {
+   "costs": 284.16,
+   "eval": {
+    "builder_eod": {
+     "breach": 68.2,
+     "days_med": 11.0,
+     "open": 25.0,
+     "pass": 6.8
+    },
+    "builder_strict": {
+     "breach": 79.5,
+     "days_med": 11.0,
+     "open": 13.6,
+     "pass": 6.8
+    },
+    "rapid": {
+     "breach": 95.5,
+     "days_med": null,
+     "open": 4.5,
+     "pass": 0.0
+    },
+    "starts": 44
+   },
+   "eval_keys": {
+    "2": {
+     "builder_eod": [
+      15.9,
+      84.1
+     ],
+     "builder_strict": [
+      13.6,
+      86.4
+     ],
+     "rapid": [
+      0.0,
+      100.0
+     ]
+    },
+    "3": {
+     "builder_eod": [
+      29.5,
+      70.5
+     ],
+     "builder_strict": [
+      27.3,
+      72.7
+     ],
+     "rapid": [
+      2.3,
+      97.7
+     ]
+    },
+    "5": {
+     "builder_eod": [
+      27.3,
+      72.7
+     ],
+     "builder_strict": [
+      20.5,
+      79.5
+     ],
+     "rapid": [
+      0.0,
+      100.0
+     ]
+    }
+   },
+   "gross": 1418.0,
+   "largest_win": 1580.02,
+   "largest_win_at": "2025-10-10T11:00",
+   "max_dd_closed": 3053.2,
+   "max_dd_intra": 3053.2,
+   "n": 192,
+   "net": 1133.84,
+   "pf": 1.07,
+   "ret_dd": 0.364,
+   "tpw": 3.62,
+   "weeks": 53,
+   "wk_avg": 21.39,
+   "wk_avg_ex_largest_win": -8.42,
+   "wk_med": -40.48,
+   "wk_pos_pct": 0.321,
+   "wk_t": 0.31,
+   "worst_week": null
+  },
+  "FH": {
+   "costs": 226.44,
+   "eval": {
+    "builder_eod": {
+     "breach": 86.4,
+     "days_med": 31.0,
+     "open": 2.3,
+     "pass": 11.4
+    },
+    "builder_strict": {
+     "breach": 86.4,
+     "days_med": 31.0,
+     "open": 2.3,
+     "pass": 11.4
+    },
+    "rapid": {
+     "breach": 97.7,
+     "days_med": null,
+     "open": 2.3,
+     "pass": 0.0
+    },
+    "starts": 44
+   },
+   "eval_keys": {
+    "2": {
+     "builder_eod": [
+      27.3,
+      72.7
+     ],
+     "builder_strict": [
+      22.7,
+      77.3
+     ],
+     "rapid": [
+      2.3,
+      95.5
+     ]
+    },
+    "3": {
+     "builder_eod": [
+      29.5,
+      70.5
+     ],
+     "builder_strict": [
+      22.7,
+      77.3
+     ],
+     "rapid": [
+      2.3,
+      95.5
+     ]
+    },
+    "5": {
+     "builder_eod": [
+      22.7,
+      77.3
+     ],
+     "builder_strict": [
+      18.2,
+      81.8
+     ],
+     "rapid": [
+      0.0,
+      100.0
+     ]
+    }
+   },
+   "gross": -3539.5,
+   "largest_win": 1580.02,
+   "largest_win_at": "2025-10-10T11:00",
+   "max_dd_closed": 6236.86,
+   "max_dd_intra": 6236.86,
+   "n": 153,
+   "net": -3765.94,
+   "pf": 0.79,
+   "ret_dd": -0.592,
+   "tpw": 2.89,
+   "weeks": 53,
+   "wk_avg": -71.06,
+   "wk_avg_ex_largest_win": -100.87,
+   "wk_med": -97.48,
+   "wk_pos_pct": 0.302,
+   "wk_t": -0.92,
+   "worst_week": null
+  },
+  "NB": {
+   "costs": 284.16,
+   "eval": {
+    "builder_eod": {
+     "breach": 79.5,
+     "days_med": 7.5,
+     "open": 15.9,
+     "pass": 4.5
+    },
+    "builder_strict": {
+     "breach": 81.8,
+     "days_med": 7.5,
+     "open": 13.6,
+     "pass": 4.5
+    },
+    "rapid": {
+     "breach": 95.5,
+     "days_med": null,
+     "open": 4.5,
+     "pass": 0.0
+    },
+    "starts": 44
+   },
+   "eval_keys": {
+    "2": {
+     "builder_eod": [
+      15.9,
+      84.1
+     ],
+     "builder_strict": [
+      13.6,
+      86.4
+     ],
+     "rapid": [
+      0.0,
+      100.0
+     ]
+    },
+    "3": {
+     "builder_eod": [
+      29.5,
+      70.5
+     ],
+     "builder_strict": [
+      27.3,
+      72.7
+     ],
+     "rapid": [
+      2.3,
+      97.7
+     ]
+    },
+    "5": {
+     "builder_eod": [
+      27.3,
+      72.7
+     ],
+     "builder_strict": [
+      20.5,
+      79.5
+     ],
+     "rapid": [
+      0.0,
+      100.0
+     ]
+    }
+   },
+   "gross": 1196.0,
+   "largest_win": 1580.02,
+   "largest_win_at": "2025-10-10T11:00",
+   "max_dd_closed": 3211.2,
+   "max_dd_intra": 3211.2,
+   "n": 192,
+   "net": 911.84,
+   "pf": 1.05,
+   "ret_dd": 0.279,
+   "tpw": 3.62,
+   "weeks": 53,
+   "wk_avg": 17.2,
+   "wk_avg_ex_largest_win": -12.61,
+   "wk_med": -40.48,
+   "wk_pos_pct": 0.321,
+   "wk_t": 0.25,
+   "worst_week": null
+  },
+  "OT": {
+   "costs": 176.12,
+   "eval": {
+    "builder_eod": {
+     "breach": 68.2,
+     "days_med": null,
+     "open": 31.8,
+     "pass": 0.0
+    },
+    "builder_strict": {
+     "breach": 75.0,
+     "days_med": null,
+     "open": 25.0,
+     "pass": 0.0
+    },
+    "rapid": {
+     "breach": 90.9,
+     "days_med": null,
+     "open": 9.1,
+     "pass": 0.0
+    },
+    "starts": 44
+   },
+   "eval_keys": {
+    "2": {
+     "builder_eod": [
+      25.0,
+      72.7
+     ],
+     "builder_strict": [
+      13.6,
+      86.4
+     ],
+     "rapid": [
+      4.5,
+      95.5
+     ]
+    },
+    "3": {
+     "builder_eod": [
+      25.0,
+      75.0
+     ],
+     "builder_strict": [
+      15.9,
+      84.1
+     ],
+     "rapid": [
+      4.5,
+      95.5
+     ]
+    },
+    "5": {
+     "builder_eod": [
+      22.7,
+      77.3
+     ],
+     "builder_strict": [
+      15.9,
+      84.1
+     ],
+     "rapid": [
+      0.0,
+      100.0
+     ]
+    }
+   },
+   "gross": -2123.0,
+   "largest_win": 1505.52,
+   "largest_win_at": "2026-06-05T10:00",
+   "max_dd_closed": 3984.4,
+   "max_dd_intra": 3984.4,
+   "n": 119,
+   "net": -2299.12,
+   "pf": 0.87,
+   "ret_dd": -0.566,
+   "tpw": 2.25,
+   "weeks": 53,
+   "wk_avg": -43.38,
+   "wk_avg_ex_largest_win": -71.79,
+   "wk_med": -37.44,
+   "wk_pos_pct": 0.415,
+   "wk_t": -0.61,
+   "worst_week": null
+  }
+ },
+ "S": {
+  "E": {
+   "costs": 576.0,
+   "eval": {
+    "builder_eod": {
+     "breach": 75.0,
+     "days_med": 7.5,
+     "open": 20.5,
+     "pass": 4.5
+    },
+    "builder_strict": {
+     "breach": 90.9,
+     "days_med": 7.5,
+     "open": 4.5,
+     "pass": 4.5
+    },
+    "rapid": {
+     "breach": 95.5,
+     "days_med": null,
+     "open": 4.5,
+     "pass": 0.0
+    },
+    "starts": 44
+   },
+   "eval_keys": {
+    "2": {
+     "builder_eod": [
+      13.6,
+      86.4
+     ],
+     "builder_strict": [
+      11.4,
+      88.6
+     ],
+     "rapid": [
+      0.0,
+      100.0
+     ]
+    },
+    "3": {
+     "builder_eod": [
+      27.3,
+      72.7
+     ],
+     "builder_strict": [
+      25.0,
+      75.0
+     ],
+     "rapid": [
+      2.3,
+      97.7
+     ]
+    },
+    "5": {
+     "builder_eod": [
+      27.3,
+      72.7
+     ],
+     "builder_strict": [
+      20.5,
+      79.5
+     ],
+     "rapid": [
+      0.0,
+      100.0
+     ]
+    }
+   },
+   "gross": 1226.0,
+   "largest_win": 1577.5,
+   "largest_win_at": "2025-10-10T11:00",
+   "max_dd_closed": 3217.0,
+   "max_dd_intra": 3217.0,
+   "n": 192,
+   "net": 650.0,
+   "pf": 1.04,
+   "ret_dd": 0.198,
+   "tpw": 3.62,
+   "weeks": 53,
+   "wk_avg": 12.26,
+   "wk_avg_ex_largest_win": -17.5,
+   "wk_med": -43.0,
+   "wk_pos_pct": 0.321,
+   "wk_t": 0.18,
+   "worst_week": null
+  },
+  "FH": {
+   "costs": 459.0,
+   "eval": {
+    "builder_eod": {
+     "breach": 86.4,
+     "days_med": 28.0,
+     "open": 4.5,
+     "pass": 9.1
+    },
+    "builder_strict": {
+     "breach": 86.4,
+     "days_med": 28.0,
+     "open": 4.5,
+     "pass": 9.1
+    },
+    "rapid": {
+     "breach": 97.7,
+     "days_med": null,
+     "open": 2.3,
+     "pass": 0.0
+    },
+    "starts": 44
+   },
+   "eval_keys": {
+    "2": {
+     "builder_eod": [
+      27.3,
+      72.7
+     ],
+     "builder_strict": [
+      22.7,
+      77.3
+     ],
+     "rapid": [
+      2.3,
+      95.5
+     ]
+    },
+    "3": {
+     "builder_eod": [
+      29.5,
+      70.5
+     ],
+     "builder_strict": [
+      22.7,
+      77.3
+     ],
+     "rapid": [
+      2.3,
+      95.5
+     ]
+    },
+    "5": {
+     "builder_eod": [
+      22.7,
+      77.3
+     ],
+     "builder_strict": [
+      18.2,
+      81.8
+     ],
+     "rapid": [
+      0.0,
+      100.0
+     ]
+    }
+   },
+   "gross": -3692.5,
+   "largest_win": 1577.5,
+   "largest_win_at": "2025-10-10T11:00",
+   "max_dd_closed": 6506.5,
+   "max_dd_intra": 6506.5,
+   "n": 153,
+   "net": -4151.5,
+   "pf": 0.78,
+   "ret_dd": -0.626,
+   "tpw": 2.89,
+   "weeks": 53,
+   "wk_avg": -78.33,
+   "wk_avg_ex_largest_win": -108.09,
+   "wk_med": -100.0,
+   "wk_pos_pct": 0.302,
+   "wk_t": -1.01,
+   "worst_week": null
+  },
+  "NB": {
+   "costs": 576.0,
+   "eval": {
+    "builder_eod": {
+     "breach": 81.8,
+     "days_med": 7.5,
+     "open": 13.6,
+     "pass": 4.5
+    },
+    "builder_strict": {
+     "breach": 90.9,
+     "days_med": 7.5,
+     "open": 4.5,
+     "pass": 4.5
+    },
+    "rapid": {
+     "breach": 95.5,
+     "days_med": null,
+     "open": 4.5,
+     "pass": 0.0
+    },
+    "starts": 44
+   },
+   "eval_keys": {
+    "2": {
+     "builder_eod": [
+      13.6,
+      86.4
+     ],
+     "builder_strict": [
+      11.4,
+      88.6
+     ],
+     "rapid": [
+      0.0,
+      100.0
+     ]
+    },
+    "3": {
+     "builder_eod": [
+      27.3,
+      72.7
+     ],
+     "builder_strict": [
+      25.0,
+      75.0
+     ],
+     "rapid": [
+      2.3,
+      97.7
+     ]
+    },
+    "5": {
+     "builder_eod": [
+      27.3,
+      72.7
+     ],
+     "builder_strict": [
+      20.5,
+      79.5
+     ],
+     "rapid": [
+      0.0,
+      100.0
+     ]
+    }
+   },
+   "gross": 1004.0,
+   "largest_win": 1577.5,
+   "largest_win_at": "2025-10-10T11:00",
+   "max_dd_closed": 3375.0,
+   "max_dd_intra": 3375.0,
+   "n": 192,
+   "net": 428.0,
+   "pf": 1.03,
+   "ret_dd": 0.124,
+   "tpw": 3.62,
+   "weeks": 53,
+   "wk_avg": 8.08,
+   "wk_avg_ex_largest_win": -21.69,
+   "wk_med": -43.0,
+   "wk_pos_pct": 0.321,
+   "wk_t": 0.12,
+   "worst_week": null
+  },
+  "OT": {
+   "costs": 357.0,
+   "eval": {
+    "builder_eod": {
+     "breach": 68.2,
+     "days_med": null,
+     "open": 31.8,
+     "pass": 0.0
+    },
+    "builder_strict": {
+     "breach": 75.0,
+     "days_med": null,
+     "open": 25.0,
+     "pass": 0.0
+    },
+    "rapid": {
+     "breach": 90.9,
+     "days_med": null,
+     "open": 9.1,
+     "pass": 0.0
+    },
+    "starts": 44
+   },
+   "eval_keys": {
+    "2": {
+     "builder_eod": [
+      22.7,
+      75.0
+     ],
+     "builder_strict": [
+      13.6,
+      86.4
+     ],
+     "rapid": [
+      4.5,
+      95.5
+     ]
+    },
+    "3": {
+     "builder_eod": [
+      25.0,
+      75.0
+     ],
+     "builder_strict": [
+      15.9,
+      84.1
+     ],
+     "rapid": [
+      4.5,
+      95.5
+     ]
+    },
+    "5": {
+     "builder_eod": [
+      22.7,
+      77.3
+     ],
+     "builder_strict": [
+      15.9,
+      84.1
+     ],
+     "rapid": [
+      0.0,
+      100.0
+     ]
+    }
+   },
+   "gross": -2242.0,
+   "largest_win": 1503.0,
+   "largest_win_at": "2026-06-05T10:00",
+   "max_dd_closed": 4186.0,
+   "max_dd_intra": 4186.0,
+   "n": 119,
+   "net": -2599.0,
+   "pf": 0.85,
+   "ret_dd": -0.609,
+   "tpw": 2.25,
+   "weeks": 53,
+   "wk_avg": -49.04,
+   "wk_avg_ex_largest_win": -77.4,
+   "wk_med": -45.0,
+   "wk_pos_pct": 0.415,
+   "wk_t": -0.69,
+   "worst_week": null
+  }
+ },
+ "criteria": {
+  "H1_FH_weekly_gt_0_B_and_S": false,
+  "H2_FH_ret_dd_gt_max_NB_OT_B": false,
+  "H3_FH_weekly_ex_largest_win_gt_0_B": false
+ },
+ "dev_gate_FH": {
+  "expected": {
+   "n": 433,
+   "net": 14013.16
+  },
+  "n": 433,
+  "net": 14013.16,
+  "pass": true
+ },
+ "period": [
+  "holdout",
+  "holdout"
+ ],
+ "verdict": "FAILED",
+ "window": [
+  [
+   "2025-09-01 00:00:00-04:00",
+   "2026-09-02 00:00:00-04:00"
+  ],
+  [
+   "2025-09-01 00:00:00-04:00",
+   "2026-09-02 00:00:00-04:00"
+  ]
+ ]
+}
