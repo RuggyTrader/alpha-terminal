@@ -217,6 +217,10 @@ def parse_x(item: str) -> Dict[str, Any]:
         return {"kind": "fc", "model": p[1]}
     if p[0] == "FC2" and len(p) > 1 and p[1] in ("COV", "LIN", "GBM"):
         return {"kind": "fc2", "model": p[1]}
+    if p[0] == "FC2C" and len(p) > 1 and p[1] in ("BASE", "CA", "RAND", "VOL"):
+        return {"kind": "fc2c", "model": p[1]}
+    if p[0] == "FC2B" and len(p) > 1 and p[1] in ("OT", "OTF"):
+        return {"kind": "fc2b", "model": p[1]}
     if p[0] == "U" and len(p) > 1 and p[1] in ("NB", "OT", "A", "B", "C", "D", "E", "F", "G", "FH", "F0", "FI", "FR"):
         return {"kind": "unified", "pol": p[1]}
     return _parse0(item)
@@ -224,7 +228,7 @@ def parse_x(item: str) -> Dict[str, Any]:
 
 def run_x(bars, ex, window, cfg):
     k0 = cfg["kind"]
-    if k0 not in ("noise_x", "orb_x", "imom_g", "imom_b", "cooc", "noise_exit", "overnight", "pred", "unified", "fc", "fc2"):
+    if k0 not in ("noise_x", "orb_x", "imom_g", "imom_b", "cooc", "noise_exit", "overnight", "pred", "unified", "fc", "fc2", "fc2b", "fc2c"):
         return _run0(bars, ex, window, cfg)
     T = bars["t"]
     lo, hi = 0, len(T)
@@ -259,6 +263,18 @@ def run_x(bars, ex, window, cfg):
         except ImportError:                              # cloud bundle: amd/fc2.py rides in amd_study.py (FC-2A)
             from .study import run_fc2
         tr, dg = run_fc2(bars, ex, lo, hi, cfg["model"])
+    elif k0 == "fc2c":
+        try:
+            from .fc2c import run_fc2c
+        except ImportError:                              # cloud bundle: amd/fc2c.py rides in amd_v2.py (FC-2C)
+            from .v2 import run_fc2c
+        tr, dg = run_fc2c(bars, ex, lo, hi, cfg["model"])
+    elif k0 == "fc2b":
+        try:
+            from .fc2b import run_fc2b
+        except ImportError:                              # cloud bundle: amd/fc2b.py rides in amd_model.py (FC-2B)
+            from .model import run_fc2b
+        tr, dg = run_fc2b(bars, ex, lo, hi, cfg["model"])
     elif k0 == "unified":
         try:
             from .unified import run_unified

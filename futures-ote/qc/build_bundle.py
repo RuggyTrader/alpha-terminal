@@ -103,13 +103,15 @@ def build():
                                            + hdr % "amd/fc2.py" + rewrite(stripped("amd/fc2.py", True), "amd"))
         files["amd_model.py"] = normalized(rewrite(stripped("amd/model.py"), "amd") + hdr % "amd/plans.py" + rewrite(stripped("amd/plans.py", True), "amd")
                                             + hdr % "amd/unified.py" + rewrite(stripped("amd/unified.py", True), "amd")
-                                            + hdr % "amd/xa.py" + rewrite(stripped("amd/xa.py", True), "amd"))
+                                            + hdr % "amd/xa.py" + rewrite(stripped("amd/xa.py", True), "amd")
+                                            + hdr % "amd/fc2b.py" + rewrite(stripped("amd/fc2b.py", True), "amd"))
         # FC-2A (2026-12-04): amd/nbdiag.py (NB-1 diagnosis, done) and amd/pred.py (PRED-1, rejected) are left out of the
         # cloud copy to make room for amd/fc2.py (amd_study.py) and amd/xa.py (amd_model.py); both stay in the repo, and
-        # their jobs fail with ImportError in the cloud until re-added.
+        # their jobs fail with ImportError in the cloud until re-added. FC-2B/C: amd/nbexit.py (NB-1 exit variants and R1,
+        # rejected) likewise leaves the cloud copy for amd/fc2c.py (amd_v2.py); amd/fc2b.py rides in amd_model.py.
         # amd/ext2.py (research batch R2), amd/nbexit.py and amd/fc.py (FC-1) ride in amd_v2.py; amd/pred.py moved to amd_model.py (FC-1)
         files["amd_v2.py"] = normalized(rewrite(stripped("amd/v2.py"), "amd") + hdr % "amd/ext2.py" + rewrite(stripped("amd/ext2.py", True), "amd")
-                                        + hdr % "amd/nbexit.py" + rewrite(stripped("amd/nbexit.py", True), "amd")
+                                        + hdr % "amd/fc2c.py" + rewrite(stripped("amd/fc2c.py", True), "amd")
                                         + hdr % "amd/fc.py" + rewrite(stripped("amd/fc.py", True), "amd"))
     manifest = {k: file_sha(v) for k, v in files.items()}
     return files, manifest

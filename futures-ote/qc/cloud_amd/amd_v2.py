@@ -268,13 +268,17 @@ def parse_x(item: str) -> Dict[str, Any]:
         return {'kind': 'fc', 'model': p[1]}
     if p[0] == 'FC2' and len(p) > 1 and (p[1] in ('COV', 'LIN', 'GBM')):
         return {'kind': 'fc2', 'model': p[1]}
+    if p[0] == 'FC2C' and len(p) > 1 and (p[1] in ('BASE', 'CA', 'RAND', 'VOL')):
+        return {'kind': 'fc2c', 'model': p[1]}
+    if p[0] == 'FC2B' and len(p) > 1 and (p[1] in ('OT', 'OTF')):
+        return {'kind': 'fc2b', 'model': p[1]}
     if p[0] == 'U' and len(p) > 1 and (p[1] in ('NB', 'OT', 'A', 'B', 'C', 'D', 'E', 'F', 'G', 'FH', 'F0', 'FI', 'FR')):
         return {'kind': 'unified', 'pol': p[1]}
     return _parse0(item)
 
 def run_x(bars, ex, window, cfg):
     k0 = cfg['kind']
-    if k0 not in ('noise_x', 'orb_x', 'imom_g', 'imom_b', 'cooc', 'noise_exit', 'overnight', 'pred', 'unified', 'fc', 'fc2'):
+    if k0 not in ('noise_x', 'orb_x', 'imom_g', 'imom_b', 'cooc', 'noise_exit', 'overnight', 'pred', 'unified', 'fc', 'fc2', 'fc2b', 'fc2c'):
         return _run0(bars, ex, window, cfg)
     T = bars['t']
     lo, hi = (0, len(T))
@@ -309,6 +313,18 @@ def run_x(bars, ex, window, cfg):
         except ImportError:
             from amd_study import run_fc2
         tr, dg = run_fc2(bars, ex, lo, hi, cfg['model'])
+    elif k0 == 'fc2c':
+        try:
+            from amd_fc2c import run_fc2c
+        except ImportError:
+            from amd_v2 import run_fc2c
+        tr, dg = run_fc2c(bars, ex, lo, hi, cfg['model'])
+    elif k0 == 'fc2b':
+        try:
+            from amd_fc2b import run_fc2b
+        except ImportError:
+            from amd_model import run_fc2b
+        tr, dg = run_fc2b(bars, ex, lo, hi, cfg['model'])
     elif k0 == 'unified':
         try:
             from amd_unified import run_unified
@@ -363,126 +379,128 @@ class XJob2(XJob):
             self.acc.add(run_x(bars, self.ex, w, self.cfg), bars['t'], w[0], w[1], seg['symbol'])
 
 
-# merged from amd/nbexit.py
-from typing import Dict, List
+# merged from amd/fc2c.py
+import hashlib
+import math
+from typing import Dict
 try:
     from amd_ext import _Sim, _days, _mod
+    from amd_unified import _day, LOOK, _sgn
+    from amd_fc import features as fc_features
 except ImportError:
     from amd_core import _Sim, _days, _mod
+    from amd_model import _day, LOOK, _sgn
+    from amd_v2 import features as fc_features
+VARIANTS = ('BASE', 'CA', 'RAND', 'VOL')
+MIN_TRAIN3, CAL_FRAC = (250, 0.3)
+STORE3: Dict[str, dict] = {}
+_ZK3 = ('nb_rev_ot', 'ot_rev_nb', 'nb_take', 'ot_take', 'nb_busy', 'ot_busy', 'c_block')
 
-def run_noise_exit(bars, ex, lo, hi, mode, look=14):
+def h01(d):
+    return int(hashlib.sha256(('FC2C|' + str(d)).encode()).hexdigest()[:8], 16) / 2 ** 32
+
+def calib(X, Y, NB):
+    import numpy as np
+    from sklearn.ensemble import HistGradientBoostingClassifier
+    from sklearn.linear_model import LogisticRegression
+    k = int(len(Y) * (1 - CAL_FRAC))
+    if len(set(Y[:k])) < 2 or len(set(Y[k:])) < 2:
+        return None
+    g = HistGradientBoostingClassifier(max_depth=3, learning_rate=0.05, max_iter=200, l2_regularization=1.0, random_state=0).fit(np.asarray(X[:k]), Y[:k])
+    lo_ = lambda P: np.log(np.clip(P, 1e-06, 1 - 1e-06) / (1 - np.clip(P, 1e-06, 1 - 1e-06))).reshape(-1, 1)
+    pl = LogisticRegression(C=1000000.0, max_iter=1000).fit(lo_(g.predict_proba(np.asarray(X[k:]))[:, 1]), Y[k:])
+    f = lambda x: float(pl.predict_proba(lo_(g.predict_proba(np.asarray([x]))[:, 1]))[0][1])
+    n1 = [v for v, y in zip(NB, Y) if y]
+    n0 = [v for v, y in zip(NB, Y) if not y]
+    mu1, mu0 = (sum(n1) / len(n1) if n1 else 0.0, sum(n0) / len(n0) if n0 else 0.0)
+    ps = 1.0 if mu1 >= 0 else 0.0 if mu0 <= 0 else mu0 / (mu0 - mu1)
+    q = sum((1 for x in X[k:] if f(x) > ps)) / (len(Y) - k)
+    vs = sorted((x[5] for x in X))
+    vcut = vs[min(int(q * len(vs)), len(vs) - 1)] if q > 0 else -math.inf
+    return {'f': f, 'ps': ps, 'q': q, 'vcut': vcut, 'base': sum(Y) / len(Y)}
+
+def _t(dg, k, v):
+    dg[k] = dg.get(k, 0.0) + v
+
+def _walk(bars, ex, hi, rec):
     T, O, H, L, C = (bars['t'], bars['o'], bars['h'], bars['l'], bars['c'])
     V = bars.get('v') or [1.0] * len(C)
-    sim = _Sim(ex)
-    tick = ex.tick
-    hist: List[Dict[int, float]] = []
-    prev_close = None
-    every = 15 if mode == 'X2' else 30
-    cand = [0, 0]
-    ev_in = {'I5': 5, 'I15': 15}.get(mode, 30)
-    every = ev_in if mode in ('I5', 'I15') else every
+    sh = {'NB': _Sim(ex), 'OT': _Sim(ex)}
+    hist, prev_close, yd, pb = ([], None, 0, None)
     for d, a, b in _days(T, 0, hi):
         op = O[a]
         moves = {_mod(T[k]) + 1: abs(C[k] / op - 1.0) for k in range(a, b + 1)}
-        if a >= lo and len(hist) >= look and (prev_close is not None):
-            sig = {mm: sum((hh.get(mm, 0.0) for hh in hist[-look:])) / look for mm in moves}
-            pv_cum = vol_cum = 0.0
-            pending, s_now = (None, 0.0)
-            for k in range(a, b + 1):
-                if pending is not None:
-                    side = pending
-                    if sim.pos is not None and sim.pos.side != side:
-                        sim.market_exit(k, T[k], O[k], 'REV' if side else 'TRAIL')
-                    if side and sim.pos is None:
-                        ub, lb = (max(op, prev_close) * (1 + s_now), min(op, prev_close) * (1 - s_now))
-                        sim.enter(k, T[k], side, O[k], None, None)
-                        p = sim.pos
-                        p.init_stop = ub if side > 0 else lb
-                        p.sg, p.best = (max(op * s_now, 4 * tick), p.entry)
-                    pending = None
-                    if sim.pos is not None:
-                        sim.bar(k, T[k], O[k], H[k], L[k], C[k], first=True)
-                elif sim.pos is not None:
-                    sim.bar(k, T[k], O[k], H[k], L[k], C[k])
-                p = sim.pos
-                if p is not None:
-                    r = p.side
-                    p.best = max(p.best, H[k]) if r > 0 else min(p.best, L[k])
-                    ns = None
-                    if mode == 'X1':
-                        ns = p.best - r * p.sg
-                    elif mode == 'X4' and r * (p.best - p.entry) >= p.sg:
-                        ns = p.entry + r * 2 * tick
-                    if ns is not None:
-                        ns = round(ns / tick) * tick
-                        if p._stop is None or r * (ns - p._stop) > 0:
-                            if r * (C[k] - ns) > 0:
-                                p._stop = ns
-                pv_cum += (H[k] + L[k] + C[k]) / 3.0 * (V[k] or 0.0)
-                vol_cum += V[k] or 0.0
-                vwap = pv_cum / vol_cum if vol_cum > 0 else C[k]
-                mm = _mod(T[k]) + 1
-                if k == b:
-                    if sim.pos is not None:
-                        sim.market_exit(k, T[k], C[k], 'EOD')
-                    break
-                entry_check = mm % ev_in == 0 and 10 * 60 <= mm <= 15 * 60 + 30
-                exit_check = mm % every == 0 and 10 * 60 <= mm <= 15 * 60 + 30
-                if entry_check or exit_check:
-                    s_now = sig.get(mm, 0.0)
-                    ub, lb = (max(op, prev_close) * (1 + s_now), min(op, prev_close) * (1 - s_now))
-                    c = C[k]
-                    want = (1 if c > ub else -1 if c < lb else 0) if entry_check else 0
-                    if mode == 'D2' and abs(c - op) < 2.0 * op * s_now:
-                        want = 0
-                    if mode in ('R1', 'L1030') and want and (mm < 630):
-                        want = 0
-                    if mode == 'R1' and want:
-                        try:
-                            from amd_model import AUX_ROOTS, aux_disp
-                        except ImportError:
-                            from amd_model import AUX_ROOTS, aux_disp
-                        ds = [aux_disp(r_, str(d), mm) for r_ in AUX_ROOTS]
-                        cand[0] += 1
-                        cand[1] += any((x is None for x in ds))
-                        if not AUX_ROOTS or any((x is None for x in ds)) or s_now <= 0 or (want * ((c / op - 1.0) / s_now - sum(ds) / len(ds)) < 0.5):
-                            want = 0
-                    if sim.pos is not None:
-                        p = sim.pos
-                        trail = (vwap if mode == 'X5' else max(ub, vwap)) if p.side > 0 else vwap if mode == 'X5' else min(lb, vwap)
-                        if want == -p.side:
-                            pending = want
-                        elif p.side * (c - trail) < 0:
-                            pending = 0
-                        elif mode == 'X3' and k - p.entry_bar >= 59 and (p.side * (c - p.entry) <= 0):
-                            pending = 0
-                    elif want:
-                        pending = want
+        yd0, yd = (yd, _sgn(C[b] - O[a]))
+        sig = {mm: sum((hh.get(mm, 0.0) for hh in hist[-LOOK:])) / LOOK for mm in moves} if len(hist) >= LOOK and prev_close is not None else None
+        ctx = {'op': op, 'pc': prev_close, 'sig': sig, 'yd0': yd0}
+        nets = {}
+        for m, s0 in sh.items():
+            n0 = len(s0.closed)
+            _day(bars, ex, s0, a, b, ctx, m, {m}, {k: 0 for k in _ZK3})
+            nets[m] = round(sum((x.net for x in s0.closed[n0:])), 2)
+        past = [rec[x] for x in sorted(rec) if x < d]
+        x = fc_features(bars, a, pb, past) if len(past) >= 22 and b - a > 60 else None
+        yield (d, a, b, ctx, nets, past, x)
+        if d not in rec:
+            rv2 = sum(((math.log(C[j] / C[j - 1]) if C[j] > 0 and C[j - 1] > 0 else 0.0) ** 2 for j in range(a + 1, b + 1)))
+            rec[d] = {'d': d, 'rng': max(H[a:b + 1]) - min(L[a:b + 1]), 'lv': math.log(rv2) if rv2 > 0 else -20.0, 'orv': sum(V[a:a + 30]), 'c': C[b], 'ret': C[b] - O[a], 'nb': nets['NB'], 'ot': nets['OT'], 'cl': (C[b] - min(L[a:b + 1])) / (max(H[a:b + 1]) - min(L[a:b + 1])) if max(H[a:b + 1]) > min(L[a:b + 1]) else 0.5}
         hist.append(moves)
-        prev_close = C[b]
-    trades = sim.closed
-    if mode == 'X6':
-        trades = trades + [_leg_a(bars, ex, x) for x in trades if getattr(x, 'sg', None)]
-    if mode == 'R1':
-        return (trades, {'exit_trades': len(trades), 'r1_candidates': cand[0], 'r1_aux_missing': cand[1]})
-    return (trades, {'exit_trades': len(trades)})
+        prev_close, pb = (C[b], b)
 
-def _leg_a(bars, ex, x):
-    import copy
-    H, L, O = (bars['h'], bars['l'], bars['o'])
-    y = copy.copy(x)
-    tp = round((x.entry + x.side * x.sg) / ex.tick) * ex.tick
-    thr = ex.limit_through_ticks * ex.tick
-    for k in range(x.entry_bar, x.exit_bar + 1):
-        if x.side > 0 and H[k] >= tp + thr or (x.side < 0 and L[k] <= tp - thr):
-            if k == x.exit_bar and x.reason == 'STOP':
-                break
-            y.exit_bar, y.exit_time, y.exit, y.reason = (k, bars['t'][k], tp if k == x.entry_bar else max(tp, O[k]) if x.side > 0 else min(tp, O[k]), 'TP1')
-            y.gross = x.side * (y.exit - x.entry) * ex.point_value
-            y.net = y.gross - x.commission
-            y.mfe_points = min(x.mfe_points, abs(y.exit - x.entry))
-            return y
-    return y
+def _fin(dg):
+    for k in list(dg):
+        if isinstance(dg[k], float):
+            dg[k] = round(dg[k], 4)
+    return dg
+
+def run_fc2c(bars, ex, lo, hi, var):
+    if var not in VARIANTS:
+        raise ValueError(var)
+    T = bars['t']
+    st = STORE3.setdefault(f'{var}|{ex.name}', {'rec': {}, 'X': [], 'Y': [], 'NB': [], 'D': [], 'oos': []})
+    sim = _Sim(ex)
+    dg = {'days': 0, 'pred_days': 0, 'skip': 0, 'skip_ca': 0}
+    fit, wk_d = (False, set())
+    for d, a, b, ctx, nets, past, x in _walk(bars, ex, hi, st['rec']):
+        if a < lo:
+            continue
+        skip = False
+        dg['days'] += 1
+        wk_d.add(tuple(T[a].isocalendar())[:2])
+        if fit is False:
+            fit = calib(st['X'], st['Y'], st['NB']) if len(st['D']) >= MIN_TRAIN3 else None
+        if x is not None:
+            y = 1 if max(nets['NB'], nets['OT']) <= 0 else 0
+            if fit:
+                p = fit['f'](x)
+                ca = p > fit['ps']
+                skip = {'BASE': False, 'CA': ca, 'RAND': h01(d) < fit['q'], 'VOL': x[5] < fit['vcut']}[var]
+                dg['pred_days'] += 1
+                dg['skip'] += int(skip)
+                dg['skip_ca'] += int(ca)
+                qb = min(max(fit['base'], 1e-06), 1 - 1e-06)
+                qq = min(max(p, 1e-06), 1 - 1e-06)
+                _t(dg, 'n', 1)
+                _t(dg, 'pos', y)
+                _t(dg, 'sp', p)
+                _t(dg, 'll', -(y * math.log(qq) + (1 - y) * math.log(1 - qq)))
+                _t(dg, 'llb', -(y * math.log(qb) + (1 - y) * math.log(1 - qb)))
+                _t(dg, 'br', (p - y) ** 2)
+                _t(dg, 'brb', (fit['base'] - y) ** 2)
+                _t(dg, 'U', sum((1.0 if (p > pp if y else pp > p) else 0.5 if p == pp else 0.0 for pp, yy in st['oos'] if yy != y)))
+                st['oos'].append((p, y))
+                for m, k in (('NB', 'nbd'), ('OT', 'otd')):
+                    dlt = -nets[m] if skip else 0.0
+                    _t(dg, k + '_s', dlt)
+                    _t(dg, k + '_ss', dlt * dlt)
+            st['X'].append(x)
+            st['Y'].append(y)
+            st['NB'].append(nets['NB'])
+            st['D'].append(d)
+        _day(bars, ex, sim, a, b, ctx, 'B', set() if skip else {'NB'}, {k: 0 for k in _ZK3})
+    dg['wk_seg'] = len(wk_d)
+    dg['wk_act'] = len({tuple(z.entry_time.isocalendar())[:2] for z in sim.closed} & wk_d)
+    return (sim.closed, _fin(dg))
 
 
 # merged from amd/fc.py

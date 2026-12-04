@@ -236,3 +236,9 @@
 {"at": "2026-12-04T15:00:58Z", "event": "running", "id": "FC1-GBM-B", "started_at": "2026-12-04T15:00:58Z"}
 {"at": "2026-12-04T15:06:57Z", "event": "done", "finished_at": "2026-12-04T15:06:57Z", "id": "FC1-GBM-B", "note": "QC backtest 2663b001f9ccfa9d39147892c154a1f7", "result": "results/fc1/runs_GBM_B.json", "result_sha": "e10e37de720d5b30"}
 {"at": "2026-12-04T15:35:57Z", "event": "add", "id": "FC2A-COV", "note": "FC-2A data-availability probe (no model, no labels)", "spec_hash": "338780e23548048a"}
+{"at": "2026-12-04T15:38:02Z", "event": "running", "id": "FC2A-COV", "started_at": "2026-12-04T15:38:02Z"}
+{"at": "2026-12-04T15:52:24Z", "event": "add", "id": "FC2C-BASE-B", "note": "FC-2C BASE", "spec_hash": "71ab0925af0bb266"}
+{"at": "2026-12-04T15:52:24Z", "event": "add", "id": "FC2C-CA-B", "note": "FC-2C CA", "spec_hash": "6b2c90285c887464"}
+{"at": "2026-12-04T15:52:24Z", "event": "add", "id": "FC2C-RAND-B", "note": "FC-2C RAND", "spec_hash": "030306c29f4adc87"}
+{"at": "2026-12-04T15:52:24Z", "event": "add", "id": "FC2C-VOL-B", "note": "FC-2C VOL", "spec_hash": "b02e76c2e28ebdd1"}
+{"at": "2026-12-04T15:52:24Z", "event": "add", "id": "FC2B-OTF-B", "note": "FC-2B forecast target", "spec_hash": "baeb99d0a6f623e5"}

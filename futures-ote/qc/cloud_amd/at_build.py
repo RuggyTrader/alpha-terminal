@@ -5,9 +5,9 @@ cloud and stops on any difference. SELFTEST_SHA256: fingerprint of at_stream.sel
 """
 MANIFEST = {
     "amd_core.py": "2bb5250cf291711473c5fd4b7d4f5913cb233ef6403df38097ec05100c49571e",
-    "amd_model.py": "7f6ddb12c234e9b94c23a427043652d3752e1a4272eb6fc608d0ed24bd2bee29",
+    "amd_model.py": "116fda74132551be5f782bb9fc1950ea06e024bc8bf8299b2d2c815dbb4e2cad",
     "amd_study.py": "8836fd8a456c0e051d2c8c827e26d2c7fce1c626a025016ea347b4cfa019d638",
-    "amd_v2.py": "ed6a0f27e582190056a46850569c75b71698bb6c11aacf7ee4bb8764382f9184",
+    "amd_v2.py": "2861356e53ad262f088a88505aa5f5482a96cd9051c177ab79008dd66156ed87",
     "at_config.py": "e48f0383c6face2838a4839e269907570af59da8d1982f1317329e4b448566ba",
     "at_stream.py": "23ba01a9a10240577f46fc0818d495833ac48ca748e0614c9d762191ee7eca04",
     "main.py": "a055d61806343af6700b9c0ce2c3dc91ba2415c39beb89bdd8b80d35500aab66",
@@ -29,5 +29,5 @@ MANIFEST = {
     "ote_rolls.py": "48667775f6e6582ed9b753e1bf0358e5a5e82b701a2208851ddcaf6309974342",
     "ote_strategy.py": "cac5cabd38472f5e459e7ff6dae080180df9198924612b3c1e8ca9c7b27953d1",
 }
-BUNDLE_SHA256 = "b1656e7dc0b860ce73ba982d9e158e18dbb14a19843b71c82f07faa0ea123248"
+BUNDLE_SHA256 = "cb54e40ef558339ade4e47caf330535dd3a0c1f990c18847de20e0d5f4956025"
 SELFTEST_SHA256 = "b37fb9221c96e4a1dfa48c17ab9dd6087dedf52a7f72894167bcb00154b6b5f8"

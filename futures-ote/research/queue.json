@@ -129,7 +129,13 @@
   },
   "FC2A-COV": {
    "added_at": "2026-12-04T15:35:57Z",
-   "history": [],
+   "history": [
+    {
+     "at": "2026-12-04T15:38:02Z",
+     "from": "queued",
+     "to": "running"
+    }
+   ],
    "id": "FC2A-COV",
    "note": "FC-2A data-availability probe (no model, no labels)",
    "spec": {
@@ -140,6 +146,77 @@
     "xa": "ES,RTY,YM,ZN,VX,6E,GC,CL,VIX,DX"
    },
    "spec_hash": "338780e23548048a",
+   "started_at": "2026-12-04T15:38:02Z",
+   "status": "running"
+  },
+  "FC2B-OTF-B": {
+   "added_at": "2026-12-04T15:52:24Z",
+   "history": [],
+   "id": "FC2B-OTF-B",
+   "note": "FC-2B forecast target",
+   "spec": {
+    "job": "X:FC2B:OTF@B",
+    "period": "dev",
+    "prereg": "research/prereg/FC-2B-FORECAST-TARGET.md",
+    "qc_project": 40263902
+   },
+   "spec_hash": "baeb99d0a6f623e5",
+   "status": "queued"
+  },
+  "FC2C-BASE-B": {
+   "added_at": "2026-12-04T15:52:24Z",
+   "history": [],
+   "id": "FC2C-BASE-B",
+   "note": "FC-2C BASE",
+   "spec": {
+    "job": "X:FC2C:BASE@B",
+    "period": "dev",
+    "prereg": "research/prereg/FC-2C-CALIBRATED-NO-TRADE.md",
+    "qc_project": 40263902
+   },
+   "spec_hash": "71ab0925af0bb266",
+   "status": "queued"
+  },
+  "FC2C-CA-B": {
+   "added_at": "2026-12-04T15:52:24Z",
+   "history": [],
+   "id": "FC2C-CA-B",
+   "note": "FC-2C CA",
+   "spec": {
+    "job": "X:FC2C:CA@B",
+    "period": "dev",
+    "prereg": "research/prereg/FC-2C-CALIBRATED-NO-TRADE.md",
+    "qc_project": 40263902
+   },
+   "spec_hash": "6b2c90285c887464",
+   "status": "queued"
+  },
+  "FC2C-RAND-B": {
+   "added_at": "2026-12-04T15:52:24Z",
+   "history": [],
+   "id": "FC2C-RAND-B",
+   "note": "FC-2C RAND",
+   "spec": {
+    "job": "X:FC2C:RAND@B",
+    "period": "dev",
+    "prereg": "research/prereg/FC-2C-CALIBRATED-NO-TRADE.md",
+    "qc_project": 40263902
+   },
+   "spec_hash": "030306c29f4adc87",
+   "status": "queued"
+  },
+  "FC2C-VOL-B": {
+   "added_at": "2026-12-04T15:52:24Z",
+   "history": [],
+   "id": "FC2C-VOL-B",
+   "note": "FC-2C VOL",
+   "spec": {
+    "job": "X:FC2C:VOL@B",
+    "period": "dev",
+    "prereg": "research/prereg/FC-2C-CALIBRATED-NO-TRADE.md",
+    "qc_project": 40263902
+   },
+   "spec_hash": "b02e76c2e28ebdd1",
    "status": "queued"
   },
   "H1-DEV-F0-B": {
