@@ -16,7 +16,7 @@ except ImportError:                                      # cloud bundle: amd/ext
 
 CHECKS = [600 + 30 * i for i in range(11)]              # 10:00 .. 15:00 bar CLOSE (minute of day)
 H, MIN_TRAIN, NBINS = 60, 2000, 20
-STORE: Dict[str, dict] = {}                             # model id -> {"X": [...], "y": [...], "d": [...]} across segments
+PSTORE: Dict[str, dict] = {}                            # (own name: shares amd_model.py with unified.STORE) model id -> {"X": [...], "y": [...], "d": [...]} across segments
 
 
 def _phi(x):
@@ -91,7 +91,7 @@ def _fit(model, X, y):
 
 
 def run_pred(bars, ex, lo, hi, model):
-    st = STORE.setdefault(f"{model}|{ex.name}", {"X": [], "y": [], "d": []})   # one store per job (model x cost model)
+    st = PSTORE.setdefault(f"{model}|{ex.name}", {"X": [], "y": [], "d": []})   # one store per job (model x cost model)
     rows = samples(bars, lo, hi)
     diag = {"oos_n": 0, "oos_pos": 0, "ll_sum": 0.0, "br_sum": 0.0, "sx": 0.0, "sy": 0.0, "sxx": 0.0, "syy": 0.0, "sxy": 0.0, "segments_predicted": 0,
             "train_n_last": 0}

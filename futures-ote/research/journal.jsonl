@@ -223,3 +223,7 @@
 {"at": "2026-12-04T03:58:00Z", "event": "running", "id": "H1-HOLDOUT-S", "started_at": "2026-12-04T03:58:00Z"}
 {"at": "2026-12-04T04:04:10Z", "event": "done", "finished_at": "2026-12-04T04:04:10Z", "id": "H1-HOLDOUT-S", "note": "QC backtest 32f2520797afd6c72ccb251c962e7945", "result": "results/h1/runs_holdout_S.json", "result_sha": "77c3a41e80f77a0e"}
 {"at": "2026-12-04T04:05:15Z", "event": "rejected", "id": "U1-F-HOLDOUT", "note": "superseded by H-1 (research/prereg/H-1-F-HOLDOUT.md): run as H1-HOLDOUT-B / H1-HOLDOUT-S with frozen FH; verdict FAILED (reports/2026-12-04_H1_F_holdout.md)", "rejected_at": "2026-12-04T04:05:15Z"}
+{"at": "2026-12-04T14:34:14Z", "event": "add", "id": "FC1-BASE-B", "note": "FC-1 information study + selector, one job per backtest", "spec_hash": "0487444def154a72"}
+{"at": "2026-12-04T14:34:14Z", "event": "add", "id": "FC1-SIMPLE-B", "note": "FC-1 information study + selector, one job per backtest", "spec_hash": "8535ad4ce6e142b7"}
+{"at": "2026-12-04T14:34:14Z", "event": "add", "id": "FC1-LIN-B", "note": "FC-1 information study + selector, one job per backtest", "spec_hash": "d276cc8398f6ae1d"}
+{"at": "2026-12-04T14:34:15Z", "event": "add", "id": "FC1-GBM-B", "note": "FC-1 information study + selector, one job per backtest", "spec_hash": "7cefb2eb6fced408"}

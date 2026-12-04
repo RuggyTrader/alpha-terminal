@@ -11,6 +11,62 @@
    "spec_hash": "414c5610e21cf859",
    "status": "queued"
   },
+  "FC1-BASE-B": {
+   "added_at": "2026-12-04T14:34:14Z",
+   "history": [],
+   "id": "FC1-BASE-B",
+   "note": "FC-1 information study + selector, one job per backtest",
+   "spec": {
+    "job": "X:FC:BASE@B",
+    "period": "dev",
+    "prereg": "research/prereg/FC-1-PREDICTIVE-OPPORTUNITY.md",
+    "qc_project": 40263902
+   },
+   "spec_hash": "0487444def154a72",
+   "status": "queued"
+  },
+  "FC1-GBM-B": {
+   "added_at": "2026-12-04T14:34:15Z",
+   "history": [],
+   "id": "FC1-GBM-B",
+   "note": "FC-1 information study + selector, one job per backtest",
+   "spec": {
+    "job": "X:FC:GBM@B",
+    "period": "dev",
+    "prereg": "research/prereg/FC-1-PREDICTIVE-OPPORTUNITY.md",
+    "qc_project": 40263902
+   },
+   "spec_hash": "7cefb2eb6fced408",
+   "status": "queued"
+  },
+  "FC1-LIN-B": {
+   "added_at": "2026-12-04T14:34:14Z",
+   "history": [],
+   "id": "FC1-LIN-B",
+   "note": "FC-1 information study + selector, one job per backtest",
+   "spec": {
+    "job": "X:FC:LIN@B",
+    "period": "dev",
+    "prereg": "research/prereg/FC-1-PREDICTIVE-OPPORTUNITY.md",
+    "qc_project": 40263902
+   },
+   "spec_hash": "d276cc8398f6ae1d",
+   "status": "queued"
+  },
+  "FC1-SIMPLE-B": {
+   "added_at": "2026-12-04T14:34:14Z",
+   "history": [],
+   "id": "FC1-SIMPLE-B",
+   "note": "FC-1 information study + selector, one job per backtest",
+   "spec": {
+    "job": "X:FC:SIMPLE@B",
+    "period": "dev",
+    "prereg": "research/prereg/FC-1-PREDICTIVE-OPPORTUNITY.md",
+    "qc_project": 40263902
+   },
+   "spec_hash": "8535ad4ce6e142b7",
+   "status": "queued"
+  },
   "H1-DEV-F0-B": {
    "added_at": "2026-12-04T03:21:20Z",
    "finished_at": "2026-12-04T03:45:22Z",

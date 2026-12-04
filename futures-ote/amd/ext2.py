@@ -213,6 +213,8 @@ def parse_x(item: str) -> Dict[str, Any]:
         return {"kind": "overnight", "variant": p[1]}
     if p[0] == "PRED" and len(p) > 1 and p[1] in ("BASE", "MOM", "LOGIT", "GBM"):
         return {"kind": "pred", "model": p[1]}
+    if p[0] == "FC" and len(p) > 1 and p[1] in ("BASE", "SIMPLE", "LIN", "GBM"):
+        return {"kind": "fc", "model": p[1]}
     if p[0] == "U" and len(p) > 1 and p[1] in ("NB", "OT", "A", "B", "C", "D", "E", "F", "G", "FH", "F0", "FI", "FR"):
         return {"kind": "unified", "pol": p[1]}
     return _parse0(item)
@@ -220,7 +222,7 @@ def parse_x(item: str) -> Dict[str, Any]:
 
 def run_x(bars, ex, window, cfg):
     k0 = cfg["kind"]
-    if k0 not in ("noise_x", "orb_x", "imom_g", "imom_b", "cooc", "noise_exit", "overnight", "pred", "unified"):
+    if k0 not in ("noise_x", "orb_x", "imom_g", "imom_b", "cooc", "noise_exit", "overnight", "pred", "unified", "fc"):
         return _run0(bars, ex, window, cfg)
     T = bars["t"]
     lo, hi = 0, len(T)
@@ -240,9 +242,15 @@ def run_x(bars, ex, window, cfg):
     elif k0 == "pred":
         try:
             from .pred import run_pred
-        except ImportError:                              # cloud bundle: amd/pred.py rides in amd_v2.py
-            from .v2 import run_pred
+        except ImportError:                              # cloud bundle: amd/pred.py rides in amd_model.py (since FC-1)
+            from .model import run_pred
         tr, dg = run_pred(bars, ex, lo, hi, cfg["model"])
+    elif k0 == "fc":
+        try:
+            from .fc import run_fc
+        except ImportError:                              # cloud bundle: amd/fc.py rides in amd_v2.py
+            from .v2 import run_fc
+        tr, dg = run_fc(bars, ex, lo, hi, cfg["model"])
     elif k0 == "unified":
         try:
             from .unified import run_unified

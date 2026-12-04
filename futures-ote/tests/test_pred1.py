@@ -43,19 +43,19 @@ def test_features_are_causal_and_labels_defined():
 
 
 def test_walk_forward_never_trains_on_the_segment_it_predicts():
-    pred.STORE.clear()
+    pred.PSTORE.clear()
     b = bars_v(days=120, seed=9)
     n = len(b["t"])
     cuts = [0, n // 3, 2 * n // 3, n]
     preds = 0
     for a, z in zip(cuts, cuts[1:]):
-        before = {kk: list(v["d"]) for kk, v in pred.STORE.items()}
+        before = {kk: list(v["d"]) for kk, v in pred.PSTORE.items()}
         tr, dg = pred.run_pred(b, EX, a, z, "LOGIT")
         seg_days = {r[0] for r in pred.samples(b, a, z)}
         for kk, days in before.items():
             assert not (set(days) & seg_days), "training data must precede the segment"
         preds += dg["oos_n"]
-    assert sum(len(v["y"]) for v in pred.STORE.values()) > 0
+    assert sum(len(v["y"]) for v in pred.PSTORE.values()) > 0
 
 
 def test_auc_from_bins():
@@ -71,7 +71,7 @@ def test_auc_from_bins():
 
 def test_dispatch():
     assert ext2.parse_x("X:PRED:GBM") == {"kind": "pred", "model": "GBM"}
-    pred.STORE.clear()
+    pred.PSTORE.clear()
     b = bars_v()
     r = ext2.run_x(b, EX, None, ext2.parse_x("X:PRED:BASE"))
     assert "oos_n" in r["diag"]
@@ -80,7 +80,7 @@ def test_dispatch():
 @pytest.mark.parametrize("m", ["BASE", "MOM", "LOGIT", "GBM"])
 def test_prediction_path_runs_and_trades_one_at_a_time(monkeypatch, m):
     monkeypatch.setattr(pred, "MIN_TRAIN", 100)
-    pred.STORE.clear()
+    pred.PSTORE.clear()
     b = bars_v(days=120, seed=9)
     n = len(b["t"]); cuts = [0, n // 3, 2 * n // 3, n]
     tot, trades = 0, []
