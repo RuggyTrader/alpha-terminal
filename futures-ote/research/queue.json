@@ -159,7 +159,13 @@
   },
   "FC2A-GBM-B": {
    "added_at": "2026-12-04T15:57:24Z",
-   "history": [],
+   "history": [
+    {
+     "at": "2026-12-04T16:24:52Z",
+     "from": "queued",
+     "to": "running"
+    }
+   ],
    "id": "FC2A-GBM-B",
    "note": "FC-2A GBM",
    "spec": {
@@ -170,11 +176,12 @@
     "xa": "ES,RTY,YM,ZN,VX,6E,GC,CL,VIX"
    },
    "spec_hash": "881b7608e824402d",
-   "status": "queued"
+   "started_at": "2026-12-04T16:24:52Z",
+   "status": "running"
   },
   "FC2A-LIN-B": {
    "added_at": "2026-12-04T15:57:24Z",
-   "finished_at": "2026-12-04T16:04:16Z",
+   "finished_at": "2026-12-04T16:26:55Z",
    "history": [
     {
      "at": "2026-12-04T15:59:26Z",
@@ -185,10 +192,22 @@
      "at": "2026-12-04T16:04:16Z",
      "from": "running",
      "to": "failed"
+    },
+    {
+     "at": "2026-12-04T16:05:02Z",
+     "from": "failed",
+     "to": "running"
+    },
+    {
+     "at": "2026-12-04T16:26:55Z",
+     "from": "running",
+     "to": "done"
     }
    ],
    "id": "FC2A-LIN-B",
-   "note": "runtime error at initialization (no results): cloud bundle cb54e40e merged amd/fc2c.py before amd/fc.py in amd_v2.py, so its fallback import of features was circular. Fixed in the bundle order (b8d8e30b) with a cloud-import test; re-run from failed",
+   "note": "QC backtest (LIN r2, bundle b8d8e30b = commit 2635949), payload 6599 bytes verified in page (SHA-256, self-test, sources VERIFIED), joined with qcjoin",
+   "result": "results/fc2/runs_LIN_B.json",
+   "result_sha": "569f38685251a1bd",
    "spec": {
     "job": "X:FC2:LIN@B",
     "period": "dev",
@@ -197,8 +216,8 @@
     "xa": "ES,RTY,YM,ZN,VX,6E,GC,CL,VIX"
    },
    "spec_hash": "dfe298dd04a6ba76",
-   "started_at": "2026-12-04T15:59:26Z",
-   "status": "failed"
+   "started_at": "2026-12-04T16:05:02Z",
+   "status": "done"
   },
   "FC2B-OTF-B": {
    "added_at": "2026-12-04T15:52:24Z",
