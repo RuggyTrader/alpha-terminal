@@ -1,0 +1,273 @@
+{
+ "bars_used": 3240355,
+ "bundle_sha256": "b8d8e30bf61e9378bf0bdf37c55111b088ddce3b6d02652378520b560cd51233",
+ "config_a_sha256": "ab5168761da91e0cb3a4215c08091dd74e80bdfc3ec692bff94ed0c4ccecaf18",
+ "data": "QuantConnect US Futures (AlgoSeek) MNQ 1-minute trade bars, individual contracts, raw (unadjusted) prices",
+ "data_end": "2026-09-01 23:59",
+ "data_start": [
+  2019,
+  5,
+  5
+ ],
+ "dev_results_sha256": null,
+ "external_execution": "DISABLED",
+ "featured_account": null,
+ "fill_forward_bars_skipped": 0,
+ "first_bar_et": "2019-05-07 00:00 EDT",
+ "holdout_start": "2025-09-01",
+ "jobs_spec": "X:FC2C:RAND@B",
+ "label": "SIMULATED research results computed inside QuantConnect Cloud. Summary statistics only; no market data.",
+ "last_bar_et": "2025-08-31 23:59 EDT",
+ "mode": "amd",
+ "news_calendar": "t1_calendar.py (union; Federal Reserve + BLS releases, retrieved 2026-11-27)",
+ "orders_placed": 0,
+ "period": "dev",
+ "runs": {
+  "X:FC2C:RAND@B": {
+   "al": -80.21,
+   "avg": 15.87,
+   "aw": 153.34,
+   "by": {
+    "dir_L": [
+     534,
+     12033.18,
+     248
+    ],
+    "dir_S": [
+     521,
+     4706.92,
+     186
+    ],
+    "ex_EOD": [
+     372,
+     57840.44,
+     318
+    ],
+    "ex_REV": [
+     2,
+     -683.96,
+     0
+    ],
+    "ex_TRAIL": [
+     681,
+     -40416.38,
+     116
+    ]
+   },
+   "comm": 1561.4,
+   "ddi": 1766.18,
+   "ddr": 1766.18,
+   "dg": {
+    "be_exits": 0,
+    "hold_loss": 62.0,
+    "hold_win": 192.7,
+    "losers_reached_1R": 309,
+    "losers_reached_2R": 186,
+    "loss_streak": 11,
+    "max_loss": -446.98,
+    "max_win": 3628.52,
+    "mfe_R_hist(<.5,<1,<2,<3,<5,5+)": [
+     200,
+     141,
+     188,
+     128,
+     150,
+     248
+    ],
+    "n_losers": 621,
+    "wins_at_least": {
+     "1000": 1,
+     "2000": 1,
+     "250": 85,
+     "3000": 1,
+     "500": 20
+    }
+   },
+   "diag": {
+    "U": 218820.0,
+    "br": 303.45949999999993,
+    "brb": 305.39029999999997,
+    "days": 1575,
+    "ll": 857.2046000000001,
+    "llb": 861.3090999999997,
+    "n": 1299.0,
+    "nbd_s": -1248.76,
+    "nbd_ss": 3432753.6200000006,
+    "otd_s": 782.2600000000002,
+    "otd_ss": 4370845.174799999,
+    "pos": 809.0,
+    "pred_days": 1299,
+    "skip": 184,
+    "skip_ca": 220,
+    "sp": 808.9401,
+    "wk_act": 283,
+    "wk_seg": 348
+   },
+   "ev": {
+    "builder_eod": {
+     "breach": 0.3,
+     "days_med": 52.0,
+     "open": 91.3,
+     "pass": 8.4
+    },
+    "builder_strict": {
+     "breach": 5.0,
+     "days_med": 52.0,
+     "open": 86.6,
+     "pass": 8.4
+    },
+    "rapid": {
+     "breach": 19.0,
+     "days_med": 51.0,
+     "open": 72.9,
+     "pass": 8.1
+    },
+    "starts": 321
+   },
+   "evk": {
+    "2": {
+     "builder_eod": [
+      30.2,
+      29.6
+     ],
+     "builder_strict": [
+      27.1,
+      37.4
+     ],
+     "rapid": [
+      15.6,
+      61.1
+     ]
+    },
+    "3": {
+     "builder_eod": [
+      37.7,
+      44.5
+     ],
+     "builder_strict": [
+      32.1,
+      56.4
+     ],
+     "rapid": [
+      10.0,
+      83.2
+     ]
+    },
+    "5": {
+     "builder_eod": [
+      41.7,
+      56.1
+     ],
+     "builder_strict": [
+      34.9,
+      64.8
+     ],
+     "rapid": [
+      4.0,
+      95.6
+     ]
+    }
+   },
+   "gexp": 17.35,
+   "gross": 18301.5,
+   "long": 12033.18,
+   "n": 1055,
+   "net": 16740.1,
+   "per_day": 10.63,
+   "pf": 1.34,
+   "rr_real": 0.184,
+   "short": 4706.92,
+   "split": {
+    "train": {
+     "gross": 6960.5,
+     "n": 575,
+     "net": 6109.5,
+     "pf": 1.25,
+     "weeks": 191,
+     "wk_avg": 31.99,
+     "wk_med": 0.0,
+     "wk_pos": 83,
+     "wk_t": 2.66
+    },
+    "val": {
+     "gross": 11341.0,
+     "n": 480,
+     "net": 10630.6,
+     "pf": 1.42,
+     "weeks": 139,
+     "wk_avg": 76.48,
+     "wk_med": 15.02,
+     "wk_pos": 73,
+     "wk_t": 2.57
+    }
+   },
+   "stop_pts": 30.43,
+   "top": [
+    [
+     "2025-04-09T12:30",
+     "L",
+     3628.52,
+     75.0,
+     "EOD"
+    ],
+    [
+     "2020-09-03T10:00",
+     "S",
+     803.02,
+     47.2,
+     "EOD"
+    ],
+    [
+     "2025-04-04T10:30",
+     "S",
+     758.02,
+     3.0,
+     "EOD"
+    ],
+    [
+     "2022-08-26T10:30",
+     "S",
+     733.52,
+     3.7,
+     "EOD"
+    ],
+    [
+     "2024-09-03T10:00",
+     "S",
+     708.02,
+     6.6,
+     "EOD"
+    ]
+   ],
+   "tpw": 3.2,
+   "weeks": 330,
+   "win": 41.14,
+   "wk_avg": 50.73,
+   "wk_med": 0.0,
+   "wk_pct": 0.203,
+   "wk_pos": 156,
+   "wk_t": 3.54,
+   "years": {
+    "2019": -235.76,
+    "2020": 1922.92,
+    "2021": 509.14,
+    "2022": 3913.2,
+    "2023": 3034.64,
+    "2024": 4714.96,
+    "2025": 2881.0
+   }
+  }
+ },
+ "schema": "alpha-terminal.qc-result.v1",
+ "selftest_sha256": "b37fb9221c96e4a1dfa48c17ab9dd6087dedf52a7f72894167bcb00154b6b5f8",
+ "sources": {
+  "files": 24,
+  "mismatched": [],
+  "status": "VERIFIED",
+  "unreadable": []
+ },
+ "window": [
+  "2019-05-07 00:00:00-04:00",
+  "2025-09-01 00:00:00-04:00"
+ ]
+}

@@ -258,15 +258,23 @@
   },
   "FC2C-BASE-B": {
    "added_at": "2026-12-04T15:52:24Z",
+   "finished_at": "2026-12-04T17:04:07Z",
    "history": [
     {
      "at": "2026-12-04T16:56:51Z",
      "from": "queued",
      "to": "running"
+    },
+    {
+     "at": "2026-12-04T17:04:07Z",
+     "from": "running",
+     "to": "done"
     }
    ],
    "id": "FC2C-BASE-B",
-   "note": "FC-2C BASE",
+   "note": "QC backtest (bundle b8d8e30b = commit 2635949), payload 3250 bytes verified in page, joined with qcjoin; reproduces frozen NB-1 (1,193 trades, $54.51/week)",
+   "result": "results/fc2/runs_FC2C_BASE_B.json",
+   "result_sha": "eb287e55fb628ba1",
    "spec": {
     "job": "X:FC2C:BASE@B",
     "period": "dev",
@@ -275,13 +283,27 @@
    },
    "spec_hash": "71ab0925af0bb266",
    "started_at": "2026-12-04T16:56:51Z",
-   "status": "running"
+   "status": "done"
   },
   "FC2C-CA-B": {
    "added_at": "2026-12-04T15:52:24Z",
-   "history": [],
+   "finished_at": "2026-12-04T17:10:19Z",
+   "history": [
+    {
+     "at": "2026-12-04T17:03:42Z",
+     "from": "queued",
+     "to": "running"
+    },
+    {
+     "at": "2026-12-04T17:10:19Z",
+     "from": "running",
+     "to": "done"
+    }
+   ],
    "id": "FC2C-CA-B",
-   "note": "FC-2C CA",
+   "note": "QC backtest (bundle b8d8e30b = commit 2635949), payload 3299 bytes verified in page, joined with qcjoin",
+   "result": "results/fc2/runs_FC2C_CA_B.json",
+   "result_sha": "b281624ff78b142f",
    "spec": {
     "job": "X:FC2C:CA@B",
     "period": "dev",
@@ -289,13 +311,28 @@
     "qc_project": 40263902
    },
    "spec_hash": "6b2c90285c887464",
-   "status": "queued"
+   "started_at": "2026-12-04T17:03:42Z",
+   "status": "done"
   },
   "FC2C-RAND-B": {
    "added_at": "2026-12-04T15:52:24Z",
-   "history": [],
+   "finished_at": "2026-12-04T17:15:56Z",
+   "history": [
+    {
+     "at": "2026-12-04T17:09:55Z",
+     "from": "queued",
+     "to": "running"
+    },
+    {
+     "at": "2026-12-04T17:15:56Z",
+     "from": "running",
+     "to": "done"
+    }
+   ],
    "id": "FC2C-RAND-B",
-   "note": "FC-2C RAND",
+   "note": "QC backtest (bundle b8d8e30b = commit 2635949), payload 3298 bytes verified in page, joined with qcjoin",
+   "result": "results/fc2/runs_FC2C_RAND_B.json",
+   "result_sha": "e9d2e6acfe86e7de",
    "spec": {
     "job": "X:FC2C:RAND@B",
     "period": "dev",
@@ -303,13 +340,28 @@
     "qc_project": 40263902
    },
    "spec_hash": "030306c29f4adc87",
-   "status": "queued"
+   "started_at": "2026-12-04T17:09:55Z",
+   "status": "done"
   },
   "FC2C-VOL-B": {
    "added_at": "2026-12-04T15:52:24Z",
-   "history": [],
+   "finished_at": "2026-12-04T17:21:06Z",
+   "history": [
+    {
+     "at": "2026-12-04T17:15:32Z",
+     "from": "queued",
+     "to": "running"
+    },
+    {
+     "at": "2026-12-04T17:21:06Z",
+     "from": "running",
+     "to": "done"
+    }
+   ],
    "id": "FC2C-VOL-B",
-   "note": "FC-2C VOL",
+   "note": "QC backtest (bundle b8d8e30b = commit 2635949), payload 3289 bytes verified in page, joined with qcjoin",
+   "result": "results/fc2/runs_FC2C_VOL_B.json",
+   "result_sha": "eb63ee4b12fcfc06",
    "spec": {
     "job": "X:FC2C:VOL@B",
     "period": "dev",
@@ -317,7 +369,8 @@
     "qc_project": 40263902
    },
    "spec_hash": "b02e76c2e28ebdd1",
-   "status": "queued"
+   "started_at": "2026-12-04T17:15:32Z",
+   "status": "done"
   },
   "H1-DEV-F0-B": {
    "added_at": "2026-12-04T03:21:20Z",

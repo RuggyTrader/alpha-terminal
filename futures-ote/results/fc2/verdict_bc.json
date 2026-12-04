@@ -1,0 +1,267 @@
+{
+ "FC2B": {
+  "OTF@B": {
+   "diag": {
+    "days": 1575,
+    "pred_days": 1299,
+    "tgt_f": 615,
+    "tgt_keep": 10,
+    "tp_hit": 327
+   },
+   "ev": {
+    "builder_eod": {
+     "breach": 13.1,
+     "days_med": 36.0,
+     "open": 76.0,
+     "pass": 10.9
+    },
+    "builder_strict": {
+     "breach": 21.8,
+     "days_med": 31.0,
+     "open": 68.8,
+     "pass": 9.3
+    },
+    "rapid": {
+     "breach": 27.1,
+     "days_med": 36.0,
+     "open": 65.1,
+     "pass": 7.8
+    },
+    "starts": 321
+   },
+   "gate": {
+    "B1": false,
+    "B2": false,
+    "B3": false
+   },
+   "max_dd": 3100.82,
+   "n": 761,
+   "net": 12354.06,
+   "paired_mean": -7.11,
+   "paired_t": -1.81,
+   "pf": 1.24,
+   "ret_dd": 0.628,
+   "train_wk": 27.49,
+   "val_wk": 51.1,
+   "verdict": "FAILED",
+   "wk_avg": 37.44,
+   "wk_med": 27.07,
+   "wk_t": 2.48
+  }
+ },
+ "FC2C": {
+  "BASE@B": {
+   "active_week_share": 0.8448,
+   "calibration": {
+    "auc": 0.552,
+    "brier": 0.23361,
+    "brier_base": 0.2351,
+    "ll": 0.6599,
+    "ll_base": 0.66306,
+    "mean_p": 0.6227,
+    "n": 1299.0,
+    "rate": 0.6228,
+    "se": 0.0163
+   },
+   "ev": {
+    "builder_eod": {
+     "breach": 1.6,
+     "days_med": 49.5,
+     "open": 89.7,
+     "pass": 8.7
+    },
+    "builder_strict": {
+     "breach": 10.3,
+     "days_med": 49.0,
+     "open": 81.3,
+     "pass": 8.4
+    },
+    "rapid": {
+     "breach": 22.4,
+     "days_med": 49.0,
+     "open": 69.2,
+     "pass": 8.4
+    },
+    "starts": 321
+   },
+   "max_dd": 1783.66,
+   "n": 1193,
+   "nb_paired_t": null,
+   "nb_paired_total": 0.0,
+   "net": 17988.86,
+   "ot_paired_t": null,
+   "pf": 1.32,
+   "pred_days": 1299,
+   "ret_dd": 1.589,
+   "skip": 0,
+   "skip_ca": 220,
+   "train_wk": 37.0,
+   "val_wk": 78.57,
+   "wk_avg": 54.51,
+   "wk_med": 0.0,
+   "wk_t": 3.54
+  },
+  "CA@B": {
+   "active_week_share": 0.7931,
+   "base_parity": true,
+   "calibration": {
+    "auc": 0.552,
+    "brier": 0.23361,
+    "brier_base": 0.2351,
+    "ll": 0.6599,
+    "ll_base": 0.66306,
+    "mean_p": 0.6227,
+    "n": 1299.0,
+    "rate": 0.6228,
+    "se": 0.0163
+   },
+   "ev": {
+    "builder_eod": {
+     "breach": 0.3,
+     "days_med": 54.0,
+     "open": 93.5,
+     "pass": 6.2
+    },
+    "builder_strict": {
+     "breach": 7.2,
+     "days_med": 54.0,
+     "open": 86.6,
+     "pass": 6.2
+    },
+    "rapid": {
+     "breach": 18.1,
+     "days_med": 54.0,
+     "open": 75.7,
+     "pass": 6.2
+    },
+    "starts": 321
+   },
+   "gate": {
+    "C0": true,
+    "C1": false,
+    "C2": true,
+    "C3": false,
+    "C4": true
+   },
+   "max_dd": 1783.66,
+   "n": 1030,
+   "nb_paired_t": -0.26,
+   "nb_paired_total": -504.76,
+   "net": 17484.1,
+   "ot_paired_t": -0.11,
+   "pf": 1.36,
+   "pred_days": 1299,
+   "ret_dd": 1.545,
+   "skip": 220,
+   "skip_ca": 220,
+   "train_wk": 33.27,
+   "val_wk": 80.07,
+   "verdict": "FAILED",
+   "wk_avg": 52.98,
+   "wk_med": 0.0,
+   "wk_t": 3.49
+  },
+  "RAND@B": {
+   "active_week_share": 0.8132,
+   "calibration": {
+    "auc": 0.552,
+    "brier": 0.23361,
+    "brier_base": 0.2351,
+    "ll": 0.6599,
+    "ll_base": 0.66306,
+    "mean_p": 0.6227,
+    "n": 1299.0,
+    "rate": 0.6228,
+    "se": 0.0163
+   },
+   "ev": {
+    "builder_eod": {
+     "breach": 0.3,
+     "days_med": 52.0,
+     "open": 91.3,
+     "pass": 8.4
+    },
+    "builder_strict": {
+     "breach": 5.0,
+     "days_med": 52.0,
+     "open": 86.6,
+     "pass": 8.4
+    },
+    "rapid": {
+     "breach": 19.0,
+     "days_med": 51.0,
+     "open": 72.9,
+     "pass": 8.1
+    },
+    "starts": 321
+   },
+   "max_dd": 1766.18,
+   "n": 1055,
+   "nb_paired_t": -0.67,
+   "nb_paired_total": -1248.76,
+   "net": 16740.1,
+   "ot_paired_t": 0.37,
+   "pf": 1.34,
+   "pred_days": 1299,
+   "ret_dd": 1.494,
+   "skip": 184,
+   "skip_ca": 220,
+   "train_wk": 31.99,
+   "val_wk": 76.48,
+   "wk_avg": 50.73,
+   "wk_med": 0.0,
+   "wk_t": 3.54
+  },
+  "VOL@B": {
+   "active_week_share": 0.796,
+   "calibration": {
+    "auc": 0.552,
+    "brier": 0.23361,
+    "brier_base": 0.2351,
+    "ll": 0.6599,
+    "ll_base": 0.66306,
+    "mean_p": 0.6227,
+    "n": 1299.0,
+    "rate": 0.6228,
+    "se": 0.0163
+   },
+   "ev": {
+    "builder_eod": {
+     "breach": 2.2,
+     "days_med": 50.0,
+     "open": 91.3,
+     "pass": 6.5
+    },
+    "builder_strict": {
+     "breach": 7.8,
+     "days_med": 50.0,
+     "open": 85.7,
+     "pass": 6.5
+    },
+    "rapid": {
+     "breach": 19.0,
+     "days_med": 50.0,
+     "open": 74.5,
+     "pass": 6.5
+    },
+    "starts": 321
+   },
+   "max_dd": 1720.68,
+   "n": 1089,
+   "nb_paired_t": -0.69,
+   "nb_paired_total": -925.0799999999999,
+   "net": 17063.78,
+   "ot_paired_t": -0.65,
+   "pf": 1.32,
+   "pred_days": 1299,
+   "ret_dd": 1.563,
+   "skip": 184,
+   "skip_ca": 220,
+   "train_wk": 30.89,
+   "val_wk": 80.31,
+   "wk_avg": 51.71,
+   "wk_med": 0.0,
+   "wk_t": 3.41
+  }
+ }
+}
