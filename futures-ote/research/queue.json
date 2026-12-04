@@ -129,15 +129,23 @@
   },
   "FC2A-COV": {
    "added_at": "2026-12-04T15:35:57Z",
+   "finished_at": "2026-12-04T15:57:12Z",
    "history": [
     {
      "at": "2026-12-04T15:38:02Z",
      "from": "queued",
      "to": "running"
+    },
+    {
+     "at": "2026-12-04T15:57:12Z",
+     "from": "running",
+     "to": "done"
     }
    ],
    "id": "FC2A-COV",
-   "note": "FC-2A data-availability probe (no model, no labels)",
+   "note": "QC backtest 8d2262bc5ea4049b07a5c614788813f1; probe: all 8 futures roots 1575/1575 sessions (1566 normalised), VIX index 1566 (1557), DX (ICE) no data",
+   "result": "results/fc2/runs_COV_B.json",
+   "result_sha": "7302cec8eedecb14",
    "spec": {
     "job": "X:FC2:COV@B",
     "period": "dev",
@@ -147,7 +155,37 @@
    },
    "spec_hash": "338780e23548048a",
    "started_at": "2026-12-04T15:38:02Z",
-   "status": "running"
+   "status": "done"
+  },
+  "FC2A-GBM-B": {
+   "added_at": "2026-12-04T15:57:24Z",
+   "history": [],
+   "id": "FC2A-GBM-B",
+   "note": "FC-2A GBM",
+   "spec": {
+    "job": "X:FC2:GBM@B",
+    "period": "dev",
+    "prereg": "research/prereg/FC-2A-CROSS-ASSET.md",
+    "qc_project": 40263902,
+    "xa": "ES,RTY,YM,ZN,VX,6E,GC,CL,VIX"
+   },
+   "spec_hash": "881b7608e824402d",
+   "status": "queued"
+  },
+  "FC2A-LIN-B": {
+   "added_at": "2026-12-04T15:57:24Z",
+   "history": [],
+   "id": "FC2A-LIN-B",
+   "note": "FC-2A LIN",
+   "spec": {
+    "job": "X:FC2:LIN@B",
+    "period": "dev",
+    "prereg": "research/prereg/FC-2A-CROSS-ASSET.md",
+    "qc_project": 40263902,
+    "xa": "ES,RTY,YM,ZN,VX,6E,GC,CL,VIX"
+   },
+   "spec_hash": "dfe298dd04a6ba76",
+   "status": "queued"
   },
   "FC2B-OTF-B": {
    "added_at": "2026-12-04T15:52:24Z",

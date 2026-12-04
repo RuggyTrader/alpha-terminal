@@ -242,3 +242,6 @@
 {"at": "2026-12-04T15:52:24Z", "event": "add", "id": "FC2C-RAND-B", "note": "FC-2C RAND", "spec_hash": "030306c29f4adc87"}
 {"at": "2026-12-04T15:52:24Z", "event": "add", "id": "FC2C-VOL-B", "note": "FC-2C VOL", "spec_hash": "b02e76c2e28ebdd1"}
 {"at": "2026-12-04T15:52:24Z", "event": "add", "id": "FC2B-OTF-B", "note": "FC-2B forecast target", "spec_hash": "baeb99d0a6f623e5"}
+{"at": "2026-12-04T15:57:12Z", "event": "done", "finished_at": "2026-12-04T15:57:12Z", "id": "FC2A-COV", "note": "QC backtest 8d2262bc5ea4049b07a5c614788813f1; probe: all 8 futures roots 1575/1575 sessions (1566 normalised), VIX index 1566 (1557), DX (ICE) no data", "result": "results/fc2/runs_COV_B.json", "result_sha": "7302cec8eedecb14"}
+{"at": "2026-12-04T15:57:24Z", "event": "add", "id": "FC2A-LIN-B", "note": "FC-2A LIN", "spec_hash": "dfe298dd04a6ba76"}
+{"at": "2026-12-04T15:57:24Z", "event": "add", "id": "FC2A-GBM-B", "note": "FC-2A GBM", "spec_hash": "881b7608e824402d"}
