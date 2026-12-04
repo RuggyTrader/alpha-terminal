@@ -58,7 +58,7 @@ Recovered 2026-12-03 from `ALPHA_TERMINAL_research_recovery_2026-12-03.zip` and 
 - train < 2023, validation ≥ 2023. The validation period was inspected during development, so it is not a clean
   holdout. 2025-09 → 2026-08 was used in earlier ALPHA research.
 
-**Multiple testing:** ≈ 164 tradable trials (after ON-1, VS-1, PRED-1, U-1, H-1 controls F0/FI/FR) so far on this MNQ dataset. NB-1's full-period t 3.54 is borderline after
+**Multiple testing:** ≈ 166 tradable trials (after ON-1, VS-1, PRED-1, U-1, H-1 controls F0/FI/FR, FC-1 selectors) so far on this MNQ dataset. NB-1's full-period t 3.54 is borderline after
 Bonferroni (p ≈ 0.05).
 
 **Scale of the gap:**
@@ -93,6 +93,7 @@ Bonferroni (p ≈ 0.05).
 | **PRED-1 ML feature predictability** (pre-registered `e63a830`, code `7ed5ec3`) | INFORMATION ONLY: LOGIT AUC 0.5245 (SE 0.005), log-loss < BASE, but −$4.94/week after costs; GBM miscalibrated (log-loss > BASE). Corr(p, forward return) ≈ 0.01 | same |
 | **U-1 unified engine** (pre-registered `618829b`; one engine, one position, ≤ 1 MNQ) | Parity exact (NB, OT). A/B/C/D/G FAILED: sharing one contract gives $75–81/week but profit/DD 1.30–1.52 < NB-1 1.59. E (NB-1 + opening-range stop) passes but negligible (+$1.47/week). **F (HAR volatility forecast picks NB-1 on low, ORB-T on mid/high days) = finalist**: validation $100.81/week, DD $2,153, profit/DD 2.43 vs NB-1 2.29; stress $92.96; holdout candidate only. VF-1 HAR forecast passes the information gate (val corr 0.75) | `reports/2026-12-03_U1_unified_engine.md` |
 | **H-1 F holdout** (pre-registered `f7e1ca9`, sealed `c50a0f0`; owner-approved one-time unsealing) | **FAILED** (H1, H2, H3 all fail). Frozen F reproduced exactly on dev (433 / $14,013.16), then lost −$71.06/week at B (−$78.33 at S), DD $6,237, worse than both modules (NB-1 $17.20, ORB-T −$43.38, E $21.39). All four negative without their largest win. Dev controls: F beat F0 / FI / FR on dev only. **The 2025-09 → 2026-08 holdout is spent** | `reports/2026-12-04_H1_F_holdout.md` |
+| **FC-1 predictive opportunity** (pre-registered `dad2a02`; dev only, walk-forward, 1,299 OOS days at 10:00) | **Magnitude predictable, direction and strategy profit not.** Pass: RNG (LIN R² 0.21), MOVE (0.17), MFE (0.06), EXP (0.03). Fail: PER, BRK, TRD, NB-1 / ORB-T day net (r within ±0.03); NBP / NONE rank (AUC 0.57–0.58) but are miscalibrated. Selectors information only; GBM $58.07/week, t 4.03, DD $1,504 is consistent with random selection (H-1 FR) and is not a candidate. Persistence trade t ≤ 1.07 | `reports/2026-12-04_FC1_predictive_opportunity.md` |
 | MyFundedFutures rules for one automated bot | six items need written clarification (automation, close-and-reverse, non-T1 news, Builder daily loss, inactivity, account counts) | `reports/2026-12-03_MFF_policy_review.md` |
 | $2,000/week feasibility | NOT reachable by scaling: 16–36 contracts, scaled max DD $61k–89k, worst week −$25k to −$34k | same, `results/feasibility_2000.json` |
 
@@ -109,6 +110,7 @@ Bonferroni (p ≈ 0.05).
 - PRED-1 LOGIT/GBM as trading models (60-minute direction label; no re-tuning);
 - U-1 policies A, B, C, D, G (no re-tuning of the integration rules);
 - U-1 F / FH and any re-mapped, re-cut or re-forecast tercile selector of NB-1 / ORB-T (H-1 failed; never pick FI from the holdout);
+- FC-1 selectors and the 10:00 persistence trade (no re-tuning of features, models or thresholds); direction labels PER / TRD on these minute-bar features;
 - crypto mean reversion, volatility squeeze and short-side trend.
 
 ## 5. Validation requirements (every candidate, before any claim)
@@ -141,7 +143,7 @@ Bonferroni (p ≈ 0.05).
 
 ## 7. Last verified checkpoint and next steps (updated 2026-12-04)
 
-**Checkpoint (latest):** H-1 (`reports/2026-12-04_H1_F_holdout.md`): F FAILED its one-time holdout; NB-1 and ORB-T did not hold their development edge on 2025-09 → 2026-08 either. The amd holdout is spent. Before that: U-1 unified engine (`reports/2026-12-03_U1_unified_engine.md`), VS-1 and PRED-1 (`reports/2026-12-03_VS1_PRED1_results.md`). Earlier: ORB-T export recovered and reproduced exactly. The NB-1 + ORB-T shared account and the ORB-T drawdown
+**Checkpoint (latest):** FC-1 (`reports/2026-12-04_FC1_predictive_opportunity.md`): range / movement forecastable at 10:00, direction and NB-1 / ORB-T day profit not; no selector qualifies. Before that, H-1 (`reports/2026-12-04_H1_F_holdout.md`): F FAILED its one-time holdout; NB-1 and ORB-T did not hold their development edge on 2025-09 → 2026-08 either. The amd holdout is spent. Before that: U-1 unified engine (`reports/2026-12-03_U1_unified_engine.md`), VS-1 and PRED-1 (`reports/2026-12-03_VS1_PRED1_results.md`). Earlier: ORB-T export recovered and reproduced exactly. The NB-1 + ORB-T shared account and the ORB-T drawdown
 overlays have run, and both were rejected by their pre-registrations. Report:
 `reports/2026-12-03_ORBT_recovery_shared_account_drawdown.md`.
 
@@ -151,9 +153,11 @@ overlays have run, and both were rejected by their pre-registrations. Report:
 
 **Next research** (each pre-registered; NB-1 / ORB-T optimisation has ended at the owner's request):
 0. Done: H-1 (F holdout) FAILED. Every new candidate is developed on 2019-05 → 2025-08 with walk-forward, nested selection, then needs prospective validation on data after 2026-09-01 (its own pre-registration).
-1. Labels with an economic link: volatility / range-expansion forecasting (HAR), or target-before-stop
-   meta-labelling of NB-1's frozen entries. These reuse `amd/pred.py`'s walk-forward machinery. Replace the binned
-   AUC with exact rank statistics.
+1. FC-2 candidates, each pre-registered, dev walk-forward plus prospective validation:
+   - cross-asset directional features (ES, RTY, YM, ZN, VIX on QuantConnect) for the FC-1 labels;
+   - a calibrated no-trade ranking (FC-1 NONE: AUC 0.58 but miscalibrated), judged against a random-skip control;
+   - stop / target placement from the MFE forecast.
+   The `amd/fc.py` machinery (exact AUC, 10:00 walk-forward) is reused.
 2. PRED-2: exact tick order flow and level-1 quote imbalance on split windows. Allowed by PRED-1's information gate;
    low economic prior.
 3. `VS1-NB1-SD-HOLDOUT`: the amd holdout is spent (NB-1's holdout result is known), so only prospective data can confirm it.

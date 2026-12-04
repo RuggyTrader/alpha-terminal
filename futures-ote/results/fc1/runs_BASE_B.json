@@ -1,0 +1,356 @@
+{
+ "bars_used": 3240355,
+ "bundle_sha256": "9d499eb63172b3913640c8078b489b177728081714d42609ed57feac57c5167a",
+ "config_a_sha256": "ab5168761da91e0cb3a4215c08091dd74e80bdfc3ec692bff94ed0c4ccecaf18",
+ "data": "QuantConnect US Futures (AlgoSeek) MNQ 1-minute trade bars, individual contracts, raw (unadjusted) prices",
+ "data_end": "2026-09-01 23:59",
+ "data_start": [
+  2019,
+  5,
+  5
+ ],
+ "dev_results_sha256": null,
+ "external_execution": "DISABLED",
+ "featured_account": null,
+ "fill_forward_bars_skipped": 0,
+ "first_bar_et": "2019-05-07 00:00 EDT",
+ "holdout_start": "2025-09-01",
+ "jobs_spec": "X:FC:BASE@B",
+ "label": "SIMULATED research results computed inside QuantConnect Cloud. Summary statistics only; no market data.",
+ "last_bar_et": "2025-08-31 23:59 EDT",
+ "mode": "amd",
+ "news_calendar": "t1_calendar.py (union; Federal Reserve + BLS releases, retrieved 2026-11-27)",
+ "orders_placed": 0,
+ "period": "dev",
+ "runs": {
+  "X:FC:BASE@B": {
+   "al": -137.16,
+   "avg": 16.68,
+   "aw": 207.57,
+   "by": {
+    "dir_L": [
+     373,
+     5842.96,
+     172
+    ],
+    "dir_S": [
+     362,
+     6417.74,
+     156
+    ],
+    "ex_EOD": [
+     379,
+     59250.58,
+     294
+    ],
+    "ex_REV": [
+     1,
+     -304.48,
+     0
+    ],
+    "ex_STOP": [
+     165,
+     -34375.2,
+     0
+    ],
+    "ex_TRAIL": [
+     190,
+     -12310.2,
+     34
+    ]
+   },
+   "comm": 1087.8,
+   "ddi": 2945.56,
+   "ddr": 2945.56,
+   "dg": {
+    "be_exits": 0,
+    "hold_loss": 137.5,
+    "hold_win": 284.3,
+    "losers_reached_1R": 125,
+    "losers_reached_2R": 60,
+    "loss_streak": 9,
+    "max_loss": -488.98,
+    "max_win": 3433.52,
+    "mfe_R_hist(<.5,<1,<2,<3,<5,5+)": [
+     206,
+     146,
+     172,
+     70,
+     64,
+     77
+    ],
+    "n_losers": 407,
+    "wins_at_least": {
+     "1000": 2,
+     "2000": 1,
+     "250": 94,
+     "3000": 1,
+     "500": 29
+    }
+   },
+   "diag": {
+    "BRK_U": 209221.0,
+    "BRK_ll": 893.8658,
+    "BRK_llb": 893.8658,
+    "BRK_n": 1294.0,
+    "BRK_pos": 699.0,
+    "EXP_n": 1299.0,
+    "EXP_sp": -655.7720999999999,
+    "EXP_spp": 331.1951,
+    "EXP_spy": 321.54659999999996,
+    "EXP_sse": 104.3937,
+    "EXP_sseb": 104.3937,
+    "EXP_sy": -636.9080999999998,
+    "EXP_syy": 416.2919,
+    "MAE_n": 1296.0,
+    "MAE_sp": 585.2628000000001,
+    "MAE_spp": 264.3528,
+    "MAE_spy": 257.37100000000004,
+    "MAE_sse": 210.34340000000003,
+    "MAE_sseb": 210.34340000000003,
+    "MAE_sy": 570.3313999999999,
+    "MAE_syy": 460.73319999999995,
+    "MFE_n": 1296.0,
+    "MFE_sp": 607.8457999999999,
+    "MFE_spp": 285.1762,
+    "MFE_spy": 281.68019999999996,
+    "MFE_sse": 214.4183,
+    "MFE_sseb": 214.4183,
+    "MFE_sy": 600.7786000000001,
+    "MFE_syy": 492.60230000000007,
+    "MOVE_n": 1299.0,
+    "MOVE_sp": 355479.4385,
+    "MOVE_spp": 98915548.32710001,
+    "MOVE_spy": 124313465.98900001,
+    "MOVE_sse": 82204217.1585,
+    "MOVE_sseb": 82204217.1585,
+    "MOVE_sy": 450464.48000000004,
+    "MOVE_syy": 231915600.80960003,
+    "NBP_U": 57243.0,
+    "NBP_ll": 467.578,
+    "NBP_llb": 467.578,
+    "NBP_n": 676.0,
+    "NBP_pos": 310.0,
+    "NB_n": 1299.0,
+    "NB_sp": 9351.9028,
+    "NB_spp": 77709.6775,
+    "NB_spy": 129206.2395,
+    "NB_sse": 34563077.73850001,
+    "NB_sseb": 34563077.73850001,
+    "NB_sy": 17032.420000000002,
+    "NB_syy": 34743780.5396,
+    "NONE_U": 195781.5,
+    "NONE_ll": 861.3090999999997,
+    "NONE_llb": 861.3090999999997,
+    "NONE_n": 1299.0,
+    "NONE_pos": 809.0,
+    "OTP_U": 45175.0,
+    "OTP_ll": 434.69000000000005,
+    "OTP_llb": 434.69000000000005,
+    "OTP_n": 626.0,
+    "OTP_pos": 310.0,
+    "OT_n": 1299.0,
+    "OT_sp": 11227.255900000002,
+    "OT_spp": 106198.03880000001,
+    "OT_spy": 177140.21149999998,
+    "OT_sse": 51490713.1663,
+    "OT_sseb": 51490713.1663,
+    "OT_sy": 21182.52,
+    "OT_syy": 51738795.5504,
+    "PER_U": 198701.0,
+    "PER_ll": 895.4302,
+    "PER_llb": 895.4302,
+    "PER_n": 1295.0,
+    "PER_pos": 692.0,
+    "RNG_n": 1299.0,
+    "RNG_sp": -251.4729,
+    "RNG_spp": 48.745099999999994,
+    "RNG_spy": 48.917500000000004,
+    "RNG_sse": 235.45729999999998,
+    "RNG_sseb": 235.45729999999998,
+    "RNG_sy": -254.76749999999996,
+    "RNG_syy": 284.54729999999995,
+    "TRD_n": 1299.0,
+    "TRD_sp": 624.7695,
+    "TRD_spp": 300.5997,
+    "TRD_spy": 301.7833,
+    "TRD_sse": 89.44219999999999,
+    "TRD_sseb": 89.44219999999999,
+    "TRD_sy": 627.5674000000001,
+    "TRD_syy": 392.40909999999997,
+    "days": 1575,
+    "oos_days": 1299,
+    "per_n": 1295,
+    "per_s": 12492.400000000001,
+    "per_ss": 136043868.928,
+    "sel_NB": 381,
+    "sel_OT": 918,
+    "sel_none": 0
+   },
+   "ev": {
+    "builder_eod": {
+     "breach": 17.8,
+     "days_med": 35.5,
+     "open": 70.4,
+     "pass": 11.8
+    },
+    "builder_strict": {
+     "breach": 25.2,
+     "days_med": 32.0,
+     "open": 64.5,
+     "pass": 10.3
+    },
+    "rapid": {
+     "breach": 37.1,
+     "days_med": 44.0,
+     "open": 56.1,
+     "pass": 6.9
+    },
+    "starts": 321
+   },
+   "evk": {
+    "2": {
+     "builder_eod": [
+      26.8,
+      42.7
+     ],
+     "builder_strict": [
+      20.9,
+      53.6
+     ],
+     "rapid": [
+      9.3,
+      70.1
+     ]
+    },
+    "3": {
+     "builder_eod": [
+      29.9,
+      48.9
+     ],
+     "builder_strict": [
+      22.4,
+      57.9
+     ],
+     "rapid": [
+      2.5,
+      80.4
+     ]
+    },
+    "5": {
+     "builder_eod": [
+      27.7,
+      55.5
+     ],
+     "builder_strict": [
+      20.6,
+      62.9
+     ],
+     "rapid": [
+      0.0,
+      84.1
+     ]
+    }
+   },
+   "gexp": 18.16,
+   "gross": 13348.5,
+   "long": 5842.96,
+   "n": 735,
+   "net": 12260.7,
+   "per_day": 7.78,
+   "pf": 1.22,
+   "rr_real": -0.06,
+   "short": 6417.74,
+   "split": {
+    "train": {
+     "gross": 4214.5,
+     "n": 356,
+     "net": 3687.62,
+     "pf": 1.13,
+     "weeks": 191,
+     "wk_avg": 19.31,
+     "wk_med": 0.0,
+     "wk_pos": 65,
+     "wk_t": 0.97
+    },
+    "val": {
+     "gross": 9134.0,
+     "n": 379,
+     "net": 8573.08,
+     "pf": 1.3,
+     "weeks": 139,
+     "wk_avg": 61.68,
+     "wk_med": 0.56,
+     "wk_pos": 71,
+     "wk_t": 1.49
+    }
+   },
+   "stop_pts": 79.78,
+   "top": [
+    [
+     "2025-04-09T10:00",
+     "L",
+     3433.52,
+     4.8,
+     "EOD"
+    ],
+    [
+     "2022-02-24T10:13",
+     "L",
+     1202.02,
+     2.0,
+     "EOD"
+    ],
+    [
+     "2020-09-03T10:00",
+     "S",
+     803.02,
+     47.2,
+     "EOD"
+    ],
+    [
+     "2022-04-29T10:28",
+     "S",
+     735.52,
+     1.8,
+     "EOD"
+    ],
+    [
+     "2024-09-03T10:00",
+     "S",
+     708.02,
+     6.6,
+     "EOD"
+    ]
+   ],
+   "tpw": 2.23,
+   "weeks": 330,
+   "win": 44.63,
+   "wk_avg": 37.15,
+   "wk_med": 0.0,
+   "wk_pct": 0.149,
+   "wk_pos": 136,
+   "wk_t": 1.78,
+   "years": {
+    "2020": 335.56,
+    "2021": 2934.22,
+    "2022": 417.84,
+    "2023": 566.92,
+    "2024": 2237.0,
+    "2025": 5769.16
+   }
+  }
+ },
+ "schema": "alpha-terminal.qc-result.v1",
+ "selftest_sha256": "b37fb9221c96e4a1dfa48c17ab9dd6087dedf52a7f72894167bcb00154b6b5f8",
+ "sources": {
+  "files": 24,
+  "mismatched": [],
+  "status": "VERIFIED",
+  "unreadable": []
+ },
+ "window": [
+  "2019-05-07 00:00:00-04:00",
+  "2025-09-01 00:00:00-04:00"
+ ]
+}

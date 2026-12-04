@@ -13,9 +13,23 @@
   },
   "FC1-BASE-B": {
    "added_at": "2026-12-04T14:34:14Z",
-   "history": [],
+   "finished_at": "2026-12-04T14:49:27Z",
+   "history": [
+    {
+     "at": "2026-12-04T14:43:38Z",
+     "from": "queued",
+     "to": "running"
+    },
+    {
+     "at": "2026-12-04T14:49:27Z",
+     "from": "running",
+     "to": "done"
+    }
+   ],
    "id": "FC1-BASE-B",
-   "note": "FC-1 information study + selector, one job per backtest",
+   "note": "QC backtest 91dd445035039312c26bd27e57221538",
+   "result": "results/fc1/runs_BASE_B.json",
+   "result_sha": "b14972f219819cd8",
    "spec": {
     "job": "X:FC:BASE@B",
     "period": "dev",
@@ -23,13 +37,28 @@
     "qc_project": 40263902
    },
    "spec_hash": "0487444def154a72",
-   "status": "queued"
+   "started_at": "2026-12-04T14:43:38Z",
+   "status": "done"
   },
   "FC1-GBM-B": {
    "added_at": "2026-12-04T14:34:15Z",
-   "history": [],
+   "finished_at": "2026-12-04T15:06:57Z",
+   "history": [
+    {
+     "at": "2026-12-04T15:00:58Z",
+     "from": "queued",
+     "to": "running"
+    },
+    {
+     "at": "2026-12-04T15:06:57Z",
+     "from": "running",
+     "to": "done"
+    }
+   ],
    "id": "FC1-GBM-B",
-   "note": "FC-1 information study + selector, one job per backtest",
+   "note": "QC backtest 2663b001f9ccfa9d39147892c154a1f7",
+   "result": "results/fc1/runs_GBM_B.json",
+   "result_sha": "e10e37de720d5b30",
    "spec": {
     "job": "X:FC:GBM@B",
     "period": "dev",
@@ -37,13 +66,28 @@
     "qc_project": 40263902
    },
    "spec_hash": "7cefb2eb6fced408",
-   "status": "queued"
+   "started_at": "2026-12-04T15:00:58Z",
+   "status": "done"
   },
   "FC1-LIN-B": {
    "added_at": "2026-12-04T14:34:14Z",
-   "history": [],
+   "finished_at": "2026-12-04T15:00:58Z",
+   "history": [
+    {
+     "at": "2026-12-04T14:54:36Z",
+     "from": "queued",
+     "to": "running"
+    },
+    {
+     "at": "2026-12-04T15:00:58Z",
+     "from": "running",
+     "to": "done"
+    }
+   ],
    "id": "FC1-LIN-B",
-   "note": "FC-1 information study + selector, one job per backtest",
+   "note": "QC backtest e79abdbad1917a0c5a4b32cce26119a3",
+   "result": "results/fc1/runs_LIN_B.json",
+   "result_sha": "c758572370e0983c",
    "spec": {
     "job": "X:FC:LIN@B",
     "period": "dev",
@@ -51,13 +95,28 @@
     "qc_project": 40263902
    },
    "spec_hash": "d276cc8398f6ae1d",
-   "status": "queued"
+   "started_at": "2026-12-04T14:54:36Z",
+   "status": "done"
   },
   "FC1-SIMPLE-B": {
    "added_at": "2026-12-04T14:34:14Z",
-   "history": [],
+   "finished_at": "2026-12-04T14:54:36Z",
+   "history": [
+    {
+     "at": "2026-12-04T14:49:27Z",
+     "from": "queued",
+     "to": "running"
+    },
+    {
+     "at": "2026-12-04T14:54:36Z",
+     "from": "running",
+     "to": "done"
+    }
+   ],
    "id": "FC1-SIMPLE-B",
-   "note": "FC-1 information study + selector, one job per backtest",
+   "note": "QC backtest 2289ab57f33c5db0fecfd1aa251b219b",
+   "result": "results/fc1/runs_SIMPLE_B.json",
+   "result_sha": "12898d1ea6b7c363",
    "spec": {
     "job": "X:FC:SIMPLE@B",
     "period": "dev",
@@ -65,7 +124,8 @@
     "qc_project": 40263902
    },
    "spec_hash": "8535ad4ce6e142b7",
-   "status": "queued"
+   "started_at": "2026-12-04T14:49:27Z",
+   "status": "done"
   },
   "H1-DEV-F0-B": {
    "added_at": "2026-12-04T03:21:20Z",

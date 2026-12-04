@@ -227,3 +227,11 @@
 {"at": "2026-12-04T14:34:14Z", "event": "add", "id": "FC1-SIMPLE-B", "note": "FC-1 information study + selector, one job per backtest", "spec_hash": "8535ad4ce6e142b7"}
 {"at": "2026-12-04T14:34:14Z", "event": "add", "id": "FC1-LIN-B", "note": "FC-1 information study + selector, one job per backtest", "spec_hash": "d276cc8398f6ae1d"}
 {"at": "2026-12-04T14:34:15Z", "event": "add", "id": "FC1-GBM-B", "note": "FC-1 information study + selector, one job per backtest", "spec_hash": "7cefb2eb6fced408"}
+{"at": "2026-12-04T14:43:38Z", "event": "running", "id": "FC1-BASE-B", "started_at": "2026-12-04T14:43:38Z"}
+{"at": "2026-12-04T14:49:27Z", "event": "done", "finished_at": "2026-12-04T14:49:27Z", "id": "FC1-BASE-B", "note": "QC backtest 91dd445035039312c26bd27e57221538", "result": "results/fc1/runs_BASE_B.json", "result_sha": "b14972f219819cd8"}
+{"at": "2026-12-04T14:49:27Z", "event": "running", "id": "FC1-SIMPLE-B", "started_at": "2026-12-04T14:49:27Z"}
+{"at": "2026-12-04T14:54:36Z", "event": "done", "finished_at": "2026-12-04T14:54:36Z", "id": "FC1-SIMPLE-B", "note": "QC backtest 2289ab57f33c5db0fecfd1aa251b219b", "result": "results/fc1/runs_SIMPLE_B.json", "result_sha": "12898d1ea6b7c363"}
+{"at": "2026-12-04T14:54:36Z", "event": "running", "id": "FC1-LIN-B", "started_at": "2026-12-04T14:54:36Z"}
+{"at": "2026-12-04T15:00:58Z", "event": "done", "finished_at": "2026-12-04T15:00:58Z", "id": "FC1-LIN-B", "note": "QC backtest e79abdbad1917a0c5a4b32cce26119a3", "result": "results/fc1/runs_LIN_B.json", "result_sha": "c758572370e0983c"}
+{"at": "2026-12-04T15:00:58Z", "event": "running", "id": "FC1-GBM-B", "started_at": "2026-12-04T15:00:58Z"}
+{"at": "2026-12-04T15:06:57Z", "event": "done", "finished_at": "2026-12-04T15:06:57Z", "id": "FC1-GBM-B", "note": "QC backtest 2663b001f9ccfa9d39147892c154a1f7", "result": "results/fc1/runs_GBM_B.json", "result_sha": "e10e37de720d5b30"}
