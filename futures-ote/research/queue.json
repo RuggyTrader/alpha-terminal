@@ -229,15 +229,23 @@
   },
   "FC2B-OTF-B": {
    "added_at": "2026-12-04T15:52:24Z",
+   "finished_at": "2026-12-04T16:57:18Z",
    "history": [
     {
      "at": "2026-12-04T16:48:36Z",
      "from": "queued",
      "to": "running"
+    },
+    {
+     "at": "2026-12-04T16:57:18Z",
+     "from": "running",
+     "to": "done"
     }
    ],
    "id": "FC2B-OTF-B",
-   "note": "FC-2B forecast target",
+   "note": "QC backtest (bundle b8d8e30b = commit 2635949), payload 3085 bytes verified in page, joined with qcjoin",
+   "result": "results/fc2/runs_FC2B_OTF_B.json",
+   "result_sha": "1d54a62cb82decb6",
    "spec": {
     "job": "X:FC2B:OTF@B",
     "period": "dev",
@@ -246,11 +254,17 @@
    },
    "spec_hash": "baeb99d0a6f623e5",
    "started_at": "2026-12-04T16:48:36Z",
-   "status": "running"
+   "status": "done"
   },
   "FC2C-BASE-B": {
    "added_at": "2026-12-04T15:52:24Z",
-   "history": [],
+   "history": [
+    {
+     "at": "2026-12-04T16:56:51Z",
+     "from": "queued",
+     "to": "running"
+    }
+   ],
    "id": "FC2C-BASE-B",
    "note": "FC-2C BASE",
    "spec": {
@@ -260,7 +274,8 @@
     "qc_project": 40263902
    },
    "spec_hash": "71ab0925af0bb266",
-   "status": "queued"
+   "started_at": "2026-12-04T16:56:51Z",
+   "status": "running"
   },
   "FC2C-CA-B": {
    "added_at": "2026-12-04T15:52:24Z",
