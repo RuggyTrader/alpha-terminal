@@ -445,166 +445,202 @@ def run_window(bars, ex, lo, hi, kind):
     return (sim.closed, {})
 
 
-# merged from amd/nbdiag.py
-from typing import Dict, List
-PV = 2.0
+# merged from amd/fc2.py
+import math
+from typing import Dict
+try:
+    from amd_ext import _Sim, _days, _mod
+    from amd_unified import _day, LOOK, _sgn
+    from amd_fc import features as fc_features, labels as fc_labels, _lr
+    from amd_xa import xa_root, xa_cov
+except ImportError:
+    from amd_core import _Sim, _days, _mod
+    from amd_model import _day, LOOK, _sgn, xa_root, xa_cov
+    from amd_v2 import features as fc_features, labels as fc_labels, _lr
+XROOTS = ('ES', 'RTY', 'YM', 'ZN', 'VX', '6E', 'GC', 'CL', 'VIX')
+EQ = ('ES', 'RTY', 'YM')
+LAB2 = ('RNG', 'MFE', 'MAE', 'MOVE', 'TRD', 'RET', 'R30', 'PER', 'BRK', 'UPX')
+CLF2 = ('PER', 'BRK', 'UPX')
+MIN_TRAIN, BETA_N, BETA_MIN = (250, 60, 30)
+STORE2: Dict[str, dict] = {}
+NAN = float('nan')
+_ZK = {k: 0 for k in ('nb_rev_ot', 'ot_rev_nb', 'nb_take', 'ot_take', 'nb_busy', 'ot_busy', 'c_block')}
 
-def annotate(bars, trades):
+def _nz(v):
+    return NAN if v is None else float(v)
+
+def _mean(v):
+    v = [x for x in v if x is not None]
+    return sum(v) / len(v) if v else None
+
+def xfeat(day, mo, mp, pairs):
+    R = {r: xa_root(r, day) for r in XROOTS}
+    f = []
+    for r in XROOTS:
+        f += [R[r][0], R[r][1]]
+    es = R['ES']
+    div_es = mo - es[1] if mo is not None and es[1] is not None else None
+    pp = [(x, y) for x, y in pairs if x is not None and y is not None][-BETA_N:]
+    sxx = sum((y * y for x, y in pp))
+    res = None
+    if len(pp) >= BETA_MIN and sxx > 0 and (div_es is not None):
+        res = mo - sum((x * y for x, y in pp)) / sxx * es[1]
+    eq_or = [R[r][1] for r in EQ if R[r][1] is not None]
+    conf = _sgn(mo) * sum((_sgn(x) for x in eq_or)) if mo is not None and eq_or else None
+    div_rty = R['RTY'][1] - es[1] if R['RTY'][1] is not None and es[1] is not None else None
+    lead = mp - es[3] if mp is not None and es[3] is not None else None
+    a1, a0 = (_mean([R[r][1] for r in EQ]), _mean([R[r][0] for r in EQ]))
+    acc = a1 - a0 if a1 is not None and a0 is not None else None
+    xl = _mean([R[r][2] for r in EQ])
+    f += [div_es, res, conf, div_rty, lead, acc, None if xl is None else xl - 0.5]
+    return ([_nz(v) for v in f], es[1])
+
+def _fit2(model, clf, X, Y):
+    mu = sum(Y) / len(Y)
+    if model == 'BASE' or (clf and len(set(Y)) < 2):
+        return lambda x: mu
+    import numpy as np
+    from sklearn.preprocessing import StandardScaler
+    A = np.asarray(X, dtype=float)
+    keep = ~np.all(np.isnan(A), axis=0)
+    A = A[:, keep]
+    sc = StandardScaler().fit(A)
+    Z = sc.transform(A)
+    if model == 'LIN':
+        from sklearn.linear_model import LogisticRegression, Ridge
+        Z = np.nan_to_num(Z, nan=0.0)
+        m = LogisticRegression(C=1.0, max_iter=1000).fit(Z, Y) if clf else Ridge(alpha=1.0).fit(Z, Y)
+        tf = lambda x: np.nan_to_num(sc.transform(np.asarray([x], dtype=float)[:, keep]), nan=0.0)
+    else:
+        from sklearn.ensemble import HistGradientBoostingClassifier as G1, HistGradientBoostingRegressor as G2
+        kw = dict(max_depth=3, learning_rate=0.05, max_iter=200, l2_regularization=1.0, random_state=0)
+        m = (G1 if clf else G2)(**kw).fit(Z, Y)
+        tf = lambda x: sc.transform(np.asarray([x], dtype=float)[:, keep])
+    if clf:
+        return lambda x: float(m.predict_proba(tf(x))[0][1])
+    return lambda x: float(m.predict(tf(x))[0])
+
+def _acc2(dg, st, lab, pm, px, y, mu):
+
+    def g(k, v):
+        dg[f'{lab}_{k}'] = dg.get(f'{lab}_{k}', 0.0) + v
+    g('n', 1)
+    if lab in CLF2:
+        qb = min(max(mu, 1e-06), 1 - 1e-06)
+        g('pos', y)
+        g('llb', -(y * math.log(qb) + (1 - y) * math.log(1 - qb)))
+        ll = {}
+        for v, p in (('M', pm), ('X', px)):
+            q = min(max(p, 1e-06), 1 - 1e-06)
+            ll[v] = -(y * math.log(q) + (1 - y) * math.log(1 - q))
+            g(v + 'll', ll[v])
+            prev = st['oos'].setdefault(lab + v, [])
+            g(v + 'U', sum((1.0 if (p > pp if y else pp > p) else 0.5 if p == pp else 0.0 for pp, yy in prev if yy != y)))
+            prev.append((p, y))
+        d = ll['M'] - ll['X']
+    else:
+        for k, v in (('sy', y), ('syy', y * y), ('sseb', (y - mu) ** 2)):
+            g(k, v)
+        for v, p in (('M', pm), ('X', px)):
+            for k, w in (('sp', p), ('spp', p * p), ('spy', p * y), ('sse', (y - p) ** 2)):
+                g(v + k, w)
+        d = (y - pm) ** 2 - (y - px) ** 2
+    g('sd', d)
+    g('sdd', d * d)
+
+def _day_net(ex, s, e, x):
+    return (s * (x - e) - 2 * ex.stop_slip_ticks * ex.tick) * ex.point_value - 2 * ex.commission_per_side
+
+def _tally(dg, k, net):
+    dg[k + '_n'] = dg.get(k + '_n', 0) + 1
+    dg[k + '_s'] = dg.get(k + '_s', 0.0) + net
+    dg[k + '_ss'] = dg.get(k + '_ss', 0.0) + net * net
+
+def run_fc2(bars, ex, lo, hi, model):
     T, O, H, L, C = (bars['t'], bars['o'], bars['h'], bars['l'], bars['c'])
-    try:
-        from amd_ext import _days
-    except ImportError:
-        from amd_core import _days
-    ends = {}
-    for d, a, b in _days(T, 0, len(T)):
-        for k in range(a, b + 1):
-            ends[k] = (a, b)
-    for x in trades:
-        if x.entry_bar not in ends:
-            continue
-        a, b = ends[x.entry_bar]
-        r, e, q = (x.side, x.entry_bar, x.exit_bar)
-        best, tb = (-1000000000.0, e)
-        for k in range(e, q + 1):
-            fav = H[k] - x.entry if r > 0 else x.entry - L[k]
-            if fav > best:
-                best, tb = (fav, k)
-        adv30 = max((x.entry - L[k] if r > 0 else H[k] - x.entry for k in range(e, min(q, e + 29) + 1)))
-        post_max = max([H[k] - x.exit if r > 0 else x.exit - L[k] for k in range(q + 1, b + 1)] or [0.0])
-        k_prev = e - 31
-        early = r * (x.entry - C[k_prev]) * PV if k_prev >= a else None
-        x.dx = {'t_mfe': tb - e, 'hold': q - e, 'adv30': round(adv30 * PV, 1), 'giveback': round(best * PV - max(x.gross, 0.0), 1), 'post_close': round(r * (C[b] - x.exit) * PV, 1), 'post_max': round(post_max * PV, 1), 'early': None if early is None else round(early, 1), 'day_move': round(r * (C[b] - O[a]) * PV, 1)}
-    return trades
-
-def missed(bars, trades, look=14):
-    T, O, C = (bars['t'], bars['o'], bars['c'])
-    try:
-        from amd_ext import _days, _mod
-    except ImportError:
-        from amd_core import _days, _mod
-    traded = {x.entry_bar for x in trades}
-    hist: List[Dict[int, float]] = []
-    out = []
-    for d, a, b in _days(T, 0, len(T)):
-        op = O[a]
-        moves = {_mod(T[k]) + 1: abs(C[k] / op - 1.0) for k in range(a, b + 1)}
-        if len(hist) >= look and (not any((a <= k <= b for k in traded))):
-            s_close = sum((h.get(max(moves), 0.0) for h in hist[-look:])) / look
-            mv = abs(C[b] - op)
-            out.append((round(mv * PV, 1), round(mv / (op * s_close), 2) if s_close > 0 else None))
-        hist.append(moves)
-    return out
-
-def _bucket(trades, key, edges):
-    out = []
-    for lo, hi in zip(edges[:-1], edges[1:]):
-        v = [x.net for x in trades if key(x) is not None and lo <= key(x) < hi]
-        out.append([lo, hi, len(v), round(sum(v), 1), round(sum(v) / len(v), 2) if v else None])
-    return out
-
-def report(trades, miss, cut):
-    import pandas as pd
-    tr = [x for x in trades if getattr(x, 'dx', None) and getattr(x, 'feat', None)]
-    c = pd.Timestamp(cut)
-    isv = lambda x: pd.Timestamp(x.entry_time).tz_localize(None) >= c
-    w = [x for x in tr if x.net > 0]
-    lo = [x for x in tr if x.net <= 0]
-    s = lambda v: round(sum(v), 1)
-    m = lambda v: round(sum(v) / len(v), 1) if v else None
-    out = {'n': len(tr), 'net': s((x.net for x in tr)), 'gross': s((x.gross for x in tr)), 'costs': s((x.gross - x.net for x in tr)), 'wins': [len(w), s((x.net for x in w))], 'losses': [len(lo), s((x.net for x in lo))]}
-    out['giveback'] = {'all': s((x.dx['giveback'] for x in tr)), 'winners': s((x.dx['giveback'] for x in w)), 'losers_once_up': s((x.dx['giveback'] for x in lo if x.mfe_points * PV >= 50)), 'capture_winners_pct': round(100 * sum((max(x.gross, 0) for x in w)) / max(1e-09, sum((x.mfe_points * PV for x in w))), 1)}
-    out['post_exit'] = {}
-    for rs in sorted({x.reason for x in tr}):
-        g = [x for x in tr if x.reason == rs]
-        out['post_exit'][rs] = [len(g), m([x.dx['post_close'] for x in g]), m([x.dx['post_max'] for x in g]), s((x.net for x in g))]
-    e = [x for x in tr if x.dx['early'] is not None]
-    out['entry_one_check_earlier'] = {'n': len(e), 'avg_$': m([x.dx['early'] for x in e]), 'share_positive_pct': round(100 * sum((x.dx['early'] > 0 for x in e)) / max(1, len(e)), 1)}
-    out['adv_first30_$'] = {'winners': m([x.dx['adv30'] for x in w]), 'losers': m([x.dx['adv30'] for x in lo])}
-    out['t_mfe_min'] = {'winners': m([x.dx['t_mfe'] for x in w]), 'losers': m([x.dx['t_mfe'] for x in lo])}
-    out['hold_min'] = {'winners': m([x.dx['hold'] for x in w]), 'losers': m([x.dx['hold'] for x in lo])}
-
-    def both(key, edges):
-        return {'train': _bucket([x for x in tr if not isv(x)], key, edges), 'val': _bucket([x for x in tr if isv(x)], key, edges)}
-    f = lambda k: lambda x: x.feat.get(k)
-    out['by_move_from_open_bp'] = both(f('move_bp'), [-1000000000.0, 40, 70, 100, 150, 1000000000.0])
-    out['by_disp_sigma'] = both(f('disp_sig'), [-1000000000.0, 0.1, 0.3, 0.6, 1.0, 1000000000.0])
-    out['by_band_pct'] = both(f('band_pct'), [0, 0.35, 0.5, 0.7, 1.0, 9])
-    out['by_minute'] = both(f('minute'), [600, 630, 690, 780, 870, 960])
-    out['by_prev_day_with'] = both(f('trend_prev'), [0, 1, 2])
-    out['by_orb_agree'] = both(f('orb_agree'), [0, 1, 2])
-    out['by_vwap_bp'] = both(f('vwap_bp'), [-1000000000.0, 20, 40, 70, 1000000000.0])
-    out['by_weekday'] = both(lambda x: pd.Timestamp(x.entry_time).weekday(), [0, 1, 2, 3, 4, 5])
-    out['by_day_move_$'] = both(lambda x: x.dx['day_move'], [-1000000000.0, -200, 0, 200, 600, 1000000000.0])
-    keys = ('move_bp', 'disp_sig', 'band_pct', 'minute', 'vwap_bp', 'gap_bp', 'trend_prev')
-    srt = sorted(tr, key=lambda x: x.net)
-    for name, g in (('worst50', srt[:50]), ('best50', srt[-50:]), ('all', tr)):
-        out.setdefault('extremes', {})[name] = {k: m([x.feat[k] for x in g if x.feat.get(k) is not None]) for k in keys}
-        out['extremes'][name]['hold'] = m([x.dx['hold'] for x in g])
-    big = [mv for mv, u in miss if u is not None and u >= 2.0]
-    out['no_trade_days'] = {'n': len(miss), 'move_ge_2_bands': len(big), 'avg_abs_move_$': m([mv for mv, _ in miss]), 'avg_abs_move_big_$': m(big)}
-    return out
-
-def day_rows(bars, lo, hi, look=14):
-    try:
-        from amd_ext import _days, _mod
-    except ImportError:
-        from amd_core import _days, _mod
-    T, O, H, L, C = (bars['t'], bars['o'], bars['h'], bars['l'], bars['c'])
-    V = bars.get('v') or [0.0] * len(C)
-    hist, rows, prev = ([], [], None)
+    V = bars.get('v') or [1.0] * len(C)
+    if model == 'COV':
+        return ([], xa_cov([str(d) for d, a, b in _days(T, 0, hi) if a >= lo]))
+    st = STORE2.setdefault(f'{model}|{ex.name}', {'rec': {}, 'XM': [], 'XX': [], 'Y': {k: [] for k in LAB2}, 'D': [], 'oos': {}, 'pairs': []})
+    rec = st['rec']
+    sim, sh = (_Sim(ex), {'NB': _Sim(ex), 'OT': _Sim(ex)})
+    cost = 2 * ex.commission_per_side + 2 * ex.stop_slip_ticks * ex.tick * ex.point_value
+    dg = {'days': 0, 'oos_days': 0}
+    hist, prev_close, yd, pb, fits, segd = ([], None, 0, None, None, [])
     for d, a, b in _days(T, 0, hi):
         op = O[a]
         moves = {_mod(T[k]) + 1: abs(C[k] / op - 1.0) for k in range(a, b + 1)}
-        at = {_mod(T[k]) + 1: k for k in range(a, b + 1)}
-        if a >= lo and len(hist) >= look and (prev is not None):
-            bp = lambda x: round(10000.0 * (x / op - 1.0))
-            sg = lambda mm: round(100000.0 * sum((h.get(mm, 0.0) for h in hist[-look:])) / look)
-            cm = lambda mm: bp(C[at[mm]]) if mm in at else ''
-            f30 = [k for k in range(a, b + 1) if _mod(T[k]) < 600]
-            on = [k for k in range(prev[1] + 1, a)]
-            rows.append(','.join((str(v) for v in (d, round(op, 4), bp(prev[0]), cm(600), cm(630), cm(720), cm(930), bp(C[b]), bp(max(H[a:b + 1])), bp(min(L[a:b + 1])), bp(max((H[k] for k in f30))), bp(min((L[k] for k in f30))), bp(max((H[k] for k in on))) if on else '', bp(min((L[k] for k in on))) if on else '', round(sum((V[k] or 0 for k in f30))), round(sum((V[k] or 0 for k in range(a, b + 1)))), sg(600), sg(930)))))
+        yd0, yd = (yd, _sgn(C[b] - O[a]))
+        sig = {mm: sum((hh.get(mm, 0.0) for hh in hist[-LOOK:])) / LOOK for mm in moves} if len(hist) >= LOOK and prev_close is not None else None
+        ctx = {'op': op, 'pc': prev_close, 'sig': sig, 'yd0': yd0}
+        nets, ntr = ({}, {})
+        for m, s0 in sh.items():
+            n0 = len(s0.closed)
+            _day(bars, ex, s0, a, b, ctx, m, {m}, dict(_ZK))
+            nets[m], ntr[m] = (round(sum((x.net for x in s0.closed[n0:])), 2), len(s0.closed) > n0)
+        past = [rec[x] for x in sorted(rec) if x < d]
+        ok_day = len(past) >= 22 and b - a > 60
+        orl = math.log(C[a + 29] / O[a]) if ok_day else None
+        if ok_day:
+            so = _mean([abs(r['orl']) for r in past[-20:] if r.get('orl') is not None])
+            sr = _mean([abs(r['rdl']) for r in past[-20:]])
+            mo = orl / so if so else None
+            mp = past[-1]['rdl'] / sr if sr else None
+            xm = fc_features(bars, a, pb, past)
+            xf, es_or = xfeat(str(d), mo, mp, st['pairs'])
+            xx = xm + xf
+        if a >= lo:
+            dg['days'] += 1
+            segd.append(str(d))
+            if fits is None:
+                ok = [i for i, dd in enumerate(st['D']) if dd < d]
+                fits = {}
+                if len(ok) >= MIN_TRAIN:
+                    for lab in LAB2:
+                        rows = [i for i in ok if st['Y'][lab][i] is not None]
+                        if len(rows) >= 50:
+                            Y = [st['Y'][lab][i] for i in rows]
+                            fits[lab] = (_fit2(model, lab in CLF2, [st['XM'][i] for i in rows], Y), _fit2(model, lab in CLF2, [st['XX'][i] for i in rows], Y), sum(Y) / len(Y))
+            if ok_day:
+                atr = sum((r['rng'] for r in past[-20:])) / 20
+                y0 = fc_labels(bars, a, b, ex, atr, nets['NB'], nets['OT'], ntr['NB'], ntr['OT'])
+                e = O[a + 30]
+                y = {k: y0[k] for k in ('RNG', 'MFE', 'MAE', 'MOVE', 'TRD', 'PER', 'BRK')}
+                y['RET'], y['R30'] = ((C[b] - e) / atr, (C[a + 59] - e) / atr)
+                y['UPX'] = 1 if _day_net(ex, 1, e, C[b]) > 0 else 0
+                if fits:
+                    dg['oos_days'] += 1
+                    pr = {lab: (fm(xm), fx(xx), mu) for lab, (fm, fx, mu) in fits.items()}
+                    for lab, (pm, px, mu) in pr.items():
+                        if y[lab] is not None:
+                            _acc2(dg, st, lab, pm, px, y[lab], mu)
+                    _tally(dg, 'tl', _day_net(ex, 1, e, C[b]))
+                    for lab, k, xe in (('RET', 't', C[b]), ('R30', 't3', C[a + 59])):
+                        if lab not in pr:
+                            continue
+                        for v, p in (('m', pr[lab][0]), ('x', pr[lab][1])):
+                            if abs(p) * atr * ex.point_value > cost:
+                                s = 1 if p > 0 else -1
+                                _tally(dg, k + v, _day_net(ex, s, e, xe))
+                                if k == 't' and v == 'x':
+                                    sim.enter(a + 30, T[a + 30], s, e, None, None)
+                                    for j in range(a + 30, b + 1):
+                                        sim.bar(j, T[j], O[j], H[j], L[j], C[j], first=j == a + 30)
+                                    sim.market_exit(b, T[b], C[b], 'EOD')
+                st['XM'].append(xm)
+                st['XX'].append(xx)
+                st['D'].append(d)
+                for lab in LAB2:
+                    st['Y'][lab].append(y[lab])
+        if d not in rec:
+            rv2 = sum((_lr(C, j) ** 2 for j in range(a + 1, b + 1)))
+            rec[d] = {'d': d, 'rng': max(H[a:b + 1]) - min(L[a:b + 1]), 'lv': math.log(rv2) if rv2 > 0 else -20.0, 'orv': sum(V[a:a + 30]), 'c': C[b], 'ret': C[b] - O[a], 'nb': nets['NB'], 'ot': nets['OT'], 'cl': (C[b] - min(L[a:b + 1])) / (max(H[a:b + 1]) - min(L[a:b + 1])) if max(H[a:b + 1]) > min(L[a:b + 1]) else 0.5, 'orl': math.log(C[a + 29] / O[a]) if b - a > 30 else None, 'rdl': math.log(C[b] / O[a])}
+            if ok_day:
+                st['pairs'].append((mo, es_or))
         hist.append(moves)
-        prev = (C[b], b)
-    return rows
-
-def day_summary(rows, trades, cut, look=14):
-    import pandas as pd
-    c = pd.Timestamp(cut).date()
-    nb = {}
-    for x in trades:
-        d = (pd.Timestamp(x.exit_time).tz_localize(None) + pd.Timedelta(hours=6)).date()
-        nb[d] = nb.get(d, 0.0) + x.net
-    D, v30h = ([], [])
-    for r in rows:
-        f = r.split(',')
-        d = pd.Timestamp(f[0]).date()
-        num = lambda i: float(f[i]) if f[i] != '' else None
-        pc, c10, c1030, cl, s10, s930, v30 = (num(2), num(3), num(4), num(7), num(16), num(17), num(14))
-        onh, onl = (num(12), num(13))
-        if None in (c10, c1030, cl) or not s10 or (not s930):
-            v30h.append(v30 or 0.0)
-            continue
-        vr = v30 / (sum(v30h[-look:]) / look) if len(v30h) >= look and sum(v30h[-look:]) > 0 else None
-        v30h.append(v30 or 0.0)
-        dirn = 1 if c1030 > 0 else -1 if c1030 < 0 else 0
-        s10b, s930b = (s10 / 10.0, s930 / 10.0)
-        D.append({'d': d, 'val': d >= c, 'gap': -pc, 'gap_with': -pc * dirn, 'disp10': c10 / s10b, 'disp1030': c1030 / s10b, 'persist': 1.0 if c10 * c1030 > 0 else 0.0, 'onr': (onh - onl) / s10b if onh is not None and onl is not None else None, 'vr': vr, 's10': s10b, 'cont': dirn * (cl - c1030), 'trend': 100.0 * (abs(cl) > 2 * s930b), 'nb': nb.get(d, 0.0)})
-    out = {'days': [sum((not x['val'] for x in D)), sum((x['val'] for x in D))]}
-    for feat in ('gap', 'gap_with', 'disp10', 'disp1030', 'persist', 'onr', 'vr', 's10'):
-        tr = sorted((abs(x[feat]) if feat in ('disp10', 'disp1030') else x[feat] for x in D if not x['val'] and x[feat] is not None))
-        if not tr:
-            continue
-        key = (lambda x: abs(x[feat])) if feat in ('disp10', 'disp1030') else lambda x: x[feat]
-        edges = sorted(set([tr[int(q * (len(tr) - 1))] for q in (0.2, 0.4, 0.6, 0.8)])) if feat != 'persist' else [0.5]
-        res = {}
-        for part in ('train', 'val'):
-            rowsb = []
-            for b in range(len(edges) + 1):
-                lo_, hi_ = (edges[b - 1] if b else -1e+18, edges[b] if b < len(edges) else 1e+18)
-                g = [x for x in D if x['val'] == (part == 'val') and x[feat] is not None and (lo_ <= key(x) < hi_)]
-                if g:
-                    m = lambda k: round(sum((x[k] for x in g)) / len(g), 1)
-                    rowsb.append([len(g), m('cont'), m('trend'), m('nb')])
-            res[part] = rowsb
-        out[feat] = {'edges': [round(e, 2) for e in edges], **res}
-    return out
+        prev_close, pb = (C[b], b)
+    dg.update(xa_cov(segd))
+    for k in list(dg):
+        if isinstance(dg[k], float):
+            dg[k] = round(dg[k], 4)
+    return (sim.closed, dg)

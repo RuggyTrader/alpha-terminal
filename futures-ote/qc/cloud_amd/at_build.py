@@ -5,12 +5,12 @@ cloud and stops on any difference. SELFTEST_SHA256: fingerprint of at_stream.sel
 """
 MANIFEST = {
     "amd_core.py": "2bb5250cf291711473c5fd4b7d4f5913cb233ef6403df38097ec05100c49571e",
-    "amd_model.py": "d8c43bdb4e71c9f1939070b5ce5ca8402a46e79be4513c06ff5f79fafb909da3",
-    "amd_study.py": "f616650482ff1b9ae436893b72cff13bd91d800061fe462838c8e0bb7acc4373",
-    "amd_v2.py": "0ea128a6c05adab9d878369e12404aa1192f978fee70765ac430740a2c2c87d3",
+    "amd_model.py": "7f6ddb12c234e9b94c23a427043652d3752e1a4272eb6fc608d0ed24bd2bee29",
+    "amd_study.py": "8836fd8a456c0e051d2c8c827e26d2c7fce1c626a025016ea347b4cfa019d638",
+    "amd_v2.py": "ed6a0f27e582190056a46850569c75b71698bb6c11aacf7ee4bb8764382f9184",
     "at_config.py": "e48f0383c6face2838a4839e269907570af59da8d1982f1317329e4b448566ba",
     "at_stream.py": "23ba01a9a10240577f46fc0818d495833ac48ca748e0614c9d762191ee7eca04",
-    "main.py": "792a8ba71bf6c1ac80e7a9b81b26c067099977b3af37f6a4b624d69dfe4a5387",
+    "main.py": "a055d61806343af6700b9c0ce2c3dc91ba2415c39beb89bdd8b80d35500aab66",
     "mffu_account.py": "107b79c81dd7766d0ac93ab1ce9ee97e5399dbed9b0435414c0a1cb6caca03f2",
     "mffu_calendar.py": "67f2d1821b433055d7b25feaf13ec95785af74a75b99c15dd864d4cbe22cc282",
     "mffu_compliance.py": "91cfb7f0687bbca3b8a2e168b7e6ee558205a67fc2987e744e3b115d9ea6f03a",
@@ -29,5 +29,5 @@ MANIFEST = {
     "ote_rolls.py": "48667775f6e6582ed9b753e1bf0358e5a5e82b701a2208851ddcaf6309974342",
     "ote_strategy.py": "cac5cabd38472f5e459e7ff6dae080180df9198924612b3c1e8ca9c7b27953d1",
 }
-BUNDLE_SHA256 = "9d499eb63172b3913640c8078b489b177728081714d42609ed57feac57c5167a"
+BUNDLE_SHA256 = "b1656e7dc0b860ce73ba982d9e158e18dbb14a19843b71c82f07faa0ea123248"
 SELFTEST_SHA256 = "b37fb9221c96e4a1dfa48c17ab9dd6087dedf52a7f72894167bcb00154b6b5f8"

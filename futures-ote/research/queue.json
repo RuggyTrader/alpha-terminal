@@ -127,6 +127,21 @@
    "started_at": "2026-12-04T14:49:27Z",
    "status": "done"
   },
+  "FC2A-COV": {
+   "added_at": "2026-12-04T15:35:57Z",
+   "history": [],
+   "id": "FC2A-COV",
+   "note": "FC-2A data-availability probe (no model, no labels)",
+   "spec": {
+    "job": "X:FC2:COV@B",
+    "period": "dev",
+    "purpose": "data availability probe: session counts only",
+    "qc_project": 40263902,
+    "xa": "ES,RTY,YM,ZN,VX,6E,GC,CL,VIX,DX"
+   },
+   "spec_hash": "338780e23548048a",
+   "status": "queued"
+  },
   "H1-DEV-F0-B": {
    "added_at": "2026-12-04T03:21:20Z",
    "finished_at": "2026-12-04T03:45:22Z",

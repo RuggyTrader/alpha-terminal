@@ -100,10 +100,13 @@ def build():
         files["amd_core.py"] = normalized(rewrite(stripped("amd/core.py"), "amd") + hdr % "amd/ext.py" + rewrite(stripped("amd/ext.py", True), "amd"))
         files["amd_study.py"] = normalized(rewrite(stripped("amd/study.py"), "amd") + hdr % "amd/nbx.py" + rewrite(stripped("amd/nbx.py", True), "amd")
                                            + hdr % "amd/ext3.py" + rewrite(stripped("amd/ext3.py", True), "amd")
-                                           + hdr % "amd/nbdiag.py" + rewrite(stripped("amd/nbdiag.py", True), "amd"))
+                                           + hdr % "amd/fc2.py" + rewrite(stripped("amd/fc2.py", True), "amd"))
         files["amd_model.py"] = normalized(rewrite(stripped("amd/model.py"), "amd") + hdr % "amd/plans.py" + rewrite(stripped("amd/plans.py", True), "amd")
                                             + hdr % "amd/unified.py" + rewrite(stripped("amd/unified.py", True), "amd")
-                                            + hdr % "amd/pred.py" + rewrite(stripped("amd/pred.py", True), "amd"))
+                                            + hdr % "amd/xa.py" + rewrite(stripped("amd/xa.py", True), "amd"))
+        # FC-2A (2026-12-04): amd/nbdiag.py (NB-1 diagnosis, done) and amd/pred.py (PRED-1, rejected) are left out of the
+        # cloud copy to make room for amd/fc2.py (amd_study.py) and amd/xa.py (amd_model.py); both stay in the repo, and
+        # their jobs fail with ImportError in the cloud until re-added.
         # amd/ext2.py (research batch R2), amd/nbexit.py and amd/fc.py (FC-1) ride in amd_v2.py; amd/pred.py moved to amd_model.py (FC-1)
         files["amd_v2.py"] = normalized(rewrite(stripped("amd/v2.py"), "amd") + hdr % "amd/ext2.py" + rewrite(stripped("amd/ext2.py", True), "amd")
                                         + hdr % "amd/nbexit.py" + rewrite(stripped("amd/nbexit.py", True), "amd")

@@ -235,3 +235,4 @@
 {"at": "2026-12-04T15:00:58Z", "event": "done", "finished_at": "2026-12-04T15:00:58Z", "id": "FC1-LIN-B", "note": "QC backtest e79abdbad1917a0c5a4b32cce26119a3", "result": "results/fc1/runs_LIN_B.json", "result_sha": "c758572370e0983c"}
 {"at": "2026-12-04T15:00:58Z", "event": "running", "id": "FC1-GBM-B", "started_at": "2026-12-04T15:00:58Z"}
 {"at": "2026-12-04T15:06:57Z", "event": "done", "finished_at": "2026-12-04T15:06:57Z", "id": "FC1-GBM-B", "note": "QC backtest 2663b001f9ccfa9d39147892c154a1f7", "result": "results/fc1/runs_GBM_B.json", "result_sha": "e10e37de720d5b30"}
+{"at": "2026-12-04T15:35:57Z", "event": "add", "id": "FC2A-COV", "note": "FC-2A data-availability probe (no model, no labels)", "spec_hash": "338780e23548048a"}

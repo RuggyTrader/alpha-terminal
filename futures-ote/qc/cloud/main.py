@@ -50,6 +50,13 @@ class AlphaTerminalMffuResearch(QCAlgorithm):
                 raise Exception("aux roots are only for mode=amd, period=dev research")
             import amd_model
             amd_model.AUX_ROOTS[:] = self._aux
+        self._xa = [r.strip().upper() for r in (self.get_parameter("xa") or "").split(",") if r.strip() and r.strip() != "-"]
+        if self._xa:                                                            # FC-2A cross-asset information (amd/xa.py)
+            if self._mode != "amd" or self._period != "dev":
+                raise Exception("xa roots are only for mode=amd, period=dev research")
+            import amd_model
+            amd_model.xa_reset()
+            amd_model.XA_ROOTS[:] = self._xa
         if self._jobs_spec in ("-", "none"):                                     # the IDE needs a value; coverage takes no jobs
             self._jobs_spec = ""
         self._plan = at_stream.plan(self._mode, self._period, at_config)       # raises if unsealed or not pre-registered
@@ -110,6 +117,25 @@ class AlphaTerminalMffuResearch(QCAlgorithm):
                                  contract_depth_offset=0)
             fa.set_filter(0, 200)
 
+        XAM = {"ES": ("Indices", "SP_500_E_MINI"), "RTY": ("Indices", "RUSSELL_2000_E_MINI"), "YM": ("Indices", "DOW_30_E_MINI"),
+               "ZN": ("Financials", "Y_10_TREASURY_NOTE"), "VX": ("Indices", "VIX"), "6E": ("Currencies", "EUR"),
+               "GC": ("Metals", "GOLD"), "CL": ("Energies", "CRUDE_OIL_WTI"), "DX": ("Currencies", "USD")}
+        self._xa_sym = {}
+        for r in self._xa:                                                      # unavailable roots are reported, never faked
+            try:
+                if r == "VIX":
+                    sec = self.add_index("VIX", Resolution.MINUTE, fill_forward=False)
+                    self._xa_sym[sec.symbol] = "VIX"
+                    continue
+                g3, a3 = XAM[r]
+                fx = self.add_future(getattr(getattr(Futures, g3), a3), Resolution.MINUTE, fill_forward=False, extended_market_hours=True,
+                                     data_normalization_mode=DataNormalizationMode.RAW, data_mapping_mode=DataMappingMode.OPEN_INTEREST,
+                                     contract_depth_offset=0)
+                fx.set_filter(0, 120)
+                self._xa_sym[fx.symbol.id.symbol.upper()] = r
+            except Exception:
+                amd_model.XA_META["missing"].append(r)
+
         self._news = NewsCalendar.official(at_config.NEWS_VARIANT)
         jobs = [] if self._mode == "coverage" else at_stream.make_jobs(self._mode, self._jobs_spec, INSTRUMENTS[self._root], self._news)
         self._stream = at_stream.Stream(self._root, self._plan["lo"], self._plan["hi"], jobs, extra=self._extra,
@@ -125,10 +151,21 @@ class AlphaTerminalMffuResearch(QCAlgorithm):
             return self._on_ticks(data)
         t_ns = (_calendar.timegm(self.utc_time.timetuple()) - 60) * 1_000_000_000   # minute bar start (UTC)
         for symbol, bar in data.bars.items():
+            if self._xa and symbol.security_type == SecurityType.INDEX and symbol in self._xa_sym:
+                if not bar.is_fill_forward:                                     # FC-2A: cash index (bar END time, New York)
+                    import amd_model
+                    amd_model.xa_bar("VIX", "IDX", self.time, float(bar.open), float(bar.high), float(bar.low), float(bar.close), 0.0)
+                continue
             if symbol.security_type != SecurityType.FUTURE or symbol.is_canonical():
                 continue                                                        # individual contracts only
             if bar.is_fill_forward:
                 self._ff += 1
+                continue
+            if self._xa and symbol.id.symbol.upper() in self._xa_sym and symbol.id.symbol.upper() != self._root:
+                import amd_model                                                # FC-2A: futures contract bars (bar END time, New York)
+                e = symbol.id.date
+                amd_model.xa_bar(self._xa_sym[symbol.id.symbol.upper()], f"{e.year}{e.month:02d}{e.day:02d}", self.time, float(bar.open),
+                                 float(bar.high), float(bar.low), float(bar.close), float(bar.volume))
                 continue
             e = symbol.id.date                                                  # contract expiry (3rd Friday of the contract month)
             if self._aux and symbol.id.symbol.upper() != self._root:

@@ -266,13 +266,15 @@ def parse_x(item: str) -> Dict[str, Any]:
         return {'kind': 'pred', 'model': p[1]}
     if p[0] == 'FC' and len(p) > 1 and (p[1] in ('BASE', 'SIMPLE', 'LIN', 'GBM')):
         return {'kind': 'fc', 'model': p[1]}
+    if p[0] == 'FC2' and len(p) > 1 and (p[1] in ('COV', 'LIN', 'GBM')):
+        return {'kind': 'fc2', 'model': p[1]}
     if p[0] == 'U' and len(p) > 1 and (p[1] in ('NB', 'OT', 'A', 'B', 'C', 'D', 'E', 'F', 'G', 'FH', 'F0', 'FI', 'FR')):
         return {'kind': 'unified', 'pol': p[1]}
     return _parse0(item)
 
 def run_x(bars, ex, window, cfg):
     k0 = cfg['kind']
-    if k0 not in ('noise_x', 'orb_x', 'imom_g', 'imom_b', 'cooc', 'noise_exit', 'overnight', 'pred', 'unified', 'fc'):
+    if k0 not in ('noise_x', 'orb_x', 'imom_g', 'imom_b', 'cooc', 'noise_exit', 'overnight', 'pred', 'unified', 'fc', 'fc2'):
         return _run0(bars, ex, window, cfg)
     T = bars['t']
     lo, hi = (0, len(T))
@@ -301,6 +303,12 @@ def run_x(bars, ex, window, cfg):
         except ImportError:
             from amd_v2 import run_fc
         tr, dg = run_fc(bars, ex, lo, hi, cfg['model'])
+    elif k0 == 'fc2':
+        try:
+            from amd_fc2 import run_fc2
+        except ImportError:
+            from amd_study import run_fc2
+        tr, dg = run_fc2(bars, ex, lo, hi, cfg['model'])
     elif k0 == 'unified':
         try:
             from amd_unified import run_unified
