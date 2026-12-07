@@ -91,18 +91,22 @@ function Banners() {
   );
 }
 
-const NAV: { to: string; label: string; icon: IconName; end?: boolean }[] = [
+// The redesign's five destinations. Advanced pages keep their own routes and highlight the tab they belong to.
+export const NAV: { to: string; label: string; icon: IconName; end?: boolean }[] = [
   { to: "/", label: "Home", icon: "home", end: true },
-  { to: "/bots", label: "Bots", icon: "bolt" },
   { to: "/trades", label: "Trades", icon: "trades" },
-  { to: "/activity", label: "Activity", icon: "activity" },
-  { to: "/performance", label: "Results", icon: "chart" },
+  { to: "/alpha", label: "ALPHA", icon: "bolt" },
+  { to: "/results", label: "Results", icon: "chart" },
   { to: "/settings", label: "Settings", icon: "settings" },
 ];
+const SECTION_TAB: Record<string, string> = {
+  bots: "/alpha", activity: "/alpha", engine: "/alpha", mirror: "/alpha", research: "/alpha",
+  performance: "/results", portfolio: "/settings",
+};
 
-function activeIndex(pathname: string): number {
+export function activeIndex(pathname: string): number {
   const first = pathname.split("/")[1] ?? "";
-  const seg = "/" + (["mirror", "research", "engine", "portfolio"].includes(first) ? "settings" : first); // advanced pages are reached from Settings
+  const seg = SECTION_TAB[first] ?? "/" + first;
   const i = NAV.findIndex((n) => n.to === seg);
   return i < 0 ? 0 : i;
 }
@@ -129,10 +133,11 @@ export function BottomNav() {
 
   return (
     <nav className="bnav" aria-label="Main">
+      <div className="bnav-brand" aria-hidden><Mark size={28} /><b>ALPHA TERMINAL</b><span>PAPER</span></div>
       <div className="bnav-in" ref={inner}>
         <i className="bnav-ind" style={ind} aria-hidden />
-        {NAV.map((n) => (
-          <NavLink key={n.to} to={n.to} end={n.end} data-nav className={({ isActive }) => `bnav-item${isActive ? " on" : ""}`}>
+        {NAV.map((n, i) => (
+          <NavLink key={n.to} to={n.to} end={n.end} data-nav aria-current={i === idx ? "page" : undefined} className={() => `bnav-item${i === idx ? " on" : ""}`}>
             <Icon name={n.icon} size={22} />
             <span>{n.label}</span>
           </NavLink>

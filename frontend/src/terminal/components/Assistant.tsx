@@ -4,7 +4,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { answer, type Answer } from "../assistant";
-import { ASK_EVENT, type AskRequest } from "../askAlpha";
+import { ASK_EVENT, OPEN_ASSISTANT_EVENT, type AskRequest } from "../askAlpha";
 import { answerTrade, isFleetQuestion } from "../tradeAssistant";
 import type { TradeView } from "../tradeStory";
 import { useFleet } from "../fleetStore";
@@ -31,8 +31,10 @@ export function AssistantDrawer() {
       setTrade(req.trade); setOpen(true);
       if (req.question) { const q0 = req.question; setMsgs((m) => [...m, { q: q0, a: answerTrade(q0, req.trade) }].slice(-30)); }
     };
+    const plain = () => setOpen(true);
     window.addEventListener(ASK_EVENT, on);
-    return () => window.removeEventListener(ASK_EVENT, on);
+    window.addEventListener(OPEN_ASSISTANT_EVENT, plain);
+    return () => { window.removeEventListener(ASK_EVENT, on); window.removeEventListener(OPEN_ASSISTANT_EVENT, plain); };
   }, []);
   useEffect(() => { if (open) refresh(); }, [open]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { end.current?.scrollIntoView({ block: "end" }); }, [msgs]);

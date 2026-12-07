@@ -15,7 +15,6 @@ import { useFleet } from "../fleetStore";
 import { StatusBadge } from "../components/ui";
 import { useDash } from "../store";
 import { PAPER_FILL_DISCLOSURE } from "../disclosures";
-import { THEME_LABEL, THEME_PREFS, useThemePref } from "../theme";
 import { NotificationSettings } from "../components/NotificationSettings";
 
 function Group({ n, title, sub, children }: { n: number; title: string; sub?: string; children: ReactNode }) {
@@ -47,19 +46,12 @@ function Fold({ title, children }: { title: string; children: ReactNode }) {
   );
 }
 
+/** The redesign uses one identity (pure black with orange accents) on every device, so there is no theme picker. */
 function AppearanceGroup() {
-  const [pref, setPref] = useThemePref();
-  const idx = THEME_PREFS.indexOf(pref);
   return (
     <section className="sg" aria-label="Appearance">
       <h2 className="sg-t"><span className="sg-n">4</span>Appearance</h2>
-      <p className="sg-sub">Stored on this device. System follows your phone's light or dark setting.</p>
-      <div className="seg" role="radiogroup" aria-label="Theme" style={{ ["--i" as string]: idx, ["--n" as string]: THEME_PREFS.length }}>
-        <span className="seg-pill" aria-hidden />
-        {THEME_PREFS.map((t) => (
-          <button key={t} type="button" role="radio" aria-checked={pref === t} className={`m-press${pref === t ? " on" : ""}`} onClick={() => setPref(t)}>{THEME_LABEL[t]}</button>
-        ))}
-      </div>
+      <p className="sg-sub">ALPHA TERMINAL uses its black and orange theme on every device. Rolling numbers and the opening flash follow your device's reduced-motion setting.</p>
     </section>
   );
 }
