@@ -1,11 +1,16 @@
-// Settings: six sections, in the owner's order.
-//   1 Account & wallets   2 Bots & risk   3 Notifications   4 Appearance   5 Security   6 Advanced
+// Settings, in the approved structure:
+//   1 Account & wallets   2 Bots & risk   3 Notifications   4 Appearance   5 P&L card   6 Data connections   7 Security   8 Advanced
 // Editable values say so and link to where they are changed (with the passphrase); everything else is read-only.
 // Broker configuration, infrastructure and diagnostics live under Advanced. No credential is ever shown.
 
 import { AssetLogo } from "../components/AssetLogo";
-import type { ReactNode } from "react";
-import { Link } from "react-router-dom";
+import { useEffect, useState, type ReactNode } from "react";
+import { Link, useLocation } from "react-router-dom";
+import { useAlphaAccount } from "../alpha/data";
+import { useMotionPreference } from "../alpha/motionPref";
+import { loadNotifyPrefs, NOTIFY_CATEGORIES, saveNotifyPrefs, type NotifyCategory } from "../alpha/notify";
+import { loadPresets } from "../alpha/share";
+import { ShareEditor } from "../alpha/ShareEditor";
 import { Icon } from "../../components/icons";
 import { engineStatus } from "../bots";
 import { connectionLabel } from "../classify";
@@ -15,15 +20,13 @@ import { useFleet } from "../fleetStore";
 import { StatusBadge } from "../components/ui";
 import { useDash } from "../store";
 import { PAPER_FILL_DISCLOSURE } from "../disclosures";
-import { THEME_LABEL, THEME_PREFS, useThemePref } from "../theme";
 import { NotificationSettings } from "../components/NotificationSettings";
 import { WalletOverview } from "../components/WalletOverview";
-import { setCompanion, setMotion, usePrefs } from "../prefs";
 import { TRIAL_DISPLAY_NAME } from "../botNames";
 
-function Group({ n, title, sub, children }: { n: number; title: string; sub?: string; children: ReactNode }) {
+function Group({ n, title, sub, children, id }: { n: number; title: string; sub?: string; children: ReactNode; id?: string }) {
   return (
-    <section className="sg" aria-label={title}>
+    <section className="sg" aria-label={title} id={id}>
       <h2 className="sg-t"><span className="sg-n">{n}</span>{title}</h2>
       {sub ? <p className="sg-sub">{sub}</p> : null}
       <div className="card sg-card">{children}</div>
@@ -50,36 +53,60 @@ function Fold({ title, children }: { title: string; children: ReactNode }) {
   );
 }
 
+/** One black-and-orange identity on every device (no theme picker); motion follows the device or can be reduced here. */
 function AppearanceGroup() {
-  const [pref, setPref] = useThemePref();
-  const prefs = usePrefs();
-  const idx = THEME_PREFS.indexOf(pref);
+  const [motion, setMotion] = useMotionPreference();
   return (
-    <section className="sg" aria-label="Appearance">
+    <section className="sg" aria-label="Appearance" id="appearance">
       <h2 className="sg-t"><span className="sg-n">4</span>Appearance</h2>
-      <p className="sg-sub">Stored on this device. System follows your phone's light or dark setting.</p>
-      <div className="seg" role="radiogroup" aria-label="Theme" style={{ ["--i" as string]: idx, ["--n" as string]: THEME_PREFS.length }}>
-        <span className="seg-pill" aria-hidden />
-        {THEME_PREFS.map((t) => (
-          <button key={t} type="button" role="radio" aria-checked={pref === t} className={`m-press${pref === t ? " on" : ""}`} onClick={() => setPref(t)}>{THEME_LABEL[t]}</button>
-        ))}
-      </div>
-      <div className="card sg-card sg-prefs">
-        <div className="li">
-          <span>Animations<i className="sg-edit"> · this device</i></span>
-          <span className="sg-toggle" role="radiogroup" aria-label="Animations">
-            {(["full", "reduced"] as const).map((m) => <button key={m} type="button" role="radio" aria-checked={prefs.motion === m} className={`chip ${prefs.motion === m ? "on" : ""}`} onClick={() => setMotion(m)}>{m === "full" ? "Full" : "Reduced"}</button>)}
-          </span>
+      <p className="sg-sub">ALPHA TERMINAL uses its black and orange theme on every device.</p>
+      <div className="card sg-card">
+        <div className="li li-wrap">
+          <span>Motion<i className="sg-edit"> · this device</i><small className="sg-small">Rolling numbers, the opening flash, chart and win-rate animations</small></span>
+          <div className="ax-unit" role="radiogroup" aria-label="Motion">
+            <button type="button" role="radio" aria-checked={motion === "system"} className={motion === "system" ? "on" : ""} onClick={() => setMotion("system")}>Device setting</button>
+            <button type="button" role="radio" aria-checked={motion === "reduce"} className={motion === "reduce" ? "on" : ""} onClick={() => setMotion("reduce")}>Reduced</button>
+          </div>
         </div>
-        <div className="li">
-          <span>Talking globe on Home<i className="sg-edit"> · this device</i></span>
-          <span className="sg-toggle" role="radiogroup" aria-label="Talking globe">
-            {(["on", "off"] as const).map((c) => <button key={c} type="button" role="radio" aria-checked={prefs.companion === c} className={`chip ${prefs.companion === c ? "on" : ""}`} onClick={() => setCompanion(c)}>{c === "on" ? "On" : "Off"}</button>)}
-          </span>
-        </div>
-        <p className="li-note">Reduced animations also apply automatically when your device asks for reduced motion. The globe only repeats facts from your records.</p>
       </div>
     </section>
+  );
+}
+
+/** In-app bell categories (this device). Phone push notifications have their own settings below. */
+function InAppNotifications() {
+  const [prefs, setPrefs] = useState(() => loadNotifyPrefs());
+  const toggle = (id: NotifyCategory, on: boolean) => {
+    const next = { ...prefs, off: on ? prefs.off.filter((x) => x !== id) : [...prefs.off, id] };
+    setPrefs(next); saveNotifyPrefs(next);
+    window.dispatchEvent(new Event("alpha:notify-prefs"));
+  };
+  return (
+    <div className="card sg-card">
+      <p className="li-note">The bell in the header lists these events as they are reported. Nothing is invented.</p>
+      {NOTIFY_CATEGORIES.map((c) => (
+        <label key={c.id} className="remember nt-row">
+          <input type="checkbox" checked={!prefs.off.includes(c.id)} onChange={(e) => toggle(c.id, e.target.checked)} />
+          <span className="remember-switch" aria-hidden />
+          <span className="remember-text"><b>{c.label}</b><small>{c.sub}</small></span>
+        </label>
+      ))}
+    </div>
+  );
+}
+
+function CardGroup() {
+  const acct = useAlphaAccount();
+  const [open, setOpen] = useState(false);
+  const n = loadPresets().length;
+  return (
+    <Group n={5} title="P&L card" sub="Design of the shareable PAPER P&L image. Figures always come from verified trades." id="pnl-card">
+      <Row k="Saved presets">{n}</Row>
+      <div className="li"><span>Backgrounds, fonts, layout, identity and presets<i className="sg-edit"> · editable</i></span>
+        <button type="button" className="btn btn-sm m-press" onClick={() => setOpen(true)} disabled={!acct.closed.length}>Customize →</button></div>
+      {!acct.closed.length ? <p className="li-note">Available after the first closed PAPER trade.</p> : null}
+      {open ? <ShareEditor trades={acct.closed} funded={acct.funded} onClose={() => setOpen(false)} /> : null}
+    </Group>
   );
 }
 
@@ -96,6 +123,11 @@ export function SettingsPage({ now = Date.now() }: { now?: number }) {
   const age = candleAgeSeconds(d, now);
   const mk = markets(d, now);
   const bots = fleet?.available ? fleet.bots.filter((b) => b.status !== "DISABLED") : [];
+  const loc = useLocation();
+  useEffect(() => {
+    if (!loc.hash) return;
+    document.getElementById(loc.hash.slice(1))?.scrollIntoView({ block: "start" });
+  }, [loc.hash]);
 
   return (
     <div className="page-narrow m-stagger">
@@ -113,7 +145,7 @@ export function SettingsPage({ now = Date.now() }: { now?: number }) {
         <div className="li"><span>Add PAPER capital, allocate to bots, history<i className="sg-edit"> · editable</i></span><Link className="link" to="/portfolio">Wallets →</Link></div>
       </Group>
 
-      <Group n={2} title="Bots & risk" sub="Each bot trades its own wallet. Dollar risk and pausing are changed on the bot (passphrase required).">
+      <Group n={2} id="bots" title="Bots & risk" sub="Each bot trades its own wallet. Dollar risk and pausing are changed on the bot (passphrase required).">
         {bots.length ? bots.map((b) => {
           const es = engineStatus(b, now);
           return (
@@ -134,14 +166,25 @@ export function SettingsPage({ now = Date.now() }: { now?: number }) {
         </Fold>
       </Group>
 
-      <section className="sg" aria-label="Notifications">
+      <section className="sg" aria-label="Notifications" id="notifications">
         <h2 className="sg-t"><span className="sg-n">3</span>Notifications</h2>
+        <InAppNotifications />
+        <h3 className="sg-h3">Phone push notifications</h3>
         <NotificationSettings />
       </section>
 
       <AppearanceGroup />
 
-      <Group n={5} title="Security">
+      <CardGroup />
+
+      <Group n={6} title="Data connections" sub="Where the figures come from. Diagnostics for each connection are in the last section." id="data">
+        <Row k="ALPHA Worker (PAPER ledger)"><StatusBadge tone={conn.tone} dot>{conn.text}</StatusBadge></Row>
+        <Row k="Crypto market data · Kraken"><StatusBadge tone={mk[0].tone}>{mk[0].state}</StatusBadge></Row>
+        <Row k="Stocks broker · Alpaca PAPER (optional)">{!d ? NA : a ? "connected (read-only)" : acctErr?.code === "BROKER_NOT_CONFIGURED" ? "not configured" : acctErr?.code ?? "unavailable"}</Row>
+        <Row k="Real-money trading">{d ? (d.enable_trading || d.broker_submission ? <StatusBadge tone="bad">ON</StatusBadge> : "Disabled") : NA}</Row>
+      </Group>
+
+      <Group n={7} title="Security">
         <Row k="This browser"><StatusBadge tone="ok">SIGNED IN</StatusBadge></Row>
         <Row k="Money actions">Need the passphrase again, every time</Row>
         <Row k="Secrets">Kept on the server only; never shown here</Row>
@@ -153,11 +196,12 @@ export function SettingsPage({ now = Date.now() }: { now?: number }) {
         </div>
       </Group>
 
-      <Group n={6} title="Advanced" sub="Diagnostics, research and optional integrations. Nothing here is needed day to day.">
+      <Group n={8} title="Advanced" sub="Diagnostics, research and optional integrations. Nothing here is needed day to day.">
         <div className="li"><span>Engine diagnostics (host, supervisor, ledger check, health)</span><Link className="link" to="/engine">Engine →</Link></div>
         <div className="li"><span>Research: Strategy Mirror and hypothetical comparisons (never actual PAPER results)</span><Link className="link" to="/research">Research →</Link></div>
         <div className="li"><span>Research trial: {TRIAL_DISPLAY_NAME} (BTC daily trend forward trial, its own research account)</span><Link className="link" to="/research/trial">Trial →</Link></div>
         <div className="li"><span>Research: S3 shadow test (simulated research account, BTC + ETH; start it here)</span><Link className="link" to="/research/trial">S3 shadow →</Link></div>
+        <div className="li"><span>Research: MFFU funded-account simulator (SIMULATED; external execution DISABLED)</span><Link className="link" to="/research/mffu">MFFU research →</Link></div>
         <Fold title="Execution costs (read-only)">
           <Row k="Bot ledger fee model">Ndax-equivalent 0.20% per fill</Row>
           {!p ? <Row k="Legacy cost profile">{NA}</Row>

@@ -46,7 +46,7 @@ export function TradesPage({ initialTab = "alerts" }: { initialTab?: TradesTab }
   return (
     <div className="page-narrow">
       <h1 className="page-title">Trades</h1>
-      <BotChips base="/trades" active={filter.bot} />
+      <BotChips base="/trades/records" active={filter.bot} />
       {filtered ? <BotTradesView filter={filter} /> : null}
       {!filtered && unified ? <AllBotTrades initial={initialTab === "orders" ? "pending" : "completed"} /> : null}
       {filtered ? null : <LegacyFold unified={unified}>

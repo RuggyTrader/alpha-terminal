@@ -44,7 +44,7 @@ export function RefreshNote({ fetchedAt, stale, error }: { fetchedAt: number | n
   return <p className="sizing-note t-warn">Refresh failed ({error}); showing the records from {age < 90 ? `${age}s` : `${Math.round(age / 60)} min`} ago.</p>;
 }
 
-export function BotChips({ base, active }: { base: "/trades" | "/performance"; active: string | null }) {
+export function BotChips({ base, active }: { base: "/trades/records" | "/performance"; active: string | null }) {
   const { fleet } = useFleet();
   const bots = fleet?.available ? fleet.bots.filter((b) => b.status !== "DISABLED") : [];
   if (!bots.length) return null;

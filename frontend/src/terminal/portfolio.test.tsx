@@ -130,12 +130,26 @@ describe("PAPER portfolio pages", () => {
     expect(html).toContain("Passphrase");
   });
 
-  it("home shows the summary card, and an unfunded portfolio shows no invented numbers", () => {
+  it("Settings shows the capital overview, and an unfunded portfolio shows no invented numbers", () => {
     const home = page("/settings", ok(data(portfolio())));
     expect(home).toContain("Capital"); // the capital overview (WalletOverview) moved from Home to Settings → Account & wallets
     expect(home).toContain("MAIN available");
     const empty = portfolio({ active: false, totals: { book_balance_usd: 0, unallocated_usd: 0, available_usd: 0, reserved_usd: 0, realized_pnl_usd: 0, net_funding_usd: 0, unrealized_pnl_usd: 0 } });
     expect(page("/settings", ok(data(empty)))).toContain("Not funded yet");
+  });
+
+  it("home shows the PAPER portfolio value without an Available Cash section, and an unfunded portfolio shows no invented numbers", () => {
+    const home = page("/", ok(data(portfolio())));
+    // Redesign: the Home capital overview (WalletOverview, "MAIN available") was removed; balances stay on /portfolio.
+    expect(home).not.toContain("MAIN available");
+    expect(home).not.toMatch(/Available cash/i);
+    expect(home).toContain("Total portfolio value");
+    expect(home).toContain("Open positions");
+    const empty = portfolio({ active: false, totals: { book_balance_usd: 0, unallocated_usd: 0, available_usd: 0, reserved_usd: 0, realized_pnl_usd: 0, net_funding_usd: 0, unrealized_pnl_usd: 0 } });
+    const unfunded = page("/", ok(data(empty)));
+    expect(unfunded).not.toContain("$0.00");
+    expect(unfunded).toContain("N/A");
+    expect(page("/portfolio", ok(data(portfolio())))).toContain("$3.33 available"); // balances are still one tap away
   });
 
   it("a failed consistency check is shown, not hidden", () => {

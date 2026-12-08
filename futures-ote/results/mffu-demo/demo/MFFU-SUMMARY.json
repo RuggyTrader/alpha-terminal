@@ -1,0 +1,3057 @@
+{
+ "label": "SIMULATED MFFU research accounts. Historical simulated results do not guarantee evaluation success.",
+ "period": "demo",
+ "data": "DEMO ONLY: MNQ-1m-2026-04-06_10.csv (one sample file; not genuine unadjusted multi-year data; not evidence)",
+ "instrument": "MNQ",
+ "strategy": "OTE + PD Array, Configuration A (locked), 1 contract",
+ "news_calendar": "t1_calendar.py (union; Federal Reserve + BLS releases, retrieved 2026-11-27)",
+ "holdout_start": null,
+ "preregistered_configs": [
+  "builder-50k",
+  "builder-50k-eodbreach",
+  "builder-50k-addon",
+  "builder-100k",
+  "rapid-50k-evalEOD",
+  "rapid-50k-evalIntraday",
+  "rapid-eod-50k",
+  "rapid-eod-dll-50k",
+  "pro-50k",
+  "pro-50k-one-day"
+ ],
+ "scenarios": {
+  "C2_base": "ASSUMPTION: $0.74/side all-in, 1 tick on stops and forced exits",
+  "C3_conservative": "ASSUMPTION: $1.50/side, 2 ticks, limits need a 1-tick trade-through, adverse-first path",
+  "C4_stress": "STRESS: $2.00/side, 4 ticks, 1-tick trade-through, adverse-first path",
+  "C1_optimistic": "ASSUMPTION: $0.50/side all-in, no slippage, TradingView intrabar path"
+ },
+ "runs": {
+  "builder-50k__C2_base": {
+   "label": "SIMULATED MFFU accounts (historical research). Not an MFFU account, not a guarantee of evaluation results.",
+   "plan": "builder/50k",
+   "run_label": "builder-50k",
+   "scenario": "C2_base",
+   "scenario_label": "ASSUMPTION: $0.74/side all-in, 1 tick on stops and forced exits",
+   "choices": {
+    "evaluation": {
+     "breach_basis": "intraday_equity"
+    },
+    "sim_funded": {
+     "breach_basis": "intraday_equity"
+    },
+    "live_hypothetical": null
+   },
+   "unresolved_stages": {
+    "live_hypothetical": "builder/50k live_hypothetical: 'max_micros' is UNRESOLVED (Builder 50k live contract limit not stated); pass an explicit choice from ()"
+   },
+   "unresolved_fields": {
+    "evaluation": [],
+    "sim_funded": [],
+    "live_hypothetical": null
+   },
+   "rules_hash": {
+    "evaluation": "9f84a7e8346757ea",
+    "sim_funded": "7bd3e00659ae58ff",
+    "live_hypothetical": null
+   },
+   "all": {
+    "evaluation_attempts": 1,
+    "completed": 0,
+    "passed": 0,
+    "breached": 0,
+    "inactive": 0,
+    "open_at_end": 1,
+    "pass_rate_pct": null,
+    "median_calendar_days_to_pass": null,
+    "median_trading_days_to_pass": null,
+    "median_trading_days_to_fail": null,
+    "failure_reasons": {},
+    "consistency_delays": 0,
+    "sim_funded_accounts": 0,
+    "sim_breached": 0,
+    "promoted_to_live": 0,
+    "live_accounts": 0,
+    "live_breached": 0,
+    "simulated_payouts": 0,
+    "payouts_gross": 0,
+    "payouts_trader_share": 0,
+    "evaluation_fees_if_documented": [
+     153.0,
+     "S12"
+    ],
+    "net_pnl_all_accounts": -219.68,
+    "trades": 75,
+    "commissions": 111.0,
+    "slippage": 30.0,
+    "dll_soft_pauses": 0,
+    "worst_attempt_drawdown": 412.06
+   },
+   "pooled_trades": {
+    "trades": 75,
+    "win_rate_pct": 34.67,
+    "profit_factor": 0.803,
+    "expectancy": -2.93,
+    "net": -219.68,
+    "exit_reasons": {
+     "SL": 28,
+     "TRAIL": 26,
+     "TP2": 15,
+     "BE": 5,
+     "ACCT_SESSION_END": 1
+    }
+   },
+   "overlay_counters": {
+    "session_flattens": 1,
+    "news_flattens": 0,
+    "breach_flattens": 0,
+    "dll_flattens": 0,
+    "held_across_session_rule_unresolved": 0,
+    "orphan_trades": 0,
+    "stage_unresolved_skips": 0
+   },
+   "compliance_counts": {
+    "ACCEPTED": 3128,
+    "MARKET_CLOSED": 3,
+    "OUTSIDE_MFFU_TRADING_HOURS": 158
+   },
+   "chronological": {
+    "split_at": "2026-04-06",
+    "first_half": {
+     "evaluation_attempts": 0,
+     "completed": 0,
+     "passed": 0,
+     "breached": 0,
+     "inactive": 0,
+     "open_at_end": 0,
+     "pass_rate_pct": null,
+     "median_calendar_days_to_pass": null,
+     "median_trading_days_to_pass": null,
+     "median_trading_days_to_fail": null,
+     "failure_reasons": {},
+     "consistency_delays": 0,
+     "sim_funded_accounts": 0,
+     "sim_breached": 0,
+     "promoted_to_live": 0,
+     "live_accounts": 0,
+     "live_breached": 0,
+     "simulated_payouts": 0,
+     "payouts_gross": 0,
+     "payouts_trader_share": 0,
+     "evaluation_fees_if_documented": [
+      0.0,
+      "S12"
+     ],
+     "net_pnl_all_accounts": 0,
+     "trades": 0,
+     "commissions": 0,
+     "slippage": 0,
+     "dll_soft_pauses": 0,
+     "worst_attempt_drawdown": 0
+    },
+    "second_half": {
+     "evaluation_attempts": 1,
+     "completed": 0,
+     "passed": 0,
+     "breached": 0,
+     "inactive": 0,
+     "open_at_end": 1,
+     "pass_rate_pct": null,
+     "median_calendar_days_to_pass": null,
+     "median_trading_days_to_pass": null,
+     "median_trading_days_to_fail": null,
+     "failure_reasons": {},
+     "consistency_delays": 0,
+     "sim_funded_accounts": 0,
+     "sim_breached": 0,
+     "promoted_to_live": 0,
+     "live_accounts": 0,
+     "live_breached": 0,
+     "simulated_payouts": 0,
+     "payouts_gross": 0,
+     "payouts_trader_share": 0,
+     "evaluation_fees_if_documented": [
+      153.0,
+      "S12"
+     ],
+     "net_pnl_all_accounts": -219.68,
+     "trades": 75,
+     "commissions": 111.0,
+     "slippage": 30.0,
+     "dll_soft_pauses": 0,
+     "worst_attempt_drawdown": 412.06
+    }
+   }
+  },
+  "builder-50k__C3_conservative": {
+   "label": "SIMULATED MFFU accounts (historical research). Not an MFFU account, not a guarantee of evaluation results.",
+   "plan": "builder/50k",
+   "run_label": "builder-50k",
+   "scenario": "C3_conservative",
+   "scenario_label": "ASSUMPTION: $1.50/side, 2 ticks, limits need a 1-tick trade-through, adverse-first path",
+   "choices": {
+    "evaluation": {
+     "breach_basis": "intraday_equity"
+    },
+    "sim_funded": {
+     "breach_basis": "intraday_equity"
+    },
+    "live_hypothetical": null
+   },
+   "unresolved_stages": {
+    "live_hypothetical": "builder/50k live_hypothetical: 'max_micros' is UNRESOLVED (Builder 50k live contract limit not stated); pass an explicit choice from ()"
+   },
+   "unresolved_fields": {
+    "evaluation": [],
+    "sim_funded": [],
+    "live_hypothetical": null
+   },
+   "rules_hash": {
+    "evaluation": "9f84a7e8346757ea",
+    "sim_funded": "7bd3e00659ae58ff",
+    "live_hypothetical": null
+   },
+   "all": {
+    "evaluation_attempts": 1,
+    "completed": 0,
+    "passed": 0,
+    "breached": 0,
+    "inactive": 0,
+    "open_at_end": 1,
+    "pass_rate_pct": null,
+    "median_calendar_days_to_pass": null,
+    "median_trading_days_to_pass": null,
+    "median_trading_days_to_fail": null,
+    "failure_reasons": {},
+    "consistency_delays": 0,
+    "sim_funded_accounts": 0,
+    "sim_breached": 0,
+    "promoted_to_live": 0,
+    "live_accounts": 0,
+    "live_breached": 0,
+    "simulated_payouts": 0,
+    "payouts_gross": 0,
+    "payouts_trader_share": 0,
+    "evaluation_fees_if_documented": [
+     153.0,
+     "S12"
+    ],
+    "net_pnl_all_accounts": -301.18,
+    "trades": 76,
+    "commissions": 228.0,
+    "slippage": 59.0,
+    "dll_soft_pauses": 0,
+    "worst_attempt_drawdown": 523.3
+   },
+   "pooled_trades": {
+    "trades": 76,
+    "win_rate_pct": 34.21,
+    "profit_factor": 0.761,
+    "expectancy": -3.96,
+    "net": -301.18,
+    "exit_reasons": {
+     "SL": 30,
+     "TRAIL": 24,
+     "TP2": 17,
+     "BE": 4,
+     "ACCT_SESSION_END": 1
+    }
+   },
+   "overlay_counters": {
+    "session_flattens": 1,
+    "news_flattens": 0,
+    "breach_flattens": 0,
+    "dll_flattens": 0,
+    "held_across_session_rule_unresolved": 0,
+    "orphan_trades": 0,
+    "stage_unresolved_skips": 0
+   },
+   "compliance_counts": {
+    "ACCEPTED": 3109,
+    "MARKET_CLOSED": 3,
+    "OUTSIDE_MFFU_TRADING_HOURS": 158
+   },
+   "chronological": {
+    "split_at": "2026-04-06",
+    "first_half": {
+     "evaluation_attempts": 0,
+     "completed": 0,
+     "passed": 0,
+     "breached": 0,
+     "inactive": 0,
+     "open_at_end": 0,
+     "pass_rate_pct": null,
+     "median_calendar_days_to_pass": null,
+     "median_trading_days_to_pass": null,
+     "median_trading_days_to_fail": null,
+     "failure_reasons": {},
+     "consistency_delays": 0,
+     "sim_funded_accounts": 0,
+     "sim_breached": 0,
+     "promoted_to_live": 0,
+     "live_accounts": 0,
+     "live_breached": 0,
+     "simulated_payouts": 0,
+     "payouts_gross": 0,
+     "payouts_trader_share": 0,
+     "evaluation_fees_if_documented": [
+      0.0,
+      "S12"
+     ],
+     "net_pnl_all_accounts": 0,
+     "trades": 0,
+     "commissions": 0,
+     "slippage": 0,
+     "dll_soft_pauses": 0,
+     "worst_attempt_drawdown": 0
+    },
+    "second_half": {
+     "evaluation_attempts": 1,
+     "completed": 0,
+     "passed": 0,
+     "breached": 0,
+     "inactive": 0,
+     "open_at_end": 1,
+     "pass_rate_pct": null,
+     "median_calendar_days_to_pass": null,
+     "median_trading_days_to_pass": null,
+     "median_trading_days_to_fail": null,
+     "failure_reasons": {},
+     "consistency_delays": 0,
+     "sim_funded_accounts": 0,
+     "sim_breached": 0,
+     "promoted_to_live": 0,
+     "live_accounts": 0,
+     "live_breached": 0,
+     "simulated_payouts": 0,
+     "payouts_gross": 0,
+     "payouts_trader_share": 0,
+     "evaluation_fees_if_documented": [
+      153.0,
+      "S12"
+     ],
+     "net_pnl_all_accounts": -301.18,
+     "trades": 76,
+     "commissions": 228.0,
+     "slippage": 59.0,
+     "dll_soft_pauses": 0,
+     "worst_attempt_drawdown": 523.3
+    }
+   }
+  },
+  "builder-50k-eodbreach__C2_base": {
+   "label": "SIMULATED MFFU accounts (historical research). Not an MFFU account, not a guarantee of evaluation results.",
+   "plan": "builder/50k",
+   "run_label": "builder-50k-eodbreach",
+   "scenario": "C2_base",
+   "scenario_label": "ASSUMPTION: $0.74/side all-in, 1 tick on stops and forced exits",
+   "choices": {
+    "evaluation": {
+     "breach_basis": "eod_equity"
+    },
+    "sim_funded": {
+     "breach_basis": "eod_equity"
+    },
+    "live_hypothetical": null
+   },
+   "unresolved_stages": {
+    "live_hypothetical": "builder/50k live_hypothetical: 'max_micros' is UNRESOLVED (Builder 50k live contract limit not stated); pass an explicit choice from ()"
+   },
+   "unresolved_fields": {
+    "evaluation": [],
+    "sim_funded": [],
+    "live_hypothetical": null
+   },
+   "rules_hash": {
+    "evaluation": "9f84a7e8346757ea",
+    "sim_funded": "7bd3e00659ae58ff",
+    "live_hypothetical": null
+   },
+   "all": {
+    "evaluation_attempts": 1,
+    "completed": 0,
+    "passed": 0,
+    "breached": 0,
+    "inactive": 0,
+    "open_at_end": 1,
+    "pass_rate_pct": null,
+    "median_calendar_days_to_pass": null,
+    "median_trading_days_to_pass": null,
+    "median_trading_days_to_fail": null,
+    "failure_reasons": {},
+    "consistency_delays": 0,
+    "sim_funded_accounts": 0,
+    "sim_breached": 0,
+    "promoted_to_live": 0,
+    "live_accounts": 0,
+    "live_breached": 0,
+    "simulated_payouts": 0,
+    "payouts_gross": 0,
+    "payouts_trader_share": 0,
+    "evaluation_fees_if_documented": [
+     153.0,
+     "S12"
+    ],
+    "net_pnl_all_accounts": -219.68,
+    "trades": 75,
+    "commissions": 111.0,
+    "slippage": 30.0,
+    "dll_soft_pauses": 0,
+    "worst_attempt_drawdown": 412.06
+   },
+   "pooled_trades": {
+    "trades": 75,
+    "win_rate_pct": 34.67,
+    "profit_factor": 0.803,
+    "expectancy": -2.93,
+    "net": -219.68,
+    "exit_reasons": {
+     "SL": 28,
+     "TRAIL": 26,
+     "TP2": 15,
+     "BE": 5,
+     "ACCT_SESSION_END": 1
+    }
+   },
+   "overlay_counters": {
+    "session_flattens": 1,
+    "news_flattens": 0,
+    "breach_flattens": 0,
+    "dll_flattens": 0,
+    "held_across_session_rule_unresolved": 0,
+    "orphan_trades": 0,
+    "stage_unresolved_skips": 0
+   },
+   "compliance_counts": {
+    "ACCEPTED": 3128,
+    "MARKET_CLOSED": 3,
+    "OUTSIDE_MFFU_TRADING_HOURS": 158
+   },
+   "chronological": {
+    "split_at": "2026-04-06",
+    "first_half": {
+     "evaluation_attempts": 0,
+     "completed": 0,
+     "passed": 0,
+     "breached": 0,
+     "inactive": 0,
+     "open_at_end": 0,
+     "pass_rate_pct": null,
+     "median_calendar_days_to_pass": null,
+     "median_trading_days_to_pass": null,
+     "median_trading_days_to_fail": null,
+     "failure_reasons": {},
+     "consistency_delays": 0,
+     "sim_funded_accounts": 0,
+     "sim_breached": 0,
+     "promoted_to_live": 0,
+     "live_accounts": 0,
+     "live_breached": 0,
+     "simulated_payouts": 0,
+     "payouts_gross": 0,
+     "payouts_trader_share": 0,
+     "evaluation_fees_if_documented": [
+      0.0,
+      "S12"
+     ],
+     "net_pnl_all_accounts": 0,
+     "trades": 0,
+     "commissions": 0,
+     "slippage": 0,
+     "dll_soft_pauses": 0,
+     "worst_attempt_drawdown": 0
+    },
+    "second_half": {
+     "evaluation_attempts": 1,
+     "completed": 0,
+     "passed": 0,
+     "breached": 0,
+     "inactive": 0,
+     "open_at_end": 1,
+     "pass_rate_pct": null,
+     "median_calendar_days_to_pass": null,
+     "median_trading_days_to_pass": null,
+     "median_trading_days_to_fail": null,
+     "failure_reasons": {},
+     "consistency_delays": 0,
+     "sim_funded_accounts": 0,
+     "sim_breached": 0,
+     "promoted_to_live": 0,
+     "live_accounts": 0,
+     "live_breached": 0,
+     "simulated_payouts": 0,
+     "payouts_gross": 0,
+     "payouts_trader_share": 0,
+     "evaluation_fees_if_documented": [
+      153.0,
+      "S12"
+     ],
+     "net_pnl_all_accounts": -219.68,
+     "trades": 75,
+     "commissions": 111.0,
+     "slippage": 30.0,
+     "dll_soft_pauses": 0,
+     "worst_attempt_drawdown": 412.06
+    }
+   }
+  },
+  "builder-50k-eodbreach__C3_conservative": {
+   "label": "SIMULATED MFFU accounts (historical research). Not an MFFU account, not a guarantee of evaluation results.",
+   "plan": "builder/50k",
+   "run_label": "builder-50k-eodbreach",
+   "scenario": "C3_conservative",
+   "scenario_label": "ASSUMPTION: $1.50/side, 2 ticks, limits need a 1-tick trade-through, adverse-first path",
+   "choices": {
+    "evaluation": {
+     "breach_basis": "eod_equity"
+    },
+    "sim_funded": {
+     "breach_basis": "eod_equity"
+    },
+    "live_hypothetical": null
+   },
+   "unresolved_stages": {
+    "live_hypothetical": "builder/50k live_hypothetical: 'max_micros' is UNRESOLVED (Builder 50k live contract limit not stated); pass an explicit choice from ()"
+   },
+   "unresolved_fields": {
+    "evaluation": [],
+    "sim_funded": [],
+    "live_hypothetical": null
+   },
+   "rules_hash": {
+    "evaluation": "9f84a7e8346757ea",
+    "sim_funded": "7bd3e00659ae58ff",
+    "live_hypothetical": null
+   },
+   "all": {
+    "evaluation_attempts": 1,
+    "completed": 0,
+    "passed": 0,
+    "breached": 0,
+    "inactive": 0,
+    "open_at_end": 1,
+    "pass_rate_pct": null,
+    "median_calendar_days_to_pass": null,
+    "median_trading_days_to_pass": null,
+    "median_trading_days_to_fail": null,
+    "failure_reasons": {},
+    "consistency_delays": 0,
+    "sim_funded_accounts": 0,
+    "sim_breached": 0,
+    "promoted_to_live": 0,
+    "live_accounts": 0,
+    "live_breached": 0,
+    "simulated_payouts": 0,
+    "payouts_gross": 0,
+    "payouts_trader_share": 0,
+    "evaluation_fees_if_documented": [
+     153.0,
+     "S12"
+    ],
+    "net_pnl_all_accounts": -301.18,
+    "trades": 76,
+    "commissions": 228.0,
+    "slippage": 59.0,
+    "dll_soft_pauses": 0,
+    "worst_attempt_drawdown": 523.3
+   },
+   "pooled_trades": {
+    "trades": 76,
+    "win_rate_pct": 34.21,
+    "profit_factor": 0.761,
+    "expectancy": -3.96,
+    "net": -301.18,
+    "exit_reasons": {
+     "SL": 30,
+     "TRAIL": 24,
+     "TP2": 17,
+     "BE": 4,
+     "ACCT_SESSION_END": 1
+    }
+   },
+   "overlay_counters": {
+    "session_flattens": 1,
+    "news_flattens": 0,
+    "breach_flattens": 0,
+    "dll_flattens": 0,
+    "held_across_session_rule_unresolved": 0,
+    "orphan_trades": 0,
+    "stage_unresolved_skips": 0
+   },
+   "compliance_counts": {
+    "ACCEPTED": 3109,
+    "MARKET_CLOSED": 3,
+    "OUTSIDE_MFFU_TRADING_HOURS": 158
+   },
+   "chronological": {
+    "split_at": "2026-04-06",
+    "first_half": {
+     "evaluation_attempts": 0,
+     "completed": 0,
+     "passed": 0,
+     "breached": 0,
+     "inactive": 0,
+     "open_at_end": 0,
+     "pass_rate_pct": null,
+     "median_calendar_days_to_pass": null,
+     "median_trading_days_to_pass": null,
+     "median_trading_days_to_fail": null,
+     "failure_reasons": {},
+     "consistency_delays": 0,
+     "sim_funded_accounts": 0,
+     "sim_breached": 0,
+     "promoted_to_live": 0,
+     "live_accounts": 0,
+     "live_breached": 0,
+     "simulated_payouts": 0,
+     "payouts_gross": 0,
+     "payouts_trader_share": 0,
+     "evaluation_fees_if_documented": [
+      0.0,
+      "S12"
+     ],
+     "net_pnl_all_accounts": 0,
+     "trades": 0,
+     "commissions": 0,
+     "slippage": 0,
+     "dll_soft_pauses": 0,
+     "worst_attempt_drawdown": 0
+    },
+    "second_half": {
+     "evaluation_attempts": 1,
+     "completed": 0,
+     "passed": 0,
+     "breached": 0,
+     "inactive": 0,
+     "open_at_end": 1,
+     "pass_rate_pct": null,
+     "median_calendar_days_to_pass": null,
+     "median_trading_days_to_pass": null,
+     "median_trading_days_to_fail": null,
+     "failure_reasons": {},
+     "consistency_delays": 0,
+     "sim_funded_accounts": 0,
+     "sim_breached": 0,
+     "promoted_to_live": 0,
+     "live_accounts": 0,
+     "live_breached": 0,
+     "simulated_payouts": 0,
+     "payouts_gross": 0,
+     "payouts_trader_share": 0,
+     "evaluation_fees_if_documented": [
+      153.0,
+      "S12"
+     ],
+     "net_pnl_all_accounts": -301.18,
+     "trades": 76,
+     "commissions": 228.0,
+     "slippage": 59.0,
+     "dll_soft_pauses": 0,
+     "worst_attempt_drawdown": 523.3
+    }
+   }
+  },
+  "builder-50k-addon__C2_base": {
+   "label": "SIMULATED MFFU accounts (historical research). Not an MFFU account, not a guarantee of evaluation results.",
+   "plan": "builder/50k_addon",
+   "run_label": "builder-50k-addon",
+   "scenario": "C2_base",
+   "scenario_label": "ASSUMPTION: $0.74/side all-in, 1 tick on stops and forced exits",
+   "choices": {
+    "evaluation": {
+     "breach_basis": "intraday_equity"
+    },
+    "sim_funded": {
+     "breach_basis": "intraday_equity"
+    },
+    "live_hypothetical": null
+   },
+   "unresolved_stages": {
+    "live_hypothetical": "builder/50k_addon live_hypothetical: 'max_micros' is UNRESOLVED (Builder 50k_addon live contract limit not stated); pass an explicit choice from ()"
+   },
+   "unresolved_fields": {
+    "evaluation": [],
+    "sim_funded": [],
+    "live_hypothetical": null
+   },
+   "rules_hash": {
+    "evaluation": "7b036713f5c34c77",
+    "sim_funded": "bd19f5f69617fa4f",
+    "live_hypothetical": null
+   },
+   "all": {
+    "evaluation_attempts": 1,
+    "completed": 0,
+    "passed": 0,
+    "breached": 0,
+    "inactive": 0,
+    "open_at_end": 1,
+    "pass_rate_pct": null,
+    "median_calendar_days_to_pass": null,
+    "median_trading_days_to_pass": null,
+    "median_trading_days_to_fail": null,
+    "failure_reasons": {},
+    "consistency_delays": 0,
+    "sim_funded_accounts": 0,
+    "sim_breached": 0,
+    "promoted_to_live": 0,
+    "live_accounts": 0,
+    "live_breached": 0,
+    "simulated_payouts": 0,
+    "payouts_gross": 0,
+    "payouts_trader_share": 0,
+    "evaluation_fees_if_documented": [
+     125.0,
+     "S12"
+    ],
+    "net_pnl_all_accounts": -219.68,
+    "trades": 75,
+    "commissions": 111.0,
+    "slippage": 30.0,
+    "dll_soft_pauses": 0,
+    "worst_attempt_drawdown": 412.06
+   },
+   "pooled_trades": {
+    "trades": 75,
+    "win_rate_pct": 34.67,
+    "profit_factor": 0.803,
+    "expectancy": -2.93,
+    "net": -219.68,
+    "exit_reasons": {
+     "SL": 28,
+     "TRAIL": 26,
+     "TP2": 15,
+     "BE": 5,
+     "ACCT_SESSION_END": 1
+    }
+   },
+   "overlay_counters": {
+    "session_flattens": 1,
+    "news_flattens": 0,
+    "breach_flattens": 0,
+    "dll_flattens": 0,
+    "held_across_session_rule_unresolved": 0,
+    "orphan_trades": 0,
+    "stage_unresolved_skips": 0
+   },
+   "compliance_counts": {
+    "ACCEPTED": 3128,
+    "MARKET_CLOSED": 3,
+    "OUTSIDE_MFFU_TRADING_HOURS": 158
+   },
+   "chronological": {
+    "split_at": "2026-04-06",
+    "first_half": {
+     "evaluation_attempts": 0,
+     "completed": 0,
+     "passed": 0,
+     "breached": 0,
+     "inactive": 0,
+     "open_at_end": 0,
+     "pass_rate_pct": null,
+     "median_calendar_days_to_pass": null,
+     "median_trading_days_to_pass": null,
+     "median_trading_days_to_fail": null,
+     "failure_reasons": {},
+     "consistency_delays": 0,
+     "sim_funded_accounts": 0,
+     "sim_breached": 0,
+     "promoted_to_live": 0,
+     "live_accounts": 0,
+     "live_breached": 0,
+     "simulated_payouts": 0,
+     "payouts_gross": 0,
+     "payouts_trader_share": 0,
+     "evaluation_fees_if_documented": [
+      0.0,
+      "S12"
+     ],
+     "net_pnl_all_accounts": 0,
+     "trades": 0,
+     "commissions": 0,
+     "slippage": 0,
+     "dll_soft_pauses": 0,
+     "worst_attempt_drawdown": 0
+    },
+    "second_half": {
+     "evaluation_attempts": 1,
+     "completed": 0,
+     "passed": 0,
+     "breached": 0,
+     "inactive": 0,
+     "open_at_end": 1,
+     "pass_rate_pct": null,
+     "median_calendar_days_to_pass": null,
+     "median_trading_days_to_pass": null,
+     "median_trading_days_to_fail": null,
+     "failure_reasons": {},
+     "consistency_delays": 0,
+     "sim_funded_accounts": 0,
+     "sim_breached": 0,
+     "promoted_to_live": 0,
+     "live_accounts": 0,
+     "live_breached": 0,
+     "simulated_payouts": 0,
+     "payouts_gross": 0,
+     "payouts_trader_share": 0,
+     "evaluation_fees_if_documented": [
+      125.0,
+      "S12"
+     ],
+     "net_pnl_all_accounts": -219.68,
+     "trades": 75,
+     "commissions": 111.0,
+     "slippage": 30.0,
+     "dll_soft_pauses": 0,
+     "worst_attempt_drawdown": 412.06
+    }
+   }
+  },
+  "builder-50k-addon__C3_conservative": {
+   "label": "SIMULATED MFFU accounts (historical research). Not an MFFU account, not a guarantee of evaluation results.",
+   "plan": "builder/50k_addon",
+   "run_label": "builder-50k-addon",
+   "scenario": "C3_conservative",
+   "scenario_label": "ASSUMPTION: $1.50/side, 2 ticks, limits need a 1-tick trade-through, adverse-first path",
+   "choices": {
+    "evaluation": {
+     "breach_basis": "intraday_equity"
+    },
+    "sim_funded": {
+     "breach_basis": "intraday_equity"
+    },
+    "live_hypothetical": null
+   },
+   "unresolved_stages": {
+    "live_hypothetical": "builder/50k_addon live_hypothetical: 'max_micros' is UNRESOLVED (Builder 50k_addon live contract limit not stated); pass an explicit choice from ()"
+   },
+   "unresolved_fields": {
+    "evaluation": [],
+    "sim_funded": [],
+    "live_hypothetical": null
+   },
+   "rules_hash": {
+    "evaluation": "7b036713f5c34c77",
+    "sim_funded": "bd19f5f69617fa4f",
+    "live_hypothetical": null
+   },
+   "all": {
+    "evaluation_attempts": 1,
+    "completed": 0,
+    "passed": 0,
+    "breached": 0,
+    "inactive": 0,
+    "open_at_end": 1,
+    "pass_rate_pct": null,
+    "median_calendar_days_to_pass": null,
+    "median_trading_days_to_pass": null,
+    "median_trading_days_to_fail": null,
+    "failure_reasons": {},
+    "consistency_delays": 0,
+    "sim_funded_accounts": 0,
+    "sim_breached": 0,
+    "promoted_to_live": 0,
+    "live_accounts": 0,
+    "live_breached": 0,
+    "simulated_payouts": 0,
+    "payouts_gross": 0,
+    "payouts_trader_share": 0,
+    "evaluation_fees_if_documented": [
+     125.0,
+     "S12"
+    ],
+    "net_pnl_all_accounts": -301.18,
+    "trades": 76,
+    "commissions": 228.0,
+    "slippage": 59.0,
+    "dll_soft_pauses": 0,
+    "worst_attempt_drawdown": 523.3
+   },
+   "pooled_trades": {
+    "trades": 76,
+    "win_rate_pct": 34.21,
+    "profit_factor": 0.761,
+    "expectancy": -3.96,
+    "net": -301.18,
+    "exit_reasons": {
+     "SL": 30,
+     "TRAIL": 24,
+     "TP2": 17,
+     "BE": 4,
+     "ACCT_SESSION_END": 1
+    }
+   },
+   "overlay_counters": {
+    "session_flattens": 1,
+    "news_flattens": 0,
+    "breach_flattens": 0,
+    "dll_flattens": 0,
+    "held_across_session_rule_unresolved": 0,
+    "orphan_trades": 0,
+    "stage_unresolved_skips": 0
+   },
+   "compliance_counts": {
+    "ACCEPTED": 3109,
+    "MARKET_CLOSED": 3,
+    "OUTSIDE_MFFU_TRADING_HOURS": 158
+   },
+   "chronological": {
+    "split_at": "2026-04-06",
+    "first_half": {
+     "evaluation_attempts": 0,
+     "completed": 0,
+     "passed": 0,
+     "breached": 0,
+     "inactive": 0,
+     "open_at_end": 0,
+     "pass_rate_pct": null,
+     "median_calendar_days_to_pass": null,
+     "median_trading_days_to_pass": null,
+     "median_trading_days_to_fail": null,
+     "failure_reasons": {},
+     "consistency_delays": 0,
+     "sim_funded_accounts": 0,
+     "sim_breached": 0,
+     "promoted_to_live": 0,
+     "live_accounts": 0,
+     "live_breached": 0,
+     "simulated_payouts": 0,
+     "payouts_gross": 0,
+     "payouts_trader_share": 0,
+     "evaluation_fees_if_documented": [
+      0.0,
+      "S12"
+     ],
+     "net_pnl_all_accounts": 0,
+     "trades": 0,
+     "commissions": 0,
+     "slippage": 0,
+     "dll_soft_pauses": 0,
+     "worst_attempt_drawdown": 0
+    },
+    "second_half": {
+     "evaluation_attempts": 1,
+     "completed": 0,
+     "passed": 0,
+     "breached": 0,
+     "inactive": 0,
+     "open_at_end": 1,
+     "pass_rate_pct": null,
+     "median_calendar_days_to_pass": null,
+     "median_trading_days_to_pass": null,
+     "median_trading_days_to_fail": null,
+     "failure_reasons": {},
+     "consistency_delays": 0,
+     "sim_funded_accounts": 0,
+     "sim_breached": 0,
+     "promoted_to_live": 0,
+     "live_accounts": 0,
+     "live_breached": 0,
+     "simulated_payouts": 0,
+     "payouts_gross": 0,
+     "payouts_trader_share": 0,
+     "evaluation_fees_if_documented": [
+      125.0,
+      "S12"
+     ],
+     "net_pnl_all_accounts": -301.18,
+     "trades": 76,
+     "commissions": 228.0,
+     "slippage": 59.0,
+     "dll_soft_pauses": 0,
+     "worst_attempt_drawdown": 523.3
+    }
+   }
+  },
+  "builder-100k__C2_base": {
+   "label": "SIMULATED MFFU accounts (historical research). Not an MFFU account, not a guarantee of evaluation results.",
+   "plan": "builder/100k",
+   "run_label": "builder-100k",
+   "scenario": "C2_base",
+   "scenario_label": "ASSUMPTION: $0.74/side all-in, 1 tick on stops and forced exits",
+   "choices": {
+    "evaluation": {
+     "breach_basis": "intraday_equity"
+    },
+    "sim_funded": {
+     "breach_basis": "intraday_equity"
+    },
+    "live_hypothetical": {
+     "breach_basis": "intraday_equity",
+     "t1_news_allowed": false
+    }
+   },
+   "unresolved_stages": {},
+   "unresolved_fields": {
+    "evaluation": [],
+    "sim_funded": [],
+    "live_hypothetical": []
+   },
+   "rules_hash": {
+    "evaluation": "965c548d914881b0",
+    "sim_funded": "eb600a87dd2b6be2",
+    "live_hypothetical": "67922e40cd7d870a"
+   },
+   "all": {
+    "evaluation_attempts": 1,
+    "completed": 0,
+    "passed": 0,
+    "breached": 0,
+    "inactive": 0,
+    "open_at_end": 1,
+    "pass_rate_pct": null,
+    "median_calendar_days_to_pass": null,
+    "median_trading_days_to_pass": null,
+    "median_trading_days_to_fail": null,
+    "failure_reasons": {},
+    "consistency_delays": 0,
+    "sim_funded_accounts": 0,
+    "sim_breached": 0,
+    "promoted_to_live": 0,
+    "live_accounts": 0,
+    "live_breached": 0,
+    "simulated_payouts": 0,
+    "payouts_gross": 0,
+    "payouts_trader_share": 0,
+    "evaluation_fees_if_documented": "price not read",
+    "net_pnl_all_accounts": -219.68,
+    "trades": 75,
+    "commissions": 111.0,
+    "slippage": 30.0,
+    "dll_soft_pauses": 0,
+    "worst_attempt_drawdown": 412.06
+   },
+   "pooled_trades": {
+    "trades": 75,
+    "win_rate_pct": 34.67,
+    "profit_factor": 0.803,
+    "expectancy": -2.93,
+    "net": -219.68,
+    "exit_reasons": {
+     "SL": 28,
+     "TRAIL": 26,
+     "TP2": 15,
+     "BE": 5,
+     "ACCT_SESSION_END": 1
+    }
+   },
+   "overlay_counters": {
+    "session_flattens": 1,
+    "news_flattens": 0,
+    "breach_flattens": 0,
+    "dll_flattens": 0,
+    "held_across_session_rule_unresolved": 0,
+    "orphan_trades": 0,
+    "stage_unresolved_skips": 0
+   },
+   "compliance_counts": {
+    "ACCEPTED": 3128,
+    "MARKET_CLOSED": 3,
+    "OUTSIDE_MFFU_TRADING_HOURS": 158
+   },
+   "chronological": {
+    "split_at": "2026-04-06",
+    "first_half": {
+     "evaluation_attempts": 0,
+     "completed": 0,
+     "passed": 0,
+     "breached": 0,
+     "inactive": 0,
+     "open_at_end": 0,
+     "pass_rate_pct": null,
+     "median_calendar_days_to_pass": null,
+     "median_trading_days_to_pass": null,
+     "median_trading_days_to_fail": null,
+     "failure_reasons": {},
+     "consistency_delays": 0,
+     "sim_funded_accounts": 0,
+     "sim_breached": 0,
+     "promoted_to_live": 0,
+     "live_accounts": 0,
+     "live_breached": 0,
+     "simulated_payouts": 0,
+     "payouts_gross": 0,
+     "payouts_trader_share": 0,
+     "evaluation_fees_if_documented": "price not read",
+     "net_pnl_all_accounts": 0,
+     "trades": 0,
+     "commissions": 0,
+     "slippage": 0,
+     "dll_soft_pauses": 0,
+     "worst_attempt_drawdown": 0
+    },
+    "second_half": {
+     "evaluation_attempts": 1,
+     "completed": 0,
+     "passed": 0,
+     "breached": 0,
+     "inactive": 0,
+     "open_at_end": 1,
+     "pass_rate_pct": null,
+     "median_calendar_days_to_pass": null,
+     "median_trading_days_to_pass": null,
+     "median_trading_days_to_fail": null,
+     "failure_reasons": {},
+     "consistency_delays": 0,
+     "sim_funded_accounts": 0,
+     "sim_breached": 0,
+     "promoted_to_live": 0,
+     "live_accounts": 0,
+     "live_breached": 0,
+     "simulated_payouts": 0,
+     "payouts_gross": 0,
+     "payouts_trader_share": 0,
+     "evaluation_fees_if_documented": "price not read",
+     "net_pnl_all_accounts": -219.68,
+     "trades": 75,
+     "commissions": 111.0,
+     "slippage": 30.0,
+     "dll_soft_pauses": 0,
+     "worst_attempt_drawdown": 412.06
+    }
+   }
+  },
+  "builder-100k__C3_conservative": {
+   "label": "SIMULATED MFFU accounts (historical research). Not an MFFU account, not a guarantee of evaluation results.",
+   "plan": "builder/100k",
+   "run_label": "builder-100k",
+   "scenario": "C3_conservative",
+   "scenario_label": "ASSUMPTION: $1.50/side, 2 ticks, limits need a 1-tick trade-through, adverse-first path",
+   "choices": {
+    "evaluation": {
+     "breach_basis": "intraday_equity"
+    },
+    "sim_funded": {
+     "breach_basis": "intraday_equity"
+    },
+    "live_hypothetical": {
+     "breach_basis": "intraday_equity",
+     "t1_news_allowed": false
+    }
+   },
+   "unresolved_stages": {},
+   "unresolved_fields": {
+    "evaluation": [],
+    "sim_funded": [],
+    "live_hypothetical": []
+   },
+   "rules_hash": {
+    "evaluation": "965c548d914881b0",
+    "sim_funded": "eb600a87dd2b6be2",
+    "live_hypothetical": "67922e40cd7d870a"
+   },
+   "all": {
+    "evaluation_attempts": 1,
+    "completed": 0,
+    "passed": 0,
+    "breached": 0,
+    "inactive": 0,
+    "open_at_end": 1,
+    "pass_rate_pct": null,
+    "median_calendar_days_to_pass": null,
+    "median_trading_days_to_pass": null,
+    "median_trading_days_to_fail": null,
+    "failure_reasons": {},
+    "consistency_delays": 0,
+    "sim_funded_accounts": 0,
+    "sim_breached": 0,
+    "promoted_to_live": 0,
+    "live_accounts": 0,
+    "live_breached": 0,
+    "simulated_payouts": 0,
+    "payouts_gross": 0,
+    "payouts_trader_share": 0,
+    "evaluation_fees_if_documented": "price not read",
+    "net_pnl_all_accounts": -301.18,
+    "trades": 76,
+    "commissions": 228.0,
+    "slippage": 59.0,
+    "dll_soft_pauses": 0,
+    "worst_attempt_drawdown": 523.3
+   },
+   "pooled_trades": {
+    "trades": 76,
+    "win_rate_pct": 34.21,
+    "profit_factor": 0.761,
+    "expectancy": -3.96,
+    "net": -301.18,
+    "exit_reasons": {
+     "SL": 30,
+     "TRAIL": 24,
+     "TP2": 17,
+     "BE": 4,
+     "ACCT_SESSION_END": 1
+    }
+   },
+   "overlay_counters": {
+    "session_flattens": 1,
+    "news_flattens": 0,
+    "breach_flattens": 0,
+    "dll_flattens": 0,
+    "held_across_session_rule_unresolved": 0,
+    "orphan_trades": 0,
+    "stage_unresolved_skips": 0
+   },
+   "compliance_counts": {
+    "ACCEPTED": 3109,
+    "MARKET_CLOSED": 3,
+    "OUTSIDE_MFFU_TRADING_HOURS": 158
+   },
+   "chronological": {
+    "split_at": "2026-04-06",
+    "first_half": {
+     "evaluation_attempts": 0,
+     "completed": 0,
+     "passed": 0,
+     "breached": 0,
+     "inactive": 0,
+     "open_at_end": 0,
+     "pass_rate_pct": null,
+     "median_calendar_days_to_pass": null,
+     "median_trading_days_to_pass": null,
+     "median_trading_days_to_fail": null,
+     "failure_reasons": {},
+     "consistency_delays": 0,
+     "sim_funded_accounts": 0,
+     "sim_breached": 0,
+     "promoted_to_live": 0,
+     "live_accounts": 0,
+     "live_breached": 0,
+     "simulated_payouts": 0,
+     "payouts_gross": 0,
+     "payouts_trader_share": 0,
+     "evaluation_fees_if_documented": "price not read",
+     "net_pnl_all_accounts": 0,
+     "trades": 0,
+     "commissions": 0,
+     "slippage": 0,
+     "dll_soft_pauses": 0,
+     "worst_attempt_drawdown": 0
+    },
+    "second_half": {
+     "evaluation_attempts": 1,
+     "completed": 0,
+     "passed": 0,
+     "breached": 0,
+     "inactive": 0,
+     "open_at_end": 1,
+     "pass_rate_pct": null,
+     "median_calendar_days_to_pass": null,
+     "median_trading_days_to_pass": null,
+     "median_trading_days_to_fail": null,
+     "failure_reasons": {},
+     "consistency_delays": 0,
+     "sim_funded_accounts": 0,
+     "sim_breached": 0,
+     "promoted_to_live": 0,
+     "live_accounts": 0,
+     "live_breached": 0,
+     "simulated_payouts": 0,
+     "payouts_gross": 0,
+     "payouts_trader_share": 0,
+     "evaluation_fees_if_documented": "price not read",
+     "net_pnl_all_accounts": -301.18,
+     "trades": 76,
+     "commissions": 228.0,
+     "slippage": 59.0,
+     "dll_soft_pauses": 0,
+     "worst_attempt_drawdown": 523.3
+    }
+   }
+  },
+  "rapid-50k-evalEOD__C2_base": {
+   "label": "SIMULATED MFFU accounts (historical research). Not an MFFU account, not a guarantee of evaluation results.",
+   "plan": "rapid/50k",
+   "run_label": "rapid-50k-evalEOD",
+   "scenario": "C2_base",
+   "scenario_label": "ASSUMPTION: $0.74/side all-in, 1 tick on stops and forced exits",
+   "choices": {
+    "evaluation": {
+     "drawdown_type": "eod_trailing",
+     "breach_basis": "intraday_equity"
+    },
+    "sim_funded": {
+     "max_minis": 2,
+     "max_micros": 20
+    },
+    "live_hypothetical": {
+     "breach_basis": "intraday_equity",
+     "t1_news_allowed": false
+    }
+   },
+   "unresolved_stages": {},
+   "unresolved_fields": {
+    "evaluation": [],
+    "sim_funded": [],
+    "live_hypothetical": [
+     "daily_loss_limit"
+    ]
+   },
+   "rules_hash": {
+    "evaluation": "26f77d6ed659cca4",
+    "sim_funded": "0ae83e35edb57295",
+    "live_hypothetical": "ada8d07637b4ff51"
+   },
+   "all": {
+    "evaluation_attempts": 1,
+    "completed": 0,
+    "passed": 0,
+    "breached": 0,
+    "inactive": 0,
+    "open_at_end": 1,
+    "pass_rate_pct": null,
+    "median_calendar_days_to_pass": null,
+    "median_trading_days_to_pass": null,
+    "median_trading_days_to_fail": null,
+    "failure_reasons": {},
+    "consistency_delays": 0,
+    "sim_funded_accounts": 0,
+    "sim_breached": 0,
+    "promoted_to_live": 0,
+    "live_accounts": 0,
+    "live_breached": 0,
+    "simulated_payouts": 0,
+    "payouts_gross": 0,
+    "payouts_trader_share": 0,
+    "evaluation_fees_if_documented": "price not read",
+    "net_pnl_all_accounts": -219.68,
+    "trades": 75,
+    "commissions": 111.0,
+    "slippage": 30.0,
+    "dll_soft_pauses": 0,
+    "worst_attempt_drawdown": 412.06
+   },
+   "pooled_trades": {
+    "trades": 75,
+    "win_rate_pct": 34.67,
+    "profit_factor": 0.803,
+    "expectancy": -2.93,
+    "net": -219.68,
+    "exit_reasons": {
+     "SL": 28,
+     "TRAIL": 26,
+     "TP2": 15,
+     "BE": 5,
+     "ACCT_SESSION_END": 1
+    }
+   },
+   "overlay_counters": {
+    "session_flattens": 1,
+    "news_flattens": 0,
+    "breach_flattens": 0,
+    "dll_flattens": 0,
+    "held_across_session_rule_unresolved": 0,
+    "orphan_trades": 0,
+    "stage_unresolved_skips": 0
+   },
+   "compliance_counts": {
+    "ACCEPTED": 3128,
+    "MARKET_CLOSED": 3,
+    "OUTSIDE_MFFU_TRADING_HOURS": 158
+   },
+   "chronological": {
+    "split_at": "2026-04-06",
+    "first_half": {
+     "evaluation_attempts": 0,
+     "completed": 0,
+     "passed": 0,
+     "breached": 0,
+     "inactive": 0,
+     "open_at_end": 0,
+     "pass_rate_pct": null,
+     "median_calendar_days_to_pass": null,
+     "median_trading_days_to_pass": null,
+     "median_trading_days_to_fail": null,
+     "failure_reasons": {},
+     "consistency_delays": 0,
+     "sim_funded_accounts": 0,
+     "sim_breached": 0,
+     "promoted_to_live": 0,
+     "live_accounts": 0,
+     "live_breached": 0,
+     "simulated_payouts": 0,
+     "payouts_gross": 0,
+     "payouts_trader_share": 0,
+     "evaluation_fees_if_documented": "price not read",
+     "net_pnl_all_accounts": 0,
+     "trades": 0,
+     "commissions": 0,
+     "slippage": 0,
+     "dll_soft_pauses": 0,
+     "worst_attempt_drawdown": 0
+    },
+    "second_half": {
+     "evaluation_attempts": 1,
+     "completed": 0,
+     "passed": 0,
+     "breached": 0,
+     "inactive": 0,
+     "open_at_end": 1,
+     "pass_rate_pct": null,
+     "median_calendar_days_to_pass": null,
+     "median_trading_days_to_pass": null,
+     "median_trading_days_to_fail": null,
+     "failure_reasons": {},
+     "consistency_delays": 0,
+     "sim_funded_accounts": 0,
+     "sim_breached": 0,
+     "promoted_to_live": 0,
+     "live_accounts": 0,
+     "live_breached": 0,
+     "simulated_payouts": 0,
+     "payouts_gross": 0,
+     "payouts_trader_share": 0,
+     "evaluation_fees_if_documented": "price not read",
+     "net_pnl_all_accounts": -219.68,
+     "trades": 75,
+     "commissions": 111.0,
+     "slippage": 30.0,
+     "dll_soft_pauses": 0,
+     "worst_attempt_drawdown": 412.06
+    }
+   }
+  },
+  "rapid-50k-evalEOD__C3_conservative": {
+   "label": "SIMULATED MFFU accounts (historical research). Not an MFFU account, not a guarantee of evaluation results.",
+   "plan": "rapid/50k",
+   "run_label": "rapid-50k-evalEOD",
+   "scenario": "C3_conservative",
+   "scenario_label": "ASSUMPTION: $1.50/side, 2 ticks, limits need a 1-tick trade-through, adverse-first path",
+   "choices": {
+    "evaluation": {
+     "drawdown_type": "eod_trailing",
+     "breach_basis": "intraday_equity"
+    },
+    "sim_funded": {
+     "max_minis": 2,
+     "max_micros": 20
+    },
+    "live_hypothetical": {
+     "breach_basis": "intraday_equity",
+     "t1_news_allowed": false
+    }
+   },
+   "unresolved_stages": {},
+   "unresolved_fields": {
+    "evaluation": [],
+    "sim_funded": [],
+    "live_hypothetical": [
+     "daily_loss_limit"
+    ]
+   },
+   "rules_hash": {
+    "evaluation": "26f77d6ed659cca4",
+    "sim_funded": "0ae83e35edb57295",
+    "live_hypothetical": "ada8d07637b4ff51"
+   },
+   "all": {
+    "evaluation_attempts": 1,
+    "completed": 0,
+    "passed": 0,
+    "breached": 0,
+    "inactive": 0,
+    "open_at_end": 1,
+    "pass_rate_pct": null,
+    "median_calendar_days_to_pass": null,
+    "median_trading_days_to_pass": null,
+    "median_trading_days_to_fail": null,
+    "failure_reasons": {},
+    "consistency_delays": 0,
+    "sim_funded_accounts": 0,
+    "sim_breached": 0,
+    "promoted_to_live": 0,
+    "live_accounts": 0,
+    "live_breached": 0,
+    "simulated_payouts": 0,
+    "payouts_gross": 0,
+    "payouts_trader_share": 0,
+    "evaluation_fees_if_documented": "price not read",
+    "net_pnl_all_accounts": -301.18,
+    "trades": 76,
+    "commissions": 228.0,
+    "slippage": 59.0,
+    "dll_soft_pauses": 0,
+    "worst_attempt_drawdown": 523.3
+   },
+   "pooled_trades": {
+    "trades": 76,
+    "win_rate_pct": 34.21,
+    "profit_factor": 0.761,
+    "expectancy": -3.96,
+    "net": -301.18,
+    "exit_reasons": {
+     "SL": 30,
+     "TRAIL": 24,
+     "TP2": 17,
+     "BE": 4,
+     "ACCT_SESSION_END": 1
+    }
+   },
+   "overlay_counters": {
+    "session_flattens": 1,
+    "news_flattens": 0,
+    "breach_flattens": 0,
+    "dll_flattens": 0,
+    "held_across_session_rule_unresolved": 0,
+    "orphan_trades": 0,
+    "stage_unresolved_skips": 0
+   },
+   "compliance_counts": {
+    "ACCEPTED": 3109,
+    "MARKET_CLOSED": 3,
+    "OUTSIDE_MFFU_TRADING_HOURS": 158
+   },
+   "chronological": {
+    "split_at": "2026-04-06",
+    "first_half": {
+     "evaluation_attempts": 0,
+     "completed": 0,
+     "passed": 0,
+     "breached": 0,
+     "inactive": 0,
+     "open_at_end": 0,
+     "pass_rate_pct": null,
+     "median_calendar_days_to_pass": null,
+     "median_trading_days_to_pass": null,
+     "median_trading_days_to_fail": null,
+     "failure_reasons": {},
+     "consistency_delays": 0,
+     "sim_funded_accounts": 0,
+     "sim_breached": 0,
+     "promoted_to_live": 0,
+     "live_accounts": 0,
+     "live_breached": 0,
+     "simulated_payouts": 0,
+     "payouts_gross": 0,
+     "payouts_trader_share": 0,
+     "evaluation_fees_if_documented": "price not read",
+     "net_pnl_all_accounts": 0,
+     "trades": 0,
+     "commissions": 0,
+     "slippage": 0,
+     "dll_soft_pauses": 0,
+     "worst_attempt_drawdown": 0
+    },
+    "second_half": {
+     "evaluation_attempts": 1,
+     "completed": 0,
+     "passed": 0,
+     "breached": 0,
+     "inactive": 0,
+     "open_at_end": 1,
+     "pass_rate_pct": null,
+     "median_calendar_days_to_pass": null,
+     "median_trading_days_to_pass": null,
+     "median_trading_days_to_fail": null,
+     "failure_reasons": {},
+     "consistency_delays": 0,
+     "sim_funded_accounts": 0,
+     "sim_breached": 0,
+     "promoted_to_live": 0,
+     "live_accounts": 0,
+     "live_breached": 0,
+     "simulated_payouts": 0,
+     "payouts_gross": 0,
+     "payouts_trader_share": 0,
+     "evaluation_fees_if_documented": "price not read",
+     "net_pnl_all_accounts": -301.18,
+     "trades": 76,
+     "commissions": 228.0,
+     "slippage": 59.0,
+     "dll_soft_pauses": 0,
+     "worst_attempt_drawdown": 523.3
+    }
+   }
+  },
+  "rapid-50k-evalIntraday__C2_base": {
+   "label": "SIMULATED MFFU accounts (historical research). Not an MFFU account, not a guarantee of evaluation results.",
+   "plan": "rapid/50k",
+   "run_label": "rapid-50k-evalIntraday",
+   "scenario": "C2_base",
+   "scenario_label": "ASSUMPTION: $0.74/side all-in, 1 tick on stops and forced exits",
+   "choices": {
+    "evaluation": {
+     "drawdown_type": "intraday_trailing",
+     "breach_basis": "intraday_equity"
+    },
+    "sim_funded": {
+     "max_minis": 2,
+     "max_micros": 20
+    },
+    "live_hypothetical": {
+     "breach_basis": "intraday_equity",
+     "t1_news_allowed": false
+    }
+   },
+   "unresolved_stages": {},
+   "unresolved_fields": {
+    "evaluation": [],
+    "sim_funded": [],
+    "live_hypothetical": [
+     "daily_loss_limit"
+    ]
+   },
+   "rules_hash": {
+    "evaluation": "26f77d6ed659cca4",
+    "sim_funded": "0ae83e35edb57295",
+    "live_hypothetical": "ada8d07637b4ff51"
+   },
+   "all": {
+    "evaluation_attempts": 1,
+    "completed": 0,
+    "passed": 0,
+    "breached": 0,
+    "inactive": 0,
+    "open_at_end": 1,
+    "pass_rate_pct": null,
+    "median_calendar_days_to_pass": null,
+    "median_trading_days_to_pass": null,
+    "median_trading_days_to_fail": null,
+    "failure_reasons": {},
+    "consistency_delays": 0,
+    "sim_funded_accounts": 0,
+    "sim_breached": 0,
+    "promoted_to_live": 0,
+    "live_accounts": 0,
+    "live_breached": 0,
+    "simulated_payouts": 0,
+    "payouts_gross": 0,
+    "payouts_trader_share": 0,
+    "evaluation_fees_if_documented": "price not read",
+    "net_pnl_all_accounts": -219.68,
+    "trades": 75,
+    "commissions": 111.0,
+    "slippage": 30.0,
+    "dll_soft_pauses": 0,
+    "worst_attempt_drawdown": 412.06
+   },
+   "pooled_trades": {
+    "trades": 75,
+    "win_rate_pct": 34.67,
+    "profit_factor": 0.803,
+    "expectancy": -2.93,
+    "net": -219.68,
+    "exit_reasons": {
+     "SL": 28,
+     "TRAIL": 26,
+     "TP2": 15,
+     "BE": 5,
+     "ACCT_SESSION_END": 1
+    }
+   },
+   "overlay_counters": {
+    "session_flattens": 1,
+    "news_flattens": 0,
+    "breach_flattens": 0,
+    "dll_flattens": 0,
+    "held_across_session_rule_unresolved": 0,
+    "orphan_trades": 0,
+    "stage_unresolved_skips": 0
+   },
+   "compliance_counts": {
+    "ACCEPTED": 3128,
+    "MARKET_CLOSED": 3,
+    "OUTSIDE_MFFU_TRADING_HOURS": 158
+   },
+   "chronological": {
+    "split_at": "2026-04-06",
+    "first_half": {
+     "evaluation_attempts": 0,
+     "completed": 0,
+     "passed": 0,
+     "breached": 0,
+     "inactive": 0,
+     "open_at_end": 0,
+     "pass_rate_pct": null,
+     "median_calendar_days_to_pass": null,
+     "median_trading_days_to_pass": null,
+     "median_trading_days_to_fail": null,
+     "failure_reasons": {},
+     "consistency_delays": 0,
+     "sim_funded_accounts": 0,
+     "sim_breached": 0,
+     "promoted_to_live": 0,
+     "live_accounts": 0,
+     "live_breached": 0,
+     "simulated_payouts": 0,
+     "payouts_gross": 0,
+     "payouts_trader_share": 0,
+     "evaluation_fees_if_documented": "price not read",
+     "net_pnl_all_accounts": 0,
+     "trades": 0,
+     "commissions": 0,
+     "slippage": 0,
+     "dll_soft_pauses": 0,
+     "worst_attempt_drawdown": 0
+    },
+    "second_half": {
+     "evaluation_attempts": 1,
+     "completed": 0,
+     "passed": 0,
+     "breached": 0,
+     "inactive": 0,
+     "open_at_end": 1,
+     "pass_rate_pct": null,
+     "median_calendar_days_to_pass": null,
+     "median_trading_days_to_pass": null,
+     "median_trading_days_to_fail": null,
+     "failure_reasons": {},
+     "consistency_delays": 0,
+     "sim_funded_accounts": 0,
+     "sim_breached": 0,
+     "promoted_to_live": 0,
+     "live_accounts": 0,
+     "live_breached": 0,
+     "simulated_payouts": 0,
+     "payouts_gross": 0,
+     "payouts_trader_share": 0,
+     "evaluation_fees_if_documented": "price not read",
+     "net_pnl_all_accounts": -219.68,
+     "trades": 75,
+     "commissions": 111.0,
+     "slippage": 30.0,
+     "dll_soft_pauses": 0,
+     "worst_attempt_drawdown": 412.06
+    }
+   }
+  },
+  "rapid-50k-evalIntraday__C3_conservative": {
+   "label": "SIMULATED MFFU accounts (historical research). Not an MFFU account, not a guarantee of evaluation results.",
+   "plan": "rapid/50k",
+   "run_label": "rapid-50k-evalIntraday",
+   "scenario": "C3_conservative",
+   "scenario_label": "ASSUMPTION: $1.50/side, 2 ticks, limits need a 1-tick trade-through, adverse-first path",
+   "choices": {
+    "evaluation": {
+     "drawdown_type": "intraday_trailing",
+     "breach_basis": "intraday_equity"
+    },
+    "sim_funded": {
+     "max_minis": 2,
+     "max_micros": 20
+    },
+    "live_hypothetical": {
+     "breach_basis": "intraday_equity",
+     "t1_news_allowed": false
+    }
+   },
+   "unresolved_stages": {},
+   "unresolved_fields": {
+    "evaluation": [],
+    "sim_funded": [],
+    "live_hypothetical": [
+     "daily_loss_limit"
+    ]
+   },
+   "rules_hash": {
+    "evaluation": "26f77d6ed659cca4",
+    "sim_funded": "0ae83e35edb57295",
+    "live_hypothetical": "ada8d07637b4ff51"
+   },
+   "all": {
+    "evaluation_attempts": 1,
+    "completed": 0,
+    "passed": 0,
+    "breached": 0,
+    "inactive": 0,
+    "open_at_end": 1,
+    "pass_rate_pct": null,
+    "median_calendar_days_to_pass": null,
+    "median_trading_days_to_pass": null,
+    "median_trading_days_to_fail": null,
+    "failure_reasons": {},
+    "consistency_delays": 0,
+    "sim_funded_accounts": 0,
+    "sim_breached": 0,
+    "promoted_to_live": 0,
+    "live_accounts": 0,
+    "live_breached": 0,
+    "simulated_payouts": 0,
+    "payouts_gross": 0,
+    "payouts_trader_share": 0,
+    "evaluation_fees_if_documented": "price not read",
+    "net_pnl_all_accounts": -301.18,
+    "trades": 76,
+    "commissions": 228.0,
+    "slippage": 59.0,
+    "dll_soft_pauses": 0,
+    "worst_attempt_drawdown": 523.3
+   },
+   "pooled_trades": {
+    "trades": 76,
+    "win_rate_pct": 34.21,
+    "profit_factor": 0.761,
+    "expectancy": -3.96,
+    "net": -301.18,
+    "exit_reasons": {
+     "SL": 30,
+     "TRAIL": 24,
+     "TP2": 17,
+     "BE": 4,
+     "ACCT_SESSION_END": 1
+    }
+   },
+   "overlay_counters": {
+    "session_flattens": 1,
+    "news_flattens": 0,
+    "breach_flattens": 0,
+    "dll_flattens": 0,
+    "held_across_session_rule_unresolved": 0,
+    "orphan_trades": 0,
+    "stage_unresolved_skips": 0
+   },
+   "compliance_counts": {
+    "ACCEPTED": 3109,
+    "MARKET_CLOSED": 3,
+    "OUTSIDE_MFFU_TRADING_HOURS": 158
+   },
+   "chronological": {
+    "split_at": "2026-04-06",
+    "first_half": {
+     "evaluation_attempts": 0,
+     "completed": 0,
+     "passed": 0,
+     "breached": 0,
+     "inactive": 0,
+     "open_at_end": 0,
+     "pass_rate_pct": null,
+     "median_calendar_days_to_pass": null,
+     "median_trading_days_to_pass": null,
+     "median_trading_days_to_fail": null,
+     "failure_reasons": {},
+     "consistency_delays": 0,
+     "sim_funded_accounts": 0,
+     "sim_breached": 0,
+     "promoted_to_live": 0,
+     "live_accounts": 0,
+     "live_breached": 0,
+     "simulated_payouts": 0,
+     "payouts_gross": 0,
+     "payouts_trader_share": 0,
+     "evaluation_fees_if_documented": "price not read",
+     "net_pnl_all_accounts": 0,
+     "trades": 0,
+     "commissions": 0,
+     "slippage": 0,
+     "dll_soft_pauses": 0,
+     "worst_attempt_drawdown": 0
+    },
+    "second_half": {
+     "evaluation_attempts": 1,
+     "completed": 0,
+     "passed": 0,
+     "breached": 0,
+     "inactive": 0,
+     "open_at_end": 1,
+     "pass_rate_pct": null,
+     "median_calendar_days_to_pass": null,
+     "median_trading_days_to_pass": null,
+     "median_trading_days_to_fail": null,
+     "failure_reasons": {},
+     "consistency_delays": 0,
+     "sim_funded_accounts": 0,
+     "sim_breached": 0,
+     "promoted_to_live": 0,
+     "live_accounts": 0,
+     "live_breached": 0,
+     "simulated_payouts": 0,
+     "payouts_gross": 0,
+     "payouts_trader_share": 0,
+     "evaluation_fees_if_documented": "price not read",
+     "net_pnl_all_accounts": -301.18,
+     "trades": 76,
+     "commissions": 228.0,
+     "slippage": 59.0,
+     "dll_soft_pauses": 0,
+     "worst_attempt_drawdown": 523.3
+    }
+   }
+  },
+  "rapid-eod-50k__C2_base": {
+   "label": "SIMULATED MFFU accounts (historical research). Not an MFFU account, not a guarantee of evaluation results.",
+   "plan": "rapid_eod/50k",
+   "run_label": "rapid-eod-50k",
+   "scenario": "C2_base",
+   "scenario_label": "ASSUMPTION: $0.74/side all-in, 1 tick on stops and forced exits",
+   "choices": {
+    "evaluation": {
+     "breach_basis": "intraday_equity"
+    },
+    "sim_funded": {
+     "breach_basis": "intraday_equity"
+    },
+    "live_hypothetical": {
+     "breach_basis": "intraday_equity",
+     "t1_news_allowed": false
+    }
+   },
+   "unresolved_stages": {},
+   "unresolved_fields": {
+    "evaluation": [],
+    "sim_funded": [],
+    "live_hypothetical": [
+     "daily_loss_limit"
+    ]
+   },
+   "rules_hash": {
+    "evaluation": "632d7f4a162c163c",
+    "sim_funded": "7ebf91348ba216d0",
+    "live_hypothetical": "f934125dfc5ad44a"
+   },
+   "all": {
+    "evaluation_attempts": 1,
+    "completed": 0,
+    "passed": 0,
+    "breached": 0,
+    "inactive": 0,
+    "open_at_end": 1,
+    "pass_rate_pct": null,
+    "median_calendar_days_to_pass": null,
+    "median_trading_days_to_pass": null,
+    "median_trading_days_to_fail": null,
+    "failure_reasons": {},
+    "consistency_delays": 0,
+    "sim_funded_accounts": 0,
+    "sim_breached": 0,
+    "promoted_to_live": 0,
+    "live_accounts": 0,
+    "live_breached": 0,
+    "simulated_payouts": 0,
+    "payouts_gross": 0,
+    "payouts_trader_share": 0,
+    "evaluation_fees_if_documented": "price not read",
+    "net_pnl_all_accounts": -219.68,
+    "trades": 75,
+    "commissions": 111.0,
+    "slippage": 30.0,
+    "dll_soft_pauses": 0,
+    "worst_attempt_drawdown": 412.06
+   },
+   "pooled_trades": {
+    "trades": 75,
+    "win_rate_pct": 34.67,
+    "profit_factor": 0.803,
+    "expectancy": -2.93,
+    "net": -219.68,
+    "exit_reasons": {
+     "SL": 28,
+     "TRAIL": 26,
+     "TP2": 15,
+     "BE": 5,
+     "ACCT_SESSION_END": 1
+    }
+   },
+   "overlay_counters": {
+    "session_flattens": 1,
+    "news_flattens": 0,
+    "breach_flattens": 0,
+    "dll_flattens": 0,
+    "held_across_session_rule_unresolved": 0,
+    "orphan_trades": 0,
+    "stage_unresolved_skips": 0
+   },
+   "compliance_counts": {
+    "ACCEPTED": 3128,
+    "MARKET_CLOSED": 3,
+    "OUTSIDE_MFFU_TRADING_HOURS": 158
+   },
+   "chronological": {
+    "split_at": "2026-04-06",
+    "first_half": {
+     "evaluation_attempts": 0,
+     "completed": 0,
+     "passed": 0,
+     "breached": 0,
+     "inactive": 0,
+     "open_at_end": 0,
+     "pass_rate_pct": null,
+     "median_calendar_days_to_pass": null,
+     "median_trading_days_to_pass": null,
+     "median_trading_days_to_fail": null,
+     "failure_reasons": {},
+     "consistency_delays": 0,
+     "sim_funded_accounts": 0,
+     "sim_breached": 0,
+     "promoted_to_live": 0,
+     "live_accounts": 0,
+     "live_breached": 0,
+     "simulated_payouts": 0,
+     "payouts_gross": 0,
+     "payouts_trader_share": 0,
+     "evaluation_fees_if_documented": "price not read",
+     "net_pnl_all_accounts": 0,
+     "trades": 0,
+     "commissions": 0,
+     "slippage": 0,
+     "dll_soft_pauses": 0,
+     "worst_attempt_drawdown": 0
+    },
+    "second_half": {
+     "evaluation_attempts": 1,
+     "completed": 0,
+     "passed": 0,
+     "breached": 0,
+     "inactive": 0,
+     "open_at_end": 1,
+     "pass_rate_pct": null,
+     "median_calendar_days_to_pass": null,
+     "median_trading_days_to_pass": null,
+     "median_trading_days_to_fail": null,
+     "failure_reasons": {},
+     "consistency_delays": 0,
+     "sim_funded_accounts": 0,
+     "sim_breached": 0,
+     "promoted_to_live": 0,
+     "live_accounts": 0,
+     "live_breached": 0,
+     "simulated_payouts": 0,
+     "payouts_gross": 0,
+     "payouts_trader_share": 0,
+     "evaluation_fees_if_documented": "price not read",
+     "net_pnl_all_accounts": -219.68,
+     "trades": 75,
+     "commissions": 111.0,
+     "slippage": 30.0,
+     "dll_soft_pauses": 0,
+     "worst_attempt_drawdown": 412.06
+    }
+   }
+  },
+  "rapid-eod-50k__C3_conservative": {
+   "label": "SIMULATED MFFU accounts (historical research). Not an MFFU account, not a guarantee of evaluation results.",
+   "plan": "rapid_eod/50k",
+   "run_label": "rapid-eod-50k",
+   "scenario": "C3_conservative",
+   "scenario_label": "ASSUMPTION: $1.50/side, 2 ticks, limits need a 1-tick trade-through, adverse-first path",
+   "choices": {
+    "evaluation": {
+     "breach_basis": "intraday_equity"
+    },
+    "sim_funded": {
+     "breach_basis": "intraday_equity"
+    },
+    "live_hypothetical": {
+     "breach_basis": "intraday_equity",
+     "t1_news_allowed": false
+    }
+   },
+   "unresolved_stages": {},
+   "unresolved_fields": {
+    "evaluation": [],
+    "sim_funded": [],
+    "live_hypothetical": [
+     "daily_loss_limit"
+    ]
+   },
+   "rules_hash": {
+    "evaluation": "632d7f4a162c163c",
+    "sim_funded": "7ebf91348ba216d0",
+    "live_hypothetical": "f934125dfc5ad44a"
+   },
+   "all": {
+    "evaluation_attempts": 1,
+    "completed": 0,
+    "passed": 0,
+    "breached": 0,
+    "inactive": 0,
+    "open_at_end": 1,
+    "pass_rate_pct": null,
+    "median_calendar_days_to_pass": null,
+    "median_trading_days_to_pass": null,
+    "median_trading_days_to_fail": null,
+    "failure_reasons": {},
+    "consistency_delays": 0,
+    "sim_funded_accounts": 0,
+    "sim_breached": 0,
+    "promoted_to_live": 0,
+    "live_accounts": 0,
+    "live_breached": 0,
+    "simulated_payouts": 0,
+    "payouts_gross": 0,
+    "payouts_trader_share": 0,
+    "evaluation_fees_if_documented": "price not read",
+    "net_pnl_all_accounts": -301.18,
+    "trades": 76,
+    "commissions": 228.0,
+    "slippage": 59.0,
+    "dll_soft_pauses": 0,
+    "worst_attempt_drawdown": 523.3
+   },
+   "pooled_trades": {
+    "trades": 76,
+    "win_rate_pct": 34.21,
+    "profit_factor": 0.761,
+    "expectancy": -3.96,
+    "net": -301.18,
+    "exit_reasons": {
+     "SL": 30,
+     "TRAIL": 24,
+     "TP2": 17,
+     "BE": 4,
+     "ACCT_SESSION_END": 1
+    }
+   },
+   "overlay_counters": {
+    "session_flattens": 1,
+    "news_flattens": 0,
+    "breach_flattens": 0,
+    "dll_flattens": 0,
+    "held_across_session_rule_unresolved": 0,
+    "orphan_trades": 0,
+    "stage_unresolved_skips": 0
+   },
+   "compliance_counts": {
+    "ACCEPTED": 3109,
+    "MARKET_CLOSED": 3,
+    "OUTSIDE_MFFU_TRADING_HOURS": 158
+   },
+   "chronological": {
+    "split_at": "2026-04-06",
+    "first_half": {
+     "evaluation_attempts": 0,
+     "completed": 0,
+     "passed": 0,
+     "breached": 0,
+     "inactive": 0,
+     "open_at_end": 0,
+     "pass_rate_pct": null,
+     "median_calendar_days_to_pass": null,
+     "median_trading_days_to_pass": null,
+     "median_trading_days_to_fail": null,
+     "failure_reasons": {},
+     "consistency_delays": 0,
+     "sim_funded_accounts": 0,
+     "sim_breached": 0,
+     "promoted_to_live": 0,
+     "live_accounts": 0,
+     "live_breached": 0,
+     "simulated_payouts": 0,
+     "payouts_gross": 0,
+     "payouts_trader_share": 0,
+     "evaluation_fees_if_documented": "price not read",
+     "net_pnl_all_accounts": 0,
+     "trades": 0,
+     "commissions": 0,
+     "slippage": 0,
+     "dll_soft_pauses": 0,
+     "worst_attempt_drawdown": 0
+    },
+    "second_half": {
+     "evaluation_attempts": 1,
+     "completed": 0,
+     "passed": 0,
+     "breached": 0,
+     "inactive": 0,
+     "open_at_end": 1,
+     "pass_rate_pct": null,
+     "median_calendar_days_to_pass": null,
+     "median_trading_days_to_pass": null,
+     "median_trading_days_to_fail": null,
+     "failure_reasons": {},
+     "consistency_delays": 0,
+     "sim_funded_accounts": 0,
+     "sim_breached": 0,
+     "promoted_to_live": 0,
+     "live_accounts": 0,
+     "live_breached": 0,
+     "simulated_payouts": 0,
+     "payouts_gross": 0,
+     "payouts_trader_share": 0,
+     "evaluation_fees_if_documented": "price not read",
+     "net_pnl_all_accounts": -301.18,
+     "trades": 76,
+     "commissions": 228.0,
+     "slippage": 59.0,
+     "dll_soft_pauses": 0,
+     "worst_attempt_drawdown": 523.3
+    }
+   }
+  },
+  "rapid-eod-dll-50k__C2_base": {
+   "label": "SIMULATED MFFU accounts (historical research). Not an MFFU account, not a guarantee of evaluation results.",
+   "plan": "rapid_eod_dll/50k",
+   "run_label": "rapid-eod-dll-50k",
+   "scenario": "C2_base",
+   "scenario_label": "ASSUMPTION: $0.74/side all-in, 1 tick on stops and forced exits",
+   "choices": {
+    "evaluation": {
+     "breach_basis": "intraday_equity"
+    },
+    "sim_funded": {
+     "breach_basis": "intraday_equity"
+    },
+    "live_hypothetical": {
+     "breach_basis": "intraday_equity",
+     "t1_news_allowed": false
+    }
+   },
+   "unresolved_stages": {},
+   "unresolved_fields": {
+    "evaluation": [],
+    "sim_funded": [],
+    "live_hypothetical": [
+     "daily_loss_limit"
+    ]
+   },
+   "rules_hash": {
+    "evaluation": "cc39160666279077",
+    "sim_funded": "59f1e88d5891f9cf",
+    "live_hypothetical": "ddcebd6c96bd2d8b"
+   },
+   "all": {
+    "evaluation_attempts": 1,
+    "completed": 0,
+    "passed": 0,
+    "breached": 0,
+    "inactive": 0,
+    "open_at_end": 1,
+    "pass_rate_pct": null,
+    "median_calendar_days_to_pass": null,
+    "median_trading_days_to_pass": null,
+    "median_trading_days_to_fail": null,
+    "failure_reasons": {},
+    "consistency_delays": 0,
+    "sim_funded_accounts": 0,
+    "sim_breached": 0,
+    "promoted_to_live": 0,
+    "live_accounts": 0,
+    "live_breached": 0,
+    "simulated_payouts": 0,
+    "payouts_gross": 0,
+    "payouts_trader_share": 0,
+    "evaluation_fees_if_documented": "price not read",
+    "net_pnl_all_accounts": -219.68,
+    "trades": 75,
+    "commissions": 111.0,
+    "slippage": 30.0,
+    "dll_soft_pauses": 0,
+    "worst_attempt_drawdown": 412.06
+   },
+   "pooled_trades": {
+    "trades": 75,
+    "win_rate_pct": 34.67,
+    "profit_factor": 0.803,
+    "expectancy": -2.93,
+    "net": -219.68,
+    "exit_reasons": {
+     "SL": 28,
+     "TRAIL": 26,
+     "TP2": 15,
+     "BE": 5,
+     "ACCT_SESSION_END": 1
+    }
+   },
+   "overlay_counters": {
+    "session_flattens": 1,
+    "news_flattens": 0,
+    "breach_flattens": 0,
+    "dll_flattens": 0,
+    "held_across_session_rule_unresolved": 0,
+    "orphan_trades": 0,
+    "stage_unresolved_skips": 0
+   },
+   "compliance_counts": {
+    "ACCEPTED": 3128,
+    "MARKET_CLOSED": 3,
+    "OUTSIDE_MFFU_TRADING_HOURS": 158
+   },
+   "chronological": {
+    "split_at": "2026-04-06",
+    "first_half": {
+     "evaluation_attempts": 0,
+     "completed": 0,
+     "passed": 0,
+     "breached": 0,
+     "inactive": 0,
+     "open_at_end": 0,
+     "pass_rate_pct": null,
+     "median_calendar_days_to_pass": null,
+     "median_trading_days_to_pass": null,
+     "median_trading_days_to_fail": null,
+     "failure_reasons": {},
+     "consistency_delays": 0,
+     "sim_funded_accounts": 0,
+     "sim_breached": 0,
+     "promoted_to_live": 0,
+     "live_accounts": 0,
+     "live_breached": 0,
+     "simulated_payouts": 0,
+     "payouts_gross": 0,
+     "payouts_trader_share": 0,
+     "evaluation_fees_if_documented": "price not read",
+     "net_pnl_all_accounts": 0,
+     "trades": 0,
+     "commissions": 0,
+     "slippage": 0,
+     "dll_soft_pauses": 0,
+     "worst_attempt_drawdown": 0
+    },
+    "second_half": {
+     "evaluation_attempts": 1,
+     "completed": 0,
+     "passed": 0,
+     "breached": 0,
+     "inactive": 0,
+     "open_at_end": 1,
+     "pass_rate_pct": null,
+     "median_calendar_days_to_pass": null,
+     "median_trading_days_to_pass": null,
+     "median_trading_days_to_fail": null,
+     "failure_reasons": {},
+     "consistency_delays": 0,
+     "sim_funded_accounts": 0,
+     "sim_breached": 0,
+     "promoted_to_live": 0,
+     "live_accounts": 0,
+     "live_breached": 0,
+     "simulated_payouts": 0,
+     "payouts_gross": 0,
+     "payouts_trader_share": 0,
+     "evaluation_fees_if_documented": "price not read",
+     "net_pnl_all_accounts": -219.68,
+     "trades": 75,
+     "commissions": 111.0,
+     "slippage": 30.0,
+     "dll_soft_pauses": 0,
+     "worst_attempt_drawdown": 412.06
+    }
+   }
+  },
+  "rapid-eod-dll-50k__C3_conservative": {
+   "label": "SIMULATED MFFU accounts (historical research). Not an MFFU account, not a guarantee of evaluation results.",
+   "plan": "rapid_eod_dll/50k",
+   "run_label": "rapid-eod-dll-50k",
+   "scenario": "C3_conservative",
+   "scenario_label": "ASSUMPTION: $1.50/side, 2 ticks, limits need a 1-tick trade-through, adverse-first path",
+   "choices": {
+    "evaluation": {
+     "breach_basis": "intraday_equity"
+    },
+    "sim_funded": {
+     "breach_basis": "intraday_equity"
+    },
+    "live_hypothetical": {
+     "breach_basis": "intraday_equity",
+     "t1_news_allowed": false
+    }
+   },
+   "unresolved_stages": {},
+   "unresolved_fields": {
+    "evaluation": [],
+    "sim_funded": [],
+    "live_hypothetical": [
+     "daily_loss_limit"
+    ]
+   },
+   "rules_hash": {
+    "evaluation": "cc39160666279077",
+    "sim_funded": "59f1e88d5891f9cf",
+    "live_hypothetical": "ddcebd6c96bd2d8b"
+   },
+   "all": {
+    "evaluation_attempts": 1,
+    "completed": 0,
+    "passed": 0,
+    "breached": 0,
+    "inactive": 0,
+    "open_at_end": 1,
+    "pass_rate_pct": null,
+    "median_calendar_days_to_pass": null,
+    "median_trading_days_to_pass": null,
+    "median_trading_days_to_fail": null,
+    "failure_reasons": {},
+    "consistency_delays": 0,
+    "sim_funded_accounts": 0,
+    "sim_breached": 0,
+    "promoted_to_live": 0,
+    "live_accounts": 0,
+    "live_breached": 0,
+    "simulated_payouts": 0,
+    "payouts_gross": 0,
+    "payouts_trader_share": 0,
+    "evaluation_fees_if_documented": "price not read",
+    "net_pnl_all_accounts": -301.18,
+    "trades": 76,
+    "commissions": 228.0,
+    "slippage": 59.0,
+    "dll_soft_pauses": 0,
+    "worst_attempt_drawdown": 523.3
+   },
+   "pooled_trades": {
+    "trades": 76,
+    "win_rate_pct": 34.21,
+    "profit_factor": 0.761,
+    "expectancy": -3.96,
+    "net": -301.18,
+    "exit_reasons": {
+     "SL": 30,
+     "TRAIL": 24,
+     "TP2": 17,
+     "BE": 4,
+     "ACCT_SESSION_END": 1
+    }
+   },
+   "overlay_counters": {
+    "session_flattens": 1,
+    "news_flattens": 0,
+    "breach_flattens": 0,
+    "dll_flattens": 0,
+    "held_across_session_rule_unresolved": 0,
+    "orphan_trades": 0,
+    "stage_unresolved_skips": 0
+   },
+   "compliance_counts": {
+    "ACCEPTED": 3109,
+    "MARKET_CLOSED": 3,
+    "OUTSIDE_MFFU_TRADING_HOURS": 158
+   },
+   "chronological": {
+    "split_at": "2026-04-06",
+    "first_half": {
+     "evaluation_attempts": 0,
+     "completed": 0,
+     "passed": 0,
+     "breached": 0,
+     "inactive": 0,
+     "open_at_end": 0,
+     "pass_rate_pct": null,
+     "median_calendar_days_to_pass": null,
+     "median_trading_days_to_pass": null,
+     "median_trading_days_to_fail": null,
+     "failure_reasons": {},
+     "consistency_delays": 0,
+     "sim_funded_accounts": 0,
+     "sim_breached": 0,
+     "promoted_to_live": 0,
+     "live_accounts": 0,
+     "live_breached": 0,
+     "simulated_payouts": 0,
+     "payouts_gross": 0,
+     "payouts_trader_share": 0,
+     "evaluation_fees_if_documented": "price not read",
+     "net_pnl_all_accounts": 0,
+     "trades": 0,
+     "commissions": 0,
+     "slippage": 0,
+     "dll_soft_pauses": 0,
+     "worst_attempt_drawdown": 0
+    },
+    "second_half": {
+     "evaluation_attempts": 1,
+     "completed": 0,
+     "passed": 0,
+     "breached": 0,
+     "inactive": 0,
+     "open_at_end": 1,
+     "pass_rate_pct": null,
+     "median_calendar_days_to_pass": null,
+     "median_trading_days_to_pass": null,
+     "median_trading_days_to_fail": null,
+     "failure_reasons": {},
+     "consistency_delays": 0,
+     "sim_funded_accounts": 0,
+     "sim_breached": 0,
+     "promoted_to_live": 0,
+     "live_accounts": 0,
+     "live_breached": 0,
+     "simulated_payouts": 0,
+     "payouts_gross": 0,
+     "payouts_trader_share": 0,
+     "evaluation_fees_if_documented": "price not read",
+     "net_pnl_all_accounts": -301.18,
+     "trades": 76,
+     "commissions": 228.0,
+     "slippage": 59.0,
+     "dll_soft_pauses": 0,
+     "worst_attempt_drawdown": 523.3
+    }
+   }
+  },
+  "pro-50k__C2_base": {
+   "label": "SIMULATED MFFU accounts (historical research). Not an MFFU account, not a guarantee of evaluation results.",
+   "plan": "pro/50k",
+   "run_label": "pro-50k",
+   "scenario": "C2_base",
+   "scenario_label": "ASSUMPTION: $0.74/side all-in, 1 tick on stops and forced exits",
+   "choices": {
+    "evaluation": {
+     "breach_basis": "intraday_equity"
+    },
+    "sim_funded": {
+     "breach_basis": "intraday_equity",
+     "max_micros": 3
+    },
+    "live_hypothetical": null
+   },
+   "unresolved_stages": {
+    "live_hypothetical": "pro/50k live_hypothetical: 'lock_offset' is UNRESOLVED (Pro live lock not stated); pass an explicit choice from ()"
+   },
+   "unresolved_fields": {
+    "evaluation": [],
+    "sim_funded": [],
+    "live_hypothetical": null
+   },
+   "rules_hash": {
+    "evaluation": "1ae9411d23f183ae",
+    "sim_funded": "3f96d0f032e323b7",
+    "live_hypothetical": null
+   },
+   "all": {
+    "evaluation_attempts": 1,
+    "completed": 0,
+    "passed": 0,
+    "breached": 0,
+    "inactive": 0,
+    "open_at_end": 1,
+    "pass_rate_pct": null,
+    "median_calendar_days_to_pass": null,
+    "median_trading_days_to_pass": null,
+    "median_trading_days_to_fail": null,
+    "failure_reasons": {},
+    "consistency_delays": 0,
+    "sim_funded_accounts": 0,
+    "sim_breached": 0,
+    "promoted_to_live": 0,
+    "live_accounts": 0,
+    "live_breached": 0,
+    "simulated_payouts": 0,
+    "payouts_gross": 0,
+    "payouts_trader_share": 0,
+    "evaluation_fees_if_documented": "price not read",
+    "net_pnl_all_accounts": -219.68,
+    "trades": 75,
+    "commissions": 111.0,
+    "slippage": 30.0,
+    "dll_soft_pauses": 0,
+    "worst_attempt_drawdown": 412.06
+   },
+   "pooled_trades": {
+    "trades": 75,
+    "win_rate_pct": 34.67,
+    "profit_factor": 0.803,
+    "expectancy": -2.93,
+    "net": -219.68,
+    "exit_reasons": {
+     "SL": 28,
+     "TRAIL": 26,
+     "TP2": 15,
+     "BE": 5,
+     "ACCT_SESSION_END": 1
+    }
+   },
+   "overlay_counters": {
+    "session_flattens": 1,
+    "news_flattens": 0,
+    "breach_flattens": 0,
+    "dll_flattens": 0,
+    "held_across_session_rule_unresolved": 0,
+    "orphan_trades": 0,
+    "stage_unresolved_skips": 0
+   },
+   "compliance_counts": {
+    "ACCEPTED": 3128,
+    "MARKET_CLOSED": 3,
+    "OUTSIDE_MFFU_TRADING_HOURS": 158
+   },
+   "chronological": {
+    "split_at": "2026-04-06",
+    "first_half": {
+     "evaluation_attempts": 0,
+     "completed": 0,
+     "passed": 0,
+     "breached": 0,
+     "inactive": 0,
+     "open_at_end": 0,
+     "pass_rate_pct": null,
+     "median_calendar_days_to_pass": null,
+     "median_trading_days_to_pass": null,
+     "median_trading_days_to_fail": null,
+     "failure_reasons": {},
+     "consistency_delays": 0,
+     "sim_funded_accounts": 0,
+     "sim_breached": 0,
+     "promoted_to_live": 0,
+     "live_accounts": 0,
+     "live_breached": 0,
+     "simulated_payouts": 0,
+     "payouts_gross": 0,
+     "payouts_trader_share": 0,
+     "evaluation_fees_if_documented": "price not read",
+     "net_pnl_all_accounts": 0,
+     "trades": 0,
+     "commissions": 0,
+     "slippage": 0,
+     "dll_soft_pauses": 0,
+     "worst_attempt_drawdown": 0
+    },
+    "second_half": {
+     "evaluation_attempts": 1,
+     "completed": 0,
+     "passed": 0,
+     "breached": 0,
+     "inactive": 0,
+     "open_at_end": 1,
+     "pass_rate_pct": null,
+     "median_calendar_days_to_pass": null,
+     "median_trading_days_to_pass": null,
+     "median_trading_days_to_fail": null,
+     "failure_reasons": {},
+     "consistency_delays": 0,
+     "sim_funded_accounts": 0,
+     "sim_breached": 0,
+     "promoted_to_live": 0,
+     "live_accounts": 0,
+     "live_breached": 0,
+     "simulated_payouts": 0,
+     "payouts_gross": 0,
+     "payouts_trader_share": 0,
+     "evaluation_fees_if_documented": "price not read",
+     "net_pnl_all_accounts": -219.68,
+     "trades": 75,
+     "commissions": 111.0,
+     "slippage": 30.0,
+     "dll_soft_pauses": 0,
+     "worst_attempt_drawdown": 412.06
+    }
+   }
+  },
+  "pro-50k__C3_conservative": {
+   "label": "SIMULATED MFFU accounts (historical research). Not an MFFU account, not a guarantee of evaluation results.",
+   "plan": "pro/50k",
+   "run_label": "pro-50k",
+   "scenario": "C3_conservative",
+   "scenario_label": "ASSUMPTION: $1.50/side, 2 ticks, limits need a 1-tick trade-through, adverse-first path",
+   "choices": {
+    "evaluation": {
+     "breach_basis": "intraday_equity"
+    },
+    "sim_funded": {
+     "breach_basis": "intraday_equity",
+     "max_micros": 3
+    },
+    "live_hypothetical": null
+   },
+   "unresolved_stages": {
+    "live_hypothetical": "pro/50k live_hypothetical: 'lock_offset' is UNRESOLVED (Pro live lock not stated); pass an explicit choice from ()"
+   },
+   "unresolved_fields": {
+    "evaluation": [],
+    "sim_funded": [],
+    "live_hypothetical": null
+   },
+   "rules_hash": {
+    "evaluation": "1ae9411d23f183ae",
+    "sim_funded": "3f96d0f032e323b7",
+    "live_hypothetical": null
+   },
+   "all": {
+    "evaluation_attempts": 1,
+    "completed": 0,
+    "passed": 0,
+    "breached": 0,
+    "inactive": 0,
+    "open_at_end": 1,
+    "pass_rate_pct": null,
+    "median_calendar_days_to_pass": null,
+    "median_trading_days_to_pass": null,
+    "median_trading_days_to_fail": null,
+    "failure_reasons": {},
+    "consistency_delays": 0,
+    "sim_funded_accounts": 0,
+    "sim_breached": 0,
+    "promoted_to_live": 0,
+    "live_accounts": 0,
+    "live_breached": 0,
+    "simulated_payouts": 0,
+    "payouts_gross": 0,
+    "payouts_trader_share": 0,
+    "evaluation_fees_if_documented": "price not read",
+    "net_pnl_all_accounts": -301.18,
+    "trades": 76,
+    "commissions": 228.0,
+    "slippage": 59.0,
+    "dll_soft_pauses": 0,
+    "worst_attempt_drawdown": 523.3
+   },
+   "pooled_trades": {
+    "trades": 76,
+    "win_rate_pct": 34.21,
+    "profit_factor": 0.761,
+    "expectancy": -3.96,
+    "net": -301.18,
+    "exit_reasons": {
+     "SL": 30,
+     "TRAIL": 24,
+     "TP2": 17,
+     "BE": 4,
+     "ACCT_SESSION_END": 1
+    }
+   },
+   "overlay_counters": {
+    "session_flattens": 1,
+    "news_flattens": 0,
+    "breach_flattens": 0,
+    "dll_flattens": 0,
+    "held_across_session_rule_unresolved": 0,
+    "orphan_trades": 0,
+    "stage_unresolved_skips": 0
+   },
+   "compliance_counts": {
+    "ACCEPTED": 3109,
+    "MARKET_CLOSED": 3,
+    "OUTSIDE_MFFU_TRADING_HOURS": 158
+   },
+   "chronological": {
+    "split_at": "2026-04-06",
+    "first_half": {
+     "evaluation_attempts": 0,
+     "completed": 0,
+     "passed": 0,
+     "breached": 0,
+     "inactive": 0,
+     "open_at_end": 0,
+     "pass_rate_pct": null,
+     "median_calendar_days_to_pass": null,
+     "median_trading_days_to_pass": null,
+     "median_trading_days_to_fail": null,
+     "failure_reasons": {},
+     "consistency_delays": 0,
+     "sim_funded_accounts": 0,
+     "sim_breached": 0,
+     "promoted_to_live": 0,
+     "live_accounts": 0,
+     "live_breached": 0,
+     "simulated_payouts": 0,
+     "payouts_gross": 0,
+     "payouts_trader_share": 0,
+     "evaluation_fees_if_documented": "price not read",
+     "net_pnl_all_accounts": 0,
+     "trades": 0,
+     "commissions": 0,
+     "slippage": 0,
+     "dll_soft_pauses": 0,
+     "worst_attempt_drawdown": 0
+    },
+    "second_half": {
+     "evaluation_attempts": 1,
+     "completed": 0,
+     "passed": 0,
+     "breached": 0,
+     "inactive": 0,
+     "open_at_end": 1,
+     "pass_rate_pct": null,
+     "median_calendar_days_to_pass": null,
+     "median_trading_days_to_pass": null,
+     "median_trading_days_to_fail": null,
+     "failure_reasons": {},
+     "consistency_delays": 0,
+     "sim_funded_accounts": 0,
+     "sim_breached": 0,
+     "promoted_to_live": 0,
+     "live_accounts": 0,
+     "live_breached": 0,
+     "simulated_payouts": 0,
+     "payouts_gross": 0,
+     "payouts_trader_share": 0,
+     "evaluation_fees_if_documented": "price not read",
+     "net_pnl_all_accounts": -301.18,
+     "trades": 76,
+     "commissions": 228.0,
+     "slippage": 59.0,
+     "dll_soft_pauses": 0,
+     "worst_attempt_drawdown": 523.3
+    }
+   }
+  },
+  "pro-50k-one-day__C2_base": {
+   "label": "SIMULATED MFFU accounts (historical research). Not an MFFU account, not a guarantee of evaluation results.",
+   "plan": "pro/50k_one_day",
+   "run_label": "pro-50k-one-day",
+   "scenario": "C2_base",
+   "scenario_label": "ASSUMPTION: $0.74/side all-in, 1 tick on stops and forced exits",
+   "choices": {
+    "evaluation": {
+     "breach_basis": "intraday_equity"
+    },
+    "sim_funded": null,
+    "live_hypothetical": null
+   },
+   "unresolved_stages": {
+    "sim_funded": "pro/50k_one_day sim_funded: no MFFU article for this stage was read; parameters unresolved",
+    "live_hypothetical": "pro/50k_one_day live_hypothetical: no MFFU article for this stage was read; parameters unresolved"
+   },
+   "unresolved_fields": {
+    "evaluation": [],
+    "sim_funded": null,
+    "live_hypothetical": null
+   },
+   "rules_hash": {
+    "evaluation": "3b4ba5415daed77f",
+    "sim_funded": null,
+    "live_hypothetical": null
+   },
+   "all": {
+    "evaluation_attempts": 1,
+    "completed": 0,
+    "passed": 0,
+    "breached": 0,
+    "inactive": 0,
+    "open_at_end": 1,
+    "pass_rate_pct": null,
+    "median_calendar_days_to_pass": null,
+    "median_trading_days_to_pass": null,
+    "median_trading_days_to_fail": null,
+    "failure_reasons": {},
+    "consistency_delays": 0,
+    "sim_funded_accounts": 0,
+    "sim_breached": 0,
+    "promoted_to_live": 0,
+    "live_accounts": 0,
+    "live_breached": 0,
+    "simulated_payouts": 0,
+    "payouts_gross": 0,
+    "payouts_trader_share": 0,
+    "evaluation_fees_if_documented": "price not read",
+    "net_pnl_all_accounts": -219.68,
+    "trades": 75,
+    "commissions": 111.0,
+    "slippage": 30.0,
+    "dll_soft_pauses": 0,
+    "worst_attempt_drawdown": 412.06
+   },
+   "pooled_trades": {
+    "trades": 75,
+    "win_rate_pct": 34.67,
+    "profit_factor": 0.803,
+    "expectancy": -2.93,
+    "net": -219.68,
+    "exit_reasons": {
+     "SL": 28,
+     "TRAIL": 26,
+     "TP2": 15,
+     "BE": 5,
+     "ACCT_SESSION_END": 1
+    }
+   },
+   "overlay_counters": {
+    "session_flattens": 1,
+    "news_flattens": 0,
+    "breach_flattens": 0,
+    "dll_flattens": 0,
+    "held_across_session_rule_unresolved": 0,
+    "orphan_trades": 0,
+    "stage_unresolved_skips": 0
+   },
+   "compliance_counts": {
+    "ACCEPTED": 3128,
+    "MARKET_CLOSED": 3,
+    "OUTSIDE_MFFU_TRADING_HOURS": 158
+   },
+   "chronological": {
+    "split_at": "2026-04-06",
+    "first_half": {
+     "evaluation_attempts": 0,
+     "completed": 0,
+     "passed": 0,
+     "breached": 0,
+     "inactive": 0,
+     "open_at_end": 0,
+     "pass_rate_pct": null,
+     "median_calendar_days_to_pass": null,
+     "median_trading_days_to_pass": null,
+     "median_trading_days_to_fail": null,
+     "failure_reasons": {},
+     "consistency_delays": 0,
+     "sim_funded_accounts": 0,
+     "sim_breached": 0,
+     "promoted_to_live": 0,
+     "live_accounts": 0,
+     "live_breached": 0,
+     "simulated_payouts": 0,
+     "payouts_gross": 0,
+     "payouts_trader_share": 0,
+     "evaluation_fees_if_documented": "price not read",
+     "net_pnl_all_accounts": 0,
+     "trades": 0,
+     "commissions": 0,
+     "slippage": 0,
+     "dll_soft_pauses": 0,
+     "worst_attempt_drawdown": 0
+    },
+    "second_half": {
+     "evaluation_attempts": 1,
+     "completed": 0,
+     "passed": 0,
+     "breached": 0,
+     "inactive": 0,
+     "open_at_end": 1,
+     "pass_rate_pct": null,
+     "median_calendar_days_to_pass": null,
+     "median_trading_days_to_pass": null,
+     "median_trading_days_to_fail": null,
+     "failure_reasons": {},
+     "consistency_delays": 0,
+     "sim_funded_accounts": 0,
+     "sim_breached": 0,
+     "promoted_to_live": 0,
+     "live_accounts": 0,
+     "live_breached": 0,
+     "simulated_payouts": 0,
+     "payouts_gross": 0,
+     "payouts_trader_share": 0,
+     "evaluation_fees_if_documented": "price not read",
+     "net_pnl_all_accounts": -219.68,
+     "trades": 75,
+     "commissions": 111.0,
+     "slippage": 30.0,
+     "dll_soft_pauses": 0,
+     "worst_attempt_drawdown": 412.06
+    }
+   }
+  },
+  "pro-50k-one-day__C3_conservative": {
+   "label": "SIMULATED MFFU accounts (historical research). Not an MFFU account, not a guarantee of evaluation results.",
+   "plan": "pro/50k_one_day",
+   "run_label": "pro-50k-one-day",
+   "scenario": "C3_conservative",
+   "scenario_label": "ASSUMPTION: $1.50/side, 2 ticks, limits need a 1-tick trade-through, adverse-first path",
+   "choices": {
+    "evaluation": {
+     "breach_basis": "intraday_equity"
+    },
+    "sim_funded": null,
+    "live_hypothetical": null
+   },
+   "unresolved_stages": {
+    "sim_funded": "pro/50k_one_day sim_funded: no MFFU article for this stage was read; parameters unresolved",
+    "live_hypothetical": "pro/50k_one_day live_hypothetical: no MFFU article for this stage was read; parameters unresolved"
+   },
+   "unresolved_fields": {
+    "evaluation": [],
+    "sim_funded": null,
+    "live_hypothetical": null
+   },
+   "rules_hash": {
+    "evaluation": "3b4ba5415daed77f",
+    "sim_funded": null,
+    "live_hypothetical": null
+   },
+   "all": {
+    "evaluation_attempts": 1,
+    "completed": 0,
+    "passed": 0,
+    "breached": 0,
+    "inactive": 0,
+    "open_at_end": 1,
+    "pass_rate_pct": null,
+    "median_calendar_days_to_pass": null,
+    "median_trading_days_to_pass": null,
+    "median_trading_days_to_fail": null,
+    "failure_reasons": {},
+    "consistency_delays": 0,
+    "sim_funded_accounts": 0,
+    "sim_breached": 0,
+    "promoted_to_live": 0,
+    "live_accounts": 0,
+    "live_breached": 0,
+    "simulated_payouts": 0,
+    "payouts_gross": 0,
+    "payouts_trader_share": 0,
+    "evaluation_fees_if_documented": "price not read",
+    "net_pnl_all_accounts": -301.18,
+    "trades": 76,
+    "commissions": 228.0,
+    "slippage": 59.0,
+    "dll_soft_pauses": 0,
+    "worst_attempt_drawdown": 523.3
+   },
+   "pooled_trades": {
+    "trades": 76,
+    "win_rate_pct": 34.21,
+    "profit_factor": 0.761,
+    "expectancy": -3.96,
+    "net": -301.18,
+    "exit_reasons": {
+     "SL": 30,
+     "TRAIL": 24,
+     "TP2": 17,
+     "BE": 4,
+     "ACCT_SESSION_END": 1
+    }
+   },
+   "overlay_counters": {
+    "session_flattens": 1,
+    "news_flattens": 0,
+    "breach_flattens": 0,
+    "dll_flattens": 0,
+    "held_across_session_rule_unresolved": 0,
+    "orphan_trades": 0,
+    "stage_unresolved_skips": 0
+   },
+   "compliance_counts": {
+    "ACCEPTED": 3109,
+    "MARKET_CLOSED": 3,
+    "OUTSIDE_MFFU_TRADING_HOURS": 158
+   },
+   "chronological": {
+    "split_at": "2026-04-06",
+    "first_half": {
+     "evaluation_attempts": 0,
+     "completed": 0,
+     "passed": 0,
+     "breached": 0,
+     "inactive": 0,
+     "open_at_end": 0,
+     "pass_rate_pct": null,
+     "median_calendar_days_to_pass": null,
+     "median_trading_days_to_pass": null,
+     "median_trading_days_to_fail": null,
+     "failure_reasons": {},
+     "consistency_delays": 0,
+     "sim_funded_accounts": 0,
+     "sim_breached": 0,
+     "promoted_to_live": 0,
+     "live_accounts": 0,
+     "live_breached": 0,
+     "simulated_payouts": 0,
+     "payouts_gross": 0,
+     "payouts_trader_share": 0,
+     "evaluation_fees_if_documented": "price not read",
+     "net_pnl_all_accounts": 0,
+     "trades": 0,
+     "commissions": 0,
+     "slippage": 0,
+     "dll_soft_pauses": 0,
+     "worst_attempt_drawdown": 0
+    },
+    "second_half": {
+     "evaluation_attempts": 1,
+     "completed": 0,
+     "passed": 0,
+     "breached": 0,
+     "inactive": 0,
+     "open_at_end": 1,
+     "pass_rate_pct": null,
+     "median_calendar_days_to_pass": null,
+     "median_trading_days_to_pass": null,
+     "median_trading_days_to_fail": null,
+     "failure_reasons": {},
+     "consistency_delays": 0,
+     "sim_funded_accounts": 0,
+     "sim_breached": 0,
+     "promoted_to_live": 0,
+     "live_accounts": 0,
+     "live_breached": 0,
+     "simulated_payouts": 0,
+     "payouts_gross": 0,
+     "payouts_trader_share": 0,
+     "evaluation_fees_if_documented": "price not read",
+     "net_pnl_all_accounts": -301.18,
+     "trades": 76,
+     "commissions": 228.0,
+     "slippage": 59.0,
+     "dll_soft_pauses": 0,
+     "worst_attempt_drawdown": 523.3
+    }
+   }
+  }
+ }
+}

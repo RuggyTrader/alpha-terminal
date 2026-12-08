@@ -4,7 +4,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { answer, type Answer } from "../assistant";
-import { ASK_EVENT, type AskRequest } from "../askAlpha";
+import { ASK_EVENT, OPEN_ASSISTANT_EVENT, type AskRequest } from "../askAlpha";
 import { answerTrade, isFleetQuestion } from "../tradeAssistant";
 import type { TradeView } from "../tradeStory";
 import { useFleet } from "../fleetStore";
@@ -12,9 +12,8 @@ import { useLocation } from "react-router-dom";
 import { useBotTrades } from "../botTrades";
 import { closedCards, type ClosedCard } from "../recentClosed";
 
-/** Opens the assistant from anywhere (the Home globe uses it). */
-export const OPEN_ASSISTANT_EVENT = "alpha:open-assistant";
-export const openAssistant = () => { if (typeof window !== "undefined") window.dispatchEvent(new Event(OPEN_ASSISTANT_EVENT)); };
+/** Opens the assistant from anywhere (one event, defined in ../askAlpha; kept here for existing imports). */
+export { openAssistant } from "../askAlpha";
 
 /** Mounted only while the sheet is open: reads the shared bot-trades snapshot (no poller of its own when closed). */
 function ClosedFeed({ onRows }: { onRows: (rows: ClosedCard[] | undefined) => void }) {
@@ -43,18 +42,15 @@ export function AssistantDrawer() {
   const closed = useRef<ClosedCard[] | undefined>(undefined);
   const onHome = useLocation().pathname === "/";
   useEffect(() => {
-    const on = () => setOpen(true);
-    window.addEventListener(OPEN_ASSISTANT_EVENT, on);
-    return () => window.removeEventListener(OPEN_ASSISTANT_EVENT, on);
-  }, []);
-  useEffect(() => {
     const on = (e: Event) => {
       const req = (e as CustomEvent<AskRequest>).detail;
       setTrade(req.trade); setOpen(true);
       if (req.question) { const q0 = req.question; setMsgs((m) => [...m, { q: q0, a: answerTrade(q0, req.trade) }].slice(-30)); }
     };
+    const plain = () => setOpen(true);
     window.addEventListener(ASK_EVENT, on);
-    return () => window.removeEventListener(ASK_EVENT, on);
+    window.addEventListener(OPEN_ASSISTANT_EVENT, plain);
+    return () => { window.removeEventListener(ASK_EVENT, on); window.removeEventListener(OPEN_ASSISTANT_EVENT, plain); };
   }, []);
   useEffect(() => { if (open) refresh(); }, [open]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { end.current?.scrollIntoView({ block: "end" }); }, [msgs]);

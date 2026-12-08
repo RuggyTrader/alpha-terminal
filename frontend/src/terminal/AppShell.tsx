@@ -6,6 +6,10 @@ import { connectionLabel } from "./classify";
 import { clock } from "./fmt";
 import { markPageEntry, Presence } from "./motion";
 import { useDash } from "./store";
+import { AlphaGlyph } from "./alpha/glyphs";
+import { AlphaHeader } from "./alpha/Header";
+import { useMotionPreference } from "./alpha/motionPref";
+import { useSessionTracker } from "./alpha/session";
 
 const useIsoLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
@@ -91,17 +95,22 @@ function Banners() {
   );
 }
 
-const NAV: { to: string; label: string; icon: IconName; end?: boolean }[] = [
+// The redesign's five destinations. Advanced pages keep their own routes and highlight the tab they belong to.
+export const NAV: { to: string; label: string; icon: IconName; end?: boolean }[] = [
   { to: "/", label: "Home", icon: "home", end: true },
-  { to: "/bots", label: "Bots", icon: "bolt" },
   { to: "/trades", label: "Trades", icon: "trades" },
+  { to: "/alpha", label: "ALPHA", icon: "bolt" },
+  { to: "/results", label: "Results", icon: "chart" },
   { to: "/settings", label: "Settings", icon: "settings" },
 ];
+const SECTION_TAB: Record<string, string> = {
+  bots: "/alpha", activity: "/alpha", engine: "/alpha", mirror: "/alpha", research: "/alpha",
+  performance: "/results", portfolio: "/settings", markets: "/",
+};
 
-function activeIndex(pathname: string): number {
+export function activeIndex(pathname: string): number {
   const first = pathname.split("/")[1] ?? "";
-  // Results and Activity now live inside Trades; advanced pages (mirror, research, engine, portfolio) under Settings.
-  const seg = "/" + (["mirror", "research", "engine", "portfolio"].includes(first) ? "settings" : ["performance", "activity"].includes(first) ? "trades" : first);
+  const seg = SECTION_TAB[first] ?? "/" + first;
   const i = NAV.findIndex((n) => n.to === seg);
   return i < 0 ? 0 : i;
 }
@@ -128,11 +137,12 @@ export function BottomNav() {
 
   return (
     <nav className="bnav" aria-label="Main">
+      <div className="bnav-brand" aria-hidden><AlphaGlyph size={30} /><b>ALPHA TERMINAL</b><span>PAPER</span></div>
       <div className="bnav-in" ref={inner}>
         <i className="bnav-ind" style={ind} aria-hidden />
-        {NAV.map((n) => (
-          <NavLink key={n.to} to={n.to} end={n.end} data-nav className={({ isActive }) => `bnav-item${isActive ? " on" : ""}`}>
-            <Icon name={n.icon} size={22} />
+        {NAV.map((n, i) => (
+          <NavLink key={n.to} to={n.to} end={n.end} data-nav aria-current={i === idx ? "page" : undefined} className={() => `bnav-item${i === idx ? " on" : ""}${n.to === "/alpha" ? " bnav-alpha" : ""}`}>
+            {n.to === "/alpha" ? <span className="bnav-alpha-btn"><AlphaGlyph size={46} /></span> : <Icon name={n.icon} size={22} />}
             <span>{n.label}</span>
           </NavLink>
         ))}
@@ -144,25 +154,25 @@ export function BottomNav() {
 export function AppShell({ children }: { children: ReactNode }) {
   const loc = useLocation();
   const section = loc.pathname.split("/")[1] || "home";
+  useSessionTracker();
+  useMotionPreference();
   useEffect(() => {
     markPageEntry();
   }, [section]);
-  // Home is a fixed one-screen layout (only its activity feed scrolls); every other page scrolls normally.
-  const fixed = loc.pathname === "/";
   return (
-    <div className={`shell${fixed ? " shell-fixed" : ""}`}>
+    <div className="shell">
       <div className="shell-in">
         {DemoOverlay && demoHost ? (
           <Suspense fallback={null}>
             <DemoOverlay />
           </Suspense>
         ) : null}
-        <TopBar />
+        <AlphaHeader />
         <Banners />
         <main className="page" key={section}>
           {children}
         </main>
-        {fixed ? null : <footer className="foot">PAPER trading · simulated internal ledger · no real money and no broker orders</footer>}
+        <footer className="foot">PAPER trading · simulated internal ledger · no real money and no broker orders</footer>
       </div>
       <AssistantDrawer />
       <BottomNav />

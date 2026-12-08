@@ -17,6 +17,8 @@ import { DashboardPoller, initialFeedState, type FeedState } from "./poller";
 import { idleSignOut, performSignOut, type SignOutState } from "./signOut";
 import { DashboardContext } from "./store";
 import { TerminalRoutes } from "./Terminal";
+import { AppShell } from "./AppShell";
+import { HomePage, PositionsSection } from "./pages/Home";
 import { AnimatedList, AnimatedNumber, prefersReducedMotion, Reveal } from "./motion";
 import { Expandable } from "./components/ui";
 import { AlphaPaperPositionCard } from "./components/AlphaPaperPositionCard";
@@ -125,6 +127,11 @@ function withDash(state: FeedState, node: ReactElement, signOut: SignOutState = 
 }
 
 const page = (path: string, state: FeedState, signOut?: SignOutState) => withDash(state, <TerminalRoutes />, signOut, path);
+// The pre-redesign Home (verified hero, pipeline, positions, signals) is no longer the "/" route, but its components are
+// still used across the app; these tests keep covering them by rendering that page inside the shell directly.
+const classicHome = (state: FeedState) => withDash(state, <AppShell><HomePage /></AppShell>);
+// The ALPHA PAPER positions section (pages/Home.tsx) is shared by the earlier Home layouts; covered directly.
+const positions = (state: FeedState) => withDash(state, <AppShell><PositionsSection /></AppShell>);
 const trades = (tab: TradesTab, state: FeedState) => withDash(state, <TradesPage initialTab={tab} />);
 const MONEY = /\$\d/;
 
@@ -133,7 +140,7 @@ const MONEY = /\$\d/;
 describe("Home", () => {
   it("renders the mobile home from Worker values only", () => {
     primeVerified(verifiedKey(0, 0), { verification: "test", lifetime: fixtureLifetime(), trades: [], truncated: false, excluded_closed_trades: 0 });
-    const html = page("/", ok(dashboard()));
+    const html = classicHome(ok(dashboard()));
     expect(html).toContain("ALPHA TERMINAL");
     expect(html).toContain("PAPER DESK");
     expect(html).toContain("ONLINE");
@@ -153,23 +160,24 @@ describe("Home", () => {
     expect(eng).toContain("NOT CONFIGURED");
     // Home shows the STRATEGY engine's status (bot heartbeats), not system health or the broker route (recovery 2026-11-14).
     expect(html).not.toContain("System health"); // (the Strategy engine card needs the bot registry: recovery.test.tsx)
-    for (const label of ["Home", "Bots", "Trades", "Settings"]) expect(html).toContain(`>${label}<`);
-    for (const gone of ["Activity", "Results"]) expect(html).not.toContain(`<span>${gone}</span>`); // four tabs: both now live inside Trades
+    // Redesign: exactly five destinations (Bots and Activity live under ALPHA).
+    for (const label of ["Home", "Trades", "ALPHA", "Results", "Settings"]) expect(html).toContain(`>${label}<`);
+    for (const label of ["Bots", "Activity"]) expect(html).not.toContain(`<span>${label}</span>`);
     expect(html).not.toContain("bnav-engine"); // no Engine tab: diagnostics moved to Settings → Advanced
     expect(html).not.toMatch(/withdraw/i);
   });
 
-  it("shows an intentional empty state without positions (Trades → Open; signals under Trades → records)", () => {
-    const html = page("/trades?view=open", ok(dashboard()));
+  it("shows an intentional empty state without positions", () => {
+    const html = positions(ok(dashboard()));
     expect(html).toContain("No open PAPER positions");
-    expect(page("/trades?view=records", ok(dashboard()))).toContain("No signals yet");
+    expect(trades("alerts", ok(dashboard()))).toContain("No signals yet"); // signals: Trades → Bot & engine records
     expect(html).not.toContain("Alpaca PAPER account positions"); // no broker positions, no broker section
   });
 
   it("renders populated positions as cards; the optional Alpaca account's positions are not on Home", () => {
     const d = dashboard();
     d.broker.positions = [position];
-    expect(page("/", ok(d))).not.toContain("TSTA"); // the strategies never trade through Alpaca (recovery 2026-11-14)
+    expect(classicHome(ok(d))).not.toContain("TSTA"); // the strategies never trade through Alpaca (recovery 2026-11-14)
     const html = renderToStaticMarkup(<PositionCard p={position} />);
     expect(html).toContain("TSTA");
     expect(html).toContain("STOCK");
@@ -181,7 +189,7 @@ describe("Home", () => {
 
   it("shows ALPHA PAPER positions, labelled and kept apart from broker equity", () => {
     const d = dashboard({ paper: paper([paperPos()], { realized_pnl: 12.5, total_pnl: 17.5 }) });
-    const html = page("/trades?view=open", ok(d));
+    const html = positions(ok(d));
     expect(html).toContain("Open positions");
     expect(html).toContain("ALPHA PAPER POSITION · simulated, not a broker position");
     expect(html).toContain("SOLUSD");
@@ -193,10 +201,10 @@ describe("Home", () => {
     expect(html).toContain("$100.00"); // avg entry
     expect(html).toContain("$110.00"); // current mark
     expect(html).toContain("Kraken · 5s ago");
-    expect(page("/", ok(d))).toContain("VERIFIED PAPER P&amp;L"); // Home keeps the verified summary; positions live in Trades → Open
+    expect(page("/", ok(d))).toContain("Total portfolio value"); // the redesigned Home keeps the account summary
     // Realized / unrealized / total moved to the Performance page (one place; Home keeps the summary).
     primeVerified(verifiedKey(d.counts.trades.closed, d.counts.trades.total), { verification: "TEST older backend without lifetime", trades: [], truncated: false, excluded_closed_trades: 0 });
-    const perf = page("/trades?view=performance", ok(d));
+    const perf = page("/performance", ok(d));
     expect(perf).toContain("Complete lifetime performance unavailable");
     expect(perf).not.toContain("+$17.50"); // legacy open + realized is not lifetime profit
     expect(html).not.toContain("$2,222.22"); // broker equity is not mixed in
@@ -230,7 +238,7 @@ describe("Home", () => {
   });
 
   it("the Alpaca broker route's state never stands for the strategy engine: it is only under Settings → Advanced", () => {
-    const home = page("/", ok(dashboard()));
+    const home = classicHome(ok(dashboard()));
     expect(home).not.toContain("BROKER ROUTE STOPPED");
     expect(home).not.toMatch(/ENGINE NOT RUNNING|KILL SWITCH/i);
     const settings = page("/settings", ok(dashboard()));
@@ -250,12 +258,12 @@ describe("Home", () => {
     expect(html).toContain("Alpaca PAPER broker (optional)");
     expect(html).toContain("NOT CONFIGURED");
     expect(html).not.toMatch(MONEY);
-    expect(page("/", ok(d))).not.toContain("PAPER positions unavailable"); // broker errors live in Settings
+    expect(classicHome(ok(d))).not.toContain("PAPER positions unavailable"); // broker errors live in Settings
   });
 
   it("keeps the last snapshot but marks it stale when the API fails", () => {
     const state: FeedState = { ...ok(dashboard()), status: "stale", error: { status: 0, code: "OFFLINE", message: "Backend unreachable" } };
-    const html = page("/", state);
+    const html = classicHome(state);
     expect(html).toContain("STALE");
     expect(html).toContain("Showing data from");
     expect(html).toContain("is-stale");
@@ -263,14 +271,14 @@ describe("Home", () => {
   });
 
   it("shows OFFLINE and no numbers when the first load fails", () => {
-    const html = page("/", { ...initialFeedState, status: "error", error: { status: 0, code: "OFFLINE", message: "Backend unreachable" } });
+    const html = classicHome({ ...initialFeedState, status: "error", error: { status: 0, code: "OFFLINE", message: "Backend unreachable" } });
     expect(html).toContain("Backend unreachable");
     expect(html).toContain("OFFLINE");
     expect(html).not.toMatch(MONEY);
   });
 
   it("shows skeletons, not numbers, while loading", () => {
-    const html = page("/", initialFeedState);
+    const html = classicHome(initialFeedState);
     expect(html).toContain("Loading");
     expect(html).not.toMatch(MONEY);
   });
@@ -363,7 +371,7 @@ describe("Engine", () => {
 
 describe("Activity", () => {
   it("shows a loading state, never generated log lines, before the Worker's events arrive", () => {
-    const html = page("/trades?view=activity", ok(dashboard()));
+    const html = page("/activity", ok(dashboard()));
     expect(html).toContain("Recorded events");
     expect(html).not.toContain("ac-item"); // no event row exists until the Worker returns one
     expect(html).not.toContain("Legacy engine log"); // no legacy rows → no legacy section
@@ -376,7 +384,7 @@ describe("Activity", () => {
         activity: [{ id: 1, ts: "2026-10-31T14:00:00Z", category: "risk", level: "info", message: "Rejected", alert_id: null, symbol: "SPY", action: "buy", error_detail: null }],
       },
     });
-    const html = page("/trades?view=activity", ok(d));
+    const html = page("/activity", ok(d));
     expect(html).toContain("feed-warn");
     expect(html).toContain("RISK");
     expect(html).toContain("SPY BUY");
@@ -391,8 +399,10 @@ describe("Settings", () => {
     expect(html).toContain("cannot be withdrawn");
     expect(html).toContain("Need the passphrase again");
     expect(html).toContain("never shown here");
-    // the six sections, in order
-    const order = ["Account &amp; wallets", "Bots &amp; risk", "Notifications", "Appearance", "Security", "Advanced"].map((t) => html.indexOf(t));
+    // the six original sections, in order, within the page (the redesigned header also carries Appearance and
+    // Notifications buttons, so the search starts at <main>)
+    const main = html.slice(html.indexOf("<main"));
+    const order = ["Account &amp; wallets", "Bots &amp; risk", "Notifications", "Appearance", "Security", "Advanced"].map((t) => main.indexOf(t));
     for (const i of order) expect(i).toBeGreaterThan(-1);
     expect([...order].sort((a, b) => a - b)).toEqual(order);
     expect(html).not.toMatch(/ADMIN_SECRET|DASHBOARD_PASSPHRASE/);
@@ -589,18 +599,31 @@ describe("remember this device", () => {
     const sources = import.meta.glob(["./**/*.{ts,tsx}", "!./**/*.test.tsx"], { query: "?raw", import: "default", eager: true }) as Record<string, string>;
     expect(Object.keys(sources).length).toBeGreaterThan(10);
     for (const [file, text] of Object.entries(sources)) {
-      // The exceptions: the Light/Dark/System choice (theme.ts) and two display preferences (prefs.ts), non-sensitive keys.
-      if (file === "./theme.ts" || file === "./prefs.ts") continue;
+      // The one exception: the Light/Dark/System choice (theme.ts), a single non-sensitive key.
+      if (file === "./theme.ts") continue;
+      // The second exception: the redesign's preference module (alpha/prefs.ts) with a fixed list of non-sensitive
+      // display keys (share-card designs and images the user chose, last Results tab, notification read state, motion
+      // choice, the previous session's PAPER equity reference for the opening flash). Checked below.
+      if (file === "./alpha/prefs.ts") continue;
+      // The third exception: the earlier command-center display preferences (prefs.ts: motion, companion), checked below.
+      if (file === "./prefs.ts") continue;
       expect(text, file).not.toMatch(/localStorage|sessionStorage|document\.cookie|indexedDB/);
     }
     const theme = sources["./theme.ts"].replace(/\/\/.*$/gm, "");
     expect(theme).not.toMatch(/sessionStorage|document\.cookie|indexedDB/);
     expect(Array.from(theme.matchAll(/localStorage\.(\w+)\(([^,)]*)/g), (m) => `${m[1]}(${m[2]})`).sort()).toEqual(["getItem(KEY)", "setItem(KEY)"]);
     expect(theme).toContain('const KEY = "at-theme";');
-    const prefs = sources["./prefs.ts"].replace(/\/\/.*$/gm, "");
+    const prefs = sources["./alpha/prefs.ts"].replace(/\/\/.*$/gm, "");
     expect(prefs).not.toMatch(/sessionStorage|document\.cookie|indexedDB/);
-    expect(Array.from(prefs.matchAll(/localStorage\.(\w+)\(([^,)]*)/g), (m) => `${m[1]}(${m[2]})`).sort()).toEqual(["getItem(k)", "setItem(k)"]);
-    expect(prefs).toContain('const KEYS = { motion: "at-motion", companion: "at-companion" } as const;');
+    // Every read and write goes through the fixed KEYS table; no computed or free-form key.
+    expect(Array.from(prefs.matchAll(/kv\??\.(getItem|setItem|removeItem)\(([^,)]*)/g), (m) => `${m[1]}(${m[2]})`).sort()).toEqual(["getItem(KEYS[k])", "removeItem(KEYS[k])", "setItem(KEYS[k])"]);
+    const keys = Array.from(/export const KEYS = \{([^}]*)\}/.exec(prefs)?.[1].matchAll(/"([^"]+)"/g) ?? [], (m) => m[1]).sort();
+    expect(keys).toEqual(["alpha.motion.v1", "alpha.notify.v1", "alpha.results.tab.v1", "alpha.session.v1", "alpha.share.avatar.v1", "alpha.share.bg.v1", "alpha.share.design.v1", "alpha.share.presets.v1"]);
+    for (const k of keys) expect(k).not.toMatch(/pass|token|secret|auth|cookie|session_id|key/i);
+    const legacy = sources["./prefs.ts"].replace(/\/\/.*$/gm, "");
+    expect(legacy).not.toMatch(/sessionStorage|document\.cookie|indexedDB/);
+    expect(Array.from(legacy.matchAll(/localStorage\.(\w+)\(([^,)]*)/g), (m) => `${m[1]}(${m[2]})`).sort()).toEqual(["getItem(k)", "setItem(k)"]);
+    expect(legacy).toContain('const KEYS = { motion: "at-motion", companion: "at-companion" } as const;');
   });
 });
 
