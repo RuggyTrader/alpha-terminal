@@ -79,11 +79,11 @@ export function OverviewTab({ acct }: { acct: AlphaAccount }) {
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 const DOW = ["S", "M", "T", "W", "T", "F", "S"];
 
-export function CalendarTab({ acct, now = Date.now() }: { acct: AlphaAccount; now?: number }) {
+export function CalendarTab({ acct, now = Date.now(), initialAccount = "ALL", initialMarket = "ALL" }: { acct: AlphaAccount; now?: number; initialAccount?: string; initialMarket?: AssetClass | "ALL" }) {
   const d0 = new Date(now);
   const [ym, setYm] = useState({ y: d0.getFullYear(), m: d0.getMonth() });
-  const [market, setMarket] = useState<AssetClass | "ALL">("ALL");
-  const [account, setAccount] = useState<string>("ALL");
+  const [market, setMarket] = useState<AssetClass | "ALL">(initialMarket);
+  const [account, setAccount] = useState<string>(initialAccount);
   const [unit, setUnit] = useState<"usd" | "pct">("usd");
   const [picked, setPicked] = useState<string | null>(null);
   const accounts = useMemo(() => [...new Set(acct.closed.map((t) => t.strategy ?? "ALPHA PAPER"))].sort(), [acct.closed]);

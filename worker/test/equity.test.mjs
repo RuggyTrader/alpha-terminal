@@ -357,6 +357,11 @@ describe("summaries and drawdown", () => {
     assert.equal(daily.body.data.resolution, "day");
     assert.ok(Math.abs(daily.body.data.summary.max_drawdown_pct / 100 - exactAll) < 1e-12, `daily ${daily.body.data.summary.max_drawdown_pct} vs ${exactAll * 100}`);
     assert.equal(daily.body.data.summary.drawdown_is_lower_bound, true, "the day includes minutes before recording began");
+    // recording began inside the range: every resolution measures from the first recorded value
+    assert.equal(daily.body.data.baseline_kind, "first_recorded"); assert.equal(hourly.body.data.baseline_kind, "first_recorded");
+    assert.equal(daily.body.data.baseline.t, start);
+    assert.equal(daily.body.data.summary.pnl_usd, minute.body.data.summary.pnl_usd);
+    assert.ok(Math.abs(daily.body.data.summary.return_pct - minute.body.data.summary.return_pct) < 1e-9);
   });
 
   it("composeDrawdown is exact for any split of a sequence into buckets", () => {

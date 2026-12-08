@@ -41,6 +41,26 @@ export function chartPath(points: SeriesPoint[], dom: Domain = domainOf(points))
   return { d, x: (i: number) => xs[i], y };
 }
 
+/** Consecutive runs of points between gaps (a point with gap: true starts a new run). */
+export function segmentsOf(points: SeriesPoint[]): SeriesPoint[][] {
+  const out: SeriesPoint[][] = [];
+  for (const p of points) { if (!out.length || p.gap) out.push([p]); else out[out.length - 1].push(p); }
+  return out;
+}
+
+/** Line and area paths; a gap is never bridged (each run is drawn and filled on its own). */
+export function chartGeometry(points: SeriesPoint[], dom: Domain) {
+  const all = chartPath(points, dom);
+  const segs = segmentsOf(points);
+  if (segs.length <= 1) return { ...all, area: `${all.d} L${all.x(points.length - 1).toFixed(1)},${H} L${all.x(0).toFixed(1)},${H} Z`, gaps: 0 };
+  let i = 0;
+  const parts = segs.map((sg) => {
+    const g = chartPath(sg, dom), a = i, b = i + sg.length - 1; i += sg.length;
+    return { d: g.d, area: sg.length > 1 ? `${g.d} L${all.x(b).toFixed(1)},${H} L${all.x(a).toFixed(1)},${H} Z` : "" };
+  });
+  return { d: parts.map((p) => p.d).join(" "), area: parts.map((p) => p.area).filter(Boolean).join(" "), x: all.x, y: all.y, gaps: segs.length - 1 };
+}
+
 /** Eases the domain to its new value so a new range or new data rescales smoothly instead of jumping. */
 function useTweenedDomain(target: Domain | null): Domain | null {
   const [cur, setCur] = useState<Domain | null>(target);
@@ -68,8 +88,10 @@ function useTweenedDomain(target: Domain | null): Domain | null {
 }
 
 export function PortfolioChart({
-  points, range, onRange, onScrub, tone, label = "Realized P&L history",
+  points, range, onRange, onScrub, tone, label = "Realized P&L history", empty,
 }: {
+  /** Text when there is nothing to draw (defaults to the realized-P&L wording). */
+  empty?: string;
   points: SeriesPoint[];
   range: ChartRange;
   onRange: (r: ChartRange) => void;
@@ -82,7 +104,7 @@ export function PortfolioChart({
   const [idx, setIdx] = useState<number | null>(null);
   const drawable = points.length >= 2;
   const dom = useTweenedDomain(drawable ? domainOf(points) : null);
-  const geo = drawable && dom ? chartPath(points, dom) : null;
+  const geo = drawable && dom ? chartGeometry(points, dom) : null;
 
   const pick = useCallback((clientX: number) => {
     const r = box.current?.getBoundingClientRect();
@@ -133,7 +155,7 @@ export function PortfolioChart({
               </linearGradient>
             </defs>
             <line className="pc-base" x1={0} x2={W} y1={geo.y(points[0].v)} y2={geo.y(points[0].v)} />
-            <path className="pc-area" d={`${geo.d} L${geo.x(last).toFixed(1)},${H} L${geo.x(0).toFixed(1)},${H} Z`} fill="url(#pc-fill)" />
+            <path className="pc-area" d={geo.area} fill="url(#pc-fill)" />
             <path className="pc-line" d={geo.d} vectorEffect="non-scaling-stroke" />
             {idx !== null ? (
               <>
@@ -144,7 +166,7 @@ export function PortfolioChart({
             ) : null}
           </svg>
         ) : (
-          <div className="pc-empty">{points.length === 1 ? "One data point so far: the line starts after the next closed trade." : "No closed PAPER trades in this period."}</div>
+          <div className="pc-empty">{empty ?? (points.length === 1 ? "One data point so far: the line starts after the next closed trade." : "No closed PAPER trades in this period.")}</div>
         )}
         {geo ? (
           <i className={`pc-dot ${idx === null ? "is-live" : ""}`} style={{ left: `${(geo.x(at) / W) * 100}%`, top: `${(geo.y(points[at].v) / H) * 100}%` }} aria-hidden />

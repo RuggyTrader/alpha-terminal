@@ -81,7 +81,8 @@ export interface MinutePoint {
   epoch: number;
   flowIn: number;         // external flows recorded on this row (0 on forward-filled minutes)
   flowOut: number;
-  segmentStart: boolean;
+  segmentStart: boolean;  // a unit series starts here (inception, ledger reset or restart): the drawdown peak resets
+  restart?: boolean;      // ...because capital was exhausted (SEGMENT_START): a % across it is not meaningful
 }
 
 export interface Rollup {
@@ -113,7 +114,7 @@ export function rollupMinutes(points: MinutePoint[], expected: number): Rollup {
     else { r.min_unknown += 1; sawGap = true; }
     if (p.equity === null || p.nav === null || (p.status !== "OK" && p.status !== "STALE")) continue;
     epochs.add(p.epoch);
-    if (p.segmentStart) { peak = 0; r.quality |= Q.SEGMENT_START; }
+    if (p.segmentStart) { peak = 0; r.quality |= p.restart ? Q.SEGMENT_START : Q.EPOCH_START; }
     valued += 1;
     if (r.eq_open === null) { r.eq_open = p.equity; r.eq_open_t = p.t; r.nav_open = p.nav; }
     r.eq_close = p.equity; r.eq_close_t = p.t; r.nav_close = p.nav;
@@ -143,7 +144,7 @@ export function rollupBuckets(children: Rollup[], expected: number): Rollup {
     r.flow_in += c.flow_in; r.flow_out += c.flow_out; r.flow_net += c.flow_net; r.flow_count += c.flow_count;
     r.quality |= c.quality; r.epoch = c.epoch;
     if (c.nav_open === null || c.nav_high === null || c.nav_low === null || c.max_dd_intra === null) continue;
-    if (c.quality & Q.SEGMENT_START) peak = 0;
+    if (c.quality & (Q.SEGMENT_START | Q.EPOCH_START)) peak = 0;
     if (!any) { r.eq_open = c.eq_open; r.eq_open_t = c.eq_open_t; r.nav_open = c.nav_open; any = true; }
     r.eq_close = c.eq_close; r.eq_close_t = c.eq_close_t; r.nav_close = c.nav_close;
     if (r.eq_high === null || (c.eq_high as number) > r.eq_high) { r.eq_high = c.eq_high; r.eq_high_t = c.eq_high_t; }

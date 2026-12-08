@@ -2,17 +2,20 @@
 // borderless chart, period filters, Crypto / Stocks / Futures shortcuts, compact expandable open positions.
 // There is deliberately no Available Cash section (or any substitute). Everything is PAPER: no real money.
 //
-// Financial integrity: the value is the backend-reported equity now. The backend records no history of total equity,
-// so the chart plots cumulative realized P&L of verified closed trades and says so; scrubbing moves through that
-// realized history and never invents a past account value.
+// Financial integrity: the value is the backend-reported equity now. When the Worker records equity history
+// (equity.ts), the chart plots the recorded total equity and scrubbing shows the recorded balance, the $ P&L (Δequity −
+// net deposits) and the time-weighted % at that minute; release restores the current figures. Before recording began,
+// or where it is not recorded, the chart falls back to cumulative realized P&L and says so. Nothing is ever invented:
+// gaps stay gaps and unknown values are shown as N/A.
 
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { AssetLogo } from "../components/AssetLogo";
 import { money, NA, price, stamp } from "../fmt";
 import { useAlphaAccount, type AlphaAccount } from "./data";
+import { equityChange, equitySeries, isValued, useEquityHistory, type EquityHistory, type EquityState } from "./equity";
 import { MarketIcon } from "./glyphs";
-import { ASSET_CLASSES, assetName, changeOf, MOTION, rangeSeries, type ChartRange, type Change, type TradeItem } from "./model";
+import { ASSET_CLASSES, assetName, changeOf, MOTION, rangeSeries, rangeStart, type ChartRange, type Change, type SeriesPoint, type TradeItem } from "./model";
 import { PortfolioChart } from "./PortfolioChart";
 import { RollingMoney, RollingPnl } from "./Rolling";
 import { onOpeningFlash, takeOpeningFlash } from "./session";
@@ -53,7 +56,7 @@ export function ShortcutTiles() {
   );
 }
 
-export const toneOf = (v: number | null | undefined) => (v === null || v === undefined || Math.round(v * 100) === 0 ? "flat" : v > 0 ? "pos" : "neg");
+export const toneOf = (v: number | null | undefined): "pos" | "neg" | "flat" => (v === null || v === undefined || Math.round(v * 100) === 0 ? "flat" : v > 0 ? "pos" : "neg");
 
 export function PositionRow({ x, open, onToggle }: { x: TradeItem; open: boolean; onToggle: () => void }) {
   const id = `pos-${x.key.replace(/[^a-z0-9]/gi, "-")}`;
@@ -120,49 +123,109 @@ export function periodChange(acct: AlphaAccount, range: ChartRange, pts: AlphaAc
   return { change: acct.equity !== null ? { abs: 0, pct: acct.funded ? 0 : null } : null, basis: "Realized" };
 }
 
-export function PortfolioHeader({ acct, range, pts, scrub }: { acct: AlphaAccount; range: ChartRange; pts: AlphaAccount["series"]; scrub: number | null }) {
+const fmtWhen = (t: number) => new Date(t).toLocaleString("en-US", { month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit" });
+const fmtDay = (t: number) => new Date(t).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+
+/** What the header shows: current or (while scrubbing) recorded figures. */
+export interface HeaderView { value: number | null; change: Change | null; when: string; basis: string; notes: string[] }
+
+/** Header figures from recorded equity history: scrub index → that minute's recorded balance; null → live account. */
+export function equityView(acct: AlphaAccount, h: EquityHistory, range: ChartRange, scrub: number | null, now = Date.now()): HeaderView {
+  const pts = equitySeries(h);
+  const notes: string[] = [];
+  if (scrub !== null && pts[scrub]) {
+    const p = pts[scrub].eq, c = equityChange(h, scrub);
+    if (p.status === "STALE") notes.push("Valued with a price older than two minutes at this time.");
+    if (p.status === "PARTIAL") notes.push("Part of this period was not recorded.");
+    if (c && c.pct === null) notes.push("No % across a ledger reset or exhausted capital.");
+    return { value: p.equity, change: c ? { abs: c.abs, pct: c.pct } : null, when: fmtWhen(p.t), basis: c?.approx ? "Time-weighted ≈" : "Time-weighted", notes };
+  }
+  const c = equityChange(h, null, { equity: acct.equity, funded: acct.funded });
+  const from = rangeStart(range, now);
+  const started = h.started_at ? Date.parse(h.started_at) : null;
+  const sinceStart = started !== null && (h.baseline_kind === "first_recorded" || (!isValued(h.baseline) && (from === null || started > from)));
+  if (c?.asOf) notes.push(`% as of ${new Date(c.asOf).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" })}: money moved since the last recorded minute.`);
+  if (c && c.pct === null) notes.push("No % across a ledger reset or exhausted capital.");
+  return {
+    value: acct.equity, change: c ? { abs: c.abs, pct: c.pct } : null,
+    when: sinceStart && started !== null ? `Since recording began · ${fmtDay(started)}` : RANGE_TEXT[range],
+    basis: c?.approx ? "Time-weighted ≈" : "Time-weighted", notes,
+  };
+}
+
+export function PortfolioHeader({ acct, range, pts, scrub, view }: { acct: AlphaAccount; range: ChartRange; pts: AlphaAccount["series"]; scrub: number | null; view?: HeaderView | null }) {
   const flash = useOpeningFlash();
-  const { change, basis } = periodChange(acct, range, pts, scrub);
-  const when = scrub !== null && pts[scrub]
-    ? new Date(pts[scrub].t).toLocaleString("en-US", { month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit" })
-    : RANGE_TEXT[range];
+  const legacy = periodChange(acct, range, pts, scrub);
+  const change = view ? view.change : legacy.change, basis = view ? view.basis : legacy.basis;
+  const value = view ? view.value : acct.equity;
+  const when = view ? view.when : scrub !== null && pts[scrub] ? fmtWhen(pts[scrub].t) : RANGE_TEXT[range];
   return (
     <header className="ax-pf">
       <div className="ax-pf-k">Total portfolio value <span className="ax-paper">PAPER</span></div>
       {acct.loading && acct.equity === null ? (
         <div className="ax-skel ax-skel-v" aria-label="Loading portfolio" />
-      ) : acct.equity === null ? (
+      ) : value === null ? (
         <div className="ax-pf-v na">{NA}</div>
       ) : (
-        <div className={`ax-pf-v ${flash}`} data-flash={flash || undefined}><RollingMoney value={acct.equity} label="Total portfolio value" /></div>
+        <div className={`ax-pf-v ${flash}`} data-flash={flash || undefined} data-scrub={scrub !== null || undefined}><RollingMoney value={value} label={scrub !== null && view ? "Recorded portfolio value" : "Total portfolio value"} /></div>
       )}
       <div className="ax-pf-ch">
         {change ? <RollingPnl value={change.abs} pct={change.pct} /> : <span className="na">{NA}</span>}
       </div>
       <div className="ax-pf-when">{basis ? `${basis} · ` : ""}{when}</div>
-      {scrub !== null ? <p className="ax-note ax-pf-hint">The value above is current equity. Past total equity is not recorded.</p> : null}
+      {view ? view.notes.map((n) => <p key={n} className="ax-note ax-pf-hint">{n}</p>) : null}
+      {!view && scrub !== null ? <p className="ax-note ax-pf-hint">The value above is current equity. Past total equity is not recorded.</p> : null}
       {acct.equity === null && !acct.loading ? <p className="ax-note">{acct.active ? "This Worker does not report PAPER account equity." : "No PAPER capital is funded yet."}</p> : null}
       {acct.stale ? <p className="ax-note ax-warn" role="status">Showing the last figures received; refreshing automatically.</p> : null}
     </header>
   );
 }
 
+/** Why the recorded equity chart is not shown (the realized fallback is), in plain words. */
+export function equityUnavailableNote(eq: EquityState): string {
+  const h = eq.data;
+  if (eq.status === "loading") return "";
+  if (eq.status === "unsupported" || !h || h.installed === false) return "Equity history is not recorded by this Worker yet.";
+  if (!h.started_at) return h.recording ? "Equity history recording is on; the first minute has not been recorded yet." : "Equity history recording is off, so past total equity is not available.";
+  return `Equity history is recorded from ${fmtWhen(Date.parse(h.started_at))}; this period has fewer than two recorded values.`;
+}
+
+/** The chart and header model for Home: recorded equity when there are at least two recorded values, else realized P&L. */
+export function homeModel(acct: AlphaAccount, eq: EquityState, range: ChartRange, scrub: number | null, now = Date.now()) {
+  const eqPts: SeriesPoint[] = eq.data ? equitySeries(eq.data) : [];
+  if (eq.data && eqPts.length >= 2) {
+    const view = equityView(acct, eq.data, range, scrub, now);
+    const tone = toneOf(equityChange(eq.data, null, { equity: acct.equity, funded: acct.funded })?.abs);
+    return { mode: "equity" as const, points: eqPts, view, tone, label: "Recorded portfolio value", note: "" };
+  }
+  const end = acct.series[acct.series.length - 1]?.t ?? now;
+  const pts = rangeSeries(acct.series, range, end);
+  const { change } = periodChange(acct, range, pts, null);
+  return { mode: "realized" as const, points: pts, view: null, tone: toneOf(change?.abs), label: "Realized P&L history", note: equityUnavailableNote(eq) };
+}
+
 export function HomeV2Page() {
   const acct = useAlphaAccount();
   const [range, setRange] = useState<ChartRange>("1M");
   const [scrub, setScrub] = useState<number | null>(null);
-  const end = acct.series[acct.series.length - 1]?.t ?? Date.now();
-  const pts = useMemo(() => rangeSeries(acct.series, range, end), [acct.series, range, end]);
-  const { change } = periodChange(acct, range, pts, null);
+  const eq = useEquityHistory(range);
+  const m = useMemo(() => homeModel(acct, eq, range, scrub), [acct, eq, range, scrub]);
   return (
     <div className="ax-home">
       <div className="ax-home-main">
-        <PortfolioHeader acct={acct} range={range} pts={pts} scrub={scrub} />
-        <PortfolioChart points={pts} range={range} onRange={(r) => { setRange(r); setScrub(null); }} onScrub={setScrub} tone={toneOf(change?.abs)} />
-        <p className="ax-note ax-chart-note">
-          Chart: cumulative realized P&amp;L of closed PAPER trades, after fees. The backend does not record total equity, open P&amp;L or deposit timing over time, so those are not drawn.
-          {!acct.completeHistory && acct.closed.length ? ` It covers the ${acct.closed.length} most recent closed trades returned.` : ""}
-        </p>
+        <PortfolioHeader acct={acct} range={range} pts={m.mode === "realized" ? m.points : []} scrub={scrub} view={m.view} />
+        <PortfolioChart points={m.points} range={range} onRange={(r) => { setRange(r); setScrub(null); }} onScrub={setScrub} tone={m.tone} label={m.label}
+          empty={m.mode === "realized" && m.note && m.points.length < 2 ? m.note : undefined} />
+        {m.mode === "equity" ? (
+          <p className="ax-note ax-chart-note">
+            Chart: recorded total PAPER equity, one value per minute while recording (hourly and daily summaries for longer periods). % is time-weighted, so deposits and withdrawals are not returns. Gaps are unrecorded time; nothing before recording began is drawn.
+          </p>
+        ) : (
+          <p className="ax-note ax-chart-note">
+            Chart: cumulative realized P&amp;L of closed PAPER trades, after fees. {m.note || "Past total equity, open P&L and deposit timing are not drawn."}
+            {!acct.completeHistory && acct.closed.length ? ` It covers the ${acct.closed.length} most recent closed trades returned.` : ""}
+          </p>
+        )}
         <ShortcutTiles />
       </div>
       <div className="ax-home-side">

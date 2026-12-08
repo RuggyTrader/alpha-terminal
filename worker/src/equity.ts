@@ -349,7 +349,7 @@ export function expandMinutes(fromMin: number, toMin: number, rows: MinRow[], pr
     const observed = recorderRan.has(m) && cur !== null;
     points.push({ t: m * MIN, observed, status: observed ? cur!.status : null, equity: observed ? cur!.equity_micro : null, nav: observed ? cur!.nav : null,
       epoch: cur?.epoch ?? 1, flowIn: own ? Number(own.flow_in_micro) : 0, flowOut: own ? Number(own.flow_out_micro) : 0,
-      segmentStart: !!own && (Number(own.ret_flags) & (Q.SEGMENT_START | Q.EPOCH_START)) !== 0 });
+      segmentStart: !!own && (Number(own.ret_flags) & (Q.SEGMENT_START | Q.EPOCH_START)) !== 0, restart: !!own && (Number(own.ret_flags) & Q.SEGMENT_START) !== 0 });
   }
   return { points, extClose: ext };
 }
@@ -473,7 +473,7 @@ export async function handleEquityApi(env: { DB: D1Database; EQUITY_RECORDING?: 
     const startedR = await db.prepare(`SELECT value FROM app_meta WHERE key = 'equity:started_at'`).first<{ value: string }>();
     let points: EquityPoint[] = [];
     let buckets: DDBucket[] = [];
-    let baseline: EquityPoint | null = null;
+    let baseline: EquityPoint | null = null, baselineFirst = false;
     const minutePoints = async (a: number, b: number) => {
       const [rowsR, priorR, ranR] = await db.batch([
         db.prepare(`SELECT ${minuteCols} FROM equity_snapshots WHERE scope = ? AND bucket_min >= ? AND bucket_min < ? ORDER BY bucket_min`).bind(scope, a, b),
@@ -502,7 +502,7 @@ export async function handleEquityApi(env: { DB: D1Database; EQUITY_RECORDING?: 
       const { out, prior } = await minutePoints(a, toMin);
       points = trimLeadingGaps(out);
       if (prior && since === null) baseline = { t: prior.bucket_min * MIN, equity: prior.equity_micro, ext: Number(prior.ext_cum_micro), nav: prior.nav, status: prior.status === "STALE" ? "STALE" : "OK", epoch: prior.epoch, flags: 0 };
-      buckets = points.filter((p) => p.nav !== null && (p.status === "OK" || p.status === "STALE")).map((p) => ({ high: p.nav as number, low: p.nav as number, dd: 0, reset: (p.flags & Q.SEGMENT_START) !== 0 }));
+      buckets = points.filter((p) => p.nav !== null && (p.status === "OK" || p.status === "STALE")).map((p) => ({ high: p.nav as number, low: p.nav as number, dd: 0, reset: (p.flags & (Q.SEGMENT_START | Q.EPOCH_START)) !== 0 }));
     } else {
       const period = resolution === "hour" ? "H" : "D", size = resolution === "hour" ? HOUR : DAY;
       const bFrom = Math.floor(from / size), bTo = Math.floor(to / size);
@@ -513,11 +513,19 @@ export async function handleEquityApi(env: { DB: D1Database; EQUITY_RECORDING?: 
       const rows = rowsR.results as Record<string, number>[];
       const prior = priorR.results?.[0] as Record<string, number> | undefined;
       if (prior) baseline = { t: prior.eq_close_t, equity: prior.eq_close, ext: prior.ext_close_micro, nav: prior.nav_close, status: "OK", epoch: prior.epoch, flags: 0 };
+      // Recording began inside the range: the baseline is the first recorded value (the first bucket's open), so
+      // "since recording began" really starts there and not at the first bucket's close. Its external flows are the
+      // bucket's closing figure minus the flows booked inside it.
+      else if (rows[0] && rows[0].eq_open !== null && rows[0].nav_open !== null && rows[0].ext_close_micro !== null) {
+        const r0 = rows[0];
+        baseline = { t: r0.eq_open_t, equity: r0.eq_open, ext: r0.ext_close_micro - r0.flow_net_micro, nav: r0.nav_open, status: "OK", epoch: r0.epoch, flags: 0 };
+        baselineFirst = true;
+      }
       for (const r of rows) {
         const ok = r.eq_close !== null && r.nav_close !== null;
         points.push({ t: ok ? r.eq_close_t : (r.bucket + 1) * size - MIN, equity: ok ? r.eq_close : null, ext: r.ext_close_micro, nav: ok ? r.nav_close : null,
           status: !ok ? "GAP" : r.min_missing > 0 || r.min_unknown > 0 ? "PARTIAL" : r.min_stale > 0 ? "STALE" : "OK", epoch: r.epoch, flags: r.quality_flags });
-        if (ok) buckets.push({ high: r.nav_high, low: r.nav_low, dd: r.max_dd_intra, reset: (r.quality_flags & Q.SEGMENT_START) !== 0 });
+        if (ok) buckets.push({ high: r.nav_high, low: r.nav_low, dd: r.max_dd_intra, reset: (r.quality_flags & (Q.SEGMENT_START | Q.EPOCH_START)) !== 0 });
       }
       // The open bucket: from the last completed rollup to now, at minute resolution (bounded: ≤ 1 hour of minutes;
       // a day bucket is completed from its hourly rollups first).
@@ -526,7 +534,7 @@ export async function handleEquityApi(env: { DB: D1Database; EQUITY_RECORDING?: 
         const hrs = (await db.prepare(`SELECT * FROM equity_rollups WHERE scope = ? AND period = 'H' AND bucket >= ? ORDER BY bucket LIMIT 48`).bind(scope, Math.floor(lastEnd / HOUR)).all()).results as Record<string, number>[];
         for (const r of hrs) if (r.eq_close !== null && r.nav_close !== null) {
           points.push({ t: r.eq_close_t, equity: r.eq_close, ext: r.ext_close_micro, nav: r.nav_close, status: r.min_missing > 0 || r.min_unknown > 0 ? "PARTIAL" : "OK", epoch: r.epoch, flags: r.quality_flags });
-          buckets.push({ high: r.nav_high, low: r.nav_low, dd: r.max_dd_intra, reset: (r.quality_flags & Q.SEGMENT_START) !== 0 });
+          buckets.push({ high: r.nav_high, low: r.nav_low, dd: r.max_dd_intra, reset: (r.quality_flags & (Q.SEGMENT_START | Q.EPOCH_START)) !== 0 });
         }
       }
       const tailFrom = Math.max(Math.floor(Math.max(lastEnd, Math.floor(nowMs / HOUR) * HOUR - (resolution === "day" ? 0 : 0)) / MIN), Math.floor(nowMs / HOUR) * 60 - 60);
@@ -534,7 +542,7 @@ export async function handleEquityApi(env: { DB: D1Database; EQUITY_RECORDING?: 
         const { out } = await minutePoints(tailFrom, toMin);
         for (const p of out) if (p.status !== "GAP" && p.t > (points.at(-1)?.t ?? 0)) {
           points.push(p);
-          if (p.nav !== null && (p.status === "OK" || p.status === "STALE")) buckets.push({ high: p.nav, low: p.nav, dd: 0, reset: (p.flags & Q.SEGMENT_START) !== 0 });
+          if (p.nav !== null && (p.status === "OK" || p.status === "STALE")) buckets.push({ high: p.nav, low: p.nav, dd: 0, reset: (p.flags & (Q.SEGMENT_START | Q.EPOCH_START)) !== 0 });
         }
       }
       points = trimLeadingGaps(points);
@@ -549,7 +557,7 @@ export async function handleEquityApi(env: { DB: D1Database; EQUITY_RECORDING?: 
     return json({ ok: true, data: {
       scope, currency: "USD", resolution, from, to, recording: env.EQUITY_RECORDING === "on", started_at: startedR?.value ?? null,
       baseline: baseline ? fmtPoint(baseline) : null,
-      baseline_kind: baseline ? "before_range" : a ? "first_in_range" : null,
+      baseline_kind: baselineFirst ? "first_recorded" : baseline ? "before_range" : a ? "first_in_range" : null,
       points: points.map(fmtPoint),
       summary: {
         pnl_usd: change ? usd(change.pnl) : null,

@@ -93,7 +93,7 @@ export function contractMultiplier(symbol: string | null | undefined): number | 
 // The backend keeps no history of total account equity (only current totals and the latest ledger entries), so the
 // chart never pretends to show past equity. It plots what the verified records do support: cumulative realized
 // (ledger net, after fees) P&L of closed PAPER trades, stepping at each close.
-export interface SeriesPoint { t: number; v: number; tradeId: number | null }
+export interface SeriesPoint { t: number; v: number; tradeId: number | null; /** a gap (unrecorded or unvalued time) precedes this point */ gap?: boolean }
 export type ChartRange = "1D" | "1W" | "1M" | "3M" | "YTD" | "1Y" | "ALL";
 export const CHART_RANGES: ChartRange[] = ["1D", "1W", "1M", "3M", "YTD", "1Y", "ALL"];
 const RANGE_MS: Partial<Record<ChartRange, number>> = { "1W": 7 * 86_400_000, "1M": 30 * 86_400_000, "3M": 91 * 86_400_000, "1Y": 365 * 86_400_000 };
