@@ -12,13 +12,26 @@ import { useFleet } from "../fleetStore";
 import { useDash } from "../store";
 import { signedMoney } from "../fmt";
 
-const LINKS: { to: string; title: string; sub: string }[] = [
-  { to: "/bots", title: "Bots", sub: "Every bot, its wallet, risk and pipeline" },
-  { to: "/activity", title: "Activity", sub: "Signals, fills and exits as they happen" },
-  { to: "/engine", title: "Engine", sub: "Strategy engine health and heartbeat" },
-  { to: "/mirror", title: "Strategy Mirror", sub: "Hypothetical replay of the strategy (never funded)" },
-  { to: "/research/mffu", title: "MFFU research", sub: "Futures prop-firm compliance research results" },
-  { to: "/performance", title: "Verified performance", sub: "Lifetime funded PAPER report with proofs" },
+const GROUPS: { title: string; links: { to: string; title: string; sub: string }[] }[] = [
+  { title: "Research", links: [
+    { to: "/research", title: "Crypto research", sub: "Strategy Mirror: hypothetical replay, never funded" },
+    { to: "/research/mffu", title: "Futures research", sub: "Futures strategy research and QuantConnect imports" },
+    { to: "/research/mffu", title: "Funded futures research", sub: "MFFU evaluation rules and simulated compliance" },
+    { to: "/research/mffu", title: "Historical backtests", sub: "Existing research backtests and their reports" },
+    { to: "/research", title: "Research reports", sub: "Hypothetical comparisons, kept apart from PAPER results" },
+  ] },
+  { title: "Operations", links: [
+    { to: "/bots", title: "Bots", sub: "Every bot, its own wallet, risk and pipeline" },
+    { to: "/engine", title: "Engine health", sub: "Strategy engine heartbeat, supervisor and ledger check" },
+    { to: "/engine", title: "System status", sub: "Market data, Worker and host diagnostics" },
+    { to: "/settings#bots", title: "Risk monitoring", sub: "Per-bot dollar risk and account-wide protections (read-only here)" },
+    { to: "/activity", title: "Activity", sub: "Signals, fills and exits as they happen" },
+  ] },
+  { title: "Performance and evidence", links: [
+    { to: "/performance", title: "Strategy performance", sub: "Lifetime funded PAPER report with proofs" },
+    { to: "/trades/records", title: "Trade evidence", sub: "Orders, fills, rejections, signals and risk decisions" },
+    { to: "/mirror", title: "Strategy Mirror", sub: "Hypothetical fills of the original strategy" },
+  ] },
 ];
 
 export function AlphaHubPage() {
@@ -32,7 +45,7 @@ export function AlphaHubPage() {
       <header className="ax-page-h">
         <div>
           <h1>ALPHA</h1>
-          <p className="ax-meta">Strategy engine and PAPER bots · read-only view</p>
+          <p className="ax-meta">Research command center · read-only</p>
         </div>
         <button type="button" className="ax-btn ax-btn-accent m-press" onClick={openAssistant}>Ask ALPHA</button>
       </header>
@@ -59,11 +72,15 @@ export function AlphaHubPage() {
         <ActivityPanel activity={activity} />
       </div>
 
-      <nav className="ax-links" aria-label="ALPHA pages">
-        {LINKS.map((l) => (
-          <Link key={l.to} to={l.to} className="ax-row-link">{l.title} <span>{l.sub} →</span></Link>
-        ))}
-      </nav>
+      {GROUPS.map((g) => (
+        <nav key={g.title} className="ax-links" aria-label={g.title}>
+          <h3 className="ax-h3">{g.title}</h3>
+          {g.links.map((l) => (
+            <Link key={l.title} to={l.to} className="ax-row-link">{l.title} <span>{l.sub} →</span></Link>
+          ))}
+        </nav>
+      ))}
+      <p className="ax-note">Read-only: nothing on this page starts, stops or reconfigures a bot, a strategy or an order.</p>
     </div>
   );
 }

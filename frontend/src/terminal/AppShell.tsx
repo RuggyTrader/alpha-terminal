@@ -6,6 +6,10 @@ import { connectionLabel } from "./classify";
 import { clock } from "./fmt";
 import { markPageEntry, Presence } from "./motion";
 import { useDash } from "./store";
+import { AlphaGlyph } from "./alpha/glyphs";
+import { AlphaHeader } from "./alpha/Header";
+import { useMotionPreference } from "./alpha/motionPref";
+import { useSessionTracker } from "./alpha/session";
 
 const useIsoLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
@@ -101,7 +105,7 @@ export const NAV: { to: string; label: string; icon: IconName; end?: boolean }[]
 ];
 const SECTION_TAB: Record<string, string> = {
   bots: "/alpha", activity: "/alpha", engine: "/alpha", mirror: "/alpha", research: "/alpha",
-  performance: "/results", portfolio: "/settings",
+  performance: "/results", portfolio: "/settings", markets: "/",
 };
 
 export function activeIndex(pathname: string): number {
@@ -133,12 +137,12 @@ export function BottomNav() {
 
   return (
     <nav className="bnav" aria-label="Main">
-      <div className="bnav-brand" aria-hidden><Mark size={28} /><b>ALPHA TERMINAL</b><span>PAPER</span></div>
+      <div className="bnav-brand" aria-hidden><AlphaGlyph size={30} /><b>ALPHA TERMINAL</b><span>PAPER</span></div>
       <div className="bnav-in" ref={inner}>
         <i className="bnav-ind" style={ind} aria-hidden />
         {NAV.map((n, i) => (
-          <NavLink key={n.to} to={n.to} end={n.end} data-nav aria-current={i === idx ? "page" : undefined} className={() => `bnav-item${i === idx ? " on" : ""}`}>
-            <Icon name={n.icon} size={22} />
+          <NavLink key={n.to} to={n.to} end={n.end} data-nav aria-current={i === idx ? "page" : undefined} className={() => `bnav-item${i === idx ? " on" : ""}${n.to === "/alpha" ? " bnav-alpha" : ""}`}>
+            {n.to === "/alpha" ? <span className="bnav-alpha-btn"><AlphaGlyph size={46} /></span> : <Icon name={n.icon} size={22} />}
             <span>{n.label}</span>
           </NavLink>
         ))}
@@ -150,6 +154,8 @@ export function BottomNav() {
 export function AppShell({ children }: { children: ReactNode }) {
   const loc = useLocation();
   const section = loc.pathname.split("/")[1] || "home";
+  useSessionTracker();
+  useMotionPreference();
   useEffect(() => {
     markPageEntry();
   }, [section]);
@@ -161,7 +167,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             <DemoOverlay />
           </Suspense>
         ) : null}
-        <TopBar />
+        <AlphaHeader />
         <Banners />
         <main className="page" key={section}>
           {children}

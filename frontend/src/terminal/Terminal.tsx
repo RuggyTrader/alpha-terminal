@@ -1,3 +1,4 @@
+import { MarketPage } from "./alpha/Markets";
 import { PortfolioPage, StrategyPage } from "./pages/Portfolio";
 import type { ReactNode } from "react";
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
@@ -28,6 +29,7 @@ export function TerminalRoutes(): ReactNode {
         <Route path="/trades" element={<TradesV2Page />} />
         <Route path="/trades/records" element={<TradesPage />} />
         <Route path="/alpha" element={<AlphaHubPage />} />
+        <Route path="/markets/:asset" element={<MarketPage />} />
         <Route path="/results" element={<ResultsV2Page />} />
         <Route path="/trades/:id" element={<TradeProofPage />} />
         <Route path="/performance" element={<PerformancePage />} />

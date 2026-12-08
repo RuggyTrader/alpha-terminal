@@ -397,8 +397,10 @@ describe("Settings", () => {
     expect(html).toContain("cannot be withdrawn");
     expect(html).toContain("Need the passphrase again");
     expect(html).toContain("never shown here");
-    // the six sections, in order
-    const order = ["Account &amp; wallets", "Bots &amp; risk", "Notifications", "Appearance", "Security", "Advanced"].map((t) => html.indexOf(t));
+    // the six original sections, in order, within the page (the redesigned header also carries Appearance and
+    // Notifications buttons, so the search starts at <main>)
+    const main = html.slice(html.indexOf("<main"));
+    const order = ["Account &amp; wallets", "Bots &amp; risk", "Notifications", "Appearance", "Security", "Advanced"].map((t) => main.indexOf(t));
     for (const i of order) expect(i).toBeGreaterThan(-1);
     expect([...order].sort((a, b) => a - b)).toEqual(order);
     expect(html).not.toMatch(/ADMIN_SECRET|DASHBOARD_PASSPHRASE/);
@@ -597,19 +599,23 @@ describe("remember this device", () => {
     for (const [file, text] of Object.entries(sources)) {
       // The one exception: the Light/Dark/System choice (theme.ts), a single non-sensitive key.
       if (file === "./theme.ts") continue;
-      // The second exception: saved P&L share-card presets (alpha/share.ts), a single non-sensitive key holding layout
-      // choices only (no figures, names of accounts, credentials or session data). Checked below.
-      if (file === "./alpha/share.ts") continue;
+      // The second exception: the redesign's preference module (alpha/prefs.ts) with a fixed list of non-sensitive
+      // display keys (share-card designs and images the user chose, last Results tab, notification read state, motion
+      // choice, the previous session's PAPER equity reference for the opening flash). Checked below.
+      if (file === "./alpha/prefs.ts") continue;
       expect(text, file).not.toMatch(/localStorage|sessionStorage|document\.cookie|indexedDB/);
     }
     const theme = sources["./theme.ts"].replace(/\/\/.*$/gm, "");
     expect(theme).not.toMatch(/sessionStorage|document\.cookie|indexedDB/);
     expect(Array.from(theme.matchAll(/localStorage\.(\w+)\(([^,)]*)/g), (m) => `${m[1]}(${m[2]})`).sort()).toEqual(["getItem(KEY)", "setItem(KEY)"]);
     expect(theme).toContain('const KEY = "at-theme";');
-    const share = sources["./alpha/share.ts"].replace(/\/\/.*$/gm, "");
-    expect(share).not.toMatch(/sessionStorage|document\.cookie|indexedDB/);
-    expect(share).toContain('export const PRESET_KEY = "alpha.share.presets.v1";');
-    expect(Array.from(share.matchAll(/(getItem|setItem|removeItem)\(([^,)]*)/g), (m) => `${m[1]}(${m[2]})`).sort()).toEqual(["getItem(PRESET_KEY)", "setItem(PRESET_KEY)"]);
+    const prefs = sources["./alpha/prefs.ts"].replace(/\/\/.*$/gm, "");
+    expect(prefs).not.toMatch(/sessionStorage|document\.cookie|indexedDB/);
+    // Every read and write goes through the fixed KEYS table; no computed or free-form key.
+    expect(Array.from(prefs.matchAll(/kv\??\.(getItem|setItem|removeItem)\(([^,)]*)/g), (m) => `${m[1]}(${m[2]})`).sort()).toEqual(["getItem(KEYS[k])", "removeItem(KEYS[k])", "setItem(KEYS[k])"]);
+    const keys = Array.from(/export const KEYS = \{([^}]*)\}/.exec(prefs)?.[1].matchAll(/"([^"]+)"/g) ?? [], (m) => m[1]).sort();
+    expect(keys).toEqual(["alpha.motion.v1", "alpha.notify.v1", "alpha.results.tab.v1", "alpha.session.v1", "alpha.share.avatar.v1", "alpha.share.bg.v1", "alpha.share.design.v1", "alpha.share.presets.v1"]);
+    for (const k of keys) expect(k).not.toMatch(/pass|token|secret|auth|cookie|session_id|key/i);
   });
 });
 

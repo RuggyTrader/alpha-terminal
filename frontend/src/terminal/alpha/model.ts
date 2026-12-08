@@ -61,32 +61,62 @@ export function assetClassOf(symbol: string | null | undefined): AssetClass {
   return "stocks";
 }
 
-// ---------------------------------------------------------------- portfolio series
+const NAMES: Record<string, string> = {
+  SOL: "Solana", BTC: "Bitcoin", XBT: "Bitcoin", ETH: "Ethereum", DOGE: "Dogecoin", XRP: "XRP", ADA: "Cardano", AVAX: "Avalanche", LINK: "Chainlink",
+  SPY: "SPDR S&P 500 ETF", QQQ: "Invesco QQQ Trust", IWM: "iShares Russell 2000 ETF",
+  MNQ: "Micro E-mini Nasdaq-100", NQ: "E-mini Nasdaq-100", MES: "Micro E-mini S&P 500", ES: "E-mini S&P 500",
+  M2K: "Micro E-mini Russell 2000", RTY: "E-mini Russell 2000", MYM: "Micro E-mini Dow", YM: "E-mini Dow",
+  MCL: "Micro WTI Crude Oil", CL: "WTI Crude Oil", MGC: "Micro Gold", GC: "Gold",
+};
+/** Display name of an asset (Solana for SOLUSD, Micro E-mini Nasdaq-100 for MNQZ6); null when not known. */
+export function assetName(symbol: string | null | undefined): string | null {
+  const s = String(symbol ?? "").toUpperCase().replace(/^[A-Z]+:/, "").trim();
+  const fut = FUTURES_ROOT.exec(s);
+  if (fut) return NAMES[fut[1]] ?? null;
+  const base = s.replace(/[/-]?(USDT|USDC|USD|PERP)$/, "");
+  return NAMES[base] ?? NAMES[s] ?? null;
+}
+
+// ---------------------------------------------------------------- futures contract multipliers
+/** Dollars per one point of price for CME contracts the terminal can meet. Anything not listed is unknown (N/A). */
+export const CONTRACT_MULTIPLIER: Record<string, number> = {
+  MNQ: 2, NQ: 20, MES: 5, ES: 50, M2K: 5, RTY: 50, MYM: 0.5, YM: 5, MCL: 100, CL: 1000, MGC: 10, GC: 100,
+};
+/** Multiplier for a futures symbol (MNQZ6, NQ1!, CME:MES), or null when the root is not known. */
+export function contractMultiplier(symbol: string | null | undefined): number | null {
+  const s = String(symbol ?? "").toUpperCase().replace(/^[A-Z]+:/, "").trim();
+  const m = FUTURES_ROOT.exec(s);
+  return m ? CONTRACT_MULTIPLIER[m[1]] ?? null : null;
+}
+
+// ---------------------------------------------------------------- realized P&L series
+// The backend keeps no history of total account equity (only current totals and the latest ledger entries), so the
+// chart never pretends to show past equity. It plots what the verified records do support: cumulative realized
+// (ledger net, after fees) P&L of closed PAPER trades, stepping at each close.
 export interface SeriesPoint { t: number; v: number; tradeId: number | null }
-export type ChartRange = "1D" | "1W" | "1M" | "3M" | "1Y" | "ALL";
-export const CHART_RANGES: ChartRange[] = ["1D", "1W", "1M", "3M", "1Y", "ALL"];
-const RANGE_MS: Record<ChartRange, number | null> = { "1D": 86_400_000, "1W": 7 * 86_400_000, "1M": 30 * 86_400_000, "3M": 91 * 86_400_000, "1Y": 365 * 86_400_000, ALL: null };
+export type ChartRange = "1D" | "1W" | "1M" | "3M" | "YTD" | "1Y" | "ALL";
+export const CHART_RANGES: ChartRange[] = ["1D", "1W", "1M", "3M", "YTD", "1Y", "ALL"];
+const RANGE_MS: Partial<Record<ChartRange, number>> = { "1W": 7 * 86_400_000, "1M": 30 * 86_400_000, "3M": 91 * 86_400_000, "1Y": 365 * 86_400_000 };
+/** Start of a range ending at now: 1D is the local calendar day, YTD the local 1 January, ALL has no start. */
+export function rangeStart(range: ChartRange, now: number): number | null {
+  if (range === "ALL") return null;
+  if (range === "1D") return startOfLocalDay(now);
+  if (range === "YTD") return new Date(new Date(now).getFullYear(), 0, 1).getTime();
+  return now - (RANGE_MS[range] as number);
+}
 
 const closedOk = (t: VerifiedTrade) => Number.isFinite(toMs(t.closed_at)) && Number.isFinite(Number(t.realized_pnl));
 
-/**
- * Portfolio value over time: funded PAPER capital plus the cumulative realized (ledger net) P&L of each closed trade,
- * stepping only at real closes, ending at `now` with the reported current equity (which also carries open P&L).
- * Returns [] when the current equity is unknown.
- */
-export function portfolioSeries(trades: VerifiedTrade[], funded: number, currentEquity: number | null, now: number): SeriesPoint[] {
-  if (currentEquity === null || !Number.isFinite(currentEquity)) return [];
-  const closed = trades.filter(closedOk).sort((a, b) => toMs(a.closed_at) - toMs(b.closed_at) || a.id - b.id);
-  const pts: SeriesPoint[] = [];
-  let v = funded;
-  if (closed.length) pts.push({ t: Math.min(toMs(closed[0].opened_at) || toMs(closed[0].closed_at), toMs(closed[0].closed_at)), v: round2(v), tradeId: null });
-  for (const t of closed) {
-    v += Number(t.realized_pnl);
-    pts.push({ t: toMs(t.closed_at), v: round2(v), tradeId: t.id });
-  }
-  const last = pts[pts.length - 1];
-  if (!last || last.t < now) pts.push({ t: now, v: round2(currentEquity), tradeId: null });
-  else last.v = round2(currentEquity);
+/** Cumulative realized P&L at each close, starting from 0 just before the first close and ending at now. */
+export function realizedSeries(trades: VerifiedTrade[], now: number): SeriesPoint[] {
+  const closed = trades.filter(closedOk).filter((t) => toMs(t.closed_at) <= now).sort((a, b) => toMs(a.closed_at) - toMs(b.closed_at) || a.id - b.id);
+  if (!closed.length) return [];
+  const first = toMs(closed[0].closed_at);
+  const opened = toMs(closed[0].opened_at);
+  const pts: SeriesPoint[] = [{ t: Number.isFinite(opened) && opened < first ? opened : first - 60_000, v: 0, tradeId: null }];
+  let v = 0;
+  for (const t of closed) { v += Number(t.realized_pnl); pts.push({ t: toMs(t.closed_at), v: round2(v), tradeId: t.id }); }
+  if (pts[pts.length - 1].t < now) pts.push({ t: now, v: round2(v), tradeId: null });
   return pts;
 }
 
@@ -100,28 +130,23 @@ export function valueAt(series: SeriesPoint[], t: number): number | null {
 
 /** The part of the series inside a range, starting with a synthetic point carrying the value at the range start. */
 export function rangeSeries(series: SeriesPoint[], range: ChartRange, now: number): SeriesPoint[] {
-  const span = RANGE_MS[range];
-  if (span === null || !series.length) return series;
-  const from = now - span;
+  const from = rangeStart(range, now);
+  if (from === null || !series.length) return series;
   const inside = series.filter((p) => p.t > from);
   const start = valueAt(series, from);
   return start === null ? inside : [{ t: Math.max(from, series[0].t), v: start, tradeId: null }, ...inside];
 }
 
 export interface Change { abs: number; pct: number | null }
-export function changeOf(points: SeriesPoint[], endIndex = points.length - 1): Change | null {
+/**
+ * Realized P&L between the first point and endIndex. The percentage is relative to the funded PAPER capital (net
+ * deposits), the only reliable base: past equity is not recorded. null when nothing is funded.
+ */
+export function changeOf(points: SeriesPoint[], endIndex = points.length - 1, base: number | null = null): Change | null {
   if (points.length < 1 || endIndex < 0) return null;
   const a = points[0].v, b = points[Math.min(endIndex, points.length - 1)].v;
-  return { abs: round2(b - a), pct: a > 0 ? ((b - a) / a) * 100 : null };
-}
-
-/** Today's change: current equity minus the value at the start of the local day. */
-export function todayChange(series: SeriesPoint[], now: number): Change | null {
-  if (!series.length) return null;
-  const start = valueAt(series, startOfLocalDay(now));
-  const cur = series[series.length - 1].v;
-  if (start === null) return null;
-  return { abs: round2(cur - start), pct: start > 0 ? ((cur - start) / start) * 100 : null };
+  const abs = round2(b - a);
+  return { abs, pct: base !== null && base > 0 ? (abs / base) * 100 : null };
 }
 
 /** Index of the point nearest an x fraction (0..1) across the series' time span. */
@@ -154,6 +179,8 @@ export interface TradeItem {
   tp: number | null;
   openedAt: number;
   closedAt: number | null;
+  /** Fees the ledger recorded for this trade (closed: total; open: entry fee); null when not recorded. */
+  fees: number | null;
   /** Bot id or strategy name when the ledger records one. */
   source: string | null;
   proofUrl: string | null;
@@ -162,10 +189,14 @@ export interface TradeItem {
 export const sideOf = (s: string | null | undefined): "LONG" | "SHORT" => (/short|sell/i.test(String(s ?? "")) ? "SHORT" : "LONG");
 
 export function closedItem(t: VerifiedTrade): TradeItem {
+  const pnl = Number.isFinite(Number(t.realized_pnl)) ? Number(t.realized_pnl) : null;
+  // Return on the trade's recorded cost basis when the ledger does not carry return_pct itself.
+  const pnlPct = typeof t.return_pct === "number" && Number.isFinite(t.return_pct) ? t.return_pct
+    : pnl !== null && Number(t.cost_basis) > 0 ? (pnl / Number(t.cost_basis)) * 100 : null;
   return {
     key: `c:${t.id}`, symbol: t.symbol, side: sideOf(t.direction), status: "CLOSED", asset: assetClassOf(t.symbol),
-    pnl: Number.isFinite(Number(t.realized_pnl)) ? Number(t.realized_pnl) : null, pnlPct: t.return_pct ?? null, qty: null,
-    entry: null, mark: null, stop: null, tp: null, openedAt: toMs(t.opened_at), closedAt: toMs(t.closed_at), source: t.strategy,
+    pnl, pnlPct, qty: null, entry: null, mark: null, stop: null, tp: null, openedAt: toMs(t.opened_at), closedAt: toMs(t.closed_at),
+    fees: typeof t.fees_usd === "number" && Number.isFinite(t.fees_usd) ? t.fees_usd : null, source: t.strategy,
     proofUrl: t.proof_url ?? (t.id > 0 ? `/trades/${t.id}` : null),
   };
 }
@@ -181,17 +212,17 @@ export function filterTrades(items: TradeItem[], f: TradeFilter): TradeItem[] {
     (f.status === "ALL" || x.status === f.status) &&
     (f.asset === "ALL" || x.asset === f.asset) &&
     (f.side === "ALL" || x.side === f.side) &&
-    (f.outcome === "ALL" || (x.pnl !== null && (f.outcome === "WIN" ? x.pnl > 0 : x.pnl < 0))) &&
+    // A win or loss is a realized result: open positions (unrealized marks) are never counted as either.
+    (f.outcome === "ALL" || (x.status === "CLOSED" && x.pnl !== null && (f.outcome === "WIN" ? x.pnl > 0 : x.pnl < 0))) &&
     (!q || x.symbol.toUpperCase().includes(q) || String(x.source ?? "").toUpperCase().includes(q)));
 }
 
-/** The one sorting button cycles through these, in this order. */
+/** The one sorting button cycles through exactly these four, in this order, then back to Recent. */
 export const SORTS = [
-  { id: "newest", label: "Newest" },
-  { id: "oldest", label: "Oldest" },
-  { id: "pnl_desc", label: "P&L high → low" },
-  { id: "pnl_asc", label: "P&L low → high" },
-  { id: "symbol", label: "Symbol A → Z" },
+  { id: "recent", label: "Recent", tone: "flat" },
+  { id: "pct_desc", label: "Highest P&L %", tone: "pos" },
+  { id: "pct_asc", label: "Lowest P&L %", tone: "neg" },
+  { id: "usd_desc", label: "Highest $ profit", tone: "pos" },
 ] as const;
 export type SortId = (typeof SORTS)[number]["id"];
 export function nextSort(s: SortId): SortId {
@@ -199,21 +230,33 @@ export function nextSort(s: SortId): SortId {
   return SORTS[(i + 1) % SORTS.length].id;
 }
 const when = (x: TradeItem) => x.closedAt ?? x.openedAt;
+/** Trades without a known value (P&L % or $) sort after every known one, newest first among themselves. */
 export function sortTrades(items: TradeItem[], s: SortId): TradeItem[] {
   const a = items.slice();
-  const pnl = (x: TradeItem, missing: number) => (x.pnl === null ? missing : x.pnl);
-  const tie = (x: TradeItem, y: TradeItem) => when(y) - when(x) || x.key.localeCompare(y.key);
+  const recent = (x: TradeItem, y: TradeItem) => when(y) - when(x) || x.key.localeCompare(y.key);
+  const by = (f: (x: TradeItem) => number | null, dir: 1 | -1) => (x: TradeItem, y: TradeItem) => {
+    const fx = f(x), fy = f(y);
+    if (fx === null && fy === null) return recent(x, y);
+    if (fx === null) return 1;
+    if (fy === null) return -1;
+    return dir * (fx - fy) || recent(x, y);
+  };
   switch (s) {
-    case "newest": return a.sort(tie);
-    case "oldest": return a.sort((x, y) => when(x) - when(y) || x.key.localeCompare(y.key));
-    case "pnl_desc": return a.sort((x, y) => pnl(y, -Infinity) - pnl(x, -Infinity) || tie(x, y));
-    case "pnl_asc": return a.sort((x, y) => pnl(x, Infinity) - pnl(y, Infinity) || tie(x, y));
-    case "symbol": return a.sort((x, y) => x.symbol.localeCompare(y.symbol) || tie(x, y));
+    case "recent": return a.sort(recent);
+    case "pct_desc": return a.sort(by((x) => x.pnlPct, -1));
+    case "pct_asc": return a.sort(by((x) => x.pnlPct, 1));
+    case "usd_desc": return a.sort(by((x) => x.pnl, -1));
   }
 }
 
 // ---------------------------------------------------------------- calendar
-export interface DayCell { key: string; day: number; inMonth: boolean; pnl: number | null; trades: number }
+/**
+ * trade: at least one verified close that day. none: a verified day with no closed trade. nodata: before the start of
+ * the closed-trade history the backend returned, so a quiet day cannot be told from a missing one. future: not yet
+ * traded. today: in progress without a close yet (neither a quiet day nor a future one).
+ */
+export type DayStatus = "trade" | "none" | "nodata" | "today" | "future";
+export interface DayCell { key: string; day: number; inMonth: boolean; pnl: number | null; trades: number; status: DayStatus }
 export function dailyPnl(trades: VerifiedTrade[]): Map<string, { pnl: number; trades: number }> {
   const m = new Map<string, { pnl: number; trades: number }>();
   for (const t of trades.filter(closedOk)) {
@@ -225,24 +268,33 @@ export function dailyPnl(trades: VerifiedTrade[]): Map<string, { pnl: number; tr
   }
   return m;
 }
-/** Six-week (Sunday-first) grid for a month (0-based month). */
-export function monthGrid(year: number, month: number, daily: Map<string, { pnl: number; trades: number }>): DayCell[] {
+/**
+ * Six-week (Sunday-first) grid for a month (0-based month). `now` marks later days as future; `coverageFrom` (a local
+ * day start) marks earlier days as having no data. Without them every day without a close is "none".
+ */
+export function monthGrid(year: number, month: number, daily: Map<string, { pnl: number; trades: number }>, opts: { now?: number; coverageFrom?: number | null } = {}): DayCell[] {
   const first = new Date(year, month, 1);
   const start = new Date(year, month, 1 - first.getDay());
+  const today = opts.now === undefined ? null : startOfLocalDay(opts.now);
   const cells: DayCell[] = [];
   for (let i = 0; i < 42; i++) {
     const d = new Date(start.getFullYear(), start.getMonth(), start.getDate() + i);
     const key = dayKey(d.getTime());
     const rec = daily.get(key);
-    cells.push({ key, day: d.getDate(), inMonth: d.getMonth() === month, pnl: rec ? rec.pnl : null, trades: rec?.trades ?? 0 });
+    const status: DayStatus = rec ? "trade" : today !== null && d.getTime() > today ? "future" : today !== null && d.getTime() === today ? "today"
+      : opts.coverageFrom != null && d.getTime() < opts.coverageFrom ? "nodata" : "none";
+    cells.push({ key, day: d.getDate(), inMonth: d.getMonth() === month, pnl: rec ? rec.pnl : null, trades: rec?.trades ?? 0, status });
   }
   return cells;
 }
-export function monthTotal(cells: DayCell[]): { pnl: number; trades: number; green: number; red: number } {
+export function monthTotal(cells: DayCell[]): { pnl: number; trades: number; green: number; red: number; flat: number; noTrade: number; noData: number } {
   const inm = cells.filter((c) => c.inMonth && c.trades > 0);
   return {
     pnl: round2(inm.reduce((a, c) => a + (c.pnl ?? 0), 0)), trades: inm.reduce((a, c) => a + c.trades, 0),
     green: inm.filter((c) => (c.pnl ?? 0) > 0).length, red: inm.filter((c) => (c.pnl ?? 0) < 0).length,
+    flat: inm.filter((c) => (c.pnl ?? 0) === 0).length,
+    noTrade: cells.filter((c) => c.inMonth && c.status === "none").length,
+    noData: cells.filter((c) => c.inMonth && c.status === "nodata").length,
   };
 }
 
@@ -255,6 +307,12 @@ export interface Stats {
   largestWin: number | null; largestLoss: number | null;
   maxWinStreak: number; maxLossStreak: number;
   maxDrawdown: number | null; avgHoldMs: number | null;
+  /** Peak-to-trough fall of funded capital + cumulative realized P&L, as % of the peak; null without funded capital. */
+  maxDrawdownPct: number | null;
+  /** True when there are winning trades and no losing ones: the profit factor is infinite, not a number. */
+  profitFactorInfinite: boolean;
+  /** Net P&L as % of funded PAPER capital; null without funded capital. */
+  returnPct: number | null;
   fees: number | null;
   long: { trades: number; net: number; winRate: number | null };
   short: { trades: number; net: number; winRate: number | null };
@@ -262,16 +320,18 @@ export interface Stats {
   greenDays: number; redDays: number; bestDay: { key: string; pnl: number } | null; worstDay: { key: string; pnl: number } | null;
 }
 
-export function computeStats(all: VerifiedTrade[]): Stats {
+export function computeStats(all: VerifiedTrade[], funded: number | null = null): Stats {
   const tr = all.filter(closedOk).sort((a, b) => toMs(a.closed_at) - toMs(b.closed_at) || a.id - b.id);
   const p = tr.map((t) => Number(t.realized_pnl));
   const wins = p.filter((x) => x > 0), losses = p.filter((x) => x < 0);
   const gp = wins.reduce((a, b) => a + b, 0), gl = -losses.reduce((a, b) => a + b, 0);
-  let ws = 0, ls = 0, mws = 0, mls = 0, eq = 0, peak = 0, dd = 0;
+  let ws = 0, ls = 0, mws = 0, mls = 0, eq = 0, peak = 0, dd = 0, ddPct = 0;
+  const base = funded !== null && funded > 0 ? funded : null;
   for (const x of p) {
     if (x > 0) { ws++; ls = 0; } else if (x < 0) { ls++; ws = 0; } else { ws = 0; ls = 0; }
     mws = Math.max(mws, ws); mls = Math.max(mls, ls);
     eq += x; peak = Math.max(peak, eq); dd = Math.max(dd, peak - eq);
+    if (base !== null && base + peak > 0) ddPct = Math.max(ddPct, ((peak - eq) / (base + peak)) * 100);
   }
   const holds = tr.map((t) => toMs(t.closed_at) - toMs(t.opened_at)).filter((x) => Number.isFinite(x) && x >= 0);
   const feeVals = tr.map((t) => t.fees_usd).filter((x): x is number => typeof x === "number" && Number.isFinite(x));
@@ -296,6 +356,9 @@ export function computeStats(all: VerifiedTrade[]): Stats {
     largestLoss: losses.length ? round2(Math.min(...losses)) : null,
     maxWinStreak: mws, maxLossStreak: mls,
     maxDrawdown: n ? round2(dd) : null,
+    maxDrawdownPct: n && base !== null ? ddPct : null,
+    profitFactorInfinite: gl === 0 && gp > 0,
+    returnPct: n && base !== null ? ((gp - gl) / base) * 100 : null,
     avgHoldMs: holds.length ? holds.reduce((a, b) => a + b, 0) / holds.length : null,
     fees: feeVals.length === n && n ? round2(feeVals.reduce((a, b) => a + b, 0)) : null,
     long: sideStats("LONG"), short: sideStats("SHORT"),
@@ -323,5 +386,20 @@ export function holdText(ms: number | null): string {
   return `${Math.floor(h / 24)}d ${h % 24}h`;
 }
 
+// ---------------------------------------------------------------- opening flash reference
+/**
+ * What the previous session saw, per account. Trading result = equity − net deposits, so a deposit or withdrawal between
+ * sessions never shows as a gain or a loss.
+ */
+export interface SessionRef { account: string; currency: string; equity: number; netFunding: number; at: number }
+/** +1 / −1 when the trading result moved since the previous session of the same account and currency; 0 unchanged; null when there is no reliable reference. */
+export function flashDirection(prev: SessionRef | null, cur: SessionRef | null): -1 | 0 | 1 | null {
+  if (!prev || !cur) return null;
+  if (prev.account !== cur.account || prev.currency !== cur.currency) return null;
+  if (![prev.equity, prev.netFunding, cur.equity, cur.netFunding].every(Number.isFinite)) return null;
+  const d = Math.round((cur.equity - cur.netFunding - (prev.equity - prev.netFunding)) * 100);
+  return d > 0 ? 1 : d < 0 ? -1 : 0;
+}
+
 /** Rounds to cents, half away from zero (so −12.125 is −12.13, matching +12.125 → +12.13). */
-function round2(v: number): number { return (Math.sign(v) * Math.round(Math.abs(v) * 100)) / 100 || 0; }
+export function round2(v: number): number { return (Math.sign(v) * Math.round(Math.abs(v) * 100)) / 100 || 0; }

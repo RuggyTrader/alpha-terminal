@@ -104,7 +104,11 @@ const ROUTES = {
   "/api/dashboard/bots": () => ok({ available: !EMPTY, generated_at: new Date().toISOString(), main: { available_usd: 6200, profit_received_usd: 0 }, groups: [{ group_id: "G1", name: "Fixture group", symbol: "MIXED" }], bots: BOTS }),
   "/api/dashboard/bot-trades": () => ok({ available: true, trades: [], orders: [], signals: [], page: { limit: 50, returned: 0, total: 0, truncated: false } }),
   "/api/dashboard/trades": () => ok([]),
-  "/api/dashboard/events": () => ok({ items: [] }),
+  "/api/dashboard/events": () => ok({ items: EMPTY ? [] : [
+    ...TRADES.slice(-3).reverse().map((t) => ({ id: `${TAG}-E${t.id}`, at: t.closed_at, source: "funded", symbol: t.symbol, title: "PAPER exit (fixture)",
+      outcome: `${t.realized_pnl >= 0 ? "+" : "−"}$${Math.abs(t.realized_pnl).toFixed(2)} after fees · ${TAG}`, tone: t.realized_pnl >= 0 ? "ok" : "bad", url: `/trades/${t.id}` })),
+    { id: `${TAG}-M1`, at: new Date(NOW - 26 * 3_600_000).toISOString(), source: "mirror", symbol: "SOLUSD", title: "Strategy Mirror entry (fixture)", outcome: `Hypothetical fill · ${TAG}`, tone: "info", url: null },
+  ] }),
   "/api/dashboard/bot-orders": () => ok({ installed: true, orders: [] }),
 };
 

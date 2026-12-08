@@ -135,7 +135,7 @@ describe("PAPER portfolio pages", () => {
     // Redesign: the Home capital overview (WalletOverview, "MAIN available") was removed; balances stay on /portfolio.
     expect(home).not.toContain("MAIN available");
     expect(home).not.toMatch(/Available cash/i);
-    expect(home).toContain("Portfolio");
+    expect(home).toContain("Total portfolio value");
     expect(home).toContain("Open positions");
     const empty = portfolio({ active: false, totals: { book_balance_usd: 0, unallocated_usd: 0, available_usd: 0, reserved_usd: 0, realized_pnl_usd: 0, net_funding_usd: 0, unrealized_pnl_usd: 0 } });
     const unfunded = page("/", ok(data(empty)));

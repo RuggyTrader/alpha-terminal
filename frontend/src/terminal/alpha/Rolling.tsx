@@ -45,12 +45,20 @@ export function RollingMoney({ value, className, signed = false, label }: { valu
   );
 }
 
-/** Signed P&L that rolls at 260 ms, with an optional percentage. */
-export function RollingPnl({ value, pct, className }: { value: number; pct?: number | null; className?: string }) {
+/** Signed P&L that rolls at 260 ms, with an optional percentage (beside it, or underneath when stacked). */
+export function RollingPnl({ value, pct, className, stacked = false }: { value: number; pct?: number | null; className?: string; stacked?: boolean }) {
   const p = splitMoney(value, true);
   const text = `${p.sign}$${p.dollars}.${p.cents}`;
   const pctText = pct === null || pct === undefined ? null : `${pct > 0 ? "+" : pct < 0 ? "−" : ""}${Math.abs(pct).toFixed(2)}%`;
-  const tone = value > 0 ? "pos" : value < 0 ? "neg" : "flat";
+  const tone = p.sign === "+" ? "pos" : p.sign === "−" ? "neg" : "flat";
+  if (stacked) {
+    return (
+      <span className={`rd-pnl rd-stacked t-${tone} ${className ?? ""}`} role="text" aria-label={pctText ? `${text} (${pctText})` : text} data-value={text}>
+        <RollingText text={text} ms={MOTION.pnlMs} />
+        {pctText ? <RollingText text={pctText} ms={MOTION.pnlMs} className="rd-pct-under" /> : null}
+      </span>
+    );
+  }
   return (
     <span className={`rd-pnl t-${tone} ${className ?? ""}`} role="text" aria-label={pctText ? `${text} (${pctText})` : text} data-value={text}>
       <RollingText text={text} ms={MOTION.pnlMs} />

@@ -9,32 +9,39 @@ import { useFundedVerified } from "../fundedTrades";
 import { useDash } from "../store";
 import type { AlphaPaperPosition, VerifiedTrade } from "../types";
 import { useVerified, type VerifiedState } from "../useVerified";
-import { assetClassOf, closedItem, portfolioSeries, sideOf, toMs, type SeriesPoint, type TradeItem } from "./model";
+import { assetClassOf, closedItem, contractMultiplier, realizedSeries, sideOf, toMs, type SeriesPoint, type TradeItem } from "./model";
 
 export function legacyOpenItem(p: AlphaPaperPosition): TradeItem {
   return {
     key: `l:${p.id}`, symbol: p.symbol, side: sideOf(p.side), status: "OPEN", asset: assetClassOf(p.symbol),
     pnl: p.unrealized_pnl, pnlPct: p.unrealized_pct, qty: p.qty, entry: p.avg_entry_price, mark: p.mark_price, stop: null, tp: null,
-    openedAt: toMs(p.opened_at), closedAt: null, source: p.strategy ?? "ALPHA PAPER", proofUrl: null,
+    openedAt: toMs(p.opened_at), closedAt: null, fees: null, source: p.strategy ?? "ALPHA PAPER", proofUrl: null,
   };
 }
 
-/** Open P&L of a bot-ledger position at its last mark (gross, before the exit fee); null without a mark. */
+/**
+ * Open P&L of a bot-ledger position at its last mark (gross, before the exit fee); null without a mark. Futures use the
+ * contract multiplier (dollars per point, e.g. $2 for MNQ); an unknown contract gives null (N/A), never a guess.
+ */
 export function markPnl(op: OpenPosition): number | null {
   if (op.mark_price === null || !Number.isFinite(op.mark_price)) return null;
+  const isFut = assetClassOf(op.symbol) === "futures";
+  const mult = isFut ? contractMultiplier(op.symbol) : 1;
+  if (mult === null) return null;
   const dir = op.side === "SHORT" ? -1 : 1;
-  return Math.round((op.mark_price - op.entry_price) * op.qty * dir * 100) / 100;
+  return Math.round((op.mark_price - op.entry_price) * op.qty * mult * dir * 100) / 100;
 }
 
 export function botOpenItem(b: Bot, op: OpenPosition): TradeItem {
-  // Futures P&L needs the contract multiplier (e.g. $2 per MNQ point), which the bot record does not carry: N/A rather
-  // than a figure that could be off by the multiplier.
-  const pnl = assetClassOf(op.symbol) === "futures" ? null : markPnl(op);
-  const basis = op.entry_price * op.qty;
+  const pnl = markPnl(op);
+  // Percentage on the collateral the bot wallet reserved (what was actually committed); N/A without it.
+  const basis = Number(op.collateral_usd) > 0 ? Number(op.collateral_usd) : assetClassOf(op.symbol) === "futures" ? 0 : op.entry_price * op.qty;
   return {
     key: `b:${op.trade_id}`, symbol: op.symbol, side: op.side, status: "OPEN", asset: assetClassOf(op.symbol),
     pnl, pnlPct: pnl !== null && basis > 0 ? (pnl / basis) * 100 : null, qty: op.qty, entry: op.entry_price, mark: op.mark_price,
-    stop: op.stop, tp: op.tp, openedAt: toMs(op.opened_at), closedAt: null, source: b.bot_id, proofUrl: `/bots/trade/${encodeURIComponent(op.trade_id)}`,
+    stop: op.stop, tp: op.tp, openedAt: toMs(op.opened_at), closedAt: null,
+    fees: typeof op.entry_fee_usd === "number" && Number.isFinite(op.entry_fee_usd) ? op.entry_fee_usd : null,
+    source: b.bot_id, proofUrl: `/bots/trade/${encodeURIComponent(op.trade_id)}`,
   };
 }
 
@@ -42,13 +49,16 @@ export interface AlphaAccount {
   loading: boolean;
   /** Reported PAPER account equity (cash + collateral + recorded open P&L − shortfall); null when unavailable. */
   equity: number | null;
+  /** Net deposits − withdrawals of PAPER capital (never P&L). */
   funded: number | null;
+  /** Ledger net realized P&L (after fees), all time. */
   realized: number | null;
   unrealized: number | null;
   active: boolean;
   closed: VerifiedTrade[];
   open: TradeItem[];
   items: TradeItem[];
+  /** Cumulative realized P&L of the returned closed trades (not account equity: equity history is not recorded). */
   series: SeriesPoint[];
   verified: VerifiedState;
   stale: boolean;
@@ -80,7 +90,7 @@ export function buildAccount(args: {
     realized: portfolio?.active ? portfolio.totals.net_realized_pnl_usd ?? portfolio.totals.realized_pnl_usd : null,
     unrealized: portfolio?.active ? portfolio.totals.unrealized_pnl_usd : null,
     closed, open, items,
-    series: funded === null ? [] : portfolioSeries(closed, funded, equity, now),
+    series: realizedSeries(closed, now),
     verified, stale,
     completeHistory: !!lt?.complete && !verified.data?.truncated && closed.length >= lt.closed_trades,
   };

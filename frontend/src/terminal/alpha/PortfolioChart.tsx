@@ -1,27 +1,74 @@
-// Interactive portfolio chart. Dragging (mouse, pen or touch) or arrow keys scrub through history; the parent shows the
-// scrubbed value and date in the header (Robinhood-style). Steps only at real closes: no interpolation between trades.
+// Approved chart: wide, borderless, thin smooth line, faint green/red gradient, small latest-value dot with a subtle
+// halo, smooth rescaling between ranges and data updates. Dragging (mouse, pen, touch) or arrow keys scrub; a crosshair
+// marks the point and the parent shows its value and time. The line is monotone between real data points (no
+// overshoot, so it never shows a value beyond the recorded ones). Chart motion is independent of the rolling digits.
 
-import { useCallback, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
+import { useCallback, useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 import { CHART_RANGES, nearestIndex, type ChartRange, type SeriesPoint } from "./model";
+import { motionReduced } from "./motionPref";
 
-const W = 1000, H = 260, PAD_Y = 18;
+const W = 1000, H = 260, PAD_Y = 22;
+export const CHART_TWEEN_MS = 420;
 
-export function chartPath(points: SeriesPoint[]): { d: string; x: (i: number) => number; y: (v: number) => number } {
-  const t0 = points[0]?.t ?? 0, t1 = points[points.length - 1]?.t ?? 1;
+export interface Domain { t0: number; t1: number; lo: number; hi: number }
+export function domainOf(points: SeriesPoint[]): Domain {
   const vs = points.map((p) => p.v);
-  const lo = Math.min(...vs), hi = Math.max(...vs);
-  const span = hi - lo || Math.max(1, Math.abs(hi) * 0.01);
-  const xt = (t: number) => ((t - t0) / (t1 - t0 || 1)) * W;
-  const y = (v: number) => PAD_Y + (1 - (v - (hi === lo ? lo - span / 2 : lo)) / span) * (H - 2 * PAD_Y);
-  let d = "";
-  points.forEach((p, i) => {
-    d += i === 0 ? `M${xt(p.t).toFixed(1)},${y(p.v).toFixed(1)}` : ` H${xt(p.t).toFixed(1)} V${y(p.v).toFixed(1)}`;
-  });
-  return { d, x: (i: number) => xt(points[i].t), y };
+  let lo = Math.min(...vs), hi = Math.max(...vs);
+  if (hi === lo) { const pad = Math.max(1, Math.abs(hi) * 0.01); lo -= pad; hi += pad; }
+  return { t0: points[0]?.t ?? 0, t1: points[points.length - 1]?.t ?? 1, lo, hi };
+}
+
+/** Monotone cubic (Fritsch–Carlson) path through the points: smooth, and never beyond neighbouring values. */
+export function chartPath(points: SeriesPoint[], dom: Domain = domainOf(points)): { d: string; x: (i: number) => number; y: (v: number) => number } {
+  const xt = (t: number) => ((t - dom.t0) / (dom.t1 - dom.t0 || 1)) * W;
+  const y = (v: number) => PAD_Y + (1 - (v - dom.lo) / (dom.hi - dom.lo || 1)) * (H - 2 * PAD_Y);
+  const xs = points.map((p) => xt(p.t)), ys = points.map((p) => y(p.v));
+  const n = points.length;
+  if (n === 0) return { d: "", x: () => 0, y };
+  let d = `M${xs[0].toFixed(1)},${ys[0].toFixed(1)}`;
+  if (n === 2) d += ` L${xs[1].toFixed(1)},${ys[1].toFixed(1)}`;
+  if (n > 2) {
+    const dx: number[] = [], m: number[] = [];
+    for (let i = 0; i < n - 1; i++) { dx.push(xs[i + 1] - xs[i] || 1e-6); m.push((ys[i + 1] - ys[i]) / (dx[i])); }
+    const tan: number[] = [m[0]];
+    for (let i = 1; i < n - 1; i++) tan.push(m[i - 1] * m[i] <= 0 ? 0 : (3 * (dx[i - 1] + dx[i])) / ((2 * dx[i] + dx[i - 1]) / m[i - 1] + (dx[i] + 2 * dx[i - 1]) / m[i]));
+    tan.push(m[n - 2]);
+    for (let i = 0; i < n - 1; i++) {
+      const h = dx[i] / 3;
+      d += ` C${(xs[i] + h).toFixed(1)},${(ys[i] + tan[i] * h).toFixed(1)} ${(xs[i + 1] - h).toFixed(1)},${(ys[i + 1] - tan[i + 1] * h).toFixed(1)} ${xs[i + 1].toFixed(1)},${ys[i + 1].toFixed(1)}`;
+    }
+  }
+  return { d, x: (i: number) => xs[i], y };
+}
+
+/** Eases the domain to its new value so a new range or new data rescales smoothly instead of jumping. */
+function useTweenedDomain(target: Domain | null): Domain | null {
+  const [cur, setCur] = useState<Domain | null>(target);
+  const from = useRef<Domain | null>(target);
+  const key = target ? `${target.t0}|${target.t1}|${target.lo}|${target.hi}` : "";
+  useEffect(() => {
+    if (!target) { setCur(null); from.current = null; return; }
+    const a = from.current;
+    if (!a || motionReduced() || typeof requestAnimationFrame === "undefined") { setCur(target); from.current = target; return; }
+    const start = performance.now();
+    let raf = 0;
+    const ease = (x: number) => 1 - Math.pow(1 - x, 3);
+    const step = (now: number) => {
+      const k = ease(Math.min(1, (now - start) / CHART_TWEEN_MS));
+      const lerp = (p: number, q: number) => p + (q - p) * k;
+      const d = { t0: lerp(a.t0, target.t0), t1: lerp(a.t1, target.t1), lo: lerp(a.lo, target.lo), hi: lerp(a.hi, target.hi) };
+      from.current = d; setCur(d);
+      if (k < 1) raf = requestAnimationFrame(step);
+    };
+    raf = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(raf);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [key]);
+  return target ? cur ?? target : null;
 }
 
 export function PortfolioChart({
-  points, range, onRange, onScrub, tone,
+  points, range, onRange, onScrub, tone, label = "Realized P&L history",
 }: {
   points: SeriesPoint[];
   range: ChartRange;
@@ -29,11 +76,13 @@ export function PortfolioChart({
   /** Index into points while scrubbing; null when released. */
   onScrub: (i: number | null) => void;
   tone: "pos" | "neg" | "flat";
+  label?: string;
 }) {
   const box = useRef<HTMLDivElement>(null);
   const [idx, setIdx] = useState<number | null>(null);
   const drawable = points.length >= 2;
-  const geo = drawable ? chartPath(points) : null;
+  const dom = useTweenedDomain(drawable ? domainOf(points) : null);
+  const geo = drawable && dom ? chartPath(points, dom) : null;
 
   const pick = useCallback((clientX: number) => {
     const r = box.current?.getBoundingClientRect();
@@ -42,6 +91,7 @@ export function PortfolioChart({
     setIdx(i); onScrub(i);
   }, [points, drawable, onScrub]);
   const release = () => { setIdx(null); onScrub(null); };
+  useEffect(() => { setIdx(null); }, [range]);
 
   const onKey = (e: KeyboardEvent) => {
     if (!drawable) return;
@@ -52,6 +102,8 @@ export function PortfolioChart({
       setIdx(n); onScrub(n);
     } else if (e.key === "Escape") release();
   };
+  const last = points.length - 1;
+  const at = idx ?? last;
 
   return (
     <div className="pc">
@@ -60,10 +112,10 @@ export function PortfolioChart({
         className={`pc-plot pc-${tone} ${idx !== null ? "is-scrub" : ""}`}
         role="slider"
         tabIndex={0}
-        aria-label="Portfolio history. Drag or use the arrow keys to scrub."
+        aria-label={`${label}. Drag or use the arrow keys to scrub.`}
         aria-valuemin={0}
-        aria-valuemax={Math.max(0, points.length - 1)}
-        aria-valuenow={idx ?? Math.max(0, points.length - 1)}
+        aria-valuemax={Math.max(0, last)}
+        aria-valuenow={Math.max(0, at)}
         onPointerDown={(e: PointerEvent) => { (e.currentTarget as HTMLElement).setPointerCapture?.(e.pointerId); pick(e.clientX); }}
         onPointerMove={(e: PointerEvent) => { if (e.pointerType === "mouse" || e.buttons) pick(e.clientX); }}
         onPointerUp={(e: PointerEvent) => { if (e.pointerType !== "mouse") release(); }}
@@ -76,30 +128,29 @@ export function PortfolioChart({
           <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" aria-hidden>
             <defs>
               <linearGradient id="pc-fill" x1="0" x2="0" y1="0" y2="1">
-                <stop offset="0" stopColor="currentColor" stopOpacity="0.22" />
+                <stop offset="0" stopColor="currentColor" stopOpacity="0.16" />
                 <stop offset="1" stopColor="currentColor" stopOpacity="0" />
               </linearGradient>
             </defs>
             <line className="pc-base" x1={0} x2={W} y1={geo.y(points[0].v)} y2={geo.y(points[0].v)} />
-            <path className="pc-area" d={`${geo.d} V${H} H0 Z`} fill="url(#pc-fill)" />
+            <path className="pc-area" d={`${geo.d} L${geo.x(last).toFixed(1)},${H} L${geo.x(0).toFixed(1)},${H} Z`} fill="url(#pc-fill)" />
             <path className="pc-line" d={geo.d} vectorEffect="non-scaling-stroke" />
             {idx !== null ? (
               <>
-                <line className="pc-cursor" x1={geo.x(idx)} x2={geo.x(idx)} y1={0} y2={H} vectorEffect="non-scaling-stroke" />
                 <path className="pc-dim" d={`M${geo.x(idx)},0 H${W} V${H} H${geo.x(idx)} Z`} />
+                <line className="pc-cursor" x1={geo.x(idx)} x2={geo.x(idx)} y1={0} y2={H} vectorEffect="non-scaling-stroke" />
+                <line className="pc-cursor pc-cursor-h" x1={0} x2={W} y1={geo.y(points[idx].v)} y2={geo.y(points[idx].v)} vectorEffect="non-scaling-stroke" />
               </>
             ) : null}
           </svg>
         ) : (
-          <div className="pc-empty">{points.length === 1 ? "One data point so far: the chart starts after the first closed trade." : "No portfolio history yet."}</div>
+          <div className="pc-empty">{points.length === 1 ? "One data point so far: the line starts after the next closed trade." : "No closed PAPER trades in this period."}</div>
         )}
-        {geo && idx !== null ? (
-          <i className="pc-dot" style={{ left: `${(geo.x(idx) / W) * 100}%`, top: `${(geo.y(points[idx].v) / H) * 100}%` }} aria-hidden />
-        ) : geo ? (
-          <i className="pc-dot is-live" style={{ left: "100%", top: `${(geo.y(points[points.length - 1].v) / H) * 100}%` }} aria-hidden />
+        {geo ? (
+          <i className={`pc-dot ${idx === null ? "is-live" : ""}`} style={{ left: `${(geo.x(at) / W) * 100}%`, top: `${(geo.y(points[at].v) / H) * 100}%` }} aria-hidden />
         ) : null}
       </div>
-      <div className="pc-ranges" role="tablist" aria-label="Chart range">
+      <div className="pc-ranges" role="tablist" aria-label="Chart period">
         {CHART_RANGES.map((r) => (
           <button key={r} type="button" role="tab" aria-selected={r === range} className={r === range ? "on" : ""} onClick={() => onRange(r)}>{r}</button>
         ))}
