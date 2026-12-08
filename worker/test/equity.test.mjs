@@ -422,3 +422,24 @@ describe("API: gaps, epochs, isolation", () => {
     assert.throws(() => db.raw.prepare(`INSERT INTO equity_snapshots (scope, bucket_min, observed_at, currency, status, available_micro, reserved_micro, shortfall_micro, realized_micro, fees_micro, ext_cum_micro, open_positions, price_source, journal_max_id) VALUES ('X', 1, 'x', 'EUR', 'OK', 0, 0, 0, 0, 0, 0, 0, 'x', 0)`).run(), /CHECK/);
   });
 });
+
+describe("scheduled routing (src/index.ts)", () => {
+  it("shared trigger by default; with EQUITY_CRON the recorder runs only in its own trigger's invocation", async () => {
+    const W = (await loadHandlers("./src/index", ["default"])).default;
+    const fire = async (env, cron, minute) => { const ps = []; await W.scheduled({ cron, scheduledTime: T0 + minute * MIN }, env, { waitUntil: (p) => ps.push(p) }); await Promise.all(ps); };
+    const db = d1(); deposit(db, "MAIN", 10, T0 - MIN);
+    await fire({ DB: db, ...ON }, "* * * * *", 0);
+    assert.ok(snap(db, "PORTFOLIO", 0), "no EQUITY_CRON: recorded in the main trigger");
+    const db2 = d1(); deposit(db2, "MAIN", 10, T0 - MIN);
+    const env2 = { DB: db2, ...ON, EQUITY_CRON: "*/1 * * * *" };
+    await fire(env2, "* * * * *", 0);
+    assert.equal(snap(db2, "PORTFOLIO", 0), undefined, "the main trigger no longer records");
+    const before = db2.ctl.statements;
+    await fire(env2, "*/1 * * * *", 1);
+    assert.ok(snap(db2, "PORTFOLIO", 1), "its own trigger records");
+    assert.ok(db2.ctl.log.slice(before).every((q) => !/trial|engine_outage|bots WHERE/i.test(q)), "and runs nothing else");
+    const db3 = d1();
+    await fire({ DB: db3, EQUITY_CRON: "*/1 * * * *" }, "*/1 * * * *", 0);
+    assert.equal(count(db3), 0, "recording off: the dedicated trigger is a no-op");
+  });
+});

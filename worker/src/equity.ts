@@ -134,26 +134,29 @@ async function recordOnce(env: EquityEnv, db: D1Database, meter: D1Meter, schedu
   const usageKey = `equity:usage:${day}`, providerKey = "equity:provider";
   const lastCols = ["scope", "bucket_min", "epoch", "status", "equity_micro", "nav", "available_micro", "reserved_micro", "shortfall_micro", "realized_micro",
     "fees_micro", "ext_cum_micro", "base_bucket_min", "base_equity_micro", "base_nav", "base_journal_id", "peak_nav", "journal_max_id", "open_positions"];
-  const lastSql = `SELECT s.* FROM (SELECT '${PORTFOLIO}' AS scope UNION ALL SELECT wallet FROM portfolio_wallets) k
-    JOIN equity_snapshots s ON s.scope = k.scope AND s.bucket_min = (SELECT MAX(x.bucket_min) FROM equity_snapshots x WHERE x.scope = k.scope)`;
   const obj = (alias: string, cols: string[]) => `json_object(${cols.map((c) => `'${c}', ${alias}.${c}`).join(", ")})`;
   // ONE statement = one consistent snapshot of the ledger (SQLite reads a single statement from one database state), so
   // a trade or transfer committing meanwhile is either entirely included or entirely excluded. Also only one of the
-  // Free plan's 50 queries per invocation, which the trial, S3 and outage jobs share.
-  const one = await db.prepare(`SELECT
+  // Free plan's 50 queries per invocation, which the trial, S3 and outage jobs share. The latest row of each scope is a
+  // primary-key seek (ORDER BY bucket_min DESC LIMIT 1), materialized once: reads do not grow with the history.
+  const one = await db.prepare(`WITH k AS (SELECT '${PORTFOLIO}' AS scope UNION ALL SELECT wallet FROM portfolio_wallets),
+      l AS MATERIALIZED (SELECT (SELECT ${obj("s", lastCols)} FROM equity_snapshots s WHERE s.scope = k.scope ORDER BY s.bucket_min DESC LIMIT 1) AS j FROM k),
+      m AS MATERIALIZED (SELECT COALESCE(MAX(id), 0) AS mx FROM portfolio_entries),
+      lo AS (SELECT MAX(COALESCE((SELECT MIN(COALESCE(json_extract(j, '$.base_journal_id'), json_extract(j, '$.journal_max_id'))) FROM l WHERE j IS NOT NULL), m.mx),
+        m.mx - ${EQUITY_LIMITS.flowWindow}) AS lo FROM m)
+    SELECT
       (SELECT json_group_array(json_object('key', key, 'value', value)) FROM app_meta WHERE key IN (?, ?)) AS meta,
       (SELECT json_group_array(${obj("w", ["wallet", "available_micro", "reserved_micro", "realized_pnl_micro", "net_funding_micro", "fees_micro", "shortfall_micro"])}) FROM portfolio_wallets w) AS wallets,
       (SELECT json_group_array(${obj("p", ["wallet", "symbol", "qty", "avg_entry_price", "multiplier"])}) FROM paper_positions p WHERE p.status = 'OPEN' AND p.wallet IS NOT NULL) AS paper,
       (SELECT json_group_array(json_object('wallet', b.wallet, 'symbol', p.symbol, 'qty', p.qty, 'avg_entry_price', p.entry_price,
         'multiplier', CASE WHEN p.side = 'SHORT' THEN -1 ELSE 1 END)) FROM bot_positions p JOIN bots b ON b.bot_id = p.bot_id WHERE p.status = 'OPEN') AS bot,
-      (SELECT COALESCE(MAX(id), 0) FROM portfolio_entries) AS journal_max,
-      (SELECT json_group_array(${obj("l", lastCols)}) FROM (${lastSql}) l) AS last,
+      (SELECT mx FROM m) AS journal_max,
+      (SELECT json_group_array(json(j)) FROM l WHERE j IS NOT NULL) AS last,
       -- Cash flows after the oldest base still in use, never more than the last flowWindow journal ids (bounded read).
       -- A scope whose base is older than that window is marked FLOWS_INCOMPLETE instead of guessing.
-      (WITH m AS (SELECT COALESCE(MAX(id), 0) AS mx FROM portfolio_entries),
-        lo AS (SELECT MAX(COALESCE((SELECT MIN(COALESCE(l.base_journal_id, l.journal_max_id)) FROM (${lastSql}) l), m.mx), m.mx - ${EQUITY_LIMITS.flowWindow}) AS lo FROM m)
-        SELECT json_group_array(json_object('id', e.id, 'created_at', e.created_at, 'kind', e.kind, 'wallet', e.wallet, 'amt', e.available_change_micro))
-        FROM (SELECT e.* FROM portfolio_entries e, lo, m WHERE e.id > lo.lo AND e.id <= m.mx AND e.kind IN ('DEPOSIT', 'WITHDRAW', 'TRANSFER_IN', 'TRANSFER_OUT') ORDER BY e.id) e) AS flows`)
+      (SELECT json_group_array(json_object('id', e.id, 'created_at', e.created_at, 'kind', e.kind, 'wallet', e.wallet, 'amt', e.available_change_micro))
+        FROM (SELECT e.* FROM portfolio_entries e WHERE e.id > (SELECT lo FROM lo) AND e.id <= (SELECT mx FROM m)
+          AND e.kind IN ('DEPOSIT', 'WITHDRAW', 'TRANSFER_IN', 'TRANSFER_OUT') ORDER BY e.id) e) AS flows`)
     .bind(usageKey, providerKey).all<Record<string, string | number>>();
   const row = one.results?.[0] ?? {};
   const arr = <T>(k: string): T[] => JSON.parse(String(row[k] ?? "[]")) as T[];

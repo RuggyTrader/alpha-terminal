@@ -557,6 +557,14 @@ const worker = {
   // Every minute (wrangler.jsonc "triggers"): the isolated forward PAPER trial (worker/src/trial/trial.ts). It does
   // nothing until the owner activates it, and it never touches the portfolio.
   async scheduled(controller: ScheduledController, env: Env, ctx: ExecutionContext): Promise<void> {
+    // Optional dedicated equity trigger (EQUITY_CRON, e.g. "*/1 * * * *" added to "triggers"): Cloudflare's Free plan
+    // allows 10 ms CPU and 50 D1 queries per invocation, so a separate trigger keeps the recorder out of the trial's
+    // invocation entirely. That invocation runs ONLY the recorder; the main trigger then never runs it.
+    const equityCron = (env as unknown as { EQUITY_CRON?: string }).EQUITY_CRON;
+    if (equityCron && controller?.cron === equityCron) {
+      ctx.waitUntil(recordEquity(env as unknown as EquityEnv, controller.scheduledTime ?? Date.now()).then(() => undefined, () => undefined));
+      return;
+    }
     ctx.waitUntil(runTrial(env as unknown as TrialEnv).then(() => undefined, () => undefined));
     // S3 research-only shadow test (worker/src/trial/s3_runner.ts, migration 0010): simulated, isolated; a no-op until
     // the migration is applied AND the owner activates it.
@@ -565,7 +573,7 @@ const worker = {
     ctx.waitUntil(checkEngineOutages(env as unknown as EventsEnv & { DB: D1Database }).then(() => undefined, () => undefined));
     // Verified equity history (equity.ts, migration 0012): read-only towards trading, OFF unless EQUITY_RECORDING = "on",
     // a no-op before the migration, self-limiting (budgets, backoff, suspension); recordEquity never throws.
-    ctx.waitUntil(recordEquity(env as unknown as EquityEnv, controller?.scheduledTime ?? Date.now()).then(() => undefined, () => undefined));
+    if (!equityCron) ctx.waitUntil(recordEquity(env as unknown as EquityEnv, controller?.scheduledTime ?? Date.now()).then(() => undefined, () => undefined));
   },
   async fetch(
     request: Request,
