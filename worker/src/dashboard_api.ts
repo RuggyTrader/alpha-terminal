@@ -1,4 +1,5 @@
 import { handleCandles } from "./candles";
+import { handleEquityApi } from "./equity";
 import { trialReport } from "./trial/report";
 import { s3ShadowReport } from "./trial/s3_runner";
 import { lifetimePerformance } from "./performance";
@@ -1305,6 +1306,10 @@ export async function handleDashboardApi(
 
     // Cached, verified engine backtest for the risk simulator (computed off the request path).
     // Every closed ALPHA PAPER ledger trade, oldest first: the only trades the Verified Performance page counts.
+    // Verified equity history (equity.ts, migration 0012): PORTFOLIO or one PAPER wallet; read-only; session required above.
+    if (pathname === "/api/dashboard/equity") {
+      return await handleEquityApi(env as unknown as { DB: D1Database; EQUITY_RECORDING?: string }, searchParams);
+    }
     if (pathname === "/api/dashboard/performance") {
       return json({ ok: true, data: await getVerifiedPerformance(env) });
     }

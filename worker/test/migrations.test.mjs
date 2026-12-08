@@ -14,9 +14,28 @@ const sql = (name) => readFileSync(join(DIR, name), "utf8");
 const cols = (db, t) => Object.fromEntries(db.prepare(`PRAGMA table_info(${t})`).all().map((c) => [c.name, c]));
 
 describe("migrations from a fresh 0001", () => {
-  it("are exactly 0001 to 0010 (no staged or irreversible migration; 0009 engine_outages and 0010 S3 shadow are additive)", () => {
+  it("are exactly 0001 to 0010 plus 0012 (0011 is reserved by the unmerged shadow/phase3 branch; 0009, 0010 and 0012 are additive)", () => {
     assert.deepEqual(readdirSync(DIR).filter((f) => f.endsWith(".sql")).sort(),
-      ["0001_initial.sql", "0002_alpha_paper_ledger.sql", "0003_paper_portfolio.sql", "0004_paper_execution_costs.sql", "0005_strategy_mirror.sql", "0006_events_and_push.sql", "0007_bots.sql", "0008_trial.sql", "0009_engine_outages.sql", "0010_s3_shadow.sql"]);
+      ["0001_initial.sql", "0002_alpha_paper_ledger.sql", "0003_paper_portfolio.sql", "0004_paper_execution_costs.sql", "0005_strategy_mirror.sql", "0006_events_and_push.sql", "0007_bots.sql", "0008_trial.sql", "0009_engine_outages.sql", "0010_s3_shadow.sql", "0012_equity_history.sql"]);
+  });
+
+  it("0012 (equity history) is purely additive and idempotent: every existing object and row is unchanged; it adds only equity_* tables; dropping them restores the exact prior schema", () => {
+    const db = new DatabaseSync(":memory:");
+    for (const f of readdirSync(DIR).filter((f) => f.endsWith(".sql") && f < "0012").sort()) db.exec(sql(f));
+    db.exec(`INSERT INTO portfolio_entries (entry_key, group_key, created_at, kind, wallet, available_change_micro) VALUES ('k1', 'g1', 'now', 'DEPOSIT', 'MAIN', 5000000);
+      UPDATE portfolio_wallets SET available_micro = 5000000, net_funding_micro = 5000000 WHERE wallet = 'MAIN'`);
+    const schema = () => db.prepare("SELECT type, name, tbl_name, sql FROM sqlite_master WHERE name NOT LIKE 'sqlite_%' ORDER BY type, name").all().map((r) => ({ ...r }));
+    const dump = () => Object.fromEntries(db.prepare("SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%' AND name NOT LIKE 'equity_%'").all().map((r) => [r.name, JSON.stringify(db.prepare(`SELECT * FROM "${r.name}"`).all())]));
+    const before = schema(), rowsBefore = dump();
+    db.exec(sql("0012_equity_history.sql"));
+    db.exec(sql("0012_equity_history.sql"));
+    const after = schema();
+    assert.deepEqual(after.filter((o) => !o.name.startsWith("equity_")), before, "no existing table or index changed");
+    assert.deepEqual(after.filter((o) => o.name.startsWith("equity_")).map((o) => o.name).sort(), ["equity_prices", "equity_rollups", "equity_snapshots"]);
+    assert.deepEqual(dump(), rowsBefore, "no existing row changed");
+    assert.ok(!/(DROP|DELETE|UPDATE|ALTER)/i.test(sql("0012_equity_history.sql").replace(/--.*$/gm, "")), "0012 only creates");
+    db.exec("DROP TABLE equity_snapshots; DROP TABLE equity_prices; DROP TABLE equity_rollups"); // the documented rollback
+    assert.deepEqual(schema(), before, "rollback restores the exact prior schema");
   });
 
   it("0010 (S3 shadow test) is purely additive: every existing table, index and row is unchanged except ONE new PROPOSED trial_accounts row; it adds only trial_alloc_* objects", () => {

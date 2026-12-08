@@ -1,6 +1,7 @@
 import { runTrial, type TrialEnv } from "./trial/trial";
 import { runS3Shadow } from "./trial/s3_runner";
 import { checkEngineOutages } from "./outage";
+import { recordEquity, type EquityEnv } from "./equity";
 import type { EventsEnv } from "./events";
 import { handleBotLedger, handleBotOrder } from "./bot_ledger";
 import { handleNotificationsApi, processEvents } from "./events";
@@ -555,13 +556,16 @@ async function handleEngineControl(
 const worker = {
   // Every minute (wrangler.jsonc "triggers"): the isolated forward PAPER trial (worker/src/trial/trial.ts). It does
   // nothing until the owner activates it, and it never touches the portfolio.
-  async scheduled(_controller: ScheduledController, env: Env, ctx: ExecutionContext): Promise<void> {
+  async scheduled(controller: ScheduledController, env: Env, ctx: ExecutionContext): Promise<void> {
     ctx.waitUntil(runTrial(env as unknown as TrialEnv).then(() => undefined, () => undefined));
     // S3 research-only shadow test (worker/src/trial/s3_runner.ts, migration 0010): simulated, isolated; a no-op until
     // the migration is applied AND the owner activates it.
     ctx.waitUntil(runS3Shadow(env as unknown as TrialEnv).then(() => undefined, () => undefined));
     // engine outage detection and alerts (outage.ts): independent of the engine's PC; a no-op before migration 0009
     ctx.waitUntil(checkEngineOutages(env as unknown as EventsEnv & { DB: D1Database }).then(() => undefined, () => undefined));
+    // Verified equity history (equity.ts, migration 0012): read-only towards trading, OFF unless EQUITY_RECORDING = "on",
+    // a no-op before the migration, self-limiting (budgets, backoff, suspension); recordEquity never throws.
+    ctx.waitUntil(recordEquity(env as unknown as EquityEnv, controller?.scheduledTime ?? Date.now()).then(() => undefined, () => undefined));
   },
   async fetch(
     request: Request,

@@ -433,14 +433,14 @@ export async function latestBacktest(db: D1Database, strategy: string) {
 
 async function walletSummary(db: D1Database) {
   const rows = (await db.prepare(`SELECT * FROM portfolio_wallets`).all<WalletRow>()).results;
-  const open = (await db.prepare(`SELECT wallet, qty, avg_entry_price, multiplier, mark_price FROM paper_positions WHERE status = 'OPEN' AND wallet IS NOT NULL`)
-    .all<{ wallet: string; qty: number; avg_entry_price: number; multiplier: number; mark_price: number | null }>()).results;
+  const open = (await db.prepare(`SELECT wallet, qty, avg_entry_price, multiplier, mark_price, mark_at FROM paper_positions WHERE status = 'OPEN' AND wallet IS NOT NULL`)
+    .all<{ wallet: string; qty: number; avg_entry_price: number; multiplier: number; mark_price: number | null; mark_at?: string | null }>()).results;
   // Both ledgers contribute to account equity. Short proceeds remain restricted; only the price move is UPL.
   try {
     const botOpen = (await db.prepare(`SELECT b.wallet, p.qty, p.entry_price AS avg_entry_price,
-      CASE WHEN p.side = 'SHORT' THEN -1 ELSE 1 END AS multiplier, p.mark_price
+      CASE WHEN p.side = 'SHORT' THEN -1 ELSE 1 END AS multiplier, p.mark_price, p.mark_at
       FROM bot_positions p JOIN bots b ON b.bot_id = p.bot_id WHERE p.status = 'OPEN'`)
-      .all<{ wallet: string; qty: number; avg_entry_price: number; multiplier: number; mark_price: number | null }>()).results;
+      .all<{ wallet: string; qty: number; avg_entry_price: number; multiplier: number; mark_price: number | null; mark_at?: string | null }>()).results;
     open.push(...botOpen);
   } catch (e) {
     if (!/no such table: bots|no such table: bot_positions/i.test(String(e instanceof Error ? e.message : e))) throw e;
@@ -485,6 +485,13 @@ async function walletSummary(db: D1Database) {
       net_realized_pnl_usd: fromMicro(sum("realized_pnl_micro") - sum("fees_micro")),
       net_funding_usd: fromMicro(sum("net_funding_micro")),
       unrealized_pnl_usd: uplMicro === null ? null : fromMicro(uplMicro),
+    },
+    // How fresh the marks behind the equity above are (the dashboard refreshes them on read). The oldest mark time is
+    // when the price was retrieved; a position marked only at its entry price shows its entry time.
+    valuation: {
+      open_positions: open.length,
+      unmarked_positions: open.filter((p) => p.mark_price === null).length,
+      oldest_mark_at: open.reduce<string | null>((m, p) => (p.mark_at && (m === null || p.mark_at < m) ? p.mark_at : m), null),
     },
   };
 }

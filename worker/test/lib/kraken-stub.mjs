@@ -6,7 +6,8 @@
 //   SOLUSD  a REAL recorded Kraken SOLUSD 5m close from the committed engine fixture (default: the last candle).
 //   others  labelled TEST quotes (the repository holds no recorded data for them). Tests that use them assert rules
 //           that hold at any realistic price (e.g. 1 BTC is above the $5,000 order limit), never a market value.
-// A test can change a quote with set(symbol, price) or make the endpoint fail with fail(true).
+// A test can change a quote with set(symbol, price) or make the endpoint fail with fail(true). /0/public/Trades returns
+// the quote as the last trade, traded tradeAge(s) seconds ago (default 1); requests.trades counts those calls.
 
 import http from "node:http";
 import { readFileSync } from "node:fs";
@@ -34,13 +35,22 @@ function testOhlc(interval, nowMs) {
 
 export async function startKrakenStub({ sol = SOL.at(-1).c } = {}) {
   const quotes = { SOLUSD: sol, ...TEST_QUOTES };
-  let failing = false;
+  let failing = false, tradeAgeS = 1;
+  const requests = { trades: 0 };
   const server = http.createServer((req, res) => {
     const url = new URL(req.url, "http://127.0.0.1");
     if (req.method === "GET" && url.pathname === "/0/public/OHLC") {
       if (failing) { res.writeHead(503, { "Content-Type": "application/json" }).end("{}"); return; }
       const interval = Number(url.searchParams.get("interval") ?? 1);
       res.writeHead(200, { "Content-Type": "application/json" }).end(JSON.stringify({ error: [], result: { XXBTZUSD: testOhlc(interval, Date.now()), last: Math.floor(Date.now() / 1000) } }));
+      return;
+    }
+    if (req.method === "GET" && url.pathname === "/0/public/Trades") { // last trade (equity valuation); TEST trade time = now − tradeAgeS
+      requests.trades += 1;
+      if (failing) { res.writeHead(503, { "Content-Type": "application/json" }).end("{}"); return; }
+      const pair = url.searchParams.get("pair") ?? "", t = (Date.now() - tradeAgeS * 1000) / 1000;
+      const result = KEYS[pair] && quotes[pair] > 0 ? { [KEYS[pair]]: [[String(quotes[pair]), "0.1", t, "b", "m", "", 1]], last: String(Math.round(t * 1e9)) } : {};
+      res.writeHead(200, { "Content-Type": "application/json" }).end(JSON.stringify({ error: [], result }));
       return;
     }
     if (req.method !== "GET" || url.pathname !== "/0/public/Ticker") { res.writeHead(404).end(); return; }
@@ -55,6 +65,8 @@ export async function startKrakenStub({ sol = SOL.at(-1).c } = {}) {
     base: `http://127.0.0.1:${server.address().port}`,
     set: (pair, price) => { quotes[pair] = price; },
     fail: (on) => { failing = on; },
+    tradeAge: (s) => { tradeAgeS = s; },
+    requests,
     close: () => new Promise((r) => server.close(r)),
   };
 }

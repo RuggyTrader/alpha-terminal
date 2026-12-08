@@ -43,7 +43,10 @@
     // Simulated execution costs on ALPHA PAPER fills (src/costs.ts): none | ndax | kraken_pro_t1.
     // "none" until the owner separately approves a cost profile: a plain `wrangler deploy` must never switch on fees.
     // Activating one is a deliberate change of this value (docs/RELEASE-RUNBOOK.md section 5).
-    "PAPER_COST_PROFILE": "none"
+    "PAPER_COST_PROFILE": "none",
+    // Verified equity history (src/equity.ts, migration 0012): "off" until the owner separately approves recording in
+    // production. Switching it off again stops all recording at the next minute; recorded history is kept.
+    "EQUITY_RECORDING": "off"
   },
 
   "d1_databases": [

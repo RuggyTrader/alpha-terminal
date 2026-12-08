@@ -48,9 +48,10 @@ describe("deploy configuration preserves production", () => {
     assert.equal(cfg.vars.ENABLE_TRADING, "false");
   });
 
-  it("the only new variable is PAPER_COST_PROFILE, and it is 'none' (fees need a separate, deliberate change)", () => {
-    assert.deepEqual(Object.keys(cfg.vars).filter((k) => !(k in PRODUCTION_VARS)), ["PAPER_COST_PROFILE"]);
+  it("the only new variables are PAPER_COST_PROFILE 'none' and EQUITY_RECORDING 'off' (each needs a separate, deliberate change)", () => {
+    assert.deepEqual(Object.keys(cfg.vars).filter((k) => !(k in PRODUCTION_VARS)), ["PAPER_COST_PROFILE", "EQUITY_RECORDING"]);
     assert.equal(cfg.vars.PAPER_COST_PROFILE, "none");
+    assert.equal(cfg.vars.EQUITY_RECORDING, "off", "equity recording ships disabled");
   });
 
   it("no secret is written in the config", () => {
