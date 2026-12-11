@@ -252,7 +252,10 @@ async function recordOnce(env: EquityEnv, db: D1Database, meter: D1Meter, schedu
     const fresh = !prev || (flags & Q.EPOCH_START) !== 0;
     let nav: number | null = null, ret: number | null = null, peak = fresh ? null : prev!.peak_nav;
     let base = fresh ? null : { t: (prev!.base_bucket_min ?? 0) * MIN, equity: prev!.base_equity_micro, nav: prev!.base_nav, journal: prev!.base_journal_id, bucket: prev!.base_bucket_min };
-    const verified = status !== "UNKNOWN_PRICE" && s.v.equity !== null;
+    // D5: a STALE value is recorded and shown, but excluded from returns: it carries no unit value and does not move
+    // the base; the next fresh value's return spans it (SPANS_GAP).
+    const verified = status === "OK" && s.v.equity !== null;
+    if (status === "STALE") flags |= Q.STALE_PRICE;
     if (verified) {
       const e1 = s.v.equity as number;
       if (!base || base.nav === null || base.equity === null) {
@@ -271,7 +274,6 @@ async function recordOnce(env: EquityEnv, db: D1Database, meter: D1Meter, schedu
           if (st.flags & Q.SEGMENT_START) peak = null;
         }
       }
-      if (stale) flags |= Q.STALE_PRICE;
       if (nav !== null) peak = Math.max(peak ?? 0, nav);
       base = { t: bucket * MIN, equity: e1, nav, journal: journalMax, bucket };
     }

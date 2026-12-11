@@ -135,7 +135,7 @@ export function equityView(acct: AlphaAccount, h: EquityHistory, range: ChartRan
   const notes: string[] = [];
   if (scrub !== null && pts[scrub]) {
     const p = pts[scrub].eq, c = equityChange(h, scrub);
-    if (p.status === "STALE") notes.push("Valued with a price older than two minutes at this time.");
+    if (p.status === "STALE") notes.push("Valued with a price older than two minutes at this time; excluded from returns, so no %.");
     if (p.status === "PARTIAL") notes.push("Part of this period was not recorded.");
     if (c && c.pct === null) notes.push("No % across a ledger reset or exhausted capital.");
     return { value: p.equity, change: c ? { abs: c.abs, pct: c.pct } : null, when: fmtWhen(p.t), basis: c?.approx ? "Time-weighted ≈" : "Time-weighted", notes };

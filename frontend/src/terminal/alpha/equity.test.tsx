@@ -67,8 +67,12 @@ describe("recorded equity: series, figures, honesty", () => {
     expect(equityChange(wiped, 1)!.pct).toBeNull();
   });
   it("a stale valuation is labelled while scrubbing", () => {
-    const h = hist([P(1, 1050, 1000, 1.05), P(2, 1051, 1000, 1.051, "STALE", EQ_FLAG.STALE_PRICE)]);
-    expect(equityView(acctOf(1051, 1000), h, "1D", 1, NOW).notes.join(" ")).toMatch(/older than two minutes/);
+    const h = hist([P(1, 1050, 1000, 1.05), P(2, 1051, 1000, null, "STALE", EQ_FLAG.STALE_PRICE), P(3, 1052, 1000, 1.052)]);
+    expect(equitySeries(h)).toHaveLength(3); // shown
+    const v = equityView(acctOf(1052, 1000), h, "1D", 1, NOW);
+    expect(v.notes.join(" ")).toMatch(/older than two minutes/);
+    expect(v.value).toBe(1051); expect(v.change).toEqual({ abs: 51, pct: null }); // $ only: excluded from returns
+    expect(equityChange(h, 2)!.pct).toBeCloseTo(5.2, 9);
   });
   it("header: scrubbing shows the recorded value without the opening flash; release shows the current value", () => {
     const acct = acctOf(1545, 1500);

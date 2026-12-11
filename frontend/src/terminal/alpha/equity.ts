@@ -36,8 +36,10 @@ export function equitySeries(h: EquityHistory | null): (SeriesPoint & { eq: EqPo
   const out: (SeriesPoint & { eq: EqPoint })[] = [];
   let broken = false;
   for (const p of h.points) {
-    if (!isValued(p)) { broken = out.length > 0; continue; }
-    out.push({ t: p.t, v: p.equity, tradeId: null, gap: out.length > 0 && (broken || (p.flags & EQ_FLAG.SPANS_GAP) !== 0), eq: p });
+    // STALE minutes are shown (their value, labelled) but carry no unit value: they are excluded from returns.
+    const shown = isValued(p) || (p.status === "STALE" && p.equity !== null && p.ext !== null);
+    if (!shown) { broken = out.length > 0; continue; }
+    out.push({ t: p.t, v: p.equity as number, tradeId: null, gap: out.length > 0 && (broken || (p.flags & EQ_FLAG.SPANS_GAP) !== 0), eq: p });
     broken = false;
   }
   return out;
@@ -51,10 +53,15 @@ export interface EqChange { abs: number; pct: number | null; approx: boolean; as
  */
 export function equityChange(h: EquityHistory, endIndex: number | null, live?: { equity: number | null; funded: number | null }): EqChange | null {
   const pts = equitySeries(h);
-  const base = isValued(h.baseline) ? h.baseline : pts[0]?.eq;
+  const base = isValued(h.baseline) ? h.baseline : pts.find((p) => isValued(p.eq))?.eq;
   if (!isValued(base)) return null;
-  const end = endIndex === null ? pts[pts.length - 1]?.eq : pts[Math.max(0, Math.min(endIndex, pts.length - 1))]?.eq;
-  if (!end || !isValued(end)) return null;
+  // Live figures extend the last value with a unit value; a scrubbed STALE minute gets $ only (no %).
+  const end = endIndex === null ? [...pts].reverse().find((p) => isValued(p.eq))?.eq : pts[Math.max(0, Math.min(endIndex, pts.length - 1))]?.eq;
+  if (!end || end.equity === null || end.ext === null) return null;
+  if (!isValued(end)) {
+    if (end.epoch !== base.epoch) return null;
+    return { abs: round2(end.equity - base.equity - (end.ext - base.ext)), pct: null, approx: true, asOf: null };
+  }
   let flags = 0;
   for (const p of h.points) if (p.t > base.t && p.t <= end.t) flags |= p.flags | (p.status === "GAP" || p.status === "UNKNOWN" || p.status === "PARTIAL" ? EQ_FLAG.SPANS_GAP : 0);
   if (end.epoch !== base.epoch) return null; // across a ledger reset neither $ nor % means anything

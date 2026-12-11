@@ -128,11 +128,11 @@ describe("equity recording in the Worker with the other scheduled jobs (TEST)", 
   it("the history API needs a session, is read-only and keeps accounts apart", async () => {
     assert.equal((await get(`/api/dashboard/equity?scope=PORTFOLIO`, null)).status, 401);
     const before = JSON.stringify(sql(`SELECT * FROM portfolio_wallets ORDER BY wallet`));
-    const p = await (await get(`/api/dashboard/equity?scope=PORTFOLIO&from=${START - MIN}&to=${START + 41 * MIN}`)).json();
+    const p = await (await get(`/api/dashboard/equity?scope=PORTFOLIO&from=${START - MIN}&to=${START + 40 * MIN}`)).json();
     assert.equal(p.ok, true); assert.equal(p.data.resolution, "minute"); assert.equal(p.data.recording, true);
     assert.equal(p.data.points.filter((x) => x.status === "OK").length, 40);
-    assert.equal(p.data.points.at(-1).status, "UNKNOWN");
-    const w = await (await get(`/api/dashboard/equity?scope=ALPHA-01&from=${START - MIN}&to=${START + 41 * MIN}`)).json();
+    assert.equal(p.data.points.at(-1).status, "UNKNOWN"); // range ends at the outage minute: independent of the wall clock
+    const w = await (await get(`/api/dashboard/equity?scope=ALPHA-01&from=${START - MIN}&to=${START + 40 * MIN}`)).json();
     assert.equal(w.data.scope, "ALPHA-01");
     assert.ok(w.data.points.filter((x) => x.equity !== null).every((x) => x.equity < 110), "the wallet's own equity only");
     assert.equal((await get(`/api/dashboard/equity?scope=TRIAL-S3-SHADOW`)).status, 404, "research accounts are not reachable");

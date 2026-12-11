@@ -242,9 +242,16 @@ describe("prices: missing, stale, no policy, provider outage", () => {
     await rec(db, 0, { fetcher: kraken({ SOLUSD: 50 }, { ageS: 300 }) });
     const s = snap(db, "PORTFOLIO", 0);
     assert.equal(s.status, "STALE"); assert.ok(s.ret_flags & M.Q.STALE_PRICE); assert.equal(s.price_age_s, 300);
+    assert.equal(s.equity_micro, µ(100)); assert.equal(s.nav, null, "D5: shown, but excluded from returns");
     const pr = db.raw.prepare(`SELECT * FROM equity_prices`).get();
     assert.equal(Date.parse(pr.retrieved_at) - Date.parse(pr.market_at), 300_000);
     assert.equal(snap(db, "MAIN", 0).status, "OK", "a wallet without open positions is not stale");
+    await rec(db, 1, { fetcher: kraken({ SOLUSD: 51 }) });
+    await rec(db, 2, { fetcher: kraken({ SOLUSD: 52 }, { ageS: 400 }) });
+    await rec(db, 3, { fetcher: kraken({ SOLUSD: 53 }) });
+    const f = snap(db, "PORTFOLIO", 3);
+    assert.equal(f.status, "OK"); assert.ok(f.ret_flags & M.Q.SPANS_GAP, "the return spans the stale minute");
+    assert.ok(Math.abs(f.nav - 103 / 101) < 1e-12, "from the last fresh value (101) to 103");
   });
 
   it("instruments without a valuation policy are never priced from spot", async () => {

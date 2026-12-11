@@ -204,9 +204,21 @@ describe("deployed Worker", () => {
   });
 
   it("has no broker order submission path", () => {
+    // ONE narrow exception (owner-approved, Phase 3): Web Push delivery (worker/src/webpush.ts) must POST to the
+    // subscriber's push service. It is exempt only while it POSTs exactly once, only after the allow-list guard
+    // (allowedEndpoint: Apple/Google/Mozilla/Microsoft push hosts over https), and never mentions a broker.
+    const WEBPUSH = join(WORKER, "src", "webpush.ts");
     for (const f of walk(join(WORKER, "src"))) {
       const text = readFileSync(f, "utf8");
       assert.ok(!/\/v2\/orders/.test(text), `${f} references /v2/orders`);
+      if (f === WEBPUSH) {
+        assert.equal((text.match(/method:\s*["'](POST|PUT|PATCH|DELETE)["']/g) ?? []).length, 1, "webpush.ts: exactly one non-GET request");
+        assert.ok(/method:\s*["']POST["']/.test(text), "webpush.ts: the one request is a POST");
+        assert.ok(/if \(!allowedEndpoint\(sub\.endpoint\)\) return/.test(text), "webpush.ts: the push-host allow-list guard is present");
+        assert.ok(text.indexOf("if (!allowedEndpoint(sub.endpoint)) return") < text.search(/method:\s*["']POST["']/), "webpush.ts: the guard runs before the POST");
+        assert.ok(!/alpaca|\/v2\/|broker/i.test(text), "webpush.ts: no broker reference");
+        continue;
+      }
       assert.ok(!/method:\s*["'](POST|PUT|PATCH|DELETE)["']/.test(text), `${f} makes a non-GET fetch`);
     }
   });
