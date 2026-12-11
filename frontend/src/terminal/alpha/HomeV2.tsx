@@ -135,10 +135,13 @@ export function equityView(acct: AlphaAccount, h: EquityHistory, range: ChartRan
   const notes: string[] = [];
   if (scrub !== null && pts[scrub]) {
     const p = pts[scrub].eq, c = equityChange(h, scrub);
-    if (p.status === "STALE") notes.push("Valued with a price older than two minutes at this time; excluded from returns, so no %.");
+    // A STALE minute has no unit value (D5); a STALE hour or day closed on a verified value but contains stale minutes.
+    const staleMinute = p.status === "STALE" && p.nav === null;
+    if (staleMinute) notes.push("Valued with a price older than two minutes at this time; excluded from returns, so no %.");
+    else if (p.status === "STALE") notes.push("Some minutes in this period were valued with prices older than two minutes; they are excluded from returns.");
     if (p.status === "PARTIAL") notes.push("Part of this period was not recorded.");
-    if (c && c.pct === null) notes.push("No % across a ledger reset or exhausted capital.");
-    return { value: p.equity, change: c ? { abs: c.abs, pct: c.pct } : null, when: fmtWhen(p.t), basis: c?.approx ? "Time-weighted ≈" : "Time-weighted", notes };
+    if (c && c.pct === null && !staleMinute) notes.push("No % across a ledger reset or exhausted capital.");
+    return { value: p.equity, change: c ? { abs: c.abs, pct: c.pct } : null, when: fmtWhen(p.t), basis: !c || c.pct === null ? "Recorded value" : c.approx ? "Time-weighted ≈" : "Time-weighted", notes };
   }
   const c = equityChange(h, null, { equity: acct.equity, funded: acct.funded });
   const from = rangeStart(range, now);

@@ -252,6 +252,16 @@ describe("prices: missing, stale, no policy, provider outage", () => {
     const f = snap(db, "PORTFOLIO", 3);
     assert.equal(f.status, "OK"); assert.ok(f.ret_flags & M.Q.SPANS_GAP, "the return spans the stale minute");
     assert.ok(Math.abs(f.nav - 103 / 101) < 1e-12, "from the last fresh value (101) to 103");
+    // A range that starts right after a stale minute is measured from the last VERIFIED value, never from the stale one.
+    const r = (await api(db, `scope=PORTFOLIO&from=${T0 + 2 * MIN}&to=${T0 + 3 * MIN}`, T0 + 3 * MIN + 5000)).body.data;
+    assert.equal(r.baseline.t, T0 + MIN, "baseline: minute 1 (verified), not minute 2 (stale)");
+    assert.equal(r.baseline.status, "OK"); assert.ok(r.baseline.nav !== null);
+    assert.ok(Math.abs(r.summary.return_pct / 100 - (103 / 101 - 1)) < 1e-9, `return ${r.summary.return_pct}`);
+    // Over the whole span, the stale values (100 and 102) are shown but never enter the unit value or the drawdown.
+    const all = (await api(db, `scope=PORTFOLIO&from=${T0 - MIN}&to=${T0 + 3 * MIN}`, T0 + 3 * MIN + 5000)).body.data;
+    const stalePts = all.points.filter((p) => p.status === "STALE");
+    assert.equal(stalePts.length, 2); assert.ok(stalePts.every((p) => p.equity !== null && p.nav === null));
+    assert.equal(all.summary.max_drawdown_pct, 0, "only verified values 101 → 103: no drawdown");
   });
 
   it("instruments without a valuation policy are never priced from spot", async () => {
@@ -344,6 +354,7 @@ describe("summaries and drawdown", () => {
     const path = (i) => 100 + 10 * Math.sin(i / 9) - (i > 50 && i < 75 ? 12 : 0);
     const navs = [];
     for (let i = 0; i < 111; i++) {
+      if (i === 60) deposit(db, "MAIN", 500, start + i * MIN - 30_000); // a flow inside the range: % must still agree everywhere
       await rec(db, base + i, { fetcher: kraken({ SOLUSD: path(i) }) });
       navs.push(snap(db, "PORTFOLIO", base + i).nav);
     }
@@ -369,6 +380,10 @@ describe("summaries and drawdown", () => {
     assert.equal(daily.body.data.baseline.t, start);
     assert.equal(daily.body.data.summary.pnl_usd, minute.body.data.summary.pnl_usd);
     assert.ok(Math.abs(daily.body.data.summary.return_pct - minute.body.data.summary.return_pct) < 1e-9);
+    // the same span gives the same time-weighted % at every resolution (rollups carry the minute unit value, not their own)
+    assert.equal(hourly.body.data.summary.pnl_usd, minute.body.data.summary.pnl_usd);
+    assert.ok(Math.abs(hourly.body.data.summary.return_pct - minute.body.data.summary.return_pct) < 1e-9, `hourly ${hourly.body.data.summary.return_pct} vs minute ${minute.body.data.summary.return_pct}`);
+    assert.ok(minute.body.data.summary.flags & M.Q.FLOW_APPROX, "the deposit is in range");
   });
 
   it("composeDrawdown is exact for any split of a sequence into buckets", () => {

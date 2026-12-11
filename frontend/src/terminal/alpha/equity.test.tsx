@@ -73,6 +73,13 @@ describe("recorded equity: series, figures, honesty", () => {
     expect(v.notes.join(" ")).toMatch(/older than two minutes/);
     expect(v.value).toBe(1051); expect(v.change).toEqual({ abs: 51, pct: null }); // $ only: excluded from returns
     expect(equityChange(h, 2)!.pct).toBeCloseTo(5.2, 9);
+    expect(v.notes.join(" ")).not.toMatch(/ledger reset/); // the missing % is explained by staleness, not a reset
+    expect(v.basis).toBe("Recorded value"); // no "time-weighted" label without a %
+    // an hour or day that closed on a verified value but contains stale minutes keeps its % and says so
+    const hr = hist([P(1, 1050, 1000, 1.05), P(2, 1060, 1000, 1.06, "STALE", EQ_FLAG.STALE_PRICE)]);
+    const vh = equityView(acctOf(1060, 1000), hr, "1M", 1, NOW);
+    expect(vh.notes.join(" ")).toMatch(/Some minutes in this period/);
+    expect(vh.change!.pct).not.toBeNull();
   });
   it("header: scrubbing shows the recorded value without the opening flash; release shows the current value", () => {
     const acct = acctOf(1545, 1500);
@@ -127,5 +134,10 @@ describe("Results calendar: multi-account filtering", () => {
     expect(cal("ALL")).toContain("All accounts");
     expect(cal("ALPHA-01")).toContain('data-value="+$12.50"');
     expect(cal("ALPHA-03")).toContain('data-value="−$4.00"');
+    // one account's % is of the WHOLE portfolio's net deposits, and the label says so
+    expect(cal("ALL")).toContain("% of net deposits"); expect(cal("ALL")).not.toContain("total portfolio");
+    expect(cal("ALPHA-01")).toContain("% of total portfolio net deposits");
+    // no trade of another account leaks into a filtered day
+    expect(cal("ALPHA-03")).not.toMatch(/\+\$10|\+\$2\.5/);
   });
 });

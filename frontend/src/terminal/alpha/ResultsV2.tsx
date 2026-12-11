@@ -110,7 +110,8 @@ export function CalendarTab({ acct, now = Date.now(), initialAccount = "ALL", in
       </header>
       <div className="ax-cal-total">
         {tot.trades ? <RollingPnl value={tot.pnl} pct={base ? (tot.pnl / base) * 100 : null} stacked /> : <span className="na">{tot.noData && !tot.noTrade ? "No data" : "No trades"}</span>}
-        <span className="ax-pf-when">Monthly net P&amp;L · after fees{base ? " · % of net deposits" : ""}</span>
+        {/* A filtered subset is still divided by the whole portfolio's net deposits: say so, so it never reads as that account's own return. */}
+        <span className="ax-pf-when">Monthly net P&amp;L · after fees{base ? (account === "ALL" && market === "ALL" ? " · % of net deposits" : " · % of total portfolio net deposits") : ""}</span>
       </div>
       <div className="ax-cal-filters">
         <div className="ax-chips" role="radiogroup" aria-label="Market">

@@ -479,7 +479,8 @@ export async function handleEquityApi(env: { DB: D1Database; EQUITY_RECORDING?: 
     const minutePoints = async (a: number, b: number) => {
       const [rowsR, priorR, ranR] = await db.batch([
         db.prepare(`SELECT ${minuteCols} FROM equity_snapshots WHERE scope = ? AND bucket_min >= ? AND bucket_min < ? ORDER BY bucket_min`).bind(scope, a, b),
-        db.prepare(`SELECT ${minuteCols} FROM equity_snapshots WHERE scope = ? AND bucket_min < ? AND status IN ('OK', 'STALE') AND equity_micro IS NOT NULL ORDER BY bucket_min DESC LIMIT 1`).bind(scope, a),
+        // The range baseline is the last VERIFIED minute before it (D5: a STALE value is never a base for returns).
+        db.prepare(`SELECT ${minuteCols} FROM equity_snapshots WHERE scope = ? AND bucket_min < ? AND status = 'OK' AND equity_micro IS NOT NULL ORDER BY bucket_min DESC LIMIT 1`).bind(scope, a),
         db.prepare(`SELECT bucket_min FROM equity_snapshots WHERE scope = '${PORTFOLIO}' AND bucket_min >= ? AND bucket_min < ?`).bind(a, b),
       ]);
       const prior = (priorR.results?.[0] as MinRow | undefined) ?? null;
@@ -503,7 +504,7 @@ export async function handleEquityApi(env: { DB: D1Database; EQUITY_RECORDING?: 
       const a = since !== null && Number.isFinite(since) ? Math.max(fromMin + 1, Math.floor(since / MIN) + 1) : fromMin + 1;
       const { out, prior } = await minutePoints(a, toMin);
       points = trimLeadingGaps(out);
-      if (prior && since === null) baseline = { t: prior.bucket_min * MIN, equity: prior.equity_micro, ext: Number(prior.ext_cum_micro), nav: prior.nav, status: prior.status === "STALE" ? "STALE" : "OK", epoch: prior.epoch, flags: 0 };
+      if (prior && since === null) baseline = { t: prior.bucket_min * MIN, equity: prior.equity_micro, ext: Number(prior.ext_cum_micro), nav: prior.nav, status: "OK", epoch: prior.epoch, flags: 0 };
       buckets = points.filter((p) => p.nav !== null && (p.status === "OK" || p.status === "STALE")).map((p) => ({ high: p.nav as number, low: p.nav as number, dd: 0, reset: (p.flags & (Q.SEGMENT_START | Q.EPOCH_START)) !== 0 }));
     } else {
       const period = resolution === "hour" ? "H" : "D", size = resolution === "hour" ? HOUR : DAY;

@@ -36,7 +36,8 @@ export function makeTrades(n = 84) {
     const fees = Math.round((0.4 + r() * 1.2) * 100) / 100;
     const symbol = pick();
     out.push({
-      id: 1000 + i, symbol, direction: r() < 0.62 ? "long" : "short", strategy: `ote · ${TAG}`, realized_pnl: pnl, return_pct: null,
+      // several accounts, so the Results calendar's account filter can be checked (FIXTURE names)
+      id: 1000 + i, symbol, direction: r() < 0.62 ? "long" : "short", strategy: `${/^SOL/.test(symbol) ? "ALPHA-01" : /^(BTC|XBT|ETH)/.test(symbol) ? "ALPHA-03" : "ALPHA-FUT"} · ${TAG}`, realized_pnl: pnl, return_pct: null,
       cost_basis: Math.round((400 + r() * 2000) * 100) / 100, opened_at: new Date(closed - hold).toISOString(), closed_at: new Date(closed).toISOString(),
       price_sources: "SIM_TEST", gross_pnl: Math.round((pnl + fees) * 100) / 100, fees_usd: fees, slippage_usd: 0, cost_profile: "SIM_TEST",
     });
@@ -104,6 +105,9 @@ const MIN = 60_000, DAY = 86_400_000;
 const EQ_START = NOW - Number(process.env.FIXTURE_EQUITY_DAYS ?? 20) * DAY, DEPOSIT_AT = NOW - 8 * DAY, GAP = [NOW - 180 * MIN, NOW - 135 * MIN];
 const extAt = (t) => (t >= DEPOSIT_AT ? FUNDED : FUNDED - 500);
 const mktAt = (t) => { const x = (t - EQ_START) / (NOW - EQ_START); return (EQUITY - FUNDED) * x + 140 * Math.sin(x * 9.3) * Math.sin(x * Math.PI) + 18 * Math.sin(t / 2.1e6) * Math.sin(x * Math.PI); };
+// Exact TWR of the synthetic path: the $500 deposit buys units at the unit value just before it, so it is never a return.
+const eqAt = (t, ext = extAt(t)) => ext + mktAt(t);
+const navAt = (t) => t < DEPOSIT_AT ? eqAt(t) / eqAt(EQ_START) : (eqAt(DEPOSIT_AT, FUNDED - 500) / eqAt(EQ_START)) * eqAt(t) / (eqAt(DEPOSIT_AT, FUNDED - 500) + 500);
 function equityHistory(url) {
   const to = Math.min(Number(url.searchParams.get("to") ?? NOW), NOW), from = Number(url.searchParams.get("from") ?? to - DAY);
   const span = to - from, res = span <= 2 * DAY ? "minute" : span <= 45 * DAY ? "hour" : "day", step = res === "minute" ? MIN : res === "hour" ? 3_600_000 : DAY;
@@ -111,7 +115,7 @@ function equityHistory(url) {
   const pt = (t, prev) => {
     const ext = extAt(t), equity = Math.round((ext + mktAt(t)) * 100) / 100;
     const flow = prev ? ext - prev.ext : 0;
-    const nav = prev ? prev.nav * ((equity - flow) / prev.equity) : 1;
+    const nav = navAt(t); // one exact time-weighted unit value, independent of the resolution (as the Worker's rollups)
     return { t, equity, ext, nav, status: "OK", epoch: 1, flags: flow ? 128 : 0 };
   };
   // walk the unit value from recording start at this resolution so every range agrees on it
@@ -122,7 +126,7 @@ function equityHistory(url) {
     const p = pt(t, prev); prev = p;
     if (t <= from) { baseline = p; continue; }
     if (t >= GAP[0] && t < GAP[1] && res === "minute") { points.push({ t, equity: null, ext: null, nav: null, status: "GAP", epoch: 1, flags: 1 }); continue; }
-    if (res === "minute" && t === Math.floor((NOW - 47 * MIN) / MIN) * MIN) p.status = "STALE";
+    if (res === "minute" && t === Math.floor((NOW - 47 * MIN) / MIN) * MIN) { points.push({ ...p, status: "STALE", nav: null, flags: p.flags | 32 }); continue; } // D5: shown, no unit value
     points.push(p);
   }
   if (res !== "minute" && points.at(-1)?.t !== to) { const p = pt(to, prev); points.push(p); }
