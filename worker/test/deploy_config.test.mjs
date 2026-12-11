@@ -48,10 +48,16 @@ describe("deploy configuration preserves production", () => {
     assert.equal(cfg.vars.ENABLE_TRADING, "false");
   });
 
-  it("the only new variables are PAPER_COST_PROFILE 'none' and EQUITY_RECORDING 'off' (each needs a separate, deliberate change)", () => {
-    assert.deepEqual(Object.keys(cfg.vars).filter((k) => !(k in PRODUCTION_VARS)), ["PAPER_COST_PROFILE", "EQUITY_RECORDING"]);
+  it("the only new variables are PAPER_COST_PROFILE 'none', EQUITY_RECORDING 'off' and EQUITY_CRON (each needs a separate, deliberate change)", () => {
+    assert.deepEqual(Object.keys(cfg.vars).filter((k) => !(k in PRODUCTION_VARS)), ["PAPER_COST_PROFILE", "EQUITY_RECORDING", "EQUITY_CRON"]);
     assert.equal(cfg.vars.PAPER_COST_PROFILE, "none");
     assert.equal(cfg.vars.EQUITY_RECORDING, "off", "equity recording ships disabled");
+  });
+
+  it("the equity recorder has its own trigger; the main every-minute trigger is unchanged (2 of the Free plan's 5)", () => {
+    assert.equal(cfg.triggers.crons[0], "* * * * *", "the trial / S3 shadow / outage trigger stays first and unchanged");
+    assert.deepEqual(cfg.triggers.crons, ["* * * * *", cfg.vars.EQUITY_CRON], "EQUITY_CRON must equal the second trigger exactly");
+    assert.notEqual(cfg.vars.EQUITY_CRON, "* * * * *", "never the main trigger's string: that would stop the trial jobs");
   });
 
   it("no secret is written in the config", () => {

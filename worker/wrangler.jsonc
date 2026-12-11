@@ -27,7 +27,10 @@
   },
 
   // The forward PAPER trial's scheduled job (worker/src/trial/trial.ts): every minute; idle until activated.
-  "triggers": { "crons": ["* * * * *"] },
+  // "*/1 * * * *" is the equity recorder's OWN trigger (EQUITY_CRON below): a separate invocation with its own CPU and
+  // query budget, so recording never competes with the trial, S3 shadow and outage jobs (measured on staging,
+  // docs/redesign/PHASE4-ACCEPTANCE-REPORT.md). While EQUITY_RECORDING is "off" it returns at once.
+  "triggers": { "crons": ["* * * * *", "*/1 * * * *"] },
 
   "vars": {
     "ENABLE_TRADING": "false",
@@ -46,7 +49,9 @@
     "PAPER_COST_PROFILE": "none",
     // Verified equity history (src/equity.ts, migration 0012): "off" until the owner separately approves recording in
     // production. Switching it off again stops all recording at the next minute; recorded history is kept.
-    "EQUITY_RECORDING": "off"
+    "EQUITY_RECORDING": "off",
+    // Routes the recorder to its own trigger above (must equal that cron string exactly); the main trigger then never runs it.
+    "EQUITY_CRON": "*/1 * * * *"
   },
 
   "d1_databases": [

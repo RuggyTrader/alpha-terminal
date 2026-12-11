@@ -1,0 +1,65 @@
+{
+  // STAGING ONLY (Phase 4 verification): a separate Worker and a separate, empty D1 database on the Free plan.
+  // No broker or push secrets are set on it; ENABLE_TRADING stays "false". Never deploy production with this file.
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "alpha-terminal-staging",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-10-30",
+
+  // The dashboard (frontend/dist) is served by this same Worker, so the
+  // browser and API share one origin: the session cookie stays
+  // SameSite=Strict, host-only and HttpOnly, and no CORS is needed.
+  // Build the frontend first: npm --prefix ../frontend run build
+  "assets": {
+    "directory": "../frontend/dist",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": [
+      "/api/*",
+      "/auth/*",
+      "/webhook",
+      "/webhook/*",
+      "/health",
+      "/engine/*",
+      "/kill",
+      "/kill/*",
+      // Local tests fire the scheduled job with `wrangler dev --test-scheduled` at /__scheduled; listing it here keeps
+      // the static-site router from answering it. In production the Worker answers it with 404 (nothing runs).
+      "/__scheduled"
+    ]
+  },
+
+  // The forward PAPER trial's scheduled job (worker/src/trial/trial.ts): every minute; idle until activated.
+  // No triggers by default, so the staging Worker uses none of the account's 5 cron slots. For a staging test, set
+  // ["* * * * *", "*/1 * * * *"] (the production pair), deploy, and set this back to [] and redeploy afterwards.
+  "triggers": { "crons": [] },
+
+  "vars": {
+    "ENABLE_TRADING": "false",
+    "ALLOWED_SYMBOLS": "MES,MNQ,GOLD,BTCUSD,ETHUSD,SOLUSD,HYPEUSD,KAITOUSD",
+    "MAX_ORDER_QTY": "10",
+    "MAX_ORDER_NOTIONAL": "5000",
+    "MAX_FUTURES_ORDER_NOTIONAL": "75000",
+    "MAX_POSITION_EXPOSURE": "10000",
+    "MAX_TOTAL_EXPOSURE": "25000",
+    "MAX_OPEN_POSITIONS": "5",
+    "SHORT_SELLING_ENABLED": "false",
+    "DAILY_LOSS_LIMIT": "2000",
+    // Simulated execution costs on ALPHA PAPER fills (src/costs.ts): none | ndax | kraken_pro_t1.
+    // "none" until the owner separately approves a cost profile: a plain `wrangler deploy` must never switch on fees.
+    // Activating one is a deliberate change of this value (docs/RELEASE-RUNBOOK.md section 5).
+    "PAPER_COST_PROFILE": "none",
+    // Verified equity history (src/equity.ts, migration 0012): "off" until the owner separately approves recording in
+    // production. Switching it off again stops all recording at the next minute; recorded history is kept.
+    "EQUITY_RECORDING": "off",
+    "EQUITY_CRON": "*/1 * * * *"
+  },
+
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "alpha-terminal-staging-db",
+      "database_id": "b5afac1d-5374-4360-8c22-083590ada327",
+      "migrations_dir": "migrations"
+    }
+  ]
+}
