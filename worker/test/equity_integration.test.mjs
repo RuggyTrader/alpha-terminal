@@ -1,6 +1,6 @@
 // Verified equity history in a real local Worker (wrangler dev, isolated D1, local Kraken stub; TEST values, no network,
-// no broker, no orders). Recording ON together with the forward trial, the S3 shadow and the outage check in the same
-// cron invocation. Measures what D1 itself reports (rows read/written), price requests and storage, and verifies that
+// no broker, no orders). Recording ON next to the forward trial, the S3 shadow and the outage check, with the two triggers
+// of wrangler.jsonc: every minute fires the main trigger and the recorder's own (EQUITY_CRON), as in production. Measures what D1 itself reports (rows read/written), price requests and storage, and verifies that
 // the existing scheduled jobs keep working. Writes the measurements to $EQUITY_MEASURE_OUT when set.
 import { execFileSync, spawn } from "node:child_process";
 import { randomBytes } from "node:crypto";
@@ -34,18 +34,21 @@ function sql(q, ...args) {
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const act = (kind, body) => fetch(`${base}/api/paper/${kind}`, { method: "POST", headers: { "Content-Type": "application/json", "X-Alpha-Terminal": "1", Cookie: cookie }, body: JSON.stringify({ request_id: secret(), ...body, passphrase: DASHBOARD_PASSPHRASE }) }).then(async (r) => ({ http: r.status, ...(await r.json()) }));
 const get = (p, c = cookie) => fetch(`${base}${p}`, { headers: c ? { Cookie: c } : {} });
-/** Fire the scheduled handler at an explicit scheduled time (Miniflare's local trigger endpoint). */
-async function scheduledAt(ms) {
-  const r = await fetch(`${base}/cdn-cgi/local/scheduled?cron=*+*+*+*+*&time=${ms}`, { headers: { "Sec-Fetch-Mode": "cors", Accept: "*/*" } });
+const MAIN_CRON = "* * * * *", EQUITY_CRON = "*/1 * * * *"; // wrangler.jsonc (deploy_config.test.mjs checks the pair)
+/** Fire one trigger at an explicit scheduled time (Miniflare's local trigger endpoint). */
+async function fire(cron, ms) {
+  const r = await fetch(`${base}/cdn-cgi/local/scheduled?cron=${encodeURIComponent(cron)}&time=${ms}`, { headers: { "Sec-Fetch-Mode": "cors", Accept: "*/*" } });
   const t = await r.text();
   if (r.status !== 200 || /<html/i.test(t)) throw new Error(`scheduled trigger ${r.status}: ${t.slice(0, 120)}`);
 }
+/** One minute as in production: both triggers fire. */
+async function scheduledAt(ms) { await fire(MAIN_CRON, ms); await fire(EQUITY_CRON, ms); }
 const bucketOf = (ms) => Math.floor(ms / MIN);
 async function until(fn, what, ms = 15000) { const end = Date.now() + ms; while (Date.now() < end) { const v = fn(); if (v) return v; await wait(150); } throw new Error(`timed out waiting for ${what}`); }
 const usage = () => sql(`SELECT key, value FROM app_meta WHERE key LIKE 'equity:usage:%'`).map((r) => JSON.parse(r.value)).reduce((a, u) => ({ runs: a.runs + u.runs, read: a.read + u.read, written: a.written + u.written, price_requests: a.price_requests + u.price_requests, suspended: a.suspended || u.suspended }), { runs: 0, read: 0, written: 0, price_requests: 0, suspended: null });
 
 const START = (Math.floor(Date.now() / MIN) - 40) * MIN; // 40 recorded minutes in the recent past, one per scheduled run
-const M = {};
+const M = {}; let eventsAtStart = 0;
 
 before(async () => {
   persist = mkdtempSync(join(tmpdir(), "alpha-equity-int-"));
@@ -79,17 +82,33 @@ after(async () => {
 });
 
 describe("equity recording in the Worker with the other scheduled jobs (TEST)", () => {
+  it("each trigger runs only its own jobs: the equity trigger never runs the trial, the main trigger never records", async () => {
+    const events = () => sql(`SELECT COUNT(*) n FROM trial_events`)[0].n, started = () => sql(`SELECT COUNT(*) n FROM trial_events WHERE kind = 'TRIAL_STARTED'`)[0].n;
+    const snaps = () => sql(`SELECT COUNT(*) n FROM equity_snapshots`)[0].n;
+    assert.equal(started(), 0, "the activated trial has not run yet");
+    const e0 = eventsAtStart = events();
+    await fire(EQUITY_CRON, START - 2 * MIN);
+    await until(() => snaps(), "equity trigger snapshot");
+    await wait(2000);
+    assert.equal(events(), e0, "the equity trigger ran no trial or S3 job");
+    const s0 = snaps();
+    await fire(MAIN_CRON, START - MIN);
+    await until(() => started(), "the main trigger starts the trial");
+    await wait(2000);
+    assert.equal(snaps(), s0, "the main trigger recorded nothing");
+  });
+
   it("records one consistent snapshot per scheduled minute; the trial, S3 shadow and outage jobs still run", async () => {
-    const trialBefore = sql(`SELECT COUNT(*) n FROM trial_events`)[0].n;
+    const trialBefore = eventsAtStart; // before the first trigger of this file
     const storageBefore = sql(`SELECT COALESCE(SUM(pgsize), 0) b FROM dbstat WHERE name LIKE 'equity_%'`)[0].b;
-    const req0 = KRAKEN.requests.trades;
+    const req0 = KRAKEN.requests.trades, u0 = usage();
     for (let i = 0; i < 40; i++) {
       KRAKEN.set("SOLUSD", 50 + Math.sin(i / 5) * 3);
       const t = START + i * MIN;
       await scheduledAt(t);
       await until(() => sql(`SELECT 1 FROM equity_snapshots WHERE scope = 'PORTFOLIO' AND bucket_min = ?`, bucketOf(t)).length, `minute ${i}`);
     }
-    const u = usage();
+    const u1 = usage(), u = { ...u1, runs: u1.runs - u0.runs, read: u1.read - u0.read, written: u1.written - u0.written };
     assert.equal(u.runs, 40); assert.equal(u.suspended, null);
     assert.equal(KRAKEN.requests.trades - req0, 40, "one Kraken request per run (one open symbol)");
     const rows = sql(`SELECT COUNT(*) n FROM equity_snapshots`)[0].n, prices = sql(`SELECT COUNT(*) n FROM equity_prices`)[0].n;

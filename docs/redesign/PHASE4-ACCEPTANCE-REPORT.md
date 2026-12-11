@@ -123,7 +123,7 @@ recorder runs for 27 recorded minutes).
 
 | Suite | Result |
 |---|---|
-| Worker (`node --test test/*.test.mjs`) | **433/433** |
+| Worker (`node --test test/*.test.mjs`) | **435/435** after the test fix below. Correction: 433/433 was measured at `8277b7e`, before the dedicated trigger was added. At `9c83299` the suite gave 431/434: three checks in `equity_integration.test.mjs` fired only the main trigger, which no longer records. The test now fires both triggers and checks that each runs only its own jobs. No application code changed. |
 | Deploy config guard | 5/5 (includes the new trigger assertions) |
 | Frontend (vitest) | **353/353** (alpha folder 79/79, equity 11/11) |
 | Web Push isolation | 13/13 |
