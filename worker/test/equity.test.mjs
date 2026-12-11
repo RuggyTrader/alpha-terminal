@@ -469,4 +469,19 @@ describe("scheduled routing (src/index.ts)", () => {
     await fire({ DB: db3, EQUITY_CRON: "*/1 * * * *" }, "*/1 * * * *", 0);
     assert.equal(count(db3), 0, "recording off: the dedicated trigger is a no-op");
   });
+  it("a colliding EQUITY_CRON preserves the primary jobs and skips equity, with recording off or on", async () => {
+    const W = (await loadHandlers("./src/index", ["default"])).default;
+    const fire = async (env) => {
+      const jobs = [];
+      await W.scheduled({ cron: "* * * * *", scheduledTime: T0 }, env, { waitUntil: (job) => jobs.push(job) });
+      await Promise.all(jobs);
+      return jobs.length;
+    };
+    for (const recording of ["off", "on"]) {
+      const db = d1();
+      deposit(db, "MAIN", 10, T0 - MIN);
+      assert.equal(await fire({ DB: db, EQUITY_RECORDING: recording, EQUITY_CRON: "* * * * *" }), 3);
+      assert.equal(count(db), 0);
+    }
+  });
 });
