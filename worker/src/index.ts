@@ -561,7 +561,8 @@ const worker = {
     // allows 10 ms CPU and 50 D1 queries per invocation, so a separate trigger keeps the recorder out of the trial's
     // invocation entirely. That invocation runs ONLY the recorder; the main trigger then never runs it.
     const equityCron = (env as unknown as { EQUITY_CRON?: string }).EQUITY_CRON;
-    if (equityCron && controller?.cron === equityCron) {
+    // Never route the primary trigger exclusively to equity, even if the environment is misconfigured.
+    if (equityCron && equityCron !== "* * * * *" && controller?.cron === equityCron) {
       ctx.waitUntil(recordEquity(env as unknown as EquityEnv, controller.scheduledTime ?? Date.now()).then(() => undefined, () => undefined));
       return;
     }
