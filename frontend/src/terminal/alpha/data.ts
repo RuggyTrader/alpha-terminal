@@ -113,3 +113,6 @@ export function useAlphaAccount(): AlphaAccount {
     now: Math.max(minute, Date.now() - 60_000),
   }), [d, fleet, verified, state.status, minute]);
 }
+
+/** "SOLUSD · 5m": the Worker already sends the timeframe with its unit ("5m"). */
+export const botMarket = (b: { symbol: string; timeframe: string }) => `${b.symbol} · ${b.timeframe}`;

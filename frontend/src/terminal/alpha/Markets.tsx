@@ -8,7 +8,7 @@ import { Link, Navigate, useParams } from "react-router-dom";
 import { money, NA, signedMoney } from "../fmt";
 import { useFleet } from "../fleetStore";
 import { useDash } from "../store";
-import { useAlphaAccount } from "./data";
+import { botMarket, useAlphaAccount } from "./data";
 import { MarketIcon } from "./glyphs";
 import { OpenPositions } from "./HomeV2";
 import { computeStats, type AssetClass, assetClassOf } from "./model";
@@ -63,7 +63,7 @@ export function MarketPage() {
             <section className="ax-card" aria-label="Crypto bots">
               <header className="ax-card-h"><h2>Bots</h2><span className="ax-count">{bots.length}</span></header>
               <ul className="ax-bots">{bots.map((b) => (
-                <li key={b.bot_id}><Link to={`/bots/${encodeURIComponent(b.bot_id)}/chart`} className="ax-bot"><span className="ax-bot-id"><b>{b.bot_id}</b><i>{b.symbol} · {b.timeframe}m · {b.status}</i></span><span className={`ax-bot-pnl t-${b.paper.net_usd > 0 ? "pos" : b.paper.net_usd < 0 ? "neg" : "flat"}`}>{signedMoney(b.paper.net_usd)}<i>{b.paper.trades} trades</i></span></Link></li>
+                <li key={b.bot_id}><Link to={`/bots/${encodeURIComponent(b.bot_id)}/chart`} className="ax-bot"><span className="ax-bot-id"><b>{b.bot_id}</b><i>{botMarket(b)} · {b.status}</i></span><span className={`ax-bot-pnl t-${b.paper.net_usd > 0 ? "pos" : b.paper.net_usd < 0 ? "neg" : "flat"}`}>{signedMoney(b.paper.net_usd)}<i>{b.paper.trades} trades</i></span></Link></li>
               ))}</ul>
             </section>
           ) : null}

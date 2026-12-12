@@ -13,7 +13,7 @@ import { DashboardContext } from "../store";
 import { TerminalRoutes } from "../Terminal";
 import type { DashboardData, PaperPortfolio, VerifiedTrade } from "../types";
 import type { VerifiedState } from "../useVerified";
-import { buildAccount, markPnl } from "./data";
+import { botMarket, buildAccount, markPnl } from "./data";
 import {
   assetClassOf, assetName, cellMoney, changeOf, closedItem, computeStats, contractMultiplier, dailyPnl, EMPTY_FILTER, filterTrades, flashDirection,
   monthGrid, monthTotal, MOTION, nearestIndex, nextSort, rangeSeries, rangeStart, realizedSeries, SORTS, sortTrades, splitMoney, valueAt,
@@ -647,6 +647,14 @@ describe("pages", () => {
     for (const l of ["/bots", "/activity", "/engine", "/mirror", "/research/mffu", "/performance", "/trades/records"]) expect(html).toContain(`href="${l}"`);
     expect(html).toContain("Ask ALPHA");
     expect(html).not.toMatch(/>(Start|Activate|Enable trading|Place order)</);
+  });
+  it("bot timeframes are shown as the Worker sends them: 5m, never 5mm", async () => {
+    expect(botMarket({ symbol: "SOLUSD", timeframe: "5m" })).toBe("SOLUSD · 5m");
+    for (const f of ["./AlphaHub.tsx", "./Markets.tsx"]) {
+      const src = await readCss(f);
+      expect(src, f).toContain("{botMarket(b)}");
+      expect(src, f).not.toContain("{b.timeframe}m");
+    }
   });
   it("Results: three separate tabs and the trophy", () => {
     const html = render("/results", ok(dash()));

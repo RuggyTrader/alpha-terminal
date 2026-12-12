@@ -61,9 +61,9 @@ const bot = (id, symbol, tf, open, net, trades) => ({
   mirror: [], engine: null,
 });
 const BOTS = EMPTY ? [] : [
-  bot("ALPHA-01", "MNQZ6", "1", [{ trade_id: `${TAG}-B1`, symbol: "MNQZ6", side: "SHORT", qty: 2, entry_price: 21480.25, stop: 21512, tp: 21410, collateral_usd: 300, entry_fee_usd: 1.24, opened_at: new Date(NOW - 50 * 60_000).toISOString(), mark_price: 21463.5, mark_at: new Date(NOW - 30_000).toISOString(), risk_usd: 25 }], 41.2, 12),
-  bot("ALPHA-03", "BTC/USD", "5", [{ trade_id: `${TAG}-B3`, symbol: "BTC/USD", side: "LONG", qty: 0.012, entry_price: 97250, stop: 96400, tp: 99100, collateral_usd: 1167, entry_fee_usd: 0.7, opened_at: new Date(NOW - 140 * 60_000).toISOString(), mark_price: 96990, mark_at: new Date(NOW - 20_000).toISOString(), risk_usd: 10 }], -12.5, 7),
-  bot("ALPHA-04", "SPY", "5", [], 8.75, 3),
+  bot("ALPHA-01", "MNQZ6", "1m", [{ trade_id: `${TAG}-B1`, symbol: "MNQZ6", side: "SHORT", qty: 2, entry_price: 21480.25, stop: 21512, tp: 21410, collateral_usd: 300, entry_fee_usd: 1.24, opened_at: new Date(NOW - 50 * 60_000).toISOString(), mark_price: 21463.5, mark_at: new Date(NOW - 30_000).toISOString(), risk_usd: 25 }], 41.2, 12),
+  bot("ALPHA-03", "BTC/USD", "5m", [{ trade_id: `${TAG}-B3`, symbol: "BTC/USD", side: "LONG", qty: 0.012, entry_price: 97250, stop: 96400, tp: 99100, collateral_usd: 1167, entry_fee_usd: 0.7, opened_at: new Date(NOW - 140 * 60_000).toISOString(), mark_price: 96990, mark_at: new Date(NOW - 20_000).toISOString(), risk_usd: 10 }], -12.5, 7),
+  bot("ALPHA-04", "SPY", "5m", [], 8.75, 3),
 ];
 const OPEN_UPL = EMPTY ? 0 : 22.88 + (21480.25 - 21463.5) * 2 + (96990 - 97250) * 0.012;
 const EQUITY = Math.round((FUNDED + NET + OPEN_UPL) * 100) / 100;
@@ -93,7 +93,7 @@ function dashboard() {
       consistency: { ok: true, issues: [] }, history: [], strategies: {}, validated_engines: [],
       limits: { max_order_notional_usd: null, max_position_exposure_usd: null, short_selling_enabled: false },
     },
-    bot: { state: "ONLINE", age_seconds: 12, status: { symbol: "SOLUSD", timeframe: "5", status_text: "Waiting for a swing (fixture)", risk_usd: 10, last_candle_time: new Date(NOW - 120_000).toISOString(), last_candle_close: 214.9, position: null, trades: null, outbox: { pending: 0, rejected: 0, late: 0 }, last_error: null } },
+    bot: { state: "ONLINE", age_seconds: 12, status: { symbol: "SOLUSD", timeframe: "5m", status_text: "Waiting for a swing (fixture)", risk_usd: 10, last_candle_time: new Date(NOW - 120_000).toISOString(), last_candle_close: 214.9, position: null, trades: null, outbox: { pending: 0, rejected: 0, late: 0 }, last_error: null } },
   };
 }
 
