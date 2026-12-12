@@ -364,7 +364,7 @@ describe("paper-test profile ($5 risk): engine and ALPHA PAPER ledger stay in st
     const setAge = (sec) => {
       const v = JSON.parse(test.sql(`SELECT value FROM app_meta WHERE key = 'engine_status'`)[0].value);
       v.received_at = new Date(Date.now() - sec * 1000).toISOString();
-      test.sql(`UPDATE app_meta SET value = '${JSON.stringify(v).replace(/'/g, "''")}' WHERE key = 'engine_status'`, true);
+      test.sql(`UPDATE app_meta SET value = '${JSON.stringify(v).replace(/'/g, "''")}' WHERE key = 'engine_status' OR key = 'engine_status:${v.bot_id}'`, true); // a silent engine ages every copy of its report
     };
     setAge(15 * 60);
     assert.equal((await test.dashboard()).bot.state, "STALE");

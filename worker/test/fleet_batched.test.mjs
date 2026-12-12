@@ -95,6 +95,16 @@ describe("fleet section: batched reads", () => {
     assert.equal(r.bots.length, 20);
     assert.equal(b.counter.statements, 12);
   });
+  it("pending_orders counts only the bot's own PENDING orders in the ledger, never the engine's report", async () => {
+    const d = makeD1(); seed(d);
+    const add = (id, bot, status) => d.raw.prepare(`INSERT INTO bot_pending_orders (order_id, bot_id, symbol, timeframe_min, side, limit_price, stop, tp, requested_qty, placed_at, status, code, received_at, updated_at)
+      VALUES (?, ?, 'SOLUSD', 5, 'LONG', 80, 79, 82, 1, 't', ?, 'X', 't', 't')`).run(id, bot, status);
+    add("A", "ALPHA-02", "PENDING"); add("B", "ALPHA-02", "FILLED"); add("C", "ALPHA-01", "CANCELLED");
+    for (const f of ["fleetSection", "fleetSectionPerBot"]) {
+      const n = Object.fromEntries((await M[f](d)).bots.map((b) => [b.bot_id, b.pending_orders]));
+      assert.deepEqual([n["ALPHA-01"], n["ALPHA-02"], n["ALPHA-03"]], [0, 1, 0], f);
+    }
+  });
   it("no registry: same answer as before", async () => {
     const raw = makeD1(); raw.raw.exec("DROP TABLE bots");
     assert.deepEqual(await M.fleetSection(raw), { available: false, groups: [], bots: [] });

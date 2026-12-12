@@ -18,6 +18,8 @@ export interface StrategyState {
   current_stop: number | null;
   break_even_done: boolean;
   trailing: boolean;
+  /** Set here (withLedgerOrders): the strategy simulates an order that the PAPER ledger does not hold. */
+  order_not_in_ledger?: boolean;
 }
 
 export interface BotEngineReport {
@@ -57,6 +59,8 @@ export interface Bot {
   balances: { available_usd: number; reserved_usd: number; shortfall_usd: number };
   funding: { allocated_usd: number; transferred_in_usd: number; withdrawn_usd: number; profit_swept_to_main_usd: number };
   open_positions: OpenPosition[];
+  /** Orders PENDING in the PAPER ledger (absent from an older Worker). */
+  pending_orders?: number;
   paper: {
     trades: number; long_trades: number; short_trades: number; wins: number; losses: number; break_even: number;
     gross_usd: number; fees_usd: number; net_usd: number; win_rate: number | null; profit_factor: number | null; expectancy_usd: number | null; max_drawdown_usd: number;
@@ -73,11 +77,23 @@ export interface Fleet {
   bots: Bot[];
 }
 
+const NOT_IN_LEDGER = "the strategy's current order is not in the PAPER ledger (not sent or refused)";
+
+/**
+ * An order is pending only when the PAPER ledger holds it. The engine's report may still carry one that was never sent
+ * (too old after the PC was off) or was refused; it is removed here, once, so every page shows the same truth.
+ */
+export function withLedgerOrders(b: Bot): Bot {
+  const e = b.engine, st = e?.strategy_state;
+  if (b.ledger_api !== "bot" || b.pending_orders !== 0 || !e || !st?.pending_order) return b;
+  return { ...b, engine: { ...e, status_text: NOT_IN_LEDGER, strategy_state: { ...st, pending_order: null, order_not_in_ledger: true } } };
+}
+
 export async function fetchBots(): Promise<Fleet> {
   const env = await api.get<{ ok: boolean; data?: Fleet; code?: string; message?: string }>("/api/dashboard/bots");
   if (!env?.ok || !env.data || !Array.isArray(env.data.bots)) throw new ApiError(502, env?.code ?? "BAD_RESPONSE", env?.message ?? "Unexpected bots response");
   // Display names are a presentation alias (botNames.ts); bot_id, wallet and every record key are unchanged.
-  return { ...env.data, bots: env.data.bots.map((b) => ({ ...b, name: displayName(b.bot_id, b.name) })) };
+  return { ...env.data, bots: env.data.bots.map((b) => withLedgerOrders({ ...b, name: displayName(b.bot_id, b.name) })) };
 }
 
 // ---- owner actions (authenticated session + the passphrase typed again; each with a fresh request id) ----
@@ -151,6 +167,7 @@ export function botPhase(b: Bot, nowMs: number): { phase: string; detail: string
     const o = st.pending_order;
     return { phase: "Limit order pending", detail: `${o.side} ${o.limit === null ? "market" : level(o.limit, b.symbol)}${o.stop ? ` · stop ${level(o.stop, b.symbol)}` : ""}${o.tp ? ` · target ${level(o.tp, b.symbol)}` : ""}`, live: s === "ONLINE" };
   }
+  if (st?.order_not_in_ledger) return { phase: "Waiting for the next setup", detail: NOT_IN_LEDGER, live: s === "ONLINE" };
   if (st?.direction) return { phase: `${st.direction} setup forming`, detail: st.setup_bars !== null && st.max_age_bars ? `${st.setup_bars}/${st.max_age_bars} bars` : null, live: s === "ONLINE" };
   return { phase: "Scanning", detail: b.engine?.last_candle_time ? `last candle ${b.engine.last_candle_time.slice(11, 16)} UTC` : null, live: s === "ONLINE" };
 }
@@ -204,7 +221,7 @@ export function engineStatus(b: Bot, nowMs: number, pendingFromLedger = false): 
   const candleClose = Date.parse(String(e?.last_candle_time ?? "")) + tf * 60_000;
   if (!Number.isFinite(candleClose) || nowMs - candleClose > (3 * tf * 60 + 120) * 1000) return mk("MARKET_DATA_STALE", `last completed candle ${hhmm(e?.last_candle_time)}; heartbeat ${hhmm(e?.received_at)}`);
   if (e?.ledger_check?.status === "UNVERIFIED") return mk("BACKEND_DISCONNECTED", e.ledger_check.issues?.[0] ?? "the engine could not reach the PAPER ledger");
-  if (s === "PAUSED") return mk("PAUSED", "new entries paused by the owner; open positions are still managed");
+  if (pauseSource(b)) return mk("PAUSED", "new entries paused by the owner; open positions are still managed");
   // Bot ledger: only a real PAPER position counts (the engine may still carry one from its warm-up history).
   const pos = b.open_positions[0] ?? (b.ledger_api !== "bot" && e?.position ? { side: e.position.side, qty: e.position.qty } : null);
   if (pos) return mk("POSITION_OPEN", `${pos.side} ${pos.qty} · last candle ${hhmm(e?.last_candle_time)}`);
@@ -212,10 +229,12 @@ export function engineStatus(b: Bot, nowMs: number, pendingFromLedger = false): 
   return mk("SCANNING", `last candle ${hhmm(e?.last_candle_time)} · heartbeat ${hhmm(e?.received_at)}`);
 }
 
-/** The fleet's headline: the active bots' statuses, the most serious first. */
+/** The fleet's headline: the active bots' statuses, the most serious first. "Paused" alone means every active bot is. */
 export function fleetEngineStatus(bots: Bot[], nowMs: number): { worst: EngineStatus | null; byBot: { bot: Bot; status: EngineStatus }[] } {
   const order: EngineStatusKey[] = ["OFFLINE", "BACKEND_DISCONNECTED", "MARKET_DATA_STALE", "PAUSED", "POSITION_OPEN", "PENDING_ORDER", "SCANNING", "NOT_ACTIVE"];
   const byBot = bots.filter((b) => b.status === "ACTIVE").map((b) => ({ bot: b, status: engineStatus(b, nowMs) }));
-  const worst = byBot.length ? [...byBot].sort((a, c) => order.indexOf(a.status.key) - order.indexOf(c.status.key))[0].status : null;
+  let worst = byBot.length ? [...byBot].sort((a, c) => order.indexOf(a.status.key) - order.indexOf(c.status.key))[0].status : null;
+  const paused = byBot.filter((x) => x.status.key === "PAUSED").length;
+  if (worst?.key === "PAUSED" && paused < byBot.length) worst = { ...worst, label: `Online — ${paused} of ${byBot.length} bots paused` };
   return { worst, byBot };
 }

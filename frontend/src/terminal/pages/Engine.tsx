@@ -4,6 +4,7 @@ import { fetchBacktest } from "../api";
 import { engineTone } from "../classify";
 import { AlphaGlobe } from "../components/AlphaGlobe";
 import { EngineBotCard } from "../components/EngineBotCard";
+import { EngineStatusCard } from "../components/EngineStatusCard";
 import { MarketsCard, SystemHealthCard } from "../components/SystemHealth";
 import { MirrorLinkCard } from "./Mirror";
 import { EmptyState, SectionHeader, StatusBadge } from "../components/ui";
@@ -95,6 +96,8 @@ export function EnginePage({ now = Date.now() }: { now?: number }) {
           <Stat k="LIVE TRADING" v={d ? (d.enable_trading || d.broker_submission ? "ON" : "OFF") : NA} tone={d?.enable_trading || d?.broker_submission ? "neg" : undefined} />
         </div>
       </section>
+
+      <EngineStatusCard now={now} />
 
       <MirrorLinkCard />
 

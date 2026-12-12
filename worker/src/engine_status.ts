@@ -158,14 +158,17 @@ export async function handleEngineStatus(request: Request, env: EngineStatusEnv)
 
 /** Latest engine status for the dashboard, with a server-side liveness verdict. */
 export async function engineStatusForDashboard(env: { DB: D1Database }) {
-  const row = await env.DB.prepare(`SELECT value FROM app_meta WHERE key = ?`).bind(KEY).first<{ value: string }>();
-  if (!row) return { state: "NOT_RUNNING", age_seconds: null, status: null };
-  let s: Record<string, unknown>;
-  try {
-    s = JSON.parse(row.value);
-  } catch {
-    return { state: "NOT_RUNNING", age_seconds: null, status: null };
-  }
+  // KEY is the single-engine record. Once its bot trades through its own wallet, the heartbeat is stored only under
+  // engine_status:<bot id> and KEY stops changing, so the bot's own record is used when it is the newer of the two.
+  const { results } = await env.DB.prepare(`SELECT key, value FROM app_meta WHERE key = ?1 OR (key >= ?1 || ':' AND key < ?1 || ';')`).bind(KEY).all<{ key: string; value: string }>();
+  const read = (key: string): Record<string, unknown> | null => {
+    const row = results.find((r) => r.key === key);
+    try { return row ? JSON.parse(row.value) : null; } catch { return null; }
+  };
+  const single = read(KEY);
+  if (!single) return { state: "NOT_RUNNING", age_seconds: null, status: null };
+  const own = typeof single.bot_id === "string" ? read(`${KEY}:${single.bot_id}`) : null;
+  const s = own && Date.parse(String(own.received_at)) > Date.parse(String(single.received_at)) ? own : single;
   const age = Math.max(0, Math.round((Date.now() - Date.parse(String(s.received_at))) / 1000));
   const tfMin = Number(String(s.timeframe ?? "5").replace(/\D/g, "")) || 5;
   // ONLINE: heard from within two candles (+2 min slack); STALE: within 30 min; otherwise OFFLINE.

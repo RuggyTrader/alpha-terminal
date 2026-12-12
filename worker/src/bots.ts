@@ -104,11 +104,17 @@ const µ = (v: unknown) => Number(v ?? 0) / 1e6;
  *   mirror      hypothetical Strategy Mirror figures, separate, never added to PAPER.
  * The legacy bot's figures come from the legacy tables (paper_positions / trades) until it moves to its own wallet.
  */
+// The registry plus each bot's PENDING orders in the PAPER ledger. The engine's report can carry an order the ledger never
+// got (too old to send after the PC was off, refused, or entries paused), so the report alone must not say "pending".
+type FleetRow = BotRow & { pending_orders: number };
+const FLEET_BOTS = `SELECT bots.*, (SELECT COUNT(*) FROM bot_pending_orders p WHERE p.bot_id = bots.bot_id AND p.status = 'PENDING') AS pending_orders
+  FROM bots ORDER BY priority, bot_id`;
+
 /** Reference (per-bot queries, ~9 statements per bot). Kept for the equivalence test of fleetSection; not routed. */
 export async function fleetSectionPerBot(db: D1Database) {
-  let bots: BotRow[];
+  let bots: FleetRow[];
   try {
-    bots = (await db.prepare(`SELECT * FROM bots ORDER BY priority, bot_id`).all<BotRow>()).results;
+    bots = (await db.prepare(FLEET_BOTS).all<FleetRow>()).results;
   } catch (e) {
     if (noBotsTable(e)) return { available: false, groups: [], bots: [] };
     throw e;
@@ -166,6 +172,7 @@ export async function fleetSectionPerBot(db: D1Database) {
       balances: { available_usd: µ(wallet?.available_micro), reserved_usd: µ(wallet?.reserved_micro), shortfall_usd: µ(wallet?.shortfall_micro) },
       funding: { allocated_usd: µ(funding?.allocated), transferred_in_usd: µ(funding?.transferred_in), withdrawn_usd: µ(funding?.withdrawn), profit_swept_to_main_usd: µ(funding?.swept) },
       open_positions: open,
+      pending_orders: Number(b.pending_orders),
       paper: {
         trades: nets.length, long_trades: closed.filter((t) => t.side === "LONG").length, short_trades: closed.filter((t) => t.side === "SHORT").length,
         wins: wins.length, losses: losses.length, break_even: nets.length - wins.length - losses.length,
@@ -187,9 +194,9 @@ export async function fleetSectionPerBot(db: D1Database) {
  *  order, and every figure is computed exactly as fleetSectionPerBot computes it (equivalence test:
  *  worker/test/fleet_batched.test.mjs). Read-only. */
 export async function fleetSection(db: D1Database) {
-  let bots: BotRow[];
+  let bots: FleetRow[];
   try {
-    bots = (await db.prepare(`SELECT * FROM bots ORDER BY priority, bot_id`).all<BotRow>()).results;
+    bots = (await db.prepare(FLEET_BOTS).all<FleetRow>()).results;
   } catch (e) {
     if (noBotsTable(e)) return { available: false, groups: [], bots: [] };
     throw e;
@@ -258,6 +265,7 @@ export async function fleetSection(db: D1Database) {
       balances: { available_usd: µ(wallet?.available_micro), reserved_usd: µ(wallet?.reserved_micro), shortfall_usd: µ(wallet?.shortfall_micro) },
       funding: { allocated_usd: µ(funding0.allocated), transferred_in_usd: µ(funding0.transferred_in), withdrawn_usd: µ(funding0.withdrawn), profit_swept_to_main_usd: µ(funding0.swept) },
       open_positions: open,
+      pending_orders: Number(b.pending_orders),
       paper: {
         trades: nets.length, long_trades: closed.filter((t) => t.side === "LONG").length, short_trades: closed.filter((t) => t.side === "SHORT").length,
         wins: wins.length, losses: losses.length, break_even: nets.length - wins.length - losses.length,

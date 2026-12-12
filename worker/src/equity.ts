@@ -30,7 +30,10 @@ export interface EquityEnv {
 const MIN = 60_000, HOUR = 3_600_000, DAY = 86_400_000;
 export const EQUITY_LIMITS = Object.freeze({
   rowsWrittenPerDay: 15_000,   // 15 % of the Free plan's 100,000/day (production used ~5.5k on 2026-12-07)
-  rowsReadPerDay: 150_000,     // 3 % of 5,000,000/day (production used ~1.12M)
+  // 10 % of the Free plan's 5,000,000/day (production used ~1.2–1.4M). A full day needs 1,440 runs: staging measured 133
+  // rows per run (~192k/day), the highest estimate was 270 (~389k/day). The first value, 150k, would have stopped
+  // recording every evening.
+  rowsReadPerDay: 500_000,
   statementsPerRun: 10,        // normally 5 (1 read, 3 writes, usage), at most 9 with housekeeping; Free plan: 50 per invocation, shared
   rowsReadPerRun: 2_500,       // normal minute: tens; pruning scans up to ~300; the flow window is bounded at 500 ids
   rowsWrittenPerRun: 400,      // a normal minute writes ~5–15; hourly pruning deletes up to 240 expired minute rows

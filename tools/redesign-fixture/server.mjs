@@ -58,7 +58,15 @@ const bot = (id, symbol, tf, open, net, trades) => ({
   wallet: `BOT-${id}`, risk_usd: 25, risk_setting: null, balances: { available_usd: 2000, reserved_usd: open.reduce((a, o) => a + o.collateral_usd, 0), shortfall_usd: 0 },
   funding: { allocated_usd: 2500, transferred_in_usd: 2500, withdrawn_usd: 0, profit_swept_to_main_usd: 0 }, open_positions: open,
   paper: { trades, long_trades: Math.ceil(trades / 2), short_trades: Math.floor(trades / 2), wins: Math.ceil(trades * 0.55), losses: Math.floor(trades * 0.45), break_even: 0, gross_usd: net + 4, fees_usd: 4, net_usd: net, win_rate: 0.55, profit_factor: 1.4, expectancy_usd: trades ? net / trades : null, max_drawdown_usd: 30 },
-  mirror: [], engine: null,
+  mirror: [],
+  // Like the live engine: each bot's own report, with the engine's own pause in ledger_check (the registry stays ACTIVE).
+  get engine() {
+    if (id === "ALPHA-04") return null;
+    const now = Date.now(), ms = parseInt(tf, 10) * 60_000;
+    return { bot_id: id, timeframe: tf, status_text: "Waiting for a swing (fixture)", received_at: new Date(now - 15_000).toISOString(),
+      last_candle_time: new Date(Math.floor(now / ms) * ms - ms).toISOString(), last_candle_close: null, position: null, strategy_state: null,
+      ledger_check: { status: "OK", issues: [], ...(id === "ALPHA-01" ? { entries_paused: true } : {}) } };
+  },
 });
 const BOTS = EMPTY ? [] : [
   bot("ALPHA-01", "MNQZ6", "1m", [{ trade_id: `${TAG}-B1`, symbol: "MNQZ6", side: "SHORT", qty: 2, entry_price: 21480.25, stop: 21512, tp: 21410, collateral_usd: 300, entry_fee_usd: 1.24, opened_at: new Date(NOW - 50 * 60_000).toISOString(), mark_price: 21463.5, mark_at: new Date(NOW - 30_000).toISOString(), risk_usd: 25 }], 41.2, 12),

@@ -11,7 +11,7 @@ import { useActivity } from "../activity";
 import { useFleet } from "../fleetStore";
 import { useDash } from "../store";
 import { signedMoney } from "../fmt";
-import { botMarket } from "./data";
+import { botMarket, botStateText } from "./data";
 
 const GROUPS: { title: string; links: { to: string; title: string; sub: string }[] }[] = [
   { title: "Research", links: [
@@ -58,7 +58,7 @@ export function AlphaHubPage() {
             {bots.map((b) => (
               <li key={b.bot_id}>
                 <Link to={`/bots/${encodeURIComponent(b.bot_id)}/chart`} className="ax-bot m-press">
-                  <span className="ax-bot-id"><b>{b.bot_id}</b><i>{botMarket(b)} · {b.status}{b.entries_paused ? " · entries paused" : ""}</i></span>
+                  <span className="ax-bot-id"><b>{b.bot_id}</b><i>{botMarket(b)} · {botStateText(b)}</i></span>
                   <span className={`ax-bot-pnl t-${b.paper.net_usd > 0 ? "pos" : b.paper.net_usd < 0 ? "neg" : "flat"}`}>{signedMoney(b.paper.net_usd)}<i>{b.paper.trades} trades</i></span>
                 </Link>
               </li>

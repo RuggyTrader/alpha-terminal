@@ -3,7 +3,7 @@
 // change anything and never touches orders, strategies, bots or risk settings.
 
 import { useMemo } from "react";
-import type { Bot, OpenPosition } from "../bots";
+import { engineStatus, type Bot, type OpenPosition } from "../bots";
 import { useFleet } from "../fleetStore";
 import { useFundedVerified } from "../fundedTrades";
 import { useDash } from "../store";
@@ -116,3 +116,5 @@ export function useAlphaAccount(): AlphaAccount {
 
 /** "SOLUSD · 5m": the Worker already sends the timeframe with its unit ("5m"). */
 export const botMarket = (b: { symbol: string; timeframe: string }) => `${b.symbol} · ${b.timeframe}`;
+/** The bot's real state from its own engine report (Paused, Engine offline…), never its registry status: ACTIVE only means registered. */
+export const botStateText = (b: Bot, nowMs = Date.now()) => engineStatus(b, nowMs).label;

@@ -3,7 +3,8 @@
 import { describe, expect, it } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 import { MemoryRouter } from "react-router-dom";
-import { engineStatus, fleetEngineStatus, type Bot } from "./bots";
+import { botStateText } from "./alpha/data";
+import { botPhase, botState, engineStatus, fleetEngineStatus, withLedgerOrders, type Bot } from "./bots";
 import { allBotRecords } from "./components/AllBotTrades";
 import type { DurableOrder } from "./botOrders";
 import { BotCard } from "./pages/Bots";
@@ -40,6 +41,42 @@ describe("strategy engine status: seven owner states from the bot's own telemetr
     const f = fleetEngineStatus([bot(), off, bot({ bot_id: "ALPHA-03", status: "PROPOSED" })], NOW);
     expect(f.worst?.label).toBe("Engine offline");
     expect(f.byBot.map((x) => x.bot.bot_id)).toEqual(["ALPHA-01", "ALPHA-02"]);
+  });
+});
+
+describe("a bot paused at the engine is never shown as simply active (2026-12-12)", () => {
+  const enginePaused = (id: string, o: Partial<Bot> = {}) => bot({ bot_id: id, engine: { ...bot().engine, ledger_check: { status: "OK", entries_paused: true } }, ...o });
+  it("every status text reads the engine's own pause, also while its report is late", () => {
+    expect(engineStatus(enginePaused("ALPHA-01"), NOW).label).toBe("Paused");
+    expect(botStateText(enginePaused("ALPHA-01"), NOW)).toBe("Paused");
+    expect(botStateText(bot(), NOW)).toBe("Online — scanning");
+    expect(botStateText(bot({ engine: null }), NOW)).toBe("Engine offline");
+    const late = enginePaused("ALPHA-01", { timeframe: "1m", engine: { received_at: "2026-11-14T21:55:30Z", last_candle_time: "2026-11-14T21:55:00Z", ledger_check: { status: "OK", entries_paused: true } } });
+    expect(botState(late, NOW)).toBe("STALE");
+    expect(engineStatus(late, NOW).label).toBe("Paused");
+  });
+  it("the headline says how many bots are paused, and only Paused when all are; a real fault still comes first", () => {
+    const a = enginePaused("ALPHA-01"), b = bot({ bot_id: "ALPHA-02" }), c = enginePaused("ALPHA-03"), d = bot({ bot_id: "ALPHA-04" });
+    expect(fleetEngineStatus([a, b, c, d], NOW).worst?.label).toBe("Online — 2 of 4 bots paused");
+    expect(fleetEngineStatus([a, c], NOW).worst?.label).toBe("Paused");
+    expect(fleetEngineStatus([a, bot({ bot_id: "ALPHA-02", engine: null })], NOW).worst?.label).toBe("Engine offline");
+  });
+});
+
+describe("an order is pending only when the PAPER ledger holds it (2026-12-12)", () => {
+  const ordered = (o: Partial<Bot> = {}) => bot({ engine: { ...bot().engine, status_text: "ORDER PLACED - waiting fill", strategy_state: { direction: "LONG", leg_start: 1, leg_end: 2, setup_bars: 3, max_age_bars: 37, pending_order: { side: "LONG", qty: 1, limit: 80, stop: 79, tp: 82 }, current_stop: null, break_even_done: false, trailing: false } }, ...o });
+  it("an order the engine never sent is not shown as pending anywhere", () => {
+    const b = withLedgerOrders(ordered({ pending_orders: 0 }));
+    expect(engineStatus(b, NOW).label).toBe("Online — scanning");
+    expect(botPhase(b, NOW).phase).toBe("Waiting for the next setup");
+    expect(b.engine?.strategy_state?.pending_order).toBeNull();
+    expect(b.engine?.status_text).not.toContain("ORDER PLACED");
+  });
+  it("a real ledger order, an older Worker and a legacy-ledger bot are unchanged", () => {
+    for (const b of [ordered({ pending_orders: 1 }), ordered(), ordered({ pending_orders: 0, ledger_api: "legacy" })]) {
+      expect(withLedgerOrders(b)).toBe(b);
+      expect(engineStatus(withLedgerOrders(b), NOW).label).toBe("Pending order");
+    }
   });
 });
 

@@ -29,7 +29,7 @@ export function EngineBotCard({ bot }: { bot: EngineBot }) {
       ) : (
         <>
           <div className="ov-grid">
-            <div className="ov"><span className="ov-k">Status</span><span className="ov-v">{s.status_text || NA}</span></div>
+            <div className="ov"><span className="ov-k">Strategy state · simulated</span><span className="ov-v">{s.status_text || NA}</span></div>
             <div className="ov"><span className="ov-k">Last heard</span><span className={`ov-v ${state === "ONLINE" ? "" : "t-warn"}`}>{ago(bot.age_seconds)}</span></div>
             <div className="ov"><span className="ov-k">Last candle</span><span className="ov-v">{when(s.last_candle_time)} · {price(s.last_candle_close)}</span></div>
             <div className="ov">

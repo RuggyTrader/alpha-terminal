@@ -129,7 +129,8 @@ Each conflict was resolved by hand. Neither side was accepted wholesale.
 - A duplicate minute writes nothing and makes no price request.
 - Provider backoff is 2^(failures+1) minutes, capped at 30.
 - Recording suspends when usage headroom cannot be established: usage metadata missing, or the usage row unreadable.
-- Daily budgets of 15k rows written and 150k rows read can only be lowered.
+- Daily budgets of 15k rows written and 500k rows read can only be lowered by configuration. (The read budget was 150k until
+  2026-12-12: at the 133 rows per run measured on staging, recording would have stopped itself every evening.)
 
 **API**
 - `GET /api/dashboard/equity` returns 401 without a session.

@@ -289,6 +289,19 @@ describe("resource protection", () => {
     assert.equal(db.ctl.statements, 0, "no query during the backoff");
   });
 
+  it("a full day of minute recording fits inside the daily budgets, which stay a small share of the Free plan", async () => {
+    const L = E.EQUITY_LIMITS;
+    assert.ok(1440 * 270 + L.rowsReadPerRun < L.rowsReadPerDay, "highest estimated reads per run"); // staging measured 133
+    assert.ok(1440 * 9 + L.rowsWrittenPerRun < L.rowsWrittenPerDay, "writes per run with open positions"); // staging measured 5
+    assert.ok(L.rowsReadPerDay <= 0.1 * 5_000_000 && L.rowsWrittenPerDay <= 0.15 * 100_000);
+    // the last minute of such a day is still recorded; the read budget itself still stops the recorder
+    const day = at(T0).slice(0, 10), use = (read) => JSON.stringify({ day, runs: 1439, read, written: 1439 * 9, price_requests: 0, suspended: null });
+    for (const [read, recorded] of [[1439 * 270, true], [L.rowsReadPerDay - 10, false]]) {
+      const db = d1(); db.raw.prepare(`INSERT INTO app_meta (key, value) VALUES (?, ?)`).run(`equity:usage:${day}`, use(read));
+      const r = await rec(db, 0); assert.equal(r.recorded, recorded); if (!recorded) assert.equal(r.reason, "budget");
+    }
+  });
+
   it("daily budget exhaustion suspends recording for the rest of the UTC day", async () => {
     const db = d1();
     const day = at(T0).slice(0, 10);

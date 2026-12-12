@@ -654,6 +654,8 @@ describe("pages", () => {
       const src = await readCss(f);
       expect(src, f).toContain("{botMarket(b)}");
       expect(src, f).not.toContain("{b.timeframe}m");
+      expect(src, f).toContain("{botStateText(b)}"); // the engine's real state, never the registry's ACTIVE
+      expect(src, f).not.toContain("{b.status}");
     }
   });
   it("Results: three separate tabs and the trophy", () => {
