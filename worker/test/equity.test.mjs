@@ -28,9 +28,9 @@ function d1({ noMeta = false } = {}) {
     if (ctl.fail) throw new Error("D1_ERROR: simulated database outage");
     ctl.statements++; ctl.log.push(sql.trim().slice(0, 40));
     const st = raw.prepare(sql);
-    if (/^\s*(SELECT|WITH)/i.test(sql)) {
+    if (/^\s*(SELECT|WITH)/i.test(sql) || /\bRETURNING\b/i.test(sql)) {
       const r = st.all(...args).map((x) => ({ ...x }));
-      return { results: r, meta: noMeta ? {} : { rows_read: Math.max(1, r.length), rows_written: 0 } };
+      return { results: r, meta: noMeta ? {} : { rows_read: Math.max(1, r.length), rows_written: /\bRETURNING\b/i.test(sql) ? r.length : 0 } };
     }
     const m = st.run(...args);
     return { results: [], meta: noMeta ? {} : { rows_read: 1, rows_written: Number(m.changes) } };
@@ -185,7 +185,7 @@ describe("accounting", () => {
     openBot(db, { id: "B1", qty: 1, price: 50, ms: T0 - 3 * MIN });
     await rec(db, 0, { fetcher: kraken({ SOLUSD: 50 }) });
     const statementsBefore = db.ctl.statements;
-    const f = kraken({ SOLUSD: 54 }, { onCall: async () => { assert.equal(db.ctl.statements - statementsBefore, 1, "the ledger was read in ONE statement before any fetch"); closeBot(db, { id: "B1", exit: 54, ms: T0 + MIN + 1000 }); } });
+    const f = kraken({ SOLUSD: 54 }, { onCall: async () => { const prefix = db.ctl.log.slice(statementsBefore); assert.equal(prefix.length, 2); assert.match(prefix[0], /^WITH k AS/); assert.match(prefix[1], /^INSERT INTO app_meta/); closeBot(db, { id: "B1", exit: 54, ms: T0 + MIN + 1000 }); } });
     await rec(db, 1, { fetcher: f });
     const s1 = snap(db, "PORTFOLIO", 1);
     assert.equal(s1.open_positions, 1, "the snapshot is the state before the trade");
@@ -318,13 +318,79 @@ describe("resource protection", () => {
     assert.equal((await rec(db, 0)).reason, "suspended");
   });
 
-  it("per run: at most 10 statements and 5 price requests, measured, including hourly housekeeping", async () => {
+
+  it("claims across simultaneous deliveries, counts the actual request, and permits the next minute after release", async () => {
+    const db = d1();
+    deposit(db, "ALPHA-01", 1000, T0 - 5 * MIN);
+    openBot(db, { id: "OVERLAP", qty: 1, price: 50, ms: T0 - 3 * MIN });
+    const started = Promise.withResolvers(), release = Promise.withResolvers();
+    const f = kraken({ SOLUSD: 50 }, { onCall: async () => { started.resolve(); await release.promise; } });
+    const first = rec(db, 0, { fetcher: f });
+    await Promise.race([started.promise, first.then((r) => { throw new Error(JSON.stringify(r)); })]);
+    const stray = kraken({ SOLUSD: 51 });
+    try {
+      assert.equal((await rec(db, 0, { fetcher: stray })).reason, "busy");
+      assert.equal((await rec(db, 1, { fetcher: stray })).reason, "busy");
+    } finally { release.resolve(); }
+    assert.equal((await first).recorded, true);
+    assert.equal(f.calls, 1); assert.equal(stray.calls, 0);
+    const usageKey = `equity:usage:${at(T0).slice(0, 10)}`;
+    const usage = () => JSON.parse(db.raw.prepare("SELECT value FROM app_meta WHERE key = ?").get(usageKey).value);
+    assert.equal(usage().runs, 1); assert.equal(usage().price_requests, 1);
+    assert.equal((await rec(db, 0, { fetcher: stray })).reason, "duplicate");
+    assert.equal((await rec(db, 1, { fetcher: stray })).recorded, true);
+    assert.equal(stray.calls, 1); assert.equal(usage().price_requests, 2);
+    assert.equal(db.raw.prepare("SELECT COUNT(*) AS n FROM equity_snapshots WHERE scope='PORTFOLIO'").get().n, 2);
+  });
+
+  it("does not trust a stale usage read after another run has settled", async () => {
+    const db = d1();
+    const selectReady = Promise.withResolvers(), continueSelect = Promise.withResolvers();
+    const delayed = { ...db, prepare(sql) {
+      const stmt = db.prepare(sql);
+      if (!sql.startsWith("WITH k AS")) return stmt;
+      return { ...stmt, bind(...args) {
+        const bound = stmt.bind(...args);
+        return { ...bound, async all() {
+          const old = await bound.all();
+          selectReady.resolve();
+          await continueSelect.promise;
+          return old;
+        } };
+      } };
+    } };
+    const later = rec(delayed, 1);
+    await Promise.race([selectReady.promise, later.then((r) => { throw new Error(JSON.stringify(r)); })]);
+    try { assert.equal((await rec(db, 0)).recorded, true); }
+    finally { continueSelect.resolve(); }
+    assert.equal((await later).reason, "busy");
+    assert.equal((await rec(db, 1)).recorded, true);
+  });
+
+  it("an abandoned claim fails closed until a later UTC day and lease expiry", async () => {
+    const db = d1();
+    const midnight = Date.parse("2026-12-08T00:00:00Z");
+    const bucket = Math.floor((midnight - MIN) / MIN);
+    db.raw.prepare("INSERT INTO app_meta(key,value) VALUES (?,?)").run("equity:recorder_claim",
+      JSON.stringify({ bucket, day: "2026-12-07", until: midnight + 15 * MIN }));
+    const run = (t) => E.recordEquity({ DB: db, ...ON }, t, { now: t + 1000, fetcher: kraken({}) });
+    assert.equal((await run(midnight - MIN)).reason, "busy");
+    assert.equal((await run(midnight + MIN)).reason, "busy");
+    assert.equal((await run(midnight + 16 * MIN)).recorded, true);
+    assert.equal((await run(midnight + 15 * MIN)).reason, "duplicate");
+    const noon = Date.parse("2026-12-08T12:00:00Z");
+    db.raw.prepare("UPDATE app_meta SET value=? WHERE key=?").run(
+      JSON.stringify({ bucket: noon / MIN, day: "2026-12-08", until: noon + 16 * MIN }), "equity:recorder_claim");
+    assert.equal((await run(noon + 30 * MIN)).reason, "busy", "same-day recovery could undercount an abandoned job");
+  });
+
+  it("per run: at most 12 statements and 5 price requests, measured, including hourly housekeeping", async () => {
     const db = d1();
     deposit(db, "MAIN", 100, T0 - 5 * MIN); transfer(db, "MAIN", "ALPHA-01", 100, T0 - 4 * MIN);
     openBot(db, { id: "B1", qty: 1, price: 50, ms: T0 - 3 * MIN });
     const f = kraken({ SOLUSD: 50 });
     let max = 0;
-    for (let m = 0; m < 70; m++) { const r = await rec(db, m, { fetcher: f }); assert.equal(r.recorded, true, `minute ${m}: ${r.reason} ${r.detail ?? ""}`); max = Math.max(max, r.meter.statements + 1); }
+    for (let m = 0; m < 70; m++) { const r = await rec(db, m, { fetcher: f }); assert.equal(r.recorded, true, `minute ${m}: ${r.reason} ${r.detail ?? ""}`); max = Math.max(max, r.meter.statements); }
     assert.ok(max <= E.EQUITY_LIMITS.statementsPerRun, `max statements ${max}`);
     assert.equal(f.calls, 70, "one request per open symbol per minute");
     const usage = JSON.parse(db.raw.prepare(`SELECT value FROM app_meta WHERE key LIKE 'equity:usage:%'`).get().value);
@@ -468,5 +534,17 @@ describe("scheduled routing (src/index.ts)", () => {
     const db3 = d1();
     await fire({ DB: db3, EQUITY_CRON: "*/1 * * * *" }, "*/1 * * * *", 0);
     assert.equal(count(db3), 0, "recording off: the dedicated trigger is a no-op");
+  });
+  it("keeps the three primary jobs and never records equity when the cron values collide", async () => {
+    const W = (await loadHandlers("./src/index", ["default"])).default;
+    for (const recording of ["off", "on"]) {
+      const db = d1(); deposit(db, "MAIN", 10, T0 - MIN);
+      const jobs = [];
+      await W.scheduled({ cron: "* * * * *", scheduledTime: T0 },
+        { DB: db, EQUITY_RECORDING: recording, EQUITY_CRON: "* * * * *" }, { waitUntil: (p) => jobs.push(p) });
+      await Promise.all(jobs);
+      assert.equal(jobs.length, 3);
+      assert.equal(count(db), 0);
+    }
   });
 });

@@ -31,7 +31,7 @@ const MIN = 60_000, HOUR = 3_600_000, DAY = 86_400_000;
 export const EQUITY_LIMITS = Object.freeze({
   rowsWrittenPerDay: 15_000,   // 15 % of the Free plan's 100,000/day (production used ~5.5k on 2026-12-07)
   rowsReadPerDay: 150_000,     // 3 % of 5,000,000/day (production used ~1.12M)
-  statementsPerRun: 10,        // normally 5 (1 read, 3 writes, usage), at most 9 with housekeeping; Free plan: 50 per invocation, shared
+  statementsPerRun: 12,        // includes the durable claim and release; Free plan: 50 per invocation
   rowsReadPerRun: 2_500,       // normal minute: tens; pruning scans up to ~300; the flow window is bounded at 500 ids
   rowsWrittenPerRun: 400,      // a normal minute writes ~5–15; hourly pruning deletes up to 240 expired minute rows
   priceRequestsPerRun: 5,      // one per open Kraken-valued symbol
@@ -99,7 +99,7 @@ interface Provider { failures: number; until: number; last_error: string | null 
 type Deps = { now?: number; fetcher?: typeof fetch; version?: string };
 
 export type RecordResult =
-  | { recorded: false; reason: "disabled" | "not_installed" | "duplicate" | "suspended" | "budget" | "backoff" | "error"; detail?: string; meter?: D1Meter }
+  | { recorded: false; reason: "disabled" | "not_installed" | "duplicate" | "busy" | "suspended" | "budget" | "backoff" | "error"; detail?: string; meter?: D1Meter }
   | { recorded: true; bucket: number; scopes: number; status: string; prices: number; meter: D1Meter; housekeeping: string | null };
 
 let memoryBackoffUntil = 0, memoryFailures = 0; // D1 failures: cannot be persisted, so the isolate remembers them
@@ -128,6 +128,12 @@ function budgets(env: EquityEnv) {
   const n = (v: string | undefined, d: number) => (v !== undefined && Number(v) > 0 ? Math.min(Number(v), d) : d); // may only be lowered
   return { written: n(env.EQUITY_MAX_ROWS_WRITTEN_PER_DAY, EQUITY_LIMITS.rowsWrittenPerDay), read: n(env.EQUITY_MAX_ROWS_READ_PER_DAY, EQUITY_LIMITS.rowsReadPerDay) };
 }
+
+// One shared claim, not isolate memory. An unfinished claim fails closed for its UTC day: a crash
+// might have consumed provider/D1 budget that was never settled. Recover on a later day only after
+// the preceding Worker cannot still be running (Cloudflare Cron wall duration: at most 15 minutes).
+const CLAIM_KEY = "equity:recorder_claim";
+const CLAIM_LEASE = 16 * MIN;
 
 async function recordOnce(env: EquityEnv, db: D1Database, meter: D1Meter, scheduledTime: number, now: number, deps: Deps): Promise<RecordResult> {
   const bucket = Math.floor(scheduledTime / MIN), day = utcDay(bucket * MIN);
@@ -171,7 +177,7 @@ async function recordOnce(env: EquityEnv, db: D1Database, meter: D1Meter, schedu
   const last = new Map((lastR.results as unknown as LastRow[]).map((r) => [r.scope, r]));
 
   // Duplicate invocation of the same minute: nothing fetched, nothing written.
-  if (last.get(PORTFOLIO)?.bucket_min === bucket) return { recorded: false, reason: "duplicate", meter };
+  if ((last.get(PORTFOLIO)?.bucket_min ?? -1) >= bucket) return { recorded: false, reason: "duplicate", meter };
 
   // Own resource accounting: today's usage, measured from D1's own result metadata.
   let usage: Usage = { day, runs: 0, read: 0, written: 0, price_requests: 0, suspended: null };
@@ -180,11 +186,27 @@ async function recordOnce(env: EquityEnv, db: D1Database, meter: D1Meter, schedu
   }
   if (usage.suspended) return { recorded: false, reason: "suspended", detail: usage.suspended, meter };
   const b = budgets(env);
+  const ledgerRowsRead = meter.rows_read;
+  // The usage value is a compare-and-swap token. A preceding run may have settled after the initial
+  // ledger read; if so, skip rather than use stale budgets or overwrite that run's usage.
+  const claim = JSON.stringify({ bucket, day, until: now + CLAIM_LEASE });
+  const claimed = await db.prepare(`INSERT INTO app_meta (key, value)
+      SELECT ?1, ?2 WHERE (SELECT value FROM app_meta WHERE key = ?3) IS ?4
+      ON CONFLICT(key) DO UPDATE SET value = excluded.value
+      WHERE json_extract(app_meta.value, '$.bucket') < ?5
+        AND (json_extract(app_meta.value, '$.until') = 0
+          OR (json_extract(app_meta.value, '$.day') < ?6 AND json_extract(app_meta.value, '$.until') <= ?7))
+      RETURNING key`)
+    .bind(CLAIM_KEY, claim, usageKey, meta.get(usageKey) ?? null, bucket, day, now).all<{ key: string }>();
+  if (claimed.results?.length !== 1) return { recorded: false, reason: "busy", detail: "recorder claim busy, minute already attempted, or usage changed", meter };
+  const release = db.prepare(`UPDATE app_meta SET value = ? WHERE key = ? AND value = ?`)
+    .bind(JSON.stringify({ bucket, day, until: 0 }), CLAIM_KEY, claim);
+
   // Headroom must be measurable: D1 reports rows read for every statement; zero rows read after reading rows means
   // the metadata is missing, so usage cannot be established and recording suspends itself for the day.
-  if (meter.rows_read === 0 && (walletsR.results?.length ?? 0) > 0) return suspend(db, usageKey, usage, "D1 usage metadata unavailable", meter);
+  if (ledgerRowsRead === 0 && (walletsR.results?.length ?? 0) > 0) return suspend(db, usageKey, usage, "D1 usage metadata unavailable", meter, release);
   if (usage.read + EQUITY_LIMITS.rowsReadPerRun > b.read || usage.written + EQUITY_LIMITS.rowsWrittenPerRun > b.written) {
-    return suspend(db, usageKey, usage, `daily budget reached (read ${usage.read}/${b.read}, written ${usage.written}/${b.written})`, meter, "budget");
+    return suspend(db, usageKey, usage, `daily budget reached (read ${usage.read}/${b.read}, written ${usage.written}/${b.written})`, meter, release, "budget");
   }
 
   const wallets = walletsR.results as unknown as WalletBalances[];
@@ -319,19 +341,20 @@ async function recordOnce(env: EquityEnv, db: D1Database, meter: D1Meter, schedu
     ON CONFLICT(key) DO UPDATE SET value = excluded.value WHERE app_meta.key <> 'equity:started_at'`).bind(JSON.stringify(metaRows)));
   await db.batch(writes);
 
-  // Today's usage, exactly as D1 reported it for every statement of this run (the usage row's own upsert, 2 rows with
-  // app_meta's key index, is added).
-  const statements = meter.statements + 1, written = meter.rows_written + 2;
-  usage.runs += 1; usage.read += meter.rows_read; usage.written += written;
-  if (statements > EQUITY_LIMITS.statementsPerRun || meter.rows_read > EQUITY_LIMITS.rowsReadPerRun || written > EQUITY_LIMITS.rowsWrittenPerRun) {
+  // Count measured work plus a conservative allowance for the final two metadata writes. Commit
+  // usage and release in the same D1 transaction so no other run can proceed with stale counters.
+  const statements = meter.statements + 2, written = meter.rows_written + 4, read = meter.rows_read + 2;
+  usage.runs += 1; usage.read += read; usage.written += written;
+  if (statements > EQUITY_LIMITS.statementsPerRun || read > EQUITY_LIMITS.rowsReadPerRun || written > EQUITY_LIMITS.rowsWrittenPerRun) {
     usage.suspended = `per-run limit exceeded (statements ${statements}, read ${meter.rows_read}, written ${written})`;
   }
-  await db.prepare(`INSERT INTO app_meta (key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value`).bind(usageKey, JSON.stringify(usage)).run();
+  await db.batch([db.prepare(`INSERT INTO app_meta (key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value`).bind(usageKey, JSON.stringify(usage)), release]);
   return { recorded: true, bucket, scopes: rows.length, status: String(rows[0].status), prices: prices.length, meter, housekeeping };
 }
 
-async function suspend(db: D1Database, key: string, usage: Usage, why: string, meter: D1Meter, reason: "suspended" | "budget" = "suspended"): Promise<RecordResult> {
-  try { await db.prepare(`INSERT INTO app_meta (key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value`).bind(key, JSON.stringify({ ...usage, suspended: why })).run(); } catch { /* still suspended for this run */ }
+async function suspend(db: D1Database, key: string, usage: Usage, why: string, meter: D1Meter, release: D1PreparedStatement, reason: "suspended" | "budget" = "suspended"): Promise<RecordResult> {
+  await db.batch([db.prepare(`INSERT INTO app_meta (key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value`)
+    .bind(key, JSON.stringify({ ...usage, suspended: why })), release]);
   return { recorded: false, reason, detail: why, meter };
 }
 

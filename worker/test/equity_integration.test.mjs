@@ -105,8 +105,16 @@ describe("equity recording in the Worker with the other scheduled jobs (TEST)", 
     for (let i = 0; i < 40; i++) {
       KRAKEN.set("SOLUSD", 50 + Math.sin(i / 5) * 3);
       const t = START + i * MIN;
-      await scheduledAt(t);
-      await until(() => sql(`SELECT 1 FROM equity_snapshots WHERE scope = 'PORTFOLIO' AND bucket_min = ?`, bucketOf(t)).length, `minute ${i}`);
+      if (i === 0) {
+        await fire(MAIN_CRON, t);
+        await Promise.all([fire(EQUITY_CRON, t), fire(EQUITY_CRON, t)]);
+      } else {
+        await scheduledAt(t);
+      }
+      // The snapshot and resource settlement are separate transactions. Wait for both before
+      // advancing the test clock to avoid creating an artificial in-flight next minute.
+      await until(() => usage().runs === u0.runs + i + 1
+        && sql(`SELECT 1 FROM equity_snapshots WHERE scope = 'PORTFOLIO' AND bucket_min = ?`, bucketOf(t)).length, `minute ${i} and settlement`);
     }
     const u1 = usage(), u = { ...u1, runs: u1.runs - u0.runs, read: u1.read - u0.read, written: u1.written - u0.written };
     assert.equal(u.runs, 40); assert.equal(u.suspended, null);
